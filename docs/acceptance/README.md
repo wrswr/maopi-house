@@ -16,3 +16,4 @@
 | 本地存档/引导/音效/移动端 | [save-guide-sound-mobile.md](save-guide-sound-mobile.md) | 上线候选完成 |
 | 验证与自测 | [testing.md](testing.md) | 上线候选完成 |
 | 上线材料与隐私政策 | [launch-materials.md](launch-materials.md) | 草稿完成，待用户拍板 |
+| 界面 UI 设计 | [ui-design.md](ui-design.md) | 奶油家装风重做完成 |

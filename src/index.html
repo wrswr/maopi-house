@@ -1,56 +1,166 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>开局一间毛坯房 V1</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>开局一间毛坯房</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#9fc7e8}
-#ui{position:fixed;left:14px;top:14px;z-index:5;background:#ffffffdd;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px #0003;max-width:360px}
-#ui h1{font-size:22px;margin:0 0 4px}#ui p{margin:4px 0 10px;color:#445;font-size:14px;line-height:1.5}
-button{border:0;border-radius:999px;padding:9px 14px;margin:3px;font-weight:800;cursor:pointer;background:#ff7a3d;color:#fff;box-shadow:0 3px 0 #cf5525}
-button.alt{background:#3d9bff;box-shadow:0 3px 0 #2474c7}button.green{background:#35b86b;box-shadow:0 3px 0 #24834c}button.dark{background:#344054;box-shadow:0 3px 0 #1d2939}
-#hud{font-weight:800;margin-top:8px}#tip{position:fixed;right:14px;bottom:14px;z-index:5;background:#0009;color:#fff;border-radius:999px;padding:9px 14px;font-size:14px}
-#hammer{position:fixed;z-index:6;font-size:46px;pointer-events:none;transform-origin:80% 90%;filter:drop-shadow(0 4px 4px #0005)}
-.pop{position:fixed;z-index:7;font-weight:900;color:#ffcf4d;text-shadow:0 2px 3px #000;pointer-events:none;animation:up 1s forwards}@keyframes up{to{transform:translateY(-60px);opacity:0}}
+:root{--cream:#f7f1e5;--paper:rgba(255,252,246,.88);--ink:#3d3229;--muted:#8a7a68;--terra:#c96f4a;--terra-d:#a8552f;--sage:#7d9b8a;--brass:#c9a86a;--line:rgba(120,90,60,.16);--shadow:0 18px 44px rgba(84,58,32,.22);--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;background:linear-gradient(180deg,#b8d4e8,#e8dfc9);color:var(--ink)}
 canvas{display:block;touch-action:none}
-#map{position:fixed;right:14px;top:14px;z-index:5;background:#ffffffdd;border-radius:18px;padding:12px;box-shadow:0 10px 30px #0003;width:250px}
-#map h2{font-size:17px;margin:0 0 8px}.houses{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.house{background:#eef4ff;border:2px solid transparent;border-radius:12px;padding:7px 3px;text-align:center;font-size:12px;font-weight:700}
-.house.me{background:#fff1df}.house.target{border-color:#ff7a3d;background:#ffe4d3;transform:scale(1.05)}
-#targetInfo{font-size:13px;margin:8px 0;line-height:1.5}
-#modal{position:fixed;inset:0;z-index:9;background:#0008;display:none;align-items:center;justify-content:center}
-#modalCard{background:#fff;border-radius:22px;padding:24px;width:min(380px,88vw);text-align:center;box-shadow:0 20px 60px #0006}
-#count{font-size:52px;font-weight:900;color:#ff7a3d;margin:8px}
-#guide{position:fixed;inset:0;z-index:10;background:#0009;display:none;align-items:center;justify-content:center}
-#guideCard{background:#fff;border-radius:22px;padding:24px;width:min(420px,90vw);box-shadow:0 20px 60px #0006;line-height:1.7}
-#guideCard h2{margin:0 0 8px}
+button{font-family:inherit;border:0;cursor:pointer;color:inherit;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+button:active{transform:translateY(2px) scale(.98)}
+button:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.4)}
+.glass{background:var(--paper);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);border:1px solid rgba(255,255,255,.75);box-shadow:var(--shadow),inset 0 1px 0 #fff}
+/* top bar */
+#topbar{position:fixed;top:12px;left:12px;right:12px;z-index:8;display:flex;align-items:center;gap:10px;pointer-events:none}
+#brand{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:999px;pointer-events:auto}
+#brand .mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#e08a5c,#b85c38);display:grid;place-items:center;box-shadow:0 6px 14px rgba(184,92,56,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+#brand h1{font-size:16px;white-space:nowrap;margin:0;letter-spacing:.04em;line-height:1.15}
+#mode{font-size:11px;color:var(--muted);letter-spacing:.06em}
+#resources{margin-left:auto;display:flex;gap:8px;pointer-events:auto}
+.chip{display:flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:999px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.chip .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 1px 2px rgba(255,255,255,.7),0 3px 7px rgba(84,58,32,.25)}
+.chip.frag .ic{background:linear-gradient(145deg,#9fd8c9,#4f9d8a)}
+.chip.coin .ic{background:linear-gradient(145deg,#ffe29a,#e0a83e)}
+.chip small{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.1em}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;pointer-events:auto}
+.iconbtn:hover{filter:brightness(1.04)}
+/* side utility */
+#side{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:9px}
+.sidebtn{width:58px;padding:9px 0 7px;border-radius:17px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;letter-spacing:.05em}
+.sidebtn svg{filter:drop-shadow(0 2px 3px rgba(84,58,32,.25))}
+.sidebtn:hover{filter:brightness(1.05)}
+.sidebtn .badge{position:absolute}
+#side .wrap{position:relative}
+.dot{position:absolute;top:-3px;right:-3px;background:var(--terra);color:#fff;font-size:9px;font-weight:900;padding:2px 6px;border-radius:999px;box-shadow:0 3px 8px rgba(168,85,47,.5);z-index:2}
+/* bottom dock */
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:8;width:min(1020px,calc(100vw - 24px));border-radius:26px;padding:12px 14px 13px}
+#dockHead{display:flex;align-items:center;gap:12px;margin:0 2px 9px}
+#dockHead .t{font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--muted)}
+#dmgWrap{flex:1;display:flex;align-items:center;gap:9px}
+#dmgWrap .lab{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.12em;white-space:nowrap}
+#dmgBar{flex:1;height:10px;border-radius:999px;background:rgba(120,90,60,.16);box-shadow:inset 0 2px 4px rgba(84,58,32,.22);overflow:hidden}
+#dmgFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#e8b04b,#d96f3c,#b83a2e);box-shadow:0 0 10px rgba(217,111,60,.65),inset 0 1px 0 rgba(255,255,255,.55);transition:width .45s cubic-bezier(.2,.9,.3,1.2)}
+#dmgPct{font-size:12px;font-weight:900;color:var(--terra-d);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+#skinBtns{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 9px;scrollbar-width:none}
+#skinBtns::-webkit-scrollbar{display:none}
+.skin-card{position:relative;flex:0 0 112px;height:86px;border-radius:17px;padding:10px 11px;text-align:left;color:#fff;overflow:hidden;box-shadow:0 9px 20px rgba(84,58,32,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.skin-card:before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.34),transparent 46%,rgba(0,0,0,.22));pointer-events:none}
+.skin-card .rarity{position:relative;font-size:9px;font-weight:900;letter-spacing:.24em;opacity:.92}
+.skin-card .sname{position:relative;font-size:16px;font-weight:900;margin-top:3px;text-shadow:0 2px 6px rgba(0,0,0,.3);letter-spacing:.03em}
+.skin-card .scost{position:relative;margin-top:7px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;background:rgba(0,0,0,.28);padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+.skin-card.locked{filter:saturate(.72)}
+.skin-card.active{outline:3px solid #fff;outline-offset:-3px;box-shadow:0 0 0 2px var(--brass),0 12px 26px rgba(84,58,32,.38)}
+.skin-card.active:after{content:"使用中";position:absolute;top:8px;right:8px;font-size:9px;font-weight:900;letter-spacing:.14em;background:#fff;color:var(--terra-d);padding:3px 7px;border-radius:999px}
+.skin-card.r-epic{box-shadow:0 9px 22px rgba(120,80,20,.45),inset 0 0 0 2px rgba(255,215,130,.85)}
+#actions{display:flex;gap:10px;align-items:stretch}
+#targetInfo{flex:1;min-width:0;display:block;font-size:13px;line-height:1.45;color:#5c4c3c;background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:16px;padding:8px 13px}
+#targetInfo b{color:var(--terra-d)}
+.btn{border-radius:17px;font-weight:900;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-main{background:linear-gradient(160deg,#e88a54,#c2542c);color:#fff;font-size:17px;padding:0 26px;min-height:56px;box-shadow:0 12px 26px rgba(194,84,44,.42),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(120,45,15,.45)}
+.btn-main:hover{filter:brightness(1.06)}
+.btn-smash{background:linear-gradient(160deg,#5b7a99,#33506e);color:#fff;font-size:16px;padding:0 24px;min-height:56px;box-shadow:0 12px 24px rgba(51,80,110,.4),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(15,35,55,.5)}
+.btn-seize{background:linear-gradient(160deg,#4a4038,#2b241e);color:#f3e4c8;font-size:16px;padding:0 24px;min-height:56px;box-shadow:0 12px 24px rgba(43,36,30,.42),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.5)}
+.btn-settle{background:linear-gradient(160deg,#8fbf7a,#4f8a4c);color:#fff;font-size:16px;padding:0 26px;min-height:56px;box-shadow:0 12px 24px rgba(79,138,76,.42),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(35,80,35,.5)}
+.btn small{display:block;white-space:nowrap;font-size:10px;font-weight:700;opacity:.85;letter-spacing:.1em}
+.btn .col{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;white-space:nowrap}
+/* map sheet */
+#mapSheet{position:fixed;inset:0;z-index:9;background:rgba(43,32,22,.45);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
+#mapCard{width:min(640px,100vw);max-height:86vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 20px 24px;animation:rise .32s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes rise{from{transform:translateY(46px);opacity:0}}
+.sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sheet-head h2{margin:0;font-size:20px;letter-spacing:.05em}
+.sheet-head .sub{font-size:12px;color:var(--muted)}
+.closebtn{margin-left:auto;width:36px;height:36px;border-radius:50%;background:rgba(120,90,60,.12);font-size:16px;font-weight:900;color:var(--muted)}
+.houses{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}
+.house{border-radius:18px;padding:13px 8px 11px;text-align:center;background:rgba(255,255,255,.66);border:2px solid transparent;box-shadow:0 6px 16px rgba(84,58,32,.1);transition:transform .15s}
+.house .avatar{width:44px;height:44px;margin:0 auto 7px;border-radius:15px;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:900;box-shadow:0 7px 15px rgba(84,58,32,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.house .hn{font-size:14px;font-weight:900}
+.house .hs{font-size:11px;color:var(--muted);margin-top:2px}
+.house.me{border-color:var(--brass);background:#fff6e3}
+.house.target{border-color:var(--terra);background:#ffe9dc;transform:scale(1.04);box-shadow:0 12px 26px rgba(194,84,44,.32)}
+/* modal / guide */
+#modal,#guide{position:fixed;inset:0;z-index:11;background:rgba(43,32,22,.5);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}
+#modalCard,#guideCard{width:min(420px,92vw);border-radius:28px;padding:28px 26px;text-align:center;animation:popin .3s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes popin{from{transform:scale(.88) translateY(18px);opacity:0}}
+#modalTitle{margin:0;font-size:21px;letter-spacing:.04em}
+#count{font-size:76px;font-weight:900;line-height:1.05;color:var(--terra);font-variant-numeric:tabular-nums;text-shadow:0 6px 22px rgba(194,84,44,.35);margin:6px 0}
+#count:empty{display:none}
+#modalText{font-size:14.5px;line-height:1.75;color:#5c4c3c;margin:8px 0 4px}
+#modalText .btn,#guideCard .btn{margin:14px auto 0;padding:13px 38px;font-size:15px}
+#guideCard{text-align:left}
+#guideCard h2{margin:0 0 14px;font-size:22px;text-align:center}
+.step{display:flex;gap:12px;margin:12px 0;font-size:14.5px;line-height:1.6;color:#5c4c3c}
+.step .n{flex:0 0 26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#e88a54,#c2542c);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;box-shadow:0 5px 12px rgba(194,84,44,.4)}
+.step b{color:var(--ink)}
+#tip{position:fixed;left:50%;transform:translateX(-50%);bottom:258px;z-index:6;background:rgba(43,36,30,.78);color:#f7ead2;border-radius:999px;padding:7px 16px;font-size:12px;letter-spacing:.08em;backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}
+#hammer{position:fixed;z-index:7;width:52px;height:52px;pointer-events:none;transform-origin:78% 88%;filter:drop-shadow(0 6px 6px rgba(60,35,15,.45))}
+.pop{position:fixed;z-index:12;transform:translate(-50%,0);font-weight:900;font-size:16px;color:#fff;background:linear-gradient(160deg,rgba(74,58,42,.92),rgba(43,36,30,.92));border:1px solid rgba(255,220,170,.5);padding:8px 17px;border-radius:999px;box-shadow:0 12px 28px rgba(43,32,22,.4);pointer-events:none;white-space:nowrap;animation:toast 1.5s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,14px) scale(.9)}14%{opacity:1;transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px)}}
 @media(max-width:760px){
- #ui{left:8px;top:8px;right:8px;max-width:none;padding:10px 12px}
- #ui h1{font-size:18px}#ui p{display:none}
- button{padding:8px 11px;font-size:13px}
- #map{left:8px;right:8px;top:auto;bottom:8px;width:auto;padding:9px}
- #map h2{font-size:15px;margin:0 0 5px}.houses{grid-template-columns:repeat(9,1fr);gap:4px}
- .house{font-size:10px;padding:5px 1px}#targetInfo{font-size:12px;margin:5px 0}
- #tip{display:none}#hammer{font-size:36px}
+ #topbar{top:9px;left:9px;right:9px;gap:7px}
+ #brand{padding:6px 11px 6px 8px}#brand .mark{width:29px;height:29px;border-radius:9px}
+ #brand h1{font-size:13px}#mode{white-space:nowrap}#mode{font-size:10px}
+ .chip{padding:5px 10px 5px 6px;font-size:14px}.chip .ic{width:21px;height:21px}.chip small{display:none}
+ .iconbtn{width:36px;height:36px}
+ #side{right:9px;top:118px;transform:none;gap:8px}
+ .sidebtn{width:52px;padding:8px 0 6px;border-radius:15px;font-size:10px}
+ #dock{bottom:9px;width:calc(100vw - 18px);border-radius:23px;padding:10px 11px 11px}
+ .skin-card{flex-basis:104px;height:78px;padding:9px 10px}.skin-card .sname{font-size:14.5px}
+ #actions{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+ #targetInfo{grid-column:1/-1;padding:7px 11px;font-size:12.5px}
+ .btn-main{font-size:15px;padding:0 6px;min-height:54px}
+ .btn-smash,.btn-seize,.btn-settle{padding:0 6px;min-height:54px;font-size:15px}.btn{gap:5px}.btn small{font-size:9px}
+ #tip{display:none}
+ .houses{grid-template-columns:repeat(3,1fr);gap:9px}
+ #count{font-size:64px}
 }
-@media(max-height:500px){#ui p{display:none}.houses{display:none}}
+@media(min-width:761px){#mapCard{border-radius:28px;margin-bottom:24px}}
 </style>
 
 </head><body>
-<div id="ui"><h1>🏠 开局一间毛坯房</h1><p>成品皮肤攒碎片兑换。拖动旋转，点击家具打砸；去小区随机选中邻居，打砸或夺取，等对方赎回。</p>
-<div id="skinBtns"></div>
-<div><button class="green" onclick="repair()">🔧 修复</button><button onclick="wreckBall()">⚫ 拆墙球</button><button class="dark" onclick="drawCard()">🎴 抽卡50金币</button><button class="alt" onclick="showOdds()">📊 概率</button></div>
-<div><button class="alt" onclick="doTask()">✅ 做任务</button><button class="green" onclick="watchAd()">📺 看广告随机得</button></div>
-<div><button class="dark" id="soundBtn" onclick="toggleSound()">🔊 音效开</button><button class="alt" onclick="showGuide()">❓ 玩法</button></div><div id="hud"></div><div id="mode" style="font-size:13px;color:#667;margin-top:4px"></div></div>
-<div id="map"><h2>🏘️ 长期小区</h2><div class="houses" id="houses"></div><div id="targetInfo">点随机邻居，系统选一户给你打砸或夺取。</div>
-<button onclick="randomNeighbor()">🎲 随机邻居</button><button class="alt" id="smashBtn" onclick="startRaid('smash')" disabled>🔨 打砸</button><button class="dark" id="seizeBtn" onclick="startRaid('seize')" disabled>🎒 夺取</button>
-<button class="green" id="settleBtn" onclick="settleRaid()" style="display:none">✅ 结算打砸</button></div>
-<div id="modal"><div id="modalCard"><h2 id="modalTitle">等待赎回</h2><div id="count">15</div><p id="modalText"></p></div></div>
-<div id="guide"><div id="guideCard"><h2>🏠 怎么玩</h2>
-<p>1️⃣ 你开局只有一间<b>毛坯房</b>。攒碎片兑换成品皮肤，娃娃屋、运动房、猫奴之家随你挑。<br>
-2️⃣ 点<b>随机邻居</b>，系统选一户，选<b>打砸</b>进去实砸，或<b>夺取</b>直接等赎回。<br>
-3️⃣ 对方赎回你得金币，放弃你得碎片。砸坏的家具点<b>修复</b>就能拼回，不会归零。<br>
-4️⃣ 碎片来源：打砸、夺取、做任务、看广告、抽卡、在线时长自动产出。<br>
-5️⃣ 拖动旋转房间，点击家具挥锤。点吊灯、书架有连锁倒塌！</p>
-<button class="green" onclick="closeGuide()">开始玩</button></div></div>
-<div id="tip">点电视、吊灯、书架试试连锁</div><div id="hammer">🔨</div>
+<div id="topbar">
+ <div id="brand" class="glass"><div class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 3l9 8.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h12v-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19v-5h4v5" fill="#ffe2b0"/></svg></div><div><h1>开局一间毛坯房</h1><div id="mode">我的家</div></div></div>
+ <div id="resources">
+  <div class="chip frag glass"><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 2 21 9 12 22 3 9Z" fill="#eafff7"/><path d="M3 9h18M12 2 8 9l4 13 4-13-4-7" stroke="#2e7d6b" stroke-width="1.6" fill="none"/></svg></span><small>碎片</small><span id="fragNum">20</span></div>
+  <div class="chip coin glass"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff3c4" stroke="#b97e1e" stroke-width="2"/><path d="M12 6v12M9 9.2c.7-1 4.6-1.1 5.4.3.7 1.3-.7 2.2-2.4 2.5-1.8.3-3 .9-2.8 2.1.2 1.5 4.9 1.5 5.8-.1" stroke="#b97e1e" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></span><small>金币</small><span id="coinNum">150</span></div>
+  <button class="iconbtn glass" id="soundBtn" onclick="toggleSound()" aria-label="音效开关"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="#8a5a34" stroke="none"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg></button>
+  <button class="iconbtn glass" onclick="showGuide()" aria-label="玩法说明"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.2" r=".6" fill="#8a5a34"/></svg></button>
+ </div>
+</div>
+<div id="side">
+ <div class="wrap"><button class="sidebtn glass" onclick="openMap()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8.5L12 4l8 4.5V20"/><path d="M9.5 20v-5h5v5"/><circle cx="12" cy="10.5" r="1.4" fill="#c96f4a" stroke="none"/></svg>小区</button></div>
+ <div class="wrap"><button class="sidebtn glass" onclick="repair()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.2-3.8l-3 3 1.6 2.4 3.2-.7a4 4 0 0 1-5 4.4L8 20.2a2.1 2.1 0 0 1-3-3l8.4-8.4a4 4 0 0 1 1.1-2.3Z"/></svg>修复</button></div>
+ <div class="wrap"><button class="sidebtn glass" onclick="wreckBall()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="#4a4038" stroke="none"/><path d="M7 6.5a7 7 0 0 1 4-2" stroke="#d8c9ae"/><path d="M12 3.5V1M19 6l1.8-1.4M5 6 3.2 4.6"/></svg>拆墙球</button></div>
+ <div class="wrap"><span class="dot">50金币</span><button class="sidebtn glass" onclick="drawCard()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="13" height="15" rx="2.5" transform="rotate(-8 10 13)"/><rect x="9" y="3.5" width="12" height="15" rx="2.5" fill="#f3e4c8"/><path d="m15 7 1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3Z" fill="#c96f4a" stroke="none"/></svg>抽卡</button></div>
+ <div class="wrap"><button class="sidebtn glass" onclick="doTask()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="m8.5 12.5 2.4 2.4 4.6-5"/></svg>任务</button></div>
+ <div class="wrap"><span class="dot">随机得</span><button class="sidebtn glass" onclick="watchAd()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a5a34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m10.5 9.8 5 2.7-5 2.7Z" fill="#c96f4a" stroke="none"/></svg>广告</button></div>
+</div>
+<div id="dock" class="glass">
+ <div id="dockHead"><span class="t">成品皮肤</span>
+  <div id="dmgWrap"><span class="lab">破坏度</span><div id="dmgBar"><div id="dmgFill"></div></div><span id="dmgPct">0%</span></div>
+ </div>
+ <div id="skinBtns"></div>
+ <div id="actions">
+  <div id="targetInfo">随机选一户邻居，打砸或夺取，等对方赎回。</div>
+  <button class="btn btn-main" onclick="randomNeighbor()"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="rgba(255,255,255,.92)"/><circle cx="8.2" cy="8.2" r="1.9" fill="#c2542c"/><circle cx="15.8" cy="8.2" r="1.9" fill="#c2542c"/><circle cx="12" cy="12" r="1.9" fill="#c2542c"/><circle cx="8.2" cy="15.8" r="1.9" fill="#c2542c"/><circle cx="15.8" cy="15.8" r="1.9" fill="#c2542c"/></svg><span class="col">随机邻居<small>选一户下手</small></span></button>
+  <button class="btn btn-smash" id="smashBtn" onclick="startRaid('smash')" disabled><svg width="23" height="23" viewBox="0 0 24 24"><path d="M13.5 3.5c2.8.3 5.2 2 6.4 4.5l-3 .8-.9 2.6-4.6-2.6.7-2.7-2.4-1.4c.9-1 2.2-1.4 3.8-1.2Z" fill="#d8c9ae"/><path d="m11 10.5 2.8 1.6-6.6 8.6a1.9 1.9 0 0 1-2.9-2.3Z" fill="#e8a05c"/></svg><span class="col">打砸<small>按破坏度结算</small></span></button>
+  <button class="btn btn-seize" id="seizeBtn" onclick="startRaid('seize')" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#f3e4c8" stroke-width="2" stroke-linecap="round"><path d="M5 8h14l-1.2 12H6.2Z" fill="rgba(243,228,200,.18)"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="col">夺取<small>直接等赎回</small></span></button>
+  <button class="btn btn-settle" id="settleBtn" onclick="settleRaid()" style="display:none"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span class="col">结算打砸<small>进入赎回</small></span></button>
+ </div>
+</div>
+<div id="mapSheet" onclick="if(event.target===this)closeMap()"><div id="mapCard" class="glass">
+ <div class="sheet-head"><div><h2>长期小区</h2><div class="sub">9 户人家长期住在这里，随机选中一户打砸或夺取</div></div>
+ <button class="closebtn" onclick="closeMap()">✕</button></div>
+ <div class="houses" id="houses"></div>
+</div></div>
+<div id="modal"><div id="modalCard" class="glass"><h2 id="modalTitle">等待赎回</h2><div id="count">15</div><div id="modalText"></div></div></div>
+<div id="guide"><div id="guideCard" class="glass"><h2>怎么玩</h2>
+ <div class="step"><span class="n">1</span><div>你开局只有一间<b>毛坯房</b>。攒碎片兑换成品皮肤，娃娃屋、运动房、猫奴之家随你挑。</div></div>
+ <div class="step"><span class="n">2</span><div>点<b>随机邻居</b>选一户，<b>打砸</b>进去实砸，或<b>夺取</b>直接等赎回。</div></div>
+ <div class="step"><span class="n">3</span><div>对方赎回你得金币，放弃你得碎片。砸坏的家具点<b>修复</b>就能拼回，不会归零。</div></div>
+ <div class="step"><span class="n">4</span><div>碎片来源：打砸、夺取、每日任务、看广告、抽卡、在线时长自动产出。</div></div>
+ <div class="step"><span class="n">5</span><div>拖动旋转房间，点击家具挥锤。吊灯、书架有<b>连锁倒塌</b>。</div></div>
+ <button class="btn btn-main" onclick="closeGuide()">开始玩</button></div></div>
+<div id="tip">点电视、吊灯、书架试试连锁倒塌</div><div id="hammer"><svg viewBox="0 0 64 64"><path d="M38 6c8 1 15 6 18 13l-8.5 2.3L45 29 32 21.5l2-7.8L27 9.6C30 7.3 33.8 5.7 38 6Z" fill="#5b6b7d"/><path d="M38 6c8 1 15 6 18 13l-8.5 2.3L45 29 32 21.5l2-7.8L27 9.6C30 7.3 33.8 5.7 38 6Z" fill="url(#hg)"/><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aebfd2"/><stop offset=".55" stop-color="#5b6b7d"/><stop offset="1" stop-color="#33424f"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a05c"/><stop offset="1" stop-color="#a8552f"/></linearGradient></defs><path d="m31 29 8 4.6L20.5 57.5a5.4 5.4 0 0 1-8.2-6.6Z" fill="url(#hw)"/></svg></div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -62,7 +172,7 @@ canvas{display:block;touch-action:none}
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc7e8);scene.fog=new THREE.Fog(0x9fc7e8,18,34);
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);camera.position.set(7.6,6.2,9.2);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
-let theta=.72,phi=1.02,radius=13.5,dragging=false,lastX=0,lastY=0;
+let theta=.72,phi=1.02,radius=innerWidth<760?16.5:13.5,dragging=false,lastX=0,lastY=0;
 function updateCam(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi)+.8,radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,.8,0)}updateCam();
 renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY});
 addEventListener('pointerup',()=>dragging=false);
@@ -210,7 +320,7 @@ let audio;function thud(kind){if(!save.sound)return;try{audio=audio||new(window.
  const src=audio.createBufferSource();src.buffer=buf;const f=audio.createBiquadFilter();f.type=kind==='glass'?'highpass':'lowpass';f.frequency.value=kind==='glass'?2600:520;
  const g=audio.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);src.connect(f).connect(g).connect(audio.destination);src.start()}catch(e){}}
 let shake=0,slow=0;
-function hud(){persist();$('hud').textContent=`🧩 碎片 ${fragments} · 🪙 金币 ${coins} · 破坏度 ${Math.min(100,Math.round(damage/totalHp*100))}%`;renderSkinBtns()}
+function hud(){persist();const pct=Math.min(100,Math.round(damage/totalHp*100));$('fragNum').textContent=fragments;$('coinNum').textContent=coins;$('dmgFill').style.width=pct+'%';$('dmgPct').textContent=pct+'%';renderSkinBtns()}
 const $=id=>document.getElementById(id);
 function pop(x,y,text){const d=document.createElement('div');d.className='pop';d.textContent=text;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 function smash(g,point,clientX,clientY,power=1){if(g.userData.broken)return;g.userData.hp-=power;damage+=power;shake=Math.min(1,shake+.45*power);
@@ -238,8 +348,12 @@ function applySkin(key){skinKey=key;skin=skins[key];M.wall.color.set(skin.wall);
  for(const k in decorGroups)decorGroups[k].visible=(k===key);repair()}
 window.setSkin=function(key){if(!owned.has(key)){const cost=skins[key].cost;if(fragments<cost){pop(innerWidth/2,110,`碎片不足：${skins[key].name}需${cost}，还差${cost-fragments}`);return}
   fragments-=cost;owned.add(key);pop(innerWidth/2,90,`兑换成功：${skins[key].name}`)}
- applySkin(key);save.skin=key;$('mode').textContent='🏠 我的家 · '+skin.name;hud()};
-function renderSkinBtns(){const el=$('skinBtns');if(!el)return;el.innerHTML=Object.keys(skins).map(k=>`<button class="${k===skinKey?'green':'alt'}" onclick="setSkin('${k}')">${owned.has(k)?'':'🔒'}${skins[k].name}${owned.has(k)?'':' '+skins[k].cost+'🧩'}</button>`).join('')}
+ applySkin(key);save.skin=key;$('mode').textContent='我的家 · '+skin.name;hud()};
+const SKIN_STYLE={maopi:['普通','#a89f8f','#6f675a'],cozy:['精致','#d99a68','#9a5a34'],doll:['精致','#f2a7bb','#c95f87'],sport:['精致','#4a7a9b','#2e4a66'],cat:['稀有','#9db38a','#5f7a52'],nordic:['稀有','#5f8a94','#33565e'],french:['史诗','#c9a86a','#8a4a5a'],esports:['史诗','#3a3f6e','#151a38']};
+function renderSkinBtns(){const el=$('skinBtns');if(!el)return;el.innerHTML=Object.keys(skins).map(k=>{const st=SKIN_STYLE[k],has=owned.has(k);
+ return `<button class="skin-card ${has?'':'locked'} ${k===skinKey?'active':''} ${st[0]==='史诗'?'r-epic':''}" style="background:linear-gradient(150deg,${st[1]},${st[2]})" onclick="setSkin('${k}')">
+ <div class="rarity">${st[0]}</div><div class="sname">${skins[k].name}</div>
+ <span class="scost">${has?(k===skinKey?'已装备':'点击换上'):'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="rgba(255,255,255,.25)"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'+skins[k].cost+' 碎片兑换'}</span></button>`}).join('')}
 // hammer follows mouse
 const hammer=$('hammer');let swing=0;addEventListener('pointermove',e=>{hammer.style.left=(e.clientX+8)+'px';hammer.style.top=(e.clientY-42)+'px'});
 addEventListener('pointerdown',()=>swing=1);
@@ -260,63 +374,66 @@ function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta
 window.doTask=function(){rollDaily();
  const claimable=DAILY_TASKS.find(t=>(save.daily.progress[t.id]||0)>=t.target&&!save.daily.claimed.includes(t.id));
  if(claimable){save.daily.claimed.push(claimable.id);fragments+=claimable.frag;coins+=claimable.coin;hud();
-  pop(innerWidth/2,110,`✅ 每日任务「${claimable.name}」碎片+${claimable.frag} 金币+${claimable.coin}`);return}
- const lines=DAILY_TASKS.map(t=>`${save.daily.claimed.includes(t.id)?'✅':'⬜'} ${t.name} ${Math.min(save.daily.progress[t.id]||0,t.target)}/${t.target}（奖励${t.frag}🧩${t.coin}🪙）`).join('<br>');
- $('modal').style.display='flex';$('modalTitle').textContent='📋 每日任务';$('count').textContent='';
+  pop(innerWidth/2,110,`每日任务「${claimable.name}」碎片+${claimable.frag} 金币+${claimable.coin}`);return}
+ const lines=DAILY_TASKS.map(t=>`${save.daily.claimed.includes(t.id)?'●':'○'} ${t.name} ${Math.min(save.daily.progress[t.id]||0,t.target)}/${t.target}（奖励${t.frag}碎片${t.coin}金币）`).join('<br>');
+ $('modal').style.display='flex';$('modalTitle').textContent='每日任务';$('count').textContent='';
  $('modalText').innerHTML=lines+'<br><button class="green" onclick="document.getElementById(\'modal\').style.display=\'none\'">知道了</button>'};
 window.watchAd=function(){pop(innerWidth/2,110,'模拟看广告中…');setTimeout(()=>{const n=5+Math.floor(Math.random()*11);fragments+=n;hud();pop(innerWidth/2,150,`广告随机奖励：碎片+${n}`)},700)};
 let smashPower=1;
 const GACHA_PITY=10;
-window.showOdds=function(){$('modal').style.display='flex';$('modalTitle').textContent='🎴 抽卡概率公示';$('count').textContent='';
+window.showOdds=function(){$('modal').style.display='flex';$('modalTitle').textContent='抽卡概率公示';$('count').textContent='';
  $('modalText').innerHTML=`装扮卡（碎片6–15）45%<br>打砸卡（下一锤3倍）25%<br>金币卡（80–159金币）20%<br>稀有装扮卡（碎片25）10%<br><b>保底：每${GACHA_PITY}抽必出稀有装扮卡</b>（当前累计${save.gachaPity}/${GACHA_PITY}）<br>金币抽卡，无付费抽卡。`+
  '<br><button class="green" onclick="document.getElementById(\'modal\').style.display=\'none\'">知道了</button>'};
 window.drawCard=function(){if(coins<50){pop(innerWidth/2,110,'金币不足，抽卡需50');return}coins-=50;taskProgress('draw');
  save.gachaPity=(save.gachaPity||0)+1;const r=Math.random();
- if(save.gachaPity>=GACHA_PITY||r>=.9){fragments+=25;save.gachaPity=0;pop(innerWidth/2,110,'🎴 稀有装扮卡：碎片+25（保底/概率）')}
- else if(r<.45){const n=6+Math.floor(Math.random()*10);fragments+=n;pop(innerWidth/2,110,`🎴 装扮卡：碎片+${n}`)}
- else if(r<.7){smashPower=3;pop(innerWidth/2,110,'🎴 打砸卡：下一锤3倍伤害')}
- else{const n=80+Math.floor(Math.random()*80);coins+=n;pop(innerWidth/2,110,`🎴 金币卡：金币+${n}`)}
+ if(save.gachaPity>=GACHA_PITY||r>=.9){fragments+=25;save.gachaPity=0;pop(innerWidth/2,110,'稀有装扮卡：碎片+25（保底/概率）')}
+ else if(r<.45){const n=6+Math.floor(Math.random()*10);fragments+=n;pop(innerWidth/2,110,`装扮卡：碎片+${n}`)}
+ else if(r<.7){smashPower=3;pop(innerWidth/2,110,'打砸卡：下一锤3倍伤害')}
+ else{const n=80+Math.floor(Math.random()*80);coins+=n;pop(innerWidth/2,110,`金币卡：金币+${n}`)}
  hud()};
 const neighbors=[['小满','cozy'],['朵朵','doll'],['阿强','sport'],['猫奴小林','cat'],['北欧老王','nordic'],['隔壁老李','maopi'],['甜甜','doll'],['健身教练','sport']];
 let target=null,raidMode=null,raidTimer=null;
-function renderMap(){$('houses').innerHTML=`<div class="house me">🏠<br>我家<br>${skin.name}</div>`+neighbors.map((n,i)=>`<div class="house ${target===i?'target':''}">🏡<br>${n[0]}<br>${skins[n[1]].name}</div>`).join('')}
+const AVATAR_BG=['#c96f4a','#d9779b','#4a7a9b','#7d9b8a','#5f8a94','#a89f8f','#e08a5c','#33506e'];
+function renderMap(){$('houses').innerHTML=`<div class="house me"><div class="avatar" style="background:linear-gradient(145deg,#e08a5c,#b85c38)">我</div><div class="hn">我家</div><div class="hs">${skin.name}</div></div>`+neighbors.map((n,i)=>`<div class="house ${target===i?'target':''}"><div class="avatar" style="background:linear-gradient(145deg,${AVATAR_BG[i]},${AVATAR_BG[i]}bb)">${n[0][0]}</div><div class="hn">${n[0]}</div><div class="hs">${skins[n[1]].name}${target===i?' · 已选中':''}</div></div>`).join('')}
+window.openMap=function(){renderMap();$('mapSheet').style.display='flex'};
+window.closeMap=function(){$('mapSheet').style.display='none'};
 window.randomNeighbor=function(){
  const cd=Math.ceil((save.raidCooldownUntil-Date.now())/1000);
- if(cd>0){pop(innerWidth/2,110,`🛡️ 冷却中，${cd}秒后可再随机邻居（防连砸）`);return}
+ if(cd>0){pop(innerWidth/2,110,`冷却中，${cd}秒后可再随机邻居（防连砸）`);return}
  do{target=Math.floor(Math.random()*neighbors.length)}while(neighbors.length>1&&target===save.lastRaidTarget);const n=neighbors[target];
- $('targetInfo').innerHTML=`🎯 随机选中 <b>${n[0]}</b> 家（${skins[n[1]].name}，价值${skins[n[1]].cost*20+200}金币）。打砸按破坏度结算，夺取直接进入赎回。`;
+ $('targetInfo').innerHTML=`已选中 <b>${n[0]}</b> 家 · ${skins[n[1]].name} · 价值 ${skins[n[1]].cost*20+200} 金币，选打砸或夺取。`;
  $('smashBtn').disabled=false;$('seizeBtn').disabled=false;renderMap()};
 window.startRaid=function(mode){if(target===null)return;raidMode=mode;const n=neighbors[target];applySkin(n[1]);
- $('mode').textContent=(mode==='smash'?'🔨 正在打砸 ':'🎒 正在夺取 ')+n[0]+' 家 · '+skin.name;
+ $('mode').textContent=(mode==='smash'?'正在打砸 ':'正在夺取 ')+n[0]+' 家 · '+skin.name;
  if(mode==='smash'){$('settleBtn').style.display='';pop(innerWidth/2,100,'砸吧！砸够了点结算打砸')}
  else redeemCountdown();hud()};
 window.settleRaid=function(){$('settleBtn').style.display='none';redeemCountdown()};
 function redeemCountdown(){const n=neighbors[target];const pct=Math.min(100,Math.round(damage/totalHp*100));
  const ransom=Math.round((skins[n[1]].cost*20+200)*(raidMode==='seize'?.5:.2+pct/200));
  const lootFrag=Math.min(LOOT_FRAG_CAP,raidMode==='seize'?18+Math.floor(Math.random()*12):Math.round(pct/4)+5);
- $('modal').style.display='flex';$('modalTitle').textContent='⏳ 等待 '+n[0]+' 赎回';
+ $('modal').style.display='flex';$('modalTitle').textContent='等待 '+n[0]+' 赎回';
  let sec=15;$('count').textContent=sec;
  $('modalText').textContent=`破坏度${pct}%。对方赎回你得赎金${ransom}金币；放弃赎回你得${lootFrag}碎片，房子变毛坯。`;
  const decideAt=3+Math.floor(Math.random()*8);let waited=0;
  clearInterval(raidTimer);raidTimer=setInterval(()=>{sec--;waited++;$('count').textContent=Math.max(0,sec);
   if(waited>=decideAt||sec<=0){clearInterval(raidTimer);const redeem=sec>0&&Math.random()<.55;$('modal').style.display='none';
-   if(redeem){coins+=ransom;pop(innerWidth/2,120,`💰 ${n[0]}赎回了！赎金+${ransom}金币`)}
-   else{fragments+=lootFrag;neighbors[target][1]='maopi';pop(innerWidth/2,120,`🎒 ${n[0]}放弃赎回！碎片+${lootFrag}，他家降为毛坯（只降一档保底）`)}
+   if(redeem){coins+=ransom;pop(innerWidth/2,120,`${n[0]}赎回了！赎金+${ransom}金币`)}
+   else{fragments+=lootFrag;neighbors[target][1]='maopi';pop(innerWidth/2,120,`${n[0]}放弃赎回！碎片+${lootFrag}，他家降为毛坯（只降一档保底）`)}
    taskProgress('raid');save.raidCooldownUntil=Date.now()+RAID_COOLDOWN_MS;save.protectUntil=Date.now()+PROTECT_MS;save.lastRaidTarget=target;target=null;raidMode=null;$('smashBtn').disabled=true;$('seizeBtn').disabled=true;
-   $('targetInfo').textContent='结算完成。再随机一户继续，或者回家换皮肤。';
-   applySkin([...owned].pop());$('mode').textContent='🏠 我的家 · '+skin.name;renderMap();hud()}},1000)}
+   $('targetInfo').textContent='结算完成。再随机一户继续，或换一套皮肤。';
+   applySkin([...owned].pop());$('mode').textContent='我的家 · '+skin.name;renderMap();hud()}},1000)}
 let onlineSec=0,capTipShown=false;setInterval(()=>{onlineSec++;if(onlineSec%10!==0)return;rollDaily();
  if(save.daily.onlineFrag>=ONLINE_FRAG_CAP&&save.daily.onlineCoin>=ONLINE_COIN_CAP){
-  if(!capTipShown){capTipShown=true;pop(180,190,'⏰ 今日在线产出已达上限，明天再来')}return}
+  if(!capTipShown){capTipShown=true;pop(180,190,'今日在线产出已达上限，明天再来')}return}
  const df=Math.min(2,ONLINE_FRAG_CAP-save.daily.onlineFrag),dc=Math.min(5,ONLINE_COIN_CAP-save.daily.onlineCoin);
  fragments+=df;coins+=dc;save.daily.onlineFrag+=df;save.daily.onlineCoin+=dc;hud();
- pop(180,190,`⏰ 在线产出 碎片+${df} 金币+${dc}（今日${save.daily.onlineFrag}/${ONLINE_FRAG_CAP}）`)},1000);
-window.toggleSound=function(){save.sound=!save.sound;$('soundBtn').textContent=save.sound?'🔊 音效开':'🔇 音效关';persist();pop(innerWidth/2,110,save.sound?'音效已开':'音效已关')};
+ pop(180,190,`在线产出 碎片+${df} 金币+${dc}（今日${save.daily.onlineFrag}/${ONLINE_FRAG_CAP}）`)},1000);
+window.toggleSound=function(){save.sound=!save.sound;$('soundBtn').style.opacity=save.sound?1:.45;persist();pop(innerWidth/2,110,save.sound?'音效已开':'音效已关')};
 window.showGuide=function(){$('guide').style.display='flex'};
 window.closeGuide=function(){$('guide').style.display='none';save.guideSeen=true;persist()};
-if(!save.sound)$('soundBtn').textContent='🔇 音效关';
+if(!save.sound)$('soundBtn').style.opacity=.45;
 const startSkin=owned.has(save.skin)?save.skin:'maopi';
-applySkin(startSkin);$('mode').textContent='🏠 我的家 · '+skin.name;renderMap();animate();hud();
+applySkin(startSkin);$('mode').textContent='我的家 · '+skin.name;renderMap();animate();hud();
 if(!save.guideSeen)showGuide();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
