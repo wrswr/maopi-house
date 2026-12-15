@@ -103,3 +103,10 @@ maopi-house/
 - 贴图规则：大面积地板/墙面/地毯/亚麻保留 1024，小物件颜色图 512，法线/粗糙度/ARM 图 256；贴图总量 33.2 MB → 1.9 MB。
 - 结果：`room-v10-mobile.glb` 9.4 MB、约 18.7 万三角面，已可接打砸 Demo；距单套 ≤8 MB 预算还差一步，下一步用 Draco 几何压缩 + KTX2 贴图压缩压到 5–8 MB，不再靠继续减面牺牲小物件。
 - 高模源文件（.blend + 原始贴图）保留，后续照片级/高清包从源文件重新导出，皮肤 ID 与可破坏节点命名不变。
+
+### 追加实测：gltf-transform 压缩到 8MB 内（2026-12-15）
+
+- 输入为仓库内 `assets/skins/cozy_home.glb`（13,937,304 B、319,390 三角面、87 张 512×512 贴图；与上文 `room-v10-mobile.glb` 9.4MB 不是同一文件）。本机无 Blender CLI，本次未走 Blender 二次减面，改用 gltf-transform 4.5.1：`optimize --compress quantize --texture-compress webp --texture-size 512 --flatten false --join false --instance false --palette false --simplify true --simplify-ratio 0.85 --simplify-error 0.001`（禁 flatten/join/instance/palette，保可破坏节点命名）。
+- 产物 `assets/skins/cozy_home_mobile.glb`：5,911,108 B（5.91MB，-57.6%）、277,307 三角面（-13.2%），同时进 5–8MB 与≤30万面预算；节点 160 个/网格节点 137 个/节点名与源文件一致，贴图 86 张 WebP 512×512（3,092,386→1,841,842 B），`validate` 无 error。`*.glb` 被 gitignore，产物不进 git、走服务器分发。
+- 对照（同设置、不减面）：quantize+WebP 6,415,152 B；meshopt+WebP 3,672,264 B；Draco+WebP 2,968,244 B。后两者需加载端接解码器，当前 `src/index.html` 未检出 GLTFLoader 及任何解码器字样（尚未加载 GLB），故定版选无需额外解码器的 quantize+WebP；KTX2 本次未采用/未验证。接入加载器后若接 Draco/Meshopt，可再降到约 3MB。
+- 画质取舍：simplify 为统一误差上限（error 0.001）无“小物件不动”豁免；位置/法线 i16 量化；贴图 JPEG/PNG 二次有损转 WebP。引擎加载、真机帧率与视觉对比尚未验收，细节见 `docs/acceptance/skin-asset-pipeline.md`。

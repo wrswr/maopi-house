@@ -9,7 +9,7 @@ button.alt{background:#3d9bff;box-shadow:0 3px 0 #2474c7}button.green{background
 #hud{font-weight:800;margin-top:8px}#tip{position:fixed;right:14px;bottom:14px;z-index:5;background:#0009;color:#fff;border-radius:999px;padding:9px 14px;font-size:14px}
 #hammer{position:fixed;z-index:6;font-size:46px;pointer-events:none;transform-origin:80% 90%;filter:drop-shadow(0 4px 4px #0005)}
 .pop{position:fixed;z-index:7;font-weight:900;color:#ffcf4d;text-shadow:0 2px 3px #000;pointer-events:none;animation:up 1s forwards}@keyframes up{to{transform:translateY(-60px);opacity:0}}
-canvas{display:block}
+canvas{display:block;touch-action:none}
 #map{position:fixed;right:14px;top:14px;z-index:5;background:#ffffffdd;border-radius:18px;padding:12px;box-shadow:0 10px 30px #0003;width:250px}
 #map h2{font-size:17px;margin:0 0 8px}.houses{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .house{background:#eef4ff;border:2px solid transparent;border-radius:12px;padding:7px 3px;text-align:center;font-size:12px;font-weight:700}
@@ -18,19 +18,38 @@ canvas{display:block}
 #modal{position:fixed;inset:0;z-index:9;background:#0008;display:none;align-items:center;justify-content:center}
 #modalCard{background:#fff;border-radius:22px;padding:24px;width:min(380px,88vw);text-align:center;box-shadow:0 20px 60px #0006}
 #count{font-size:52px;font-weight:900;color:#ff7a3d;margin:8px}
-@media(max-width:760px){#map{display:none}#ui{max-width:78vw}}
+#guide{position:fixed;inset:0;z-index:10;background:#0009;display:none;align-items:center;justify-content:center}
+#guideCard{background:#fff;border-radius:22px;padding:24px;width:min(420px,90vw);box-shadow:0 20px 60px #0006;line-height:1.7}
+#guideCard h2{margin:0 0 8px}
+@media(max-width:760px){
+ #ui{left:8px;top:8px;right:8px;max-width:none;padding:10px 12px}
+ #ui h1{font-size:18px}#ui p{display:none}
+ button{padding:8px 11px;font-size:13px}
+ #map{left:8px;right:8px;top:auto;bottom:8px;width:auto;padding:9px}
+ #map h2{font-size:15px;margin:0 0 5px}.houses{grid-template-columns:repeat(9,1fr);gap:4px}
+ .house{font-size:10px;padding:5px 1px}#targetInfo{font-size:12px;margin:5px 0}
+ #tip{display:none}#hammer{font-size:36px}
+}
+@media(max-height:500px){#ui p{display:none}.houses{display:none}}
 </style>
 
 </head><body>
 <div id="ui"><h1>🏠 开局一间毛坯房</h1><p>成品皮肤攒碎片兑换。拖动旋转，点击家具打砸；去小区随机选中邻居，打砸或夺取，等对方赎回。</p>
 <div id="skinBtns"></div>
-<div><button class="green" onclick="repair()">🔧 修复</button><button onclick="wreckBall()">⚫ 拆墙球</button><button class="dark" onclick="drawCard()">🎴 抽卡50金币</button></div>
+<div><button class="green" onclick="repair()">🔧 修复</button><button onclick="wreckBall()">⚫ 拆墙球</button><button class="dark" onclick="drawCard()">🎴 抽卡50金币</button><button class="alt" onclick="showOdds()">📊 概率</button></div>
 <div><button class="alt" onclick="doTask()">✅ 做任务</button><button class="green" onclick="watchAd()">📺 看广告随机得</button></div>
-<div id="hud"></div><div id="mode" style="font-size:13px;color:#667;margin-top:4px"></div></div>
+<div><button class="dark" id="soundBtn" onclick="toggleSound()">🔊 音效开</button><button class="alt" onclick="showGuide()">❓ 玩法</button></div><div id="hud"></div><div id="mode" style="font-size:13px;color:#667;margin-top:4px"></div></div>
 <div id="map"><h2>🏘️ 长期小区</h2><div class="houses" id="houses"></div><div id="targetInfo">点随机邻居，系统选一户给你打砸或夺取。</div>
 <button onclick="randomNeighbor()">🎲 随机邻居</button><button class="alt" id="smashBtn" onclick="startRaid('smash')" disabled>🔨 打砸</button><button class="dark" id="seizeBtn" onclick="startRaid('seize')" disabled>🎒 夺取</button>
 <button class="green" id="settleBtn" onclick="settleRaid()" style="display:none">✅ 结算打砸</button></div>
 <div id="modal"><div id="modalCard"><h2 id="modalTitle">等待赎回</h2><div id="count">15</div><p id="modalText"></p></div></div>
+<div id="guide"><div id="guideCard"><h2>🏠 怎么玩</h2>
+<p>1️⃣ 你开局只有一间<b>毛坯房</b>。攒碎片兑换成品皮肤，娃娃屋、运动房、猫奴之家随你挑。<br>
+2️⃣ 点<b>随机邻居</b>，系统选一户，选<b>打砸</b>进去实砸，或<b>夺取</b>直接等赎回。<br>
+3️⃣ 对方赎回你得金币，放弃你得碎片。砸坏的家具点<b>修复</b>就能拼回，不会归零。<br>
+4️⃣ 碎片来源：打砸、夺取、做任务、看广告、抽卡、在线时长自动产出。<br>
+5️⃣ 拖动旋转房间，点击家具挥锤。点吊灯、书架有连锁倒塌！</p>
+<button class="green" onclick="closeGuide()">开始玩</button></div></div>
 <div id="tip">点电视、吊灯、书架试试连锁</div><div id="hammer">🔨</div>
 <script>/**
  * @license
@@ -42,7 +61,7 @@ canvas{display:block}
 <script>
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc7e8);scene.fog=new THREE.Fog(0x9fc7e8,18,34);
 const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);camera.position.set(7.6,6.2,9.2);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
 let theta=.72,phi=1.02,radius=13.5,dragging=false,lastX=0,lastY=0;
 function updateCam(){camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi)+.8,radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,.8,0)}updateCam();
 renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY});
@@ -50,7 +69,7 @@ addEventListener('pointerup',()=>dragging=false);
 addEventListener('pointermove',e=>{if(!dragging)return;theta-=(e.clientX-lastX)*.006;phi=Math.max(.35,Math.min(1.42,phi-(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY;updateCam()});
 addEventListener('wheel',e=>{radius=Math.max(6,Math.min(18,radius+e.deltaY*.01));updateCam()});
 scene.add(new THREE.HemisphereLight(0xdff2ff,0x8a6a4a,.95));
-const sun=new THREE.DirectionalLight(0xfff0d6,2.6);sun.position.set(5,9,4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;scene.add(sun);
+const sun=new THREE.DirectionalLight(0xfff0d6,2.6);sun.position.set(5,9,4);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;scene.add(sun);
 const warm=new THREE.PointLight(0xffc37a,1.15,9);warm.position.set(0,2.7,.5);scene.add(warm);
 
 const M={};
@@ -61,12 +80,28 @@ const skins={
  doll:{wall:0xfbe3ec,accent:0xf6b8cd,floor:0xd9a37e,sofa:0xf2a7bb,cushion:0xff7fa5,rug:0xffe0ea,wood:0xc98a9a,glow:0xffd3e0,name:'少女娃娃屋',cost:30,decor:'doll'},
  sport:{wall:0xdfe9f2,accent:0x3d6b9b,floor:0xa87c50,sofa:0x2e4a66,cushion:0xff8c42,rug:0x4a7a4f,wood:0x6b4a2e,glow:0xcfe6ff,name:'运动男友房',cost:30,decor:'sport'},
  cat:{wall:0xf3ead8,accent:0xb5c4a5,floor:0xbb9066,sofa:0x7d8f69,cushion:0xe8a0a8,rug:0xe8dcc0,wood:0x9a7648,glow:0xffe0b0,name:'猫奴之家',cost:60,decor:'cat'},
- nordic:{wall:0xe9e2d4,accent:0x7d9b8a,floor:0xb98a5e,sofa:0x3f6f7a,cushion:0xd97742,rug:0xd8c7a8,wood:0x8a5a34,glow:0xffc37a,name:'北欧客厅',cost:60,decor:'nordic'}
+ nordic:{wall:0xe9e2d4,accent:0x7d9b8a,floor:0xb98a5e,sofa:0x3f6f7a,cushion:0xd97742,rug:0xd8c7a8,wood:0x8a5a34,glow:0xffc37a,name:'北欧客厅',cost:60,decor:'nordic'},
+ french:{wall:0xf5ecd9,accent:0xc9a86a,floor:0xa87c50,sofa:0x8a4a5a,cushion:0xd4af37,rug:0xe8d5b5,wood:0x6b4a2e,glow:0xffe6b0,name:'法式豪宅',cost:120,decor:'french'},
+ esports:{wall:0x2a2f45,accent:0x1a1e33,floor:0x3a3f55,sofa:0x232840,cushion:0x00d4ff,rug:0x2e3350,wood:0x1f2338,glow:0x7a5cff,name:'电竞房',cost:120,decor:'esports'}
 };
 let skin=skins.maopi,skinKey='maopi';
 mat('wall',skin.wall,.92);mat('accent',skin.accent,.92);mat('floor',skin.floor,.5);mat('sofa',skin.sofa,.95);mat('cushion',skin.cushion,.95);mat('rug',skin.rug,1);mat('wood',skin.wood,.55);mat('white',0xf7f4ec,.5);mat('black',0x17191d,.35,.2);mat('metal',0xb08d57,.3,.85);mat('glass',0x9fd4e8,.08,.1,0x9fd4e8,.35);mat('screen',0x0b2a4a,.15,.1,0x1a7fd4,1.4);mat('leaf',0x2e7d46,.85);mat('pot',0xb85c38,.8);mat('shade',0xffe2b0,.9,0,0xffc37a,.55);
 const root=new THREE.Group();scene.add(root);
 const destructibles=[];let fragments=20,coins=150,totalHp=0,damage=0;
+// ---- local save (module: save-guide-sound) ----
+const SAVE_KEY='maopi-house-save-v1';
+let save={owned:['maopi'],skin:'maopi',sound:true,guideSeen:false,daily:{date:'',tasks:0,onlineFrag:0,onlineCoin:0,progress:{},claimed:[]},gachaPity:0,raidCooldownUntil:0,protectUntil:0,lastRaidTarget:-1};
+try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const d=JSON.parse(raw);fragments=d.fragments??20;coins=d.coins??150;save={...save,...d,daily:{...save.daily,...(d.daily||{})}}}}catch(e){}
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({fragments,coins,...save,owned:[...owned]}))}catch(e){}}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function rollDaily(){if(save.daily.date!==todayStr()){save.daily={date:todayStr(),tasks:0,onlineFrag:0,onlineCoin:0,progress:{},claimed:[]};persist()}}
+rollDaily();
+const ONLINE_FRAG_CAP=60,ONLINE_COIN_CAP=150,RAID_COOLDOWN_MS=20000,PROTECT_MS=60000,LOOT_FRAG_CAP=30;
+const DAILY_TASKS=[
+ {id:'raid',name:'完成1次打砸/夺取结算',target:1,frag:8,coin:50},
+ {id:'smash',name:'砸碎5件家具',target:5,frag:6,coin:40},
+ {id:'draw',name:'抽卡1次',target:1,frag:4,coin:20}];
+function taskProgress(id,n=1){rollDaily();save.daily.progress[id]=(save.daily.progress[id]||0)+n;persist()}
 function box(parent,name,x,y,z,w,h,d,material,r=.02,rx=0,ry=0,rz=0){
  const geo=new THREE.BoxGeometry(w,h,d);
  const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;m.name=name;parent.add(m);return m}
@@ -130,25 +165,58 @@ function sph(parent,x,y,z,r,color,sy=1){const m=new THREE.Mesh(new THREE.SphereG
  sph(g,-3.55,1.95,2.3,.14,0x9a9a9a);sph(g,-3.62,2.08,2.3,.05,0x9a9a9a);sph(g,-3.48,2.08,2.3,.05,0x9a9a9a)}
 {const g=decorGroup('nordic','编织篮挂钟');cyl(g,'basket',-1.6,.3,1.9,.34,.6,new THREE.MeshStandardMaterial({color:0xc4a06a,roughness:1}));
  const clock=cyl(g,'clock',-4.02,2.05,.4,.34,.06,M.white,0,Math.PI/2);box(g,'hand',-3.97,2.12,.4,.02,.2,.03,M.black,0)}
+
+// curtains both sides of window (accent material follows skin)
+for(const cx of[-3.62,-1.28])for(let i=0;i<5;i++)box(root,'curtain',cx+i*.09,1.9,-2.95,.07,2.0,.07,M.accent,.02);
+cyl(root,'curtainRod',-2.45,2.95,-2.95,.022,2.9,M.metal,0,Math.PI/2);
+// extra density per skin
+{const g=decorGroups.cozy;box(g,'throw',1.75,.85,-1.55,.34,.06,.95,new THREE.MeshStandardMaterial({color:0xc9553e,roughness:1}),.03);
+ box(g,'books',-1.55,.18,2.0,.5,.36,.38,M.wood,.01);sph(g,-3.5,1.5,-2.6,.16,0x2e7d46)}
+{const g=decorGroups.doll;box(g,'vanity',3.35,.45,2.35,1.0,.9,.5,M.white,.02);
+ const mir=cyl(g,'mirror',3.35,1.45,2.52,.34,.05,M.glass,Math.PI/2);
+ for(let i=0;i<4;i++)sph(g,-3.95,2.35,-.6+i*.8,.11,[0xffb6c9,0xd6b3ff,0xa8d8ff,0xffe29a][i])}
+{const g=decorGroups.sport;cyl(g,'trophy',-3.9,1.75,-1.2,.13,.3,M.metal);sph(g,-3.9,1.98,-1.2,.1,0xd4af37);
+ box(g,'shoes',1.2,.12,2.55,.62,.2,.3,new THREE.MeshStandardMaterial({color:0xff5533,roughness:.7}),.05);
+ box(g,'poster',-4.02,2.0,1.2,.05,.9,.7,new THREE.MeshStandardMaterial({color:0x2e7d46,roughness:.9}),0)}
+{const g=decorGroups.cat;cyl(g,'scratcher',1.55,.45,2.5,.09,.9,new THREE.MeshStandardMaterial({color:0xc4a06a,roughness:1}));
+ sph(g,.2,.12,1.9,.09,0x9a9a9a);box(g,'bowl',2.2,.08,2.7,.34,.14,.34,M.cushion,.03)}
+{const g=decorGroups.nordic;box(g,'frame2',-4.0,1.9,-1.6,.06,.8,.6,M.wood,.01);
+ cyl(g,'vase',-1.55,.85,-2.55,.11,.4,new THREE.MeshStandardMaterial({color:0x7d9b8a,roughness:.4}))}
+{const g=decorGroup('french','烛台镜框');
+ for(const x of[-.6,1.5]){cyl(g,'candle',x,.72,.35,.035,.34,M.metal);sph(g,x,.95,.35,.045,0xffc37a)}
+ box(g,'goldframe',.75,2.18,-3.0,1.34,.98,.05,M.metal,.01);
+ const mir=cyl(g,'mirror',-3.95,1.8,.4,.42,.06,M.glass,0,Math.PI/2);
+ box(g,'chaise',-2.5,.4,2.2,1.7,.45,.75,new THREE.MeshStandardMaterial({color:0x8a4a5a,roughness:.95}),.09)}
+{const g=decorGroup('esports','电竞桌氛围灯');
+ box(g,'desk',-2.6,.75,-2.55,2.2,.08,.8,M.black,.01);
+ box(g,'monitor',-2.9,1.35,-2.75,1.15,.68,.06,M.screen,.01);
+ box(g,'monitor2',-1.75,1.3,-2.7,.95,.58,.06,M.screen,.01,0,.35);
+ box(g,'keyboard',-2.6,.82,-2.3,.9,.04,.32,new THREE.MeshStandardMaterial({color:0x222840,emissive:0x7a5cff,emissiveIntensity:.8,roughness:.5}),.01);
+ box(g,'ledstrip',0,3.05,-3.05,8.2,.05,.05,new THREE.MeshStandardMaterial({color:0x00d4ff,emissive:0x00d4ff,emissiveIntensity:2.2}),0);
+ box(g,'gamingchair',-2.6,.55,-1.7,.65,.9,.65,new THREE.MeshStandardMaterial({color:0x232840,roughness:.9}),.09);
+ for(let i=0;i<3;i++)box(g,'figure',3.0+i*.35,1.05,2.55,.2,.42,.2,new THREE.MeshStandardMaterial({color:[0xff7fa5,0x64b5f6,0xffd93b][i],roughness:.7}),.03)}
 // save homes
 for(const g of destructibles){g.userData.home=g.children.map(c=>({p:c.position.clone(),r:c.rotation.clone()}))}
 // shards / dust
 const shards=[];const shardGeo=new THREE.BoxGeometry(.09,.05,.07);
-function burst(point,color,n=26,power=1){for(let i=0;i<n;i++){const m=new THREE.Mesh(shardGeo,new THREE.MeshStandardMaterial({color,roughness:.7}));m.position.copy(point);m.castShadow=true;
+const SHARD_CAP=120;
+function burst(point,color,n=26,power=1){
+ while(shards.length+n>SHARD_CAP&&shards.length){const old=shards.shift();scene.remove(old)}
+ for(let i=0;i<n;i++){const m=new THREE.Mesh(shardGeo,new THREE.MeshStandardMaterial({color,roughness:.7}));m.position.copy(point);m.castShadow=true;
  m.userData.v=new THREE.Vector3((Math.random()-.5)*3.4*power,Math.random()*3.2*power+1,(Math.random()-.5)*3.4*power);m.userData.r=new THREE.Vector3(Math.random()*9,Math.random()*9,Math.random()*9);m.userData.life=1.6;scene.add(m);shards.push(m)}}
 // sound
-let audio;function thud(kind){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const t=audio.currentTime;const buf=audio.createBuffer(1,audio.sampleRate*.18,audio.sampleRate);const d=buf.getChannelData(0);
+let audio;function thud(kind){if(!save.sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const t=audio.currentTime;const buf=audio.createBuffer(1,audio.sampleRate*.18,audio.sampleRate);const d=buf.getChannelData(0);
  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,kind==='glass'?1.2:2.4);
  const src=audio.createBufferSource();src.buffer=buf;const f=audio.createBiquadFilter();f.type=kind==='glass'?'highpass':'lowpass';f.frequency.value=kind==='glass'?2600:520;
  const g=audio.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);src.connect(f).connect(g).connect(audio.destination);src.start()}catch(e){}}
 let shake=0,slow=0;
-function hud(){$('hud').textContent=`🧩 碎片 ${fragments} · 🪙 金币 ${coins} · 破坏度 ${Math.min(100,Math.round(damage/totalHp*100))}%`;renderSkinBtns()}
+function hud(){persist();$('hud').textContent=`🧩 碎片 ${fragments} · 🪙 金币 ${coins} · 破坏度 ${Math.min(100,Math.round(damage/totalHp*100))}%`;renderSkinBtns()}
 const $=id=>document.getElementById(id);
 function pop(x,y,text){const d=document.createElement('div');d.className='pop';d.textContent=text;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 function smash(g,point,clientX,clientY,power=1){if(g.userData.broken)return;g.userData.hp-=power;damage+=power;shake=Math.min(1,shake+.45*power);
  const color=M[g.userData.matName]?.color.getHex()??0xcccccc;burst(point,color,Math.round(22*power),power);thud(g.userData.matName==='glass'||g.userData.matName==='screen'?'glass':'wood');
  g.children.forEach((c,i)=>{if(i%2===0){c.rotation.z+=(Math.random()-.5)*.16*power;c.position.y+= (Math.random()-.5)*.04}});
- if(g.userData.hp<=0){g.userData.broken=true;slow=.55;const loot=g.userData.loot;fragments+=loot;coins+=loot*12;burst(point,0xffcf4d,34,1.35);
+ if(g.userData.hp<=0){g.userData.broken=true;taskProgress('smash');slow=.55;const loot=g.userData.loot;fragments+=loot;coins+=loot*12;burst(point,0xffcf4d,34,1.35);
   g.children.forEach((c,i)=>{c.userData.fall={v:new THREE.Vector3((Math.random()-.5)*1.6,Math.random()*1.2,(Math.random()-.5)*1.6),r:(Math.random()-.5)*3,t:0}});
   pop(clientX,clientY,`+${loot} ${skin.name}碎片`);
   // chain reactions
@@ -165,12 +233,12 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clie
  const hits=ray.intersectObjects(destructibles.filter(g=>g.visible),true);if(!hits.length)return;let o=hits[0].object;while(o&&!destructibles.includes(o))o=o.parent;if(o){smash(o,hits[0].point,e.clientX,e.clientY,smashPower);if(smashPower>1){smashPower=1;pop(e.clientX,e.clientY-50,'打砸卡用完')}}});
 window.repair=function(){for(const g of destructibles){g.userData.hp=g.userData.maxHp;g.userData.broken=false;g.children.forEach((c,i)=>{delete c.userData.fall;c.position.copy(g.userData.home[i].p);c.rotation.copy(g.userData.home[i].r)})}damage=0;hud();pop(innerWidth/2,120,'修复完成，碎块拼回原位')};
 let ball=null;window.wreckBall=function(){if(ball)return;ball=new THREE.Mesh(new THREE.SphereGeometry(.42,28,20),new THREE.MeshStandardMaterial({color:0x2b2f36,roughness:.35,metalness:.75}));ball.castShadow=true;ball.position.set(-6,3.2,4.5);ball.userData.v=new THREE.Vector3(4.6,-.4,-3.4);scene.add(ball);pop(innerWidth/2,100,'拆墙球来了')};
-const owned=new Set(['maopi']);
+const owned=new Set(save.owned&&save.owned.length?save.owned:['maopi']);
 function applySkin(key){skinKey=key;skin=skins[key];M.wall.color.set(skin.wall);M.accent.color.set(skin.accent);M.floor.color.set(skin.floor);M.sofa.color.set(skin.sofa);M.cushion.color.set(skin.cushion);M.rug.color.set(skin.rug);M.wood.color.set(skin.wood);warm.color.set(skin.glow);
  for(const k in decorGroups)decorGroups[k].visible=(k===key);repair()}
 window.setSkin=function(key){if(!owned.has(key)){const cost=skins[key].cost;if(fragments<cost){pop(innerWidth/2,110,`碎片不足：${skins[key].name}需${cost}，还差${cost-fragments}`);return}
   fragments-=cost;owned.add(key);pop(innerWidth/2,90,`兑换成功：${skins[key].name}`)}
- applySkin(key);$('mode').textContent='🏠 我的家 · '+skin.name;hud()};
+ applySkin(key);save.skin=key;$('mode').textContent='🏠 我的家 · '+skin.name;hud()};
 function renderSkinBtns(){const el=$('skinBtns');if(!el)return;el.innerHTML=Object.keys(skins).map(k=>`<button class="${k===skinKey?'green':'alt'}" onclick="setSkin('${k}')">${owned.has(k)?'':'🔒'}${skins[k].name}${owned.has(k)?'':' '+skins[k].cost+'🧩'}</button>`).join('')}
 // hammer follows mouse
 const hammer=$('hammer');let swing=0;addEventListener('pointermove',e=>{hammer.style.left=(e.clientX+8)+'px';hammer.style.top=(e.clientY-42)+'px'});
@@ -189,18 +257,33 @@ function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta
   if(ball.position.y<.42){ball.position.y=.42;ball.userData.v.y*=-.45;ball.userData.v.x*=.75;ball.userData.v.z*=.75}
   if(ball.position.x>8||ball.position.z<-6){scene.remove(ball);ball=null}}
  renderer.render(scene,camera)}
-window.doTask=function(){const t=[['帮邻居修复家具',6,60],['参观3间邻居房子',4,40],['完成一次打砸',8,50]][Math.floor(Math.random()*3)];fragments+=t[1];coins+=t[2];hud();pop(innerWidth/2,110,`任务「${t[0]}」碎片+${t[1]} 金币+${t[2]}`)};
+window.doTask=function(){rollDaily();
+ const claimable=DAILY_TASKS.find(t=>(save.daily.progress[t.id]||0)>=t.target&&!save.daily.claimed.includes(t.id));
+ if(claimable){save.daily.claimed.push(claimable.id);fragments+=claimable.frag;coins+=claimable.coin;hud();
+  pop(innerWidth/2,110,`✅ 每日任务「${claimable.name}」碎片+${claimable.frag} 金币+${claimable.coin}`);return}
+ const lines=DAILY_TASKS.map(t=>`${save.daily.claimed.includes(t.id)?'✅':'⬜'} ${t.name} ${Math.min(save.daily.progress[t.id]||0,t.target)}/${t.target}（奖励${t.frag}🧩${t.coin}🪙）`).join('<br>');
+ $('modal').style.display='flex';$('modalTitle').textContent='📋 每日任务';$('count').textContent='';
+ $('modalText').innerHTML=lines+'<br><button class="green" onclick="document.getElementById(\'modal\').style.display=\'none\'">知道了</button>'};
 window.watchAd=function(){pop(innerWidth/2,110,'模拟看广告中…');setTimeout(()=>{const n=5+Math.floor(Math.random()*11);fragments+=n;hud();pop(innerWidth/2,150,`广告随机奖励：碎片+${n}`)},700)};
 let smashPower=1;
-window.drawCard=function(){if(coins<50){pop(innerWidth/2,110,'金币不足，抽卡需50');return}coins-=50;const r=Math.random();
- if(r<.45){const n=6+Math.floor(Math.random()*10);fragments+=n;pop(innerWidth/2,110,`🎴 装扮卡：碎片+${n}`)}
+const GACHA_PITY=10;
+window.showOdds=function(){$('modal').style.display='flex';$('modalTitle').textContent='🎴 抽卡概率公示';$('count').textContent='';
+ $('modalText').innerHTML=`装扮卡（碎片6–15）45%<br>打砸卡（下一锤3倍）25%<br>金币卡（80–159金币）20%<br>稀有装扮卡（碎片25）10%<br><b>保底：每${GACHA_PITY}抽必出稀有装扮卡</b>（当前累计${save.gachaPity}/${GACHA_PITY}）<br>金币抽卡，无付费抽卡。`+
+ '<br><button class="green" onclick="document.getElementById(\'modal\').style.display=\'none\'">知道了</button>'};
+window.drawCard=function(){if(coins<50){pop(innerWidth/2,110,'金币不足，抽卡需50');return}coins-=50;taskProgress('draw');
+ save.gachaPity=(save.gachaPity||0)+1;const r=Math.random();
+ if(save.gachaPity>=GACHA_PITY||r>=.9){fragments+=25;save.gachaPity=0;pop(innerWidth/2,110,'🎴 稀有装扮卡：碎片+25（保底/概率）')}
+ else if(r<.45){const n=6+Math.floor(Math.random()*10);fragments+=n;pop(innerWidth/2,110,`🎴 装扮卡：碎片+${n}`)}
  else if(r<.7){smashPower=3;pop(innerWidth/2,110,'🎴 打砸卡：下一锤3倍伤害')}
- else if(r<.9){const n=80+Math.floor(Math.random()*80);coins+=n;pop(innerWidth/2,110,`🎴 金币卡：金币+${n}`)}
- else{fragments+=25;pop(innerWidth/2,110,'🎴 稀有装扮卡：碎片+25')}hud()};
+ else{const n=80+Math.floor(Math.random()*80);coins+=n;pop(innerWidth/2,110,`🎴 金币卡：金币+${n}`)}
+ hud()};
 const neighbors=[['小满','cozy'],['朵朵','doll'],['阿强','sport'],['猫奴小林','cat'],['北欧老王','nordic'],['隔壁老李','maopi'],['甜甜','doll'],['健身教练','sport']];
 let target=null,raidMode=null,raidTimer=null;
 function renderMap(){$('houses').innerHTML=`<div class="house me">🏠<br>我家<br>${skin.name}</div>`+neighbors.map((n,i)=>`<div class="house ${target===i?'target':''}">🏡<br>${n[0]}<br>${skins[n[1]].name}</div>`).join('')}
-window.randomNeighbor=function(){target=Math.floor(Math.random()*neighbors.length);const n=neighbors[target];
+window.randomNeighbor=function(){
+ const cd=Math.ceil((save.raidCooldownUntil-Date.now())/1000);
+ if(cd>0){pop(innerWidth/2,110,`🛡️ 冷却中，${cd}秒后可再随机邻居（防连砸）`);return}
+ do{target=Math.floor(Math.random()*neighbors.length)}while(neighbors.length>1&&target===save.lastRaidTarget);const n=neighbors[target];
  $('targetInfo').innerHTML=`🎯 随机选中 <b>${n[0]}</b> 家（${skins[n[1]].name}，价值${skins[n[1]].cost*20+200}金币）。打砸按破坏度结算，夺取直接进入赎回。`;
  $('smashBtn').disabled=false;$('seizeBtn').disabled=false;renderMap()};
 window.startRaid=function(mode){if(target===null)return;raidMode=mode;const n=neighbors[target];applySkin(n[1]);
@@ -210,7 +293,7 @@ window.startRaid=function(mode){if(target===null)return;raidMode=mode;const n=ne
 window.settleRaid=function(){$('settleBtn').style.display='none';redeemCountdown()};
 function redeemCountdown(){const n=neighbors[target];const pct=Math.min(100,Math.round(damage/totalHp*100));
  const ransom=Math.round((skins[n[1]].cost*20+200)*(raidMode==='seize'?.5:.2+pct/200));
- const lootFrag=raidMode==='seize'?18+Math.floor(Math.random()*12):Math.round(pct/4)+5;
+ const lootFrag=Math.min(LOOT_FRAG_CAP,raidMode==='seize'?18+Math.floor(Math.random()*12):Math.round(pct/4)+5);
  $('modal').style.display='flex';$('modalTitle').textContent='⏳ 等待 '+n[0]+' 赎回';
  let sec=15;$('count').textContent=sec;
  $('modalText').textContent=`破坏度${pct}%。对方赎回你得赎金${ransom}金币；放弃赎回你得${lootFrag}碎片，房子变毛坯。`;
@@ -218,11 +301,22 @@ function redeemCountdown(){const n=neighbors[target];const pct=Math.min(100,Math
  clearInterval(raidTimer);raidTimer=setInterval(()=>{sec--;waited++;$('count').textContent=Math.max(0,sec);
   if(waited>=decideAt||sec<=0){clearInterval(raidTimer);const redeem=sec>0&&Math.random()<.55;$('modal').style.display='none';
    if(redeem){coins+=ransom;pop(innerWidth/2,120,`💰 ${n[0]}赎回了！赎金+${ransom}金币`)}
-   else{fragments+=lootFrag;pop(innerWidth/2,120,`🎒 ${n[0]}放弃赎回！碎片+${lootFrag}`)}
-   target=null;raidMode=null;$('smashBtn').disabled=true;$('seizeBtn').disabled=true;
+   else{fragments+=lootFrag;neighbors[target][1]='maopi';pop(innerWidth/2,120,`🎒 ${n[0]}放弃赎回！碎片+${lootFrag}，他家降为毛坯（只降一档保底）`)}
+   taskProgress('raid');save.raidCooldownUntil=Date.now()+RAID_COOLDOWN_MS;save.protectUntil=Date.now()+PROTECT_MS;save.lastRaidTarget=target;target=null;raidMode=null;$('smashBtn').disabled=true;$('seizeBtn').disabled=true;
    $('targetInfo').textContent='结算完成。再随机一户继续，或者回家换皮肤。';
    applySkin([...owned].pop());$('mode').textContent='🏠 我的家 · '+skin.name;renderMap();hud()}},1000)}
-let onlineSec=0;setInterval(()=>{onlineSec++;if(onlineSec%10===0){fragments+=2;coins+=5;hud();pop(180,190,'⏰ 在线时长自动获取：碎片+2 金币+5')}},1000);
-applySkin('maopi');$('mode').textContent='🏠 我的家 · 毛坯房';renderMap();animate();hud();
+let onlineSec=0,capTipShown=false;setInterval(()=>{onlineSec++;if(onlineSec%10!==0)return;rollDaily();
+ if(save.daily.onlineFrag>=ONLINE_FRAG_CAP&&save.daily.onlineCoin>=ONLINE_COIN_CAP){
+  if(!capTipShown){capTipShown=true;pop(180,190,'⏰ 今日在线产出已达上限，明天再来')}return}
+ const df=Math.min(2,ONLINE_FRAG_CAP-save.daily.onlineFrag),dc=Math.min(5,ONLINE_COIN_CAP-save.daily.onlineCoin);
+ fragments+=df;coins+=dc;save.daily.onlineFrag+=df;save.daily.onlineCoin+=dc;hud();
+ pop(180,190,`⏰ 在线产出 碎片+${df} 金币+${dc}（今日${save.daily.onlineFrag}/${ONLINE_FRAG_CAP}）`)},1000);
+window.toggleSound=function(){save.sound=!save.sound;$('soundBtn').textContent=save.sound?'🔊 音效开':'🔇 音效关';persist();pop(innerWidth/2,110,save.sound?'音效已开':'音效已关')};
+window.showGuide=function(){$('guide').style.display='flex'};
+window.closeGuide=function(){$('guide').style.display='none';save.guideSeen=true;persist()};
+if(!save.sound)$('soundBtn').textContent='🔇 音效关';
+const startSkin=owned.has(save.skin)?save.skin:'maopi';
+applySkin(startSkin);$('mode').textContent='🏠 我的家 · '+skin.name;renderMap();animate();hud();
+if(!save.guideSeen)showGuide();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>

@@ -13,3 +13,6 @@
 | 碎片兑换与抽卡 | [fragments-gacha.md](fragments-gacha.md) | V1 完成 |
 | 任务/广告/在线产出 | [tasks-ads-online.md](tasks-ads-online.md) | V1 完成 |
 | 皮肤资产管线与压缩 | [skin-asset-pipeline.md](skin-asset-pipeline.md) | 温馨小窝已压缩 |
+| 本地存档/引导/音效/移动端 | [save-guide-sound-mobile.md](save-guide-sound-mobile.md) | 上线候选完成 |
+| 验证与自测 | [testing.md](testing.md) | 上线候选完成 |
+| 上线材料与隐私政策 | [launch-materials.md](launch-materials.md) | 草稿完成，待用户拍板 |
