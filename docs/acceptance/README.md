@@ -1,0 +1,15 @@
+# 模块验收文档索引
+
+规矩：每写完一个小模块，写一份验收文档放这里。以后追加/修改前先读对应模块文档，快速熟悉职责、入口、数值和验收方法。改完模块同步更新文档。
+
+每份文档固定结构：模块职责 / 入口文件与关键函数 / 规则与数值 / 验收步骤 / 已知限制 / 修改注意事项。
+
+| 模块 | 文档 | 状态 |
+|---|---|---|
+| 小区地图与随机邻居 | [map-neighbors.md](map-neighbors.md) | V1 完成 |
+| 打砸与夺取 | [raid-seize.md](raid-seize.md) | V1 完成 |
+| 赎回倒计时 | [redemption.md](redemption.md) | V1 完成 |
+| 成品皮肤与装饰小物件 | [skins-decor.md](skins-decor.md) | V1 完成 |
+| 碎片兑换与抽卡 | [fragments-gacha.md](fragments-gacha.md) | V1 完成 |
+| 任务/广告/在线产出 | [tasks-ads-online.md](tasks-ads-online.md) | V1 完成 |
+| 皮肤资产管线与压缩 | [skin-asset-pipeline.md](skin-asset-pipeline.md) | 温馨小窝已压缩 |
