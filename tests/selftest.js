@@ -42,6 +42,18 @@ for(let k=0;k<200;k++){const t=gen();const c=x=>t.filter(v=>v.t===x).length;
  if(t.length!==25||t[12].t!=='home'||c('neighbor')!==6||c('legend')!==1||c('chest')!==4||c('trap')!==3)compOk=false}
 check('map composition 25/6邻居/1传说/中心我家', compOk);
 
+// split-screen map preview + two-bedroom flat
+check('split preview pane', html.includes('previewPane')&&html.includes('renderPreview')&&html.includes('selectTile'));
+check('raid from preview', html.includes('raidFromPreview'));
+check('dashed paths', html.includes('pathSvg')&&html.includes('stroke-dasharray'));
+check('mobile split css', html.includes('flex-direction:column')&&html.includes('#previewCard'));
+for(const n of ['主卧大床','衣柜','次卧床','书桌','阳台桌椅','玄关柜','梳妆台'])
+  check('flat furniture '+n, html.includes("'"+n+"'"));
+check('partitions+doors', html.includes('wallSeg')&&html.includes('doorFrame'));
+check('second bedroom themes', html.includes('SKIN_HIDE')&&html.includes('canopyPost')&&html.includes('duo gaming'));
+check('maopi bare rooms', html.includes("furnishShell.visible=key!=='maopi'"));
+check('visible hp pct', html.includes('visibleHp'));
+
 // file size budget
 const kb=Buffer.byteLength(html)/1024;
 check('single file <1024KB ('+kb.toFixed(0)+'KB)', kb<1024);

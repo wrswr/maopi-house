@@ -7,6 +7,8 @@
 | 模块 | 文档 | 状态 |
 |---|---|---|
 | 寻宝探索地图 | [treasure-map.md](treasure-map.md) | 已实装，截图待补 |
+| 分屏地图预览（左图右房） | [split-map-preview.md](split-map-preview.md) | 已实装，截图待补 |
+| 两室一厅户型 | [multi-room-layout.md](multi-room-layout.md) | 已实装，截图待补 |
 | 小区地图与随机邻居（旧） | [map-neighbors.md](map-neighbors.md) | 已被寻宝地图替代 |
 | 打砸与夺取 | [raid-seize.md](raid-seize.md) | V1 完成 |
 | 赎回倒计时 | [redemption.md](redemption.md) | V1 完成 |

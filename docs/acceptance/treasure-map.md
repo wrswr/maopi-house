@@ -4,7 +4,7 @@
 把小区地图改造成寻宝式探索：邻居藏在迷雾地块下，谁也不知道下一块是什么。玩家靠线索推理挖哪块，翻到邻居进打砸/夺取，翻到宝箱/矿点/陷阱/事件各有结果。替代原「随机邻居」按钮，成为主玩法入口（底部主按钮「寻宝探索」+ 右侧寻宝图）。
 
 ## 入口
-`src/index.html` 寻宝模块（`// ---- treasure map module ----`）：`genTreasureMap/ensureMap/exploreTile/pickNeighbor/tileClue/clueText/gainMapFrag/newTreasureMap/adExplore`，UI 为 `#mapSheet` 底部上滑羊皮纸面板（`#treasureGrid` 5×5 网格）。
+`src/index.html` 寻宝模块（`// ---- treasure map module ----`）：`genTreasureMap/ensureMap/exploreTile/pickNeighbor/tileClue/clueText/gainMapFrag/newTreasureMap/adExplore`，UI 为分屏探索模式（左图右房，见 split-map-preview.md；`#treasureGrid` 5×5 网格+虚线路径）。点地块先预览，探索/打砸/夺取在右侧预览卡操作。
 
 ## 规则与数值
 - 地图 5×5=25 块，中心固定「我家」已翻开；其余 24 块洗牌分布：邻居 6 户（8 户机器人随机抽 6，皮肤各异）、传说豪宅 1（法式豪宅皮肤，价值 2600 金币）、宝箱 4、材料矿 3、看门狗陷阱 3、神秘事件 3、空地 4。
