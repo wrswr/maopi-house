@@ -54,6 +54,19 @@ check('second bedroom themes', html.includes('SKIN_HIDE')&&html.includes('canopy
 check('maopi bare rooms', html.includes("furnishShell.visible=key!=='maopi'"));
 check('visible hp pct', html.includes('visibleHp'));
 
+// visual upgrade: canvas PBR textures, rounded geometry, light/shadow detail, GLB fallback
+check('canvas textures', html.includes('TEX={')&&html.includes('wood:cnv')&&html.includes('fabric:cnv')&&html.includes('marble:cnv')&&html.includes('concrete:cnv'));
+check('texture maps assigned', html.includes('M.floor,{map:TEX.wood')&&html.includes('emissiveMap:TEX.screen'));
+check('rounded box geometry', html.includes('roundedBoxGeo')&&html.includes('computeVertexNormals'));
+check('wavy curtains', html.includes("Math.sin(cp.getX(i)*34)")&&html.includes('DoubleSide'));
+check('contact shadow+AO+shafts+dust', html.includes('blobMat')&&html.includes('aoMat')&&html.includes('shaftMat')&&html.includes("dust.name='dust'"));
+check('art content', html.includes('map:TEX.art1')&&html.includes('map:TEX.art2'));
+check('leaf plant detail', html.includes('i<26')&&html.includes('offsetHSL'));
+check('dust puff on smash', html.includes('function puff')&&html.includes('puffs.push'));
+check('glb optional fallback', html.includes('cozy_home_mobile.glb')&&html.includes('procedural-fallback'));
+check('srgb+soft shadow', html.includes('sRGBEncoding')&&html.includes('PCFSoftShadowMap')&&html.includes('shadow.radius=4'));
+check('maopi concrete swap', html.includes("key==='maopi'?TEX.concrete"));
+
 // file size budget
 const kb=Buffer.byteLength(html)/1024;
 check('single file <1024KB ('+kb.toFixed(0)+'KB)', kb<1024);
