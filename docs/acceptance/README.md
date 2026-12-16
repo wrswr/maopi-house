@@ -21,3 +21,4 @@
 | 上线材料与隐私政策 | [launch-materials.md](launch-materials.md) | 草稿完成，待用户拍板 |
 | 界面 UI 设计 | [ui-design.md](ui-design.md) | 奶油家装风重做完成 |
 | 3D 视觉升级 | [visual-upgrade.md](visual-upgrade.md) | 细腻化完成，截图待补 |
+| 单房间DIY（真实Blender资产） | [diy-room.md](diy-room.md) | 已实装，截图待补 |
