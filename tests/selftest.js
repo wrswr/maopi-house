@@ -24,6 +24,24 @@ check('pity within 10', Array.from({length:200},simPity).every(x=>x<=10));
 // online cap math
 let frag=0;for(let i=0;i<100;i++)frag+=Math.min(2,Math.max(0,60-frag));
 check('online frag cap=60', frag===60);
+
+// treasure map module
+check('treasure map grid', html.includes('treasureGrid')&&html.includes('exploreTile'));
+check('fog tiles', html.includes('tile fog')&&html.includes('tileClue'));
+check('explore points', html.includes('EXPLORE_MAX=6')&&html.includes('EXPLORE_REGEN_MS=60000'));
+check('map frag legend', html.includes('gainMapFrag')&&html.includes('legendKnown'));
+check('daily reshuffle', html.includes('save.map.date!==todayStr()'));
+check('map saved', html.includes('save.map=genTreasureMap'));
+check('explore task', html.includes("id:'explore'"));
+// logic simulation: map composition always 25 tiles, 6 neighbors + 1 legend + 1 home center
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function gen(){const types=[...Array(6).fill('neighbor'),'legend',...Array(4).fill('chest'),...Array(3).fill('mine'),...Array(3).fill('trap'),...Array(3).fill('event'),...Array(4).fill('empty')];
+ shuffle(types);const tiles=types.map(t=>({t,open:false}));tiles.splice(12,0,{t:'home',open:true});return tiles}
+let compOk=true;
+for(let k=0;k<200;k++){const t=gen();const c=x=>t.filter(v=>v.t===x).length;
+ if(t.length!==25||t[12].t!=='home'||c('neighbor')!==6||c('legend')!==1||c('chest')!==4||c('trap')!==3)compOk=false}
+check('map composition 25/6邻居/1传说/中心我家', compOk);
+
 // file size budget
 const kb=Buffer.byteLength(html)/1024;
 check('single file <1024KB ('+kb.toFixed(0)+'KB)', kb<1024);

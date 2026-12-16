@@ -6,7 +6,8 @@
 
 | 模块 | 文档 | 状态 |
 |---|---|---|
-| 小区地图与随机邻居 | [map-neighbors.md](map-neighbors.md) | V1 完成 |
+| 寻宝探索地图 | [treasure-map.md](treasure-map.md) | 已实装，截图待补 |
+| 小区地图与随机邻居（旧） | [map-neighbors.md](map-neighbors.md) | 已被寻宝地图替代 |
 | 打砸与夺取 | [raid-seize.md](raid-seize.md) | V1 完成 |
 | 赎回倒计时 | [redemption.md](redemption.md) | V1 完成 |
 | 成品皮肤与装饰小物件 | [skins-decor.md](skins-decor.md) | V1 完成 |
