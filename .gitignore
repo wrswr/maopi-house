@@ -7,3 +7,5 @@ assets/skins/*/raw/
 # binary skin assets distributed via server, not git
 *.glb
 *.blend
+
+server/data.json
