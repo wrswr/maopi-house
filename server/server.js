@@ -1,0 +1,402 @@
+// 《开局一间毛坯房》正式服务端 v1 —— 零依赖 Node（http/crypto/fs 内置模块）
+// 本地部署：node server/server.js  或双击 server/start.bat
+// 环境变量：PORT(默认8787) HOST(默认0.0.0.0 方便局域网手机测)
+//           ADMIN_PASSWORD(后台口令，默认 admin123 仅限本地，公网必须改)
+//           DATA_FILE(数据文件，默认 server/game-data.json)
+//           TAPTAP_MOCK=1 时 /auth/taptap 用 code 模拟 openid（仅本地联调）
+// 数据层：JSON 文件整库读写，表结构按关系库设计（users/houses/messages/raids/visits），
+//         迁 PostgreSQL 时把 loadDB/persist 换成 SQL 即可，接口层不动。
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const PORT = +(process.env.PORT || 8787);
+const HOST = process.env.HOST || '0.0.0.0';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'game-data.json');
+const GAME_FILE = path.join(__dirname, '..', 'src', 'index.html');
+const ADMIN_FILE = path.join(__dirname, 'admin.html');
+
+// ---------- 数据层 ----------
+const DEFAULT_CONFIG = {
+  announcement: '',
+  smashCardRate: 0.15,        // 抽卡出打砸卡概率（下发游戏端）
+  raidCooldownSec: 300,       // 同一攻击者对同一目标的冷却
+  protectMinutes: 30,         // 被砸后保护期
+  lootCoinRate: 0.5,          // 防砸金抵扣比例下限系数（实际按破坏度）
+  lootFragBase: 4, lootFragMax: 20,
+  starterSmashCards: 1,       // 新账号初始打砸卡（体验突破用，非测试充值）
+  maxMessagesPerHouse: 200,
+};
+let db = null;
+function freshDB() {
+  return { version: 1, users: {}, tokens: {}, houses: {}, messages: [], raids: [], visits: [], config: { ...DEFAULT_CONFIG } };
+}
+function loadDB() {
+  try { db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); }
+  catch (e) { db = freshDB(); if (!process.env.DATA_FILE) importMock(); }
+  for (const k of ['users', 'tokens', 'houses']) if (!db[k]) db[k] = {};
+  for (const k of ['messages', 'raids', 'visits']) if (!Array.isArray(db[k])) db[k] = [];
+  db.config = { ...DEFAULT_CONFIG, ...(db.config || {}) };
+}
+// 兼容旧 mock：首次启动把 mock-auth-server 的账号/云存档迁进来，不丢测试账号
+function importMock() {
+  try {
+    const mock = JSON.parse(fs.readFileSync(path.join(__dirname, 'data.json'), 'utf8'));
+    for (const [account, u] of Object.entries(mock.users || {})) {
+      const id = 'u_' + crypto.randomBytes(6).toString('hex');
+      db.users[id] = { id, account, salt: u.salt, pw: u.pw, nick: account, banned: false,
+        provider: 'password', cloud: u.cloud || null, wallet: { smashCards: db.config.starterSmashCards },
+        createdAt: u.createdAt || Date.now(), lastSeenAt: Date.now() };
+    }
+    if (Object.keys(db.users).length) console.log('[server] 已从 mock data.json 迁移 ' + Object.keys(db.users).length + ' 个账号');
+  } catch (e) { /* 没有 mock 数据就全新开始 */ }
+}
+let persistTimer = null;
+function persist() { // 原子写：先写临时文件再改名，断电不损坏整库
+  clearTimeout(persistTimer);
+  persistTimer = setTimeout(() => {
+    const tmp = DATA_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(db));
+    fs.renameSync(tmp, DATA_FILE);
+  }, 30);
+}
+function persistNow() { clearTimeout(persistTimer); const tmp = DATA_FILE + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(db)); fs.renameSync(tmp, DATA_FILE); }
+loadDB(); persistNow();
+
+// ---------- 工具 ----------
+const BAD_WORDS = ['傻逼', '滚蛋', '垃圾人', '加微信', '加QQ', '赌博', '色情', 'http://', 'https://', 'www.'];
+const cleanText = s => { let o = String(s || ''); for (const w of BAD_WORDS) o = o.split(w).join('***'); return o.trim().slice(0, 200); };
+const esc = s => String(s == null ? '' : s).slice(0, 100);
+function hashPw(pw, salt) { return crypto.scryptSync(String(pw), salt, 32).toString('hex'); }
+function verifyPw(pw, u) {
+  // 新账号 scrypt；从 mock 迁移的旧账号是 sha256，验证通过后自动升级
+  if (u.pwAlgo === 'scrypt') return crypto.timingSafeEqual(Buffer.from(hashPw(pw, u.salt)), Buffer.from(u.pw));
+  const legacy = crypto.createHash('sha256').update(u.salt + ':' + pw).digest('hex');
+  if (legacy !== u.pw) return false;
+  u.salt = crypto.randomBytes(16).toString('hex'); u.pw = hashPw(pw, u.salt); u.pwAlgo = 'scrypt'; persist();
+  return true;
+}
+function send(res, code, obj) {
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Admin-Token',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS' });
+  res.end(JSON.stringify(obj));
+}
+function readBody(req) {
+  return new Promise(resolve => {
+    let buf = '';
+    req.on('data', c => { buf += c; if (buf.length > 5 * 1024 * 1024) req.destroy(); });
+    req.on('end', () => { try { resolve(JSON.parse(buf || '{}')); } catch (e) { resolve(null); } });
+  });
+}
+const now = () => Date.now();
+const uid = p => p + crypto.randomBytes(8).toString('hex');
+function issueToken(userId) { const t = crypto.randomBytes(24).toString('hex'); db.tokens[t] = userId; persist(); return t; }
+function authUser(req) {
+  const m = /^Bearer (.+)$/.exec(req.headers.authorization || '');
+  const id = m && db.tokens[m[1]];
+  const u = id && db.users[id];
+  return u || null;
+}
+function publicUser(u) { return { id: u.id, account: u.account, nick: u.nick, provider: u.provider, smashCards: u.wallet.smashCards, createdAt: u.createdAt }; }
+function findByAccount(account) { return Object.values(db.users).find(u => u.account === account); }
+function houseSummary(h) {
+  const u = db.users[h.userId];
+  return { userId: h.userId, nick: u ? u.nick : '已注销', addr: h.addr, intro: h.intro, look: h.look,
+    area: h.area, value: h.value, deposit: h.deposit, damaged: !!h.damaged,
+    protectionUntil: h.protectionUntil || 0, updatedAt: h.updatedAt,
+    messageCount: db.messages.filter(m => m.houseUserId === h.userId && !m.deleted).length };
+}
+function regionStats() {
+  const prov = {}, city = {};
+  for (const h of Object.values(db.houses)) {
+    const u = db.users[h.userId]; if (!u || u.banned) continue;
+    if (h.addr && h.addr.prov) prov[h.addr.prov] = (prov[h.addr.prov] || 0) + 1;
+    if (h.addr && h.addr.prov && h.addr.city) { const k = h.addr.prov + '·' + h.addr.city; city[k] = (city[k] || 0) + 1; }
+  }
+  return { prov, city, totalPlayers: Object.values(db.users).filter(u => !u.banned).length, totalHouses: Object.keys(db.houses).length };
+}
+
+// ---------- 管理员 ----------
+const adminTokens = new Set();
+function isAdmin(req) { return adminTokens.has(req.headers['x-admin-token'] || ''); }
+
+// ---------- 路由 ----------
+const server = http.createServer(async (req, res) => {
+  const [urlPath, qs] = req.url.split('?');
+  const q = new URLSearchParams(qs || '');
+  const method = req.method;
+  try {
+    if (method === 'OPTIONS') return send(res, 204, {});
+    // 静态：游戏页 + 后台页（局域网手机直接打开 http://电脑IP:8787/game 玩）
+    if (urlPath === '/' || urlPath === '/game') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return fs.createReadStream(GAME_FILE).pipe(res);
+    }
+    if (urlPath === '/admin') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return fs.createReadStream(ADMIN_FILE).pipe(res);
+    }
+    if (urlPath === '/favicon.ico') { res.writeHead(204); return res.end(); }
+    if (urlPath === '/health') return send(res, 200, { ok: true, users: Object.keys(db.users).length, houses: Object.keys(db.houses).length, time: new Date().toISOString() });
+    if (urlPath === '/config') return send(res, 200, { config: db.config });
+
+    // ----- 账号 -----
+    if (urlPath === '/register' && method === 'POST') {
+      const b = await readBody(req);
+      if (!b || !b.account || !b.password) return send(res, 400, { error: '账号和密码不能为空' });
+      if (String(b.password).length < 6) return send(res, 400, { error: '密码至少6位' });
+      if (findByAccount(b.account)) return send(res, 409, { error: '账号已存在，直接登录' });
+      const id = uid('u_'), salt = crypto.randomBytes(16).toString('hex');
+      db.users[id] = { id, account: esc(b.account), salt, pw: hashPw(b.password, salt), pwAlgo: 'scrypt',
+        nick: esc(b.nick || b.account), banned: false, provider: 'password', cloud: null,
+        wallet: { smashCards: db.config.starterSmashCards }, createdAt: now(), lastSeenAt: now() };
+      persist();
+      return send(res, 200, { account: b.account, token: issueToken(id), user: publicUser(db.users[id]) });
+    }
+    if (urlPath === '/login' && method === 'POST') {
+      const b = await readBody(req);
+      const u = b && findByAccount(b.account);
+      if (!u || !verifyPw(b.password || '', u)) return send(res, 401, { error: '账号或密码不对（没注册先点注册）' });
+      if (u.banned) return send(res, 403, { error: '账号已被封禁' });
+      u.lastSeenAt = now(); persist();
+      return send(res, 200, { account: u.account, token: issueToken(u.id), user: publicUser(u) });
+    }
+    // TapTap 登录占位：正式版用 TapTap SDK 授权 code 换 openid 后建号发 token。
+    // 本地联调设 TAPTAP_MOCK=1，code 直接当 openid 模拟。
+    if (urlPath === '/auth/taptap' && method === 'POST') {
+      if (process.env.TAPTAP_MOCK !== '1')
+        return send(res, 501, { error: 'TapTap 登录尚未接入：正式版需 TapTap SDK 授权 code，服务器换 openid 后建号。本地联调可设 TAPTAP_MOCK=1' });
+      const b = await readBody(req);
+      if (!b || !b.code) return send(res, 400, { error: '缺少授权 code' });
+      const openid = 'tt_' + crypto.createHash('sha256').update(String(b.code)).digest('hex').slice(0, 16);
+      let u = Object.values(db.users).find(x => x.openid === openid);
+      if (!u) {
+        const id = uid('u_');
+        u = db.users[id] = { id, account: openid, openid, salt: '', pw: '', nick: esc(b.nick || 'TapTap玩家'),
+          banned: false, provider: 'taptap', cloud: null, wallet: { smashCards: db.config.starterSmashCards },
+          createdAt: now(), lastSeenAt: now() };
+      }
+      if (u.banned) return send(res, 403, { error: '账号已被封禁' });
+      persist();
+      return send(res, 200, { account: u.account, token: issueToken(u.id), user: publicUser(u) });
+    }
+
+    // ----- 后台 -----
+    if (urlPath === '/admin/api/login' && method === 'POST') {
+      const b = await readBody(req);
+      if (!b || b.password !== ADMIN_PASSWORD) return send(res, 401, { error: '管理员口令不对' });
+      const t = crypto.randomBytes(24).toString('hex'); adminTokens.add(t);
+      return send(res, 200, { token: t });
+    }
+    if (urlPath.startsWith('/admin/api/')) {
+      if (!isAdmin(req)) return send(res, 401, { error: '后台未登录或已过期' });
+      if (urlPath === '/admin/api/overview')
+        return send(res, 200, { users: Object.keys(db.users).length, houses: Object.keys(db.houses).length,
+          messages: db.messages.filter(m => !m.deleted).length, raids: db.raids.length, visits: db.visits.length,
+          regions: regionStats(), config: db.config });
+      if (urlPath === '/admin/api/users')
+        return send(res, 200, { users: Object.values(db.users).map(u => ({ ...publicUser(u), banned: !!u.banned, lastSeenAt: u.lastSeenAt,
+          hasHouse: !!db.houses[u.id], addr: db.houses[u.id] ? db.houses[u.id].addr : null })) });
+      if (urlPath === '/admin/api/houses')
+        return send(res, 200, { houses: Object.values(db.houses).map(h => ({ ...houseSummary(h), layoutCount: (h.layout || []).length, floor: h.floor, wall: h.wall })) });
+      if (urlPath === '/admin/api/messages')
+        return send(res, 200, { messages: db.messages.filter(m => !m.deleted).slice(-300).reverse() });
+      if (urlPath === '/admin/api/raids')
+        return send(res, 200, { raids: db.raids.slice(-300).reverse() });
+      if (urlPath === '/admin/api/regions') return send(res, 200, regionStats());
+      const banM = /^\/admin\/api\/users\/([^/]+)\/(ban|unban)$/.exec(urlPath);
+      if (banM && method === 'POST') {
+        const u = db.users[decodeURIComponent(banM[1])];
+        if (!u) return send(res, 404, { error: '玩家不存在' });
+        u.banned = banM[2] === 'ban';
+        if (u.banned) for (const [t, id] of Object.entries(db.tokens)) if (id === u.id) delete db.tokens[t];
+        persist();
+        return send(res, 200, { ok: true, banned: u.banned });
+      }
+      const delMsgM = /^\/admin\/api\/messages\/([^/]+)$/.exec(urlPath);
+      if (delMsgM && method === 'DELETE') {
+        const m = db.messages.find(x => x.id === decodeURIComponent(delMsgM[1]));
+        if (!m) return send(res, 404, { error: '留言不存在' });
+        m.deleted = true; persist();
+        return send(res, 200, { ok: true });
+      }
+      if (urlPath === '/admin/api/config' && method === 'PUT') {
+        const b = await readBody(req);
+        if (!b) return send(res, 400, { error: '参数无效' });
+        for (const k of Object.keys(DEFAULT_CONFIG)) if (b[k] !== undefined) db.config[k] = b[k];
+        persist();
+        return send(res, 200, { config: db.config });
+      }
+      return send(res, 404, { error: '后台接口不存在' });
+    }
+
+    // ----- 以下需登录 -----
+    const me = authUser(req);
+    const needAuth = () => { if (!me) send(res, 401, { error: '未登录或登录已失效' }); else if (me.banned) send(res, 403, { error: '账号已被封禁' }); return me && !me.banned; };
+
+    if (urlPath === '/me' && method === 'GET') { if (!needAuth()) return; return send(res, 200, { user: publicUser(me), house: db.houses[me.id] ? houseSummary(db.houses[me.id]) : null, config: db.config }); }
+
+    // 云存档（沿用 mock 语义：baseVersion 冲突 409）
+    if (urlPath === '/cloud' && method === 'GET') {
+      if (!needAuth()) return;
+      return send(res, 200, me.cloud || { save: null, version: 0, updatedAt: null });
+    }
+    if (urlPath === '/cloud' && method === 'PUT') {
+      if (!needAuth()) return;
+      const b = await readBody(req);
+      if (!b || !b.save || typeof b.save !== 'object') return send(res, 400, { error: '存档内容无效' });
+      const cur = me.cloud, curVersion = cur ? cur.version : 0;
+      if (!b.force && (b.baseVersion || 0) !== curVersion)
+        return send(res, 409, { error: '云存档版本冲突', cloud: cur });
+      me.cloud = { save: b.save, version: curVersion + 1, updatedAt: new Date().toISOString() };
+      me.lastSeenAt = now(); persist();
+      return send(res, 200, { version: me.cloud.version, updatedAt: me.cloud.updatedAt });
+    }
+
+    // 房屋上传/更新（布局清单小数据：[[家具id,x,z,旋转,颜色,y,宿主下标],...]）
+    if (urlPath === '/house' && method === 'PUT') {
+      if (!needAuth()) return;
+      const b = await readBody(req);
+      if (!b || !Array.isArray(b.layout) || b.layout.length > 300) return send(res, 400, { error: '布局清单无效' });
+      if (!b.addr || !b.addr.prov || !b.addr.city) return send(res, 400, { error: '地址层级不完整（至少省市）' });
+      const prev = db.houses[me.id] || {};
+      if (b.nick) me.nick = esc(b.nick);
+      db.houses[me.id] = {
+        userId: me.id, layout: b.layout, area: +b.area || 100, floor: +b.floor || 0, wall: +b.wall || 0,
+        value: Math.max(0, Math.round(+b.value || 0)), deposit: Math.max(0, Math.round(+b.deposit || 0)),
+        addr: { prov: esc(b.addr.prov), city: esc(b.addr.city), district: esc(b.addr.district), town: esc(b.addr.town),
+          community: esc(b.addr.community), building: +b.addr.building || 1, unit: +b.addr.unit || 1, room: +b.addr.room || 101 },
+        intro: cleanText(b.intro || '温馨小家，欢迎来做客！'), look: (b.look && typeof b.look === 'object') ? b.look : null,
+        damaged: false, protectionUntil: prev.protectionUntil || 0, updatedAt: now(),
+      };
+      me.lastSeenAt = now(); persist();
+      return send(res, 200, { house: houseSummary(db.houses[me.id]) });
+    }
+    if (urlPath === '/house' && method === 'GET') {
+      if (!needAuth()) return;
+      const h = db.houses[me.id];
+      return send(res, 200, { house: h ? { ...houseSummary(h), layout: h.layout, floor: h.floor, wall: h.wall } : null });
+    }
+
+    // 邻居：地区列表 / 人数统计 / 随机匹配
+    if (urlPath === '/neighbors' && method === 'GET') {
+      if (!needAuth()) return;
+      const prov = q.get('prov'), city = q.get('city'), limit = Math.min(50, +q.get('limit') || 20);
+      let list = Object.values(db.houses).filter(h => h.userId !== me.id && db.users[h.userId] && !db.users[h.userId].banned);
+      if (prov) list = list.filter(h => h.addr.prov === prov);
+      if (city) list = list.filter(h => h.addr.city === city);
+      list.sort((a, b) => b.updatedAt - a.updatedAt);
+      return send(res, 200, { neighbors: list.slice(0, limit).map(houseSummary), regions: regionStats() });
+    }
+    if (urlPath === '/neighbors/random' && method === 'GET') {
+      if (!needAuth()) return;
+      const prov = q.get('prov');
+      let pool = Object.values(db.houses).filter(h => h.userId !== me.id && db.users[h.userId] && !db.users[h.userId].banned
+        && (h.protectionUntil || 0) < now());
+      if (prov && pool.some(h => h.addr.prov === prov)) pool = pool.filter(h => h.addr.prov === prov);
+      if (!pool.length) return send(res, 200, { neighbor: null, hint: '暂时没有可匹配的真人邻居，先玩单机寻宝吧' });
+      const h = pool[Math.floor(Math.random() * pool.length)];
+      return send(res, 200, { neighbor: houseSummary(h) });
+    }
+    if (urlPath === '/regions' && method === 'GET') return send(res, 200, regionStats());
+
+    // 房屋详情（含布局）/ 访问记录 / 留言板
+    const houseM = /^\/houses\/([^/]+)(\/visit|\/messages)?$/.exec(urlPath);
+    if (houseM) {
+      if (!needAuth()) return;
+      const targetId = decodeURIComponent(houseM[1]), sub = houseM[2] || '';
+      const h = db.houses[targetId];
+      if (!h) return send(res, 404, { error: '这户人家还没上传房屋' });
+      if (sub === '' && method === 'GET')
+        return send(res, 200, { house: { ...houseSummary(h), layout: h.layout, floor: h.floor, wall: h.wall } });
+      if (sub === '/visit' && method === 'POST') {
+        db.visits.push({ id: uid('v_'), visitorId: me.id, houseUserId: targetId, at: now() });
+        if (db.visits.length > 5000) db.visits = db.visits.slice(-5000);
+        persist();
+        return send(res, 200, { ok: true });
+      }
+      if (sub === '/messages' && method === 'GET')
+        return send(res, 200, { messages: db.messages.filter(m => m.houseUserId === targetId && !m.deleted).slice(-100) });
+      if (sub === '/messages' && method === 'POST') {
+        const b = await readBody(req);
+        const text = cleanText(b && b.text);
+        if (!text) return send(res, 400, { error: '留言不能为空' });
+        const mine = db.houses[me.id];
+        const msg = { id: uid('m_'), houseUserId: targetId, authorId: me.id, nick: me.nick,
+          addr: mine ? (mine.addr.prov + '·' + mine.addr.city) : '', text, at: now(), deleted: false };
+        db.messages.push(msg);
+        const own = db.messages.filter(m => m.houseUserId === targetId && !m.deleted);
+        if (own.length > db.config.maxMessagesPerHouse) own[0].deleted = true;
+        persist();
+        return send(res, 200, { message: msg });
+      }
+    }
+    const msgM = /^\/messages\/([^/]+)$/.exec(urlPath);
+    if (msgM && method === 'DELETE') {
+      if (!needAuth()) return;
+      const m = db.messages.find(x => x.id === decodeURIComponent(msgM[1]));
+      if (!m) return send(res, 404, { error: '留言不存在' });
+      if (m.authorId !== me.id && m.houseUserId !== me.id) return send(res, 403, { error: '只能删自己发的或自己家门口的留言' });
+      m.deleted = true; persist();
+      return send(res, 200, { ok: true });
+    }
+
+    // 打砸/夺取结算：服务器校验防砸金、打砸卡、冷却、保护期、防重复
+    if (urlPath === '/raids' && method === 'POST') {
+      if (!needAuth()) return;
+      const b = await readBody(req);
+      if (!b || !b.targetUserId || !b.clientRaidId) return send(res, 400, { error: '缺少目标或结算单号' });
+      const dup = db.raids.find(r => r.attackerId === me.id && r.clientRaidId === b.clientRaidId);
+      if (dup) return send(res, 200, { raid: dup, duplicate: true, smashCards: me.wallet.smashCards });
+      const target = db.users[b.targetUserId], h = db.houses[b.targetUserId];
+      if (!target || !h) return send(res, 404, { error: '目标房屋不存在' });
+      if (b.targetUserId === me.id) return send(res, 400, { error: '不能砸自己家' });
+      if (target.banned) return send(res, 403, { error: '对方账号已被封禁' });
+      if ((h.protectionUntil || 0) > now())
+        return send(res, 409, { error: '对方在保护期内，暂时不能砸', protectionUntil: h.protectionUntil });
+      const cdMs = db.config.raidCooldownSec * 1000;
+      const last = [...db.raids].reverse().find(r => r.attackerId === me.id && r.targetUserId === b.targetUserId);
+      if (last && now() - last.at < cdMs)
+        return send(res, 409, { error: '对这户人家的冷却还没结束', retryAfterSec: Math.ceil((cdMs - (now() - last.at)) / 1000) });
+      const type = b.type === 'seize' ? 'seize' : 'smash';
+      const pct = type === 'seize' ? 1 : Math.max(0, Math.min(1, +b.pct || 0));
+      if (pct <= 0) return send(res, 400, { error: '破坏度为0，先砸点东西再结算' });
+      let lootCoin = 0, lootFrag = 0, usedCard = false;
+      if (h.deposit > 0) { // 事前防砸金：须打砸卡突破，抵扣保留房子原样
+        if (me.wallet.smashCards < 1) return send(res, 403, { error: '对方放了防砸金，你没有打砸卡，只能参观留言' });
+        me.wallet.smashCards--; usedCard = true;
+        lootCoin = Math.max(10, Math.round(h.deposit * pct));
+        h.deposit = 0; h.damaged = false;
+      } else { // 没放防砸金 = 默认不赎回，受损降级
+        lootFrag = Math.max(2, Math.round((db.config.lootFragBase + pct * (db.config.lootFragMax - db.config.lootFragBase))));
+        h.damaged = true;
+      }
+      h.protectionUntil = now() + db.config.protectMinutes * 60000;
+      const raid = { id: uid('r_'), clientRaidId: String(b.clientRaidId), attackerId: me.id, attackerNick: me.nick,
+        targetUserId: b.targetUserId, targetNick: target.nick, type, pct: +pct.toFixed(3),
+        lootCoin, lootFrag, usedCard, at: now() };
+      db.raids.push(raid); persist();
+      return send(res, 200, { raid, smashCards: me.wallet.smashCards, targetDeposit: h.deposit, protectionUntil: h.protectionUntil });
+    }
+    if (urlPath === '/raids/mine' && method === 'GET') {
+      if (!needAuth()) return;
+      return send(res, 200, { raids: db.raids.filter(r => r.attackerId === me.id || r.targetUserId === me.id).slice(-50).reverse() });
+    }
+
+    return send(res, 404, { error: '接口不存在: ' + method + ' ' + urlPath });
+  } catch (e) {
+    console.error('[server]', e);
+    return send(res, 500, { error: '服务器内部错误' });
+  }
+});
+server.listen(PORT, HOST, () => {
+  console.log('《开局一间毛坯房》服务端已启动');
+  console.log('  游戏:  http://127.0.0.1:' + PORT + '/game');
+  console.log('  后台:  http://127.0.0.1:' + PORT + '/admin');
+  console.log('  数据:  ' + DATA_FILE);
+  if (ADMIN_PASSWORD === 'admin123') console.log('  ⚠ 后台口令是默认值 admin123，仅限本地测试；公网部署必须用环境变量 ADMIN_PASSWORD 改掉');
+});
+process.on('SIGINT', () => { persistNow(); process.exit(0); });

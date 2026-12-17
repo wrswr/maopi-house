@@ -1,0 +1,106 @@
+// 服务端全流程自动化测试：起临时服务 → 注册A上传房屋 → 注册B查邻居/留言/打砸结算 → 后台查/删/封禁
+// 运行：node tests/server-api.test.js
+const { spawn } = require('child_process');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const PORT = 18787;
+const BASE = 'http://127.0.0.1:' + PORT;
+const dataFile = path.join(os.tmpdir(), 'maopi-test-' + Date.now() + '.json');
+let pass = 0, fail = 0;
+function ok(cond, name) { if (cond) { pass++; console.log('PASS', name); } else { fail++; console.log('FAIL', name); } }
+async function api(p, opts = {}) {
+  const r = await fetch(BASE + p, { method: opts.method || 'GET',
+    headers: { 'Content-Type': 'application/json', ...(opts.token ? { Authorization: 'Bearer ' + opts.token } : {}),
+      ...(opts.admin ? { 'X-Admin-Token': opts.admin } : {}) },
+    body: opts.body ? JSON.stringify(opts.body) : undefined });
+  let d = null; try { d = await r.json(); } catch (e) {}
+  return { status: r.status, d };
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+(async () => {
+  const srv = spawn(process.execPath, [path.join(__dirname, '..', 'server', 'server.js')],
+    { env: { ...process.env, PORT: String(PORT), HOST: '127.0.0.1', ADMIN_PASSWORD: 'test-admin', DATA_FILE: dataFile, TAPTAP_MOCK: '1' },
+      stdio: ['ignore', 'pipe', 'pipe'] });
+  let srvErr = '';
+  srv.stderr.on('data', c => { srvErr += c; });
+  try {
+    for (let i = 0; i < 50; i++) { try { const r = await api('/health'); if (r.d && r.d.ok) break; } catch (e) {} await sleep(200); }
+    ok((await api('/health')).d.ok, 'health');
+    ok((await api('/config')).d.config.smashCardRate === 0.15, 'config 下发打砸卡掉率');
+
+    // 注册 A（房主，放防砸金）并上传房屋
+    const a = await api('/register', { method: 'POST', body: { account: 'alice', password: '123456', nick: '小爱' } });
+    ok(a.status === 200 && a.d.token, '注册 A');
+    ok((await api('/register', { method: 'POST', body: { account: 'alice', password: '123456' } })).status === 409, '重复注册 409');
+    ok((await api('/login', { method: 'POST', body: { account: 'alice', password: 'wrong' } })).status === 401, '错密码 401');
+    const addrA = { prov: '广东', city: '广州', district: '越秀区', town: '洪桥街道', community: '阳光花园', building: 3, unit: 1, room: 502 };
+    const layout = [['sofa', -1.9, -2.5, 0, 0, 0, -1], ['coffee_table', -1.9, -1.15, 0, 0, 0, -1]];
+    const upA = await api('/house', { method: 'PUT', token: a.d.token, body: { layout, area: 100, floor: 0, wall: 0, value: 1000, deposit: 1000, addr: addrA, intro: '温馨小家，欢迎来做客！', nick: '小爱' } });
+    ok(upA.status === 200 && upA.d.house.deposit === 1000, 'A 上传房屋+防砸金');
+
+    // 云存档版本冲突语义保留
+    ok((await api('/cloud', { method: 'PUT', token: a.d.token, body: { save: { coin: 5 }, baseVersion: 0 } })).d.version === 1, '云存档上传 v1');
+    ok((await api('/cloud', { method: 'PUT', token: a.d.token, body: { save: { coin: 6 }, baseVersion: 0 } })).status === 409, '云存档冲突 409');
+
+    // 注册 B，查邻居/地区/随机匹配
+    const b = await api('/register', { method: 'POST', body: { account: 'bob', password: '123456', nick: '大壮' } });
+    ok(b.status === 200 && b.d.user.smashCards === 1, '注册 B 带初始打砸卡');
+    await api('/house', { method: 'PUT', token: b.d.token, body: { layout, area: 60, value: 500, deposit: 0,
+      addr: { prov: '广东', city: '深圳', district: '南山区', town: '粤海街道', community: '海景苑', building: 1, unit: 2, room: 801 }, intro: '海景小窝', nick: '大壮' } });
+    const nb = await api('/neighbors?prov=' + encodeURIComponent('广东'), { token: b.d.token });
+    ok(nb.d.neighbors.length === 1 && nb.d.neighbors[0].nick === '小爱', 'B 按省查到真人邻居 A');
+    ok(nb.d.regions.prov['广东'] === 2 && nb.d.regions.totalPlayers === 2, '地区真实人数聚合');
+    const rnd = await api('/neighbors/random', { token: b.d.token });
+    ok(rnd.d.neighbor && rnd.d.neighbor.nick === '小爱', '随机匹配邻居排除自己');
+
+    // 互看：详情含布局 + 访问记录 + 留言（敏感词过滤）
+    const detail = await api('/houses/' + a.d.user.id, { token: b.d.token });
+    ok(detail.d.house.layout.length === 2, 'B 看到 A 的布局清单');
+    ok((await api('/houses/' + a.d.user.id + '/visit', { method: 'POST', token: b.d.token })).d.ok, '访问记录');
+    const msg = await api('/houses/' + a.d.user.id + '/messages', { method: 'POST', token: b.d.token, body: { text: '你家真好看，加微信聊聊' } });
+    ok(msg.d.message.text.includes('***') && !msg.d.message.text.includes('加微信'), '留言敏感词过滤');
+    const msgs = await api('/houses/' + a.d.user.id + '/messages', { token: a.d.token });
+    ok(msgs.d.messages.length === 1, 'A 看到门口留言');
+
+    // 打砸结算：防砸金须打砸卡，抵扣保留，防重复，保护期
+    const raidBody = { targetUserId: a.d.user.id, clientRaidId: 'test-raid-1', type: 'smash', pct: 0.5 };
+    const raid = await api('/raids', { method: 'POST', token: b.d.token, body: raidBody });
+    ok(raid.status === 200 && raid.d.raid.usedCard && raid.d.raid.lootCoin === 500, '打砸卡突破防砸金抵扣500');
+    ok(raid.d.smashCards === 0 && raid.d.targetDeposit === 0, '扣卡且防砸金消耗');
+    const dup = await api('/raids', { method: 'POST', token: b.d.token, body: raidBody });
+    ok(dup.d.duplicate === true, '防重复结算');
+    const again = await api('/raids', { method: 'POST', token: b.d.token, body: { ...raidBody, clientRaidId: 'test-raid-2' } });
+    ok(again.status === 409, '保护期内不能再砸 409');
+
+    // TapTap 占位（mock 模式）
+    const tt = await api('/auth/taptap', { method: 'POST', body: { code: 'demo-code', nick: 'Tap玩家' } });
+    ok(tt.status === 200 && tt.d.user.provider === 'taptap', 'TapTap 登录占位(mock)');
+
+    // 后台：登录/总览/删留言/改参数/封禁
+    ok((await api('/admin/api/login', { method: 'POST', body: { password: 'nope' } })).status === 401, '后台错口令 401');
+    const adm = await api('/admin/api/login', { method: 'POST', body: { password: 'test-admin' } });
+    ok(!!adm.d.token, '后台登录');
+    const ov = await api('/admin/api/overview', { admin: adm.d.token });
+    ok(ov.d.users === 3 && ov.d.raids === 1 && ov.d.visits === 1, '后台总览数据');
+    ok((await api('/admin/api/messages/' + msg.d.message.id, { method: 'DELETE', admin: adm.d.token })).d.ok, '后台删除留言');
+    ok((await api('/houses/' + a.d.user.id + '/messages', { token: a.d.token })).d.messages.length === 0, '留言已删');
+    const cfg = await api('/admin/api/config', { method: 'PUT', admin: adm.d.token, body: { announcement: '今晚维护', smashCardRate: 0.2 } });
+    ok(cfg.d.config.announcement === '今晚维护' && (await api('/config')).d.config.smashCardRate === 0.2, '后台改公告/经济参数并下发');
+    ok((await api('/admin/api/users/' + b.d.user.id + '/ban', { method: 'POST', admin: adm.d.token })).d.banned, '后台封禁 B');
+    ok((await api('/me', { token: b.d.token })).status === 401, '封禁后 token 失效');
+    ok((await api('/admin/api/users/' + b.d.user.id + '/unban', { method: 'POST', admin: adm.d.token })).status === 200, '后台解封');
+    ok((await api('/login', { method: 'POST', body: { account: 'bob', password: '123456' } })).status === 200, '解封后可登录');
+    ok((await api('/admin/api/overview')).status === 401, '无后台 token 拒绝');
+  } catch (e) {
+    fail++; console.log('FAIL 异常', e.message, srvErr.slice(0, 500));
+  } finally {
+    srv.kill('SIGINT');
+    await sleep(300);
+    try { fs.unlinkSync(dataFile); } catch (e) {}
+  }
+  console.log(`\nserver-api: ${pass} pass, ${fail} fail`);
+  process.exit(fail ? 1 : 0);
+})();

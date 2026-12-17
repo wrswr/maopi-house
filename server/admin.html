@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开局一间毛坯房 · 后台管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6efe3;color:#4a3421}
+header{background:#fff8ea;border-bottom:2px solid #e8d5b5;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}nav button{border:1px solid #d9bd8f;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+nav button.on{background:#e07856;color:#fff;border-color:#e07856}
+main{padding:18px 20px;max-width:1100px;margin:auto}
+.card{background:#fff;border:1px solid #ead9bd;border-radius:14px;padding:16px;margin-bottom:14px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#fff8ea;border:1px solid #ead9bd;border-radius:12px;padding:10px 18px;text-align:center}
+.stat b{font-size:22px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid #f0e2c8;text-align:left;vertical-align:top}
+button.act{border:1px solid #d9bd8f;background:#fff8ea;border-radius:8px;padding:3px 10px;cursor:pointer}
+button.danger{color:#b33;border-color:#e5b4b4}
+input,textarea{border:1px solid #d9bd8f;border-radius:8px;padding:7px 10px;font-size:14px;width:100%}
+label{font-size:13px;color:#8a6a42;display:block;margin:10px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#login{max-width:360px;margin:80px auto}
+.big{background:#e07856;color:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:15px;cursor:pointer}
+.mut{color:#a07c50;font-size:12px}.err{color:#b33}
+</style></head><body>
+<div id="login" class="card">
+  <h2>后台管理登录</h2>
+  <p class="mut">口令由服务器环境变量 ADMIN_PASSWORD 设置（本地默认 admin123，公网必须改）。</p>
+  <label>管理员口令</label><input id="pw" type="password" autocomplete="current-password">
+  <p id="loginErr" class="err"></p>
+  <button class="big" id="loginBtn">登录</button>
+</div>
+<div id="app" style="display:none">
+<header><h1>开局一间毛坯房 · 后台</h1>
+<nav id="tabs"></nav><span class="mut" id="who"></span></header>
+<main id="main"></main>
+</div>
+<script>
+(function(){
+'use strict';
+var token=sessionStorage.getItem('maopi_admin_token')||'';
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fmtT=function(t){return t?new Date(t).toLocaleString('zh-CN'):'-'};
+var addr=function(a){return a?esc([a.prov,a.city,a.district,a.town,a.community+(a.building||'')+'号楼'+(a.unit||'')+'单元'+(a.room||'')].filter(Boolean).join('·')):'-'};
+function api(path,opts){opts=opts||{};return fetch(path,{method:opts.method||'GET',
+  headers:Object.assign({'Content-Type':'application/json','X-Admin-Token':token},opts.headers||{}),
+  body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){return r.json().then(function(d){
+  if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d})})}
+var TABS=[['overview','总览'],['users','玩家'],['houses','房屋'],['messages','留言审核'],['raids','打砸记录'],['regions','地区统计'],['config','公告与经济参数']];
+var cur='overview';
+function renderTabs(){$('tabs').innerHTML=TABS.map(function(t){return '<button data-k="'+t[0]+'" class="'+(cur===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');
+  $('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.k;renderTabs();load()}})}
+function table(head,rows){return '<div class="card" style="overflow-x:auto"><table><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'
+  +(rows.length?rows.join(''):'<tr><td colspan="'+head.length+'" class="mut">暂无数据</td></tr>')+'</table></div>'}
+function load(){
+  var m=$('main');m.innerHTML='<p class="mut">加载中…</p>';
+  var fail=function(e){m.innerHTML='<div class="card err">'+esc(e.message)+'</div>'};
+  if(cur==='overview')api('/admin/api/overview').then(function(d){
+    m.innerHTML='<div class="stats">'
+      +[['玩家',d.users],['房屋',d.houses],['留言',d.messages],['打砸',d.raids],['访问',d.visits]].map(function(s){
+        return '<div class="stat"><b>'+s[1]+'</b>'+s[0]+'</div>'}).join('')+'</div>'
+      +'<div class="card"><b>当前公告</b><p>'+esc(d.config.announcement||'（无）')+'</p>'
+      +'<p class="mut">打砸卡掉率 '+(d.config.smashCardRate*100)+'% · 同目标冷却 '+d.config.raidCooldownSec+' 秒 · 被砸保护 '+d.config.protectMinutes+' 分钟</p></div>';
+  }).catch(fail);
+  else if(cur==='users')api('/admin/api/users').then(function(d){
+    m.innerHTML=table(['昵称','账号','来源','打砸卡','房屋','地址','注册','最近活跃','状态','操作'],
+      d.users.map(function(u){return '<tr><td>'+esc(u.nick)+'</td><td>'+esc(u.account)+'</td><td>'+esc(u.provider)+'</td><td>'+u.smashCards+'</td>'
+        +'<td>'+(u.hasHouse?'有':'无')+'</td><td>'+addr(u.addr)+'</td><td>'+fmtT(u.createdAt)+'</td><td>'+fmtT(u.lastSeenAt)+'</td>'
+        +'<td>'+(u.banned?'<span class="err">已封禁</span>':'正常')+'</td>'
+        +'<td><button class="act '+(u.banned?'':'danger')+'" data-ban="'+esc(u.id)+'" data-v="'+(u.banned?'unban':'ban')+'">'+(u.banned?'解封':'封禁')+'</button></td></tr>'}));
+    m.querySelectorAll('[data-ban]').forEach(function(b){b.onclick=function(){
+      api('/admin/api/users/'+encodeURIComponent(b.dataset.ban)+'/'+b.dataset.v,{method:'POST'}).then(load).catch(function(e){alert(e.message)})}});
+  }).catch(fail);
+  else if(cur==='houses')api('/admin/api/houses').then(function(d){
+    m.innerHTML=table(['房主','地址','介绍','面积','价值','防砸金','家具数','状态','更新'],
+      d.houses.map(function(h){return '<tr><td>'+esc(h.nick)+'</td><td>'+addr(h.addr)+'</td><td>'+esc(h.intro)+'</td><td>'+h.area+'㎡</td>'
+        +'<td>'+h.value+'</td><td>'+(h.deposit>0?h.deposit:'未放置')+'</td><td>'+h.layoutCount+'</td>'
+        +'<td>'+(h.damaged?'受损':'')+(h.protectionUntil>Date.now()?' 保护期中':'')+'</td><td>'+fmtT(h.updatedAt)+'</td></tr>'}));
+  }).catch(fail);
+  else if(cur==='messages')api('/admin/api/messages').then(function(d){
+    m.innerHTML=table(['时间','留言者','留给','内容','操作'],
+      d.messages.map(function(x){return '<tr><td>'+fmtT(x.at)+'</td><td>'+esc(x.nick)+'</td><td>'+esc(x.houseUserId)+'</td><td>'+esc(x.text)+'</td>'
+        +'<td><button class="act danger" data-del="'+esc(x.id)+'">删除</button></td></tr>'}));
+    m.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
+      if(confirm('删除这条留言？'))api('/admin/api/messages/'+encodeURIComponent(b.dataset.del),{method:'DELETE'}).then(load).catch(function(e){alert(e.message)})}});
+  }).catch(fail);
+  else if(cur==='raids')api('/admin/api/raids').then(function(d){
+    m.innerHTML=table(['时间','攻击者','目标','类型','破坏度','战利品','用卡'],
+      d.raids.map(function(r){return '<tr><td>'+fmtT(r.at)+'</td><td>'+esc(r.attackerNick)+'</td><td>'+esc(r.targetNick)+'</td>'
+        +'<td>'+(r.type==='seize'?'夺取':'打砸')+'</td><td>'+Math.round(r.pct*100)+'%</td>'
+        +'<td>'+(r.lootCoin?'金币+'+r.lootCoin:'')+(r.lootFrag?'碎片+'+r.lootFrag:'')+'</td><td>'+(r.usedCard?'是':'否')+'</td></tr>'}));
+  }).catch(fail);
+  else if(cur==='regions')api('/admin/api/regions').then(function(d){
+    var rows=function(o){return Object.entries(o).sort(function(a,b){return b[1]-a[1]})
+      .map(function(e){return '<tr><td>'+esc(e[0])+'</td><td>'+e[1]+' 户</td></tr>'})};
+    m.innerHTML='<div class="card"><b>真实玩家房屋分布</b><p class="mut">总玩家 '+d.totalPlayers+' · 总房屋 '+d.totalHouses+'（此处为服务器真实数据，不是游戏内模拟热度）</p></div>'
+      +'<div class="grid"><div>'+table(['省份','房屋'],rows(d.prov))+'</div><div>'+table(['城市','房屋'],rows(d.city))+'</div></div>';
+  }).catch(fail);
+  else if(cur==='config')api('/admin/api/overview').then(function(d){
+    var c=d.config;
+    m.innerHTML='<div class="card"><b>公告</b><label>公告内容（游戏端开服务器模式时弹出，留空不弹）</label>'
+      +'<textarea id="c_ann" rows="2">'+esc(c.announcement)+'</textarea>'
+      +'<div class="grid">'
+      +'<div><label>打砸卡掉率（0~1）</label><input id="c_rate" type="number" step="0.01" min="0" max="1" value="'+c.smashCardRate+'"></div>'
+      +'<div><label>同目标打砸冷却（秒）</label><input id="c_cd" type="number" min="0" value="'+c.raidCooldownSec+'"></div>'
+      +'<div><label>被砸保护期（分钟）</label><input id="c_prot" type="number" min="0" value="'+c.protectMinutes+'"></div>'
+      +'<div><label>新账号初始打砸卡</label><input id="c_starter" type="number" min="0" value="'+c.starterSmashCards+'"></div>'
+      +'<div><label>无防砸金碎片下限</label><input id="c_fmin" type="number" min="0" value="'+c.lootFragBase+'"></div>'
+      +'<div><label>无防砸金碎片上限</label><input id="c_fmax" type="number" min="0" value="'+c.lootFragMax+'"></div>'
+      +'</div><p><button class="big" id="saveCfg">保存并下发</button> <span class="mut" id="cfgMsg"></span></p></div>';
+    $('saveCfg').onclick=function(){
+      api('/admin/api/config',{method:'PUT',body:{announcement:$('c_ann').value,
+        smashCardRate:+$('c_rate').value,raidCooldownSec:+$('c_cd').value,protectMinutes:+$('c_prot').value,
+        starterSmashCards:+$('c_starter').value,lootFragBase:+$('c_fmin').value,lootFragMax:+$('c_fmax').value}})
+      .then(function(){$('cfgMsg').textContent='已保存，游戏端下次连接时生效'})
+      .catch(function(e){$('cfgMsg').textContent=e.message})};
+  }).catch(fail);
+}
+function enter(){$('login').style.display='none';$('app').style.display='block';renderTabs();load()}
+$('loginBtn').onclick=function(){
+  fetch('/admin/api/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({password:$('pw').value})}).then(function(r){return r.json()}).then(function(d){
+    if(!d.token)throw new Error(d.error||'登录失败');
+    token=d.token;sessionStorage.setItem('maopi_admin_token',token);enter();
+  }).catch(function(e){$('loginErr').textContent=e.message})};
+$('pw').onkeydown=function(e){if(e.key==='Enter')$('loginBtn').click()};
+if(token)api('/admin/api/overview').then(enter).catch(function(){token='';sessionStorage.removeItem('maopi_admin_token')});
+})();
+</script></body></html>
