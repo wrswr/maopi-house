@@ -10,6 +10,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 
 const PORT = +(process.env.PORT || 8787);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -35,7 +36,10 @@ function freshDB() {
 }
 function loadDB() {
   try { db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); }
-  catch (e) { db = freshDB(); if (!process.env.DATA_FILE) importMock(); }
+  catch (e) { db = freshDB();
+    if (fs.existsSync(DATA_FILE)) { const q = DATA_FILE + '.corrupt-' + Date.now();
+      try { fs.renameSync(DATA_FILE, q); console.log('[server] 数据文件损坏，已隔离保留: ' + q); } catch (_) {} }
+    if (!process.env.DATA_FILE) importMock(); }
   for (const k of ['users', 'tokens', 'houses']) if (!db[k]) db[k] = {};
   for (const k of ['messages', 'raids', 'visits']) if (!Array.isArray(db[k])) db[k] = [];
   db.config = { ...DEFAULT_CONFIG, ...(db.config || {}) };
@@ -57,12 +61,19 @@ let persistTimer = null;
 function persist() { // 原子写：先写临时文件再改名，断电不损坏整库
   clearTimeout(persistTimer);
   persistTimer = setTimeout(() => {
-    const tmp = DATA_FILE + '.tmp';
+    backupRotate(); const tmp = DATA_FILE + '.tmp';
     fs.writeFileSync(tmp, JSON.stringify(db));
     fs.renameSync(tmp, DATA_FILE);
   }, 30);
 }
-function persistNow() { clearTimeout(persistTimer); const tmp = DATA_FILE + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(db)); fs.renameSync(tmp, DATA_FILE); }
+let lastBackupAt = 0;
+function backupRotate() { // 每小时留一份 .bak，轮转 3 份，误删/损坏可回滚
+  const nowMs = Date.now(); if (nowMs - lastBackupAt < 3600000 || !fs.existsSync(DATA_FILE)) return;
+  lastBackupAt = nowMs;
+  try { for (let i = 2; i >= 1; i--) if (fs.existsSync(DATA_FILE + '.bak' + i)) fs.renameSync(DATA_FILE + '.bak' + i, DATA_FILE + '.bak' + (i + 1));
+    fs.copyFileSync(DATA_FILE, DATA_FILE + '.bak1'); } catch (_) {}
+}
+function persistNow() { clearTimeout(persistTimer); backupRotate(); const tmp = DATA_FILE + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(db)); fs.renameSync(tmp, DATA_FILE); }
 loadDB(); persistNow();
 
 // ---------- 工具 ----------
@@ -72,7 +83,7 @@ const esc = s => String(s == null ? '' : s).slice(0, 100);
 function hashPw(pw, salt) { return crypto.scryptSync(String(pw), salt, 32).toString('hex'); }
 function verifyPw(pw, u) {
   // 新账号 scrypt；从 mock 迁移的旧账号是 sha256，验证通过后自动升级
-  if (u.pwAlgo === 'scrypt') return crypto.timingSafeEqual(Buffer.from(hashPw(pw, u.salt)), Buffer.from(u.pw));
+  if (u.pwAlgo === 'scrypt') { const h = Buffer.from(hashPw(pw, u.salt)), stored = Buffer.from(String(u.pw || '')); return h.length === stored.length && crypto.timingSafeEqual(h, stored); }
   const legacy = crypto.createHash('sha256').update(u.salt + ':' + pw).digest('hex');
   if (legacy !== u.pw) return false;
   u.salt = crypto.randomBytes(16).toString('hex'); u.pw = hashPw(pw, u.salt); u.pwAlgo = 'scrypt'; persist();
@@ -86,14 +97,21 @@ function send(res, code, obj) {
 }
 function readBody(req) {
   return new Promise(resolve => {
-    let buf = '';
-    req.on('data', c => { buf += c; if (buf.length > 5 * 1024 * 1024) req.destroy(); });
-    req.on('end', () => { try { resolve(JSON.parse(buf || '{}')); } catch (e) { resolve(null); } });
+    let buf = '', done = false; const finish = v => { if (!done) { done = true; resolve(v); } };
+    req.on('data', c => { buf += c; if (buf.length > 2 * 1024 * 1024) { finish(null); req.destroy(); } });
+    req.on('end', () => { try { finish(JSON.parse(buf || '{}')); } catch (e) { finish(null); } });
+    req.on('error', () => finish(null)); req.on('close', () => finish(null));
   });
 }
 const now = () => Date.now();
 const uid = p => p + crypto.randomBytes(8).toString('hex');
-function issueToken(userId) { const t = crypto.randomBytes(24).toString('hex'); db.tokens[t] = userId; persist(); return t; }
+function issueToken(userId) { const t = crypto.randomBytes(24).toString('hex'); db.tokens[t] = userId;
+  const mine = Object.keys(db.tokens).filter(k => db.tokens[k] === userId);
+  while (mine.length > 5) delete db.tokens[mine.shift()]; // 每账号最多 5 个登录态，防 token 无限膨胀
+  persist(); return t; }
+const rateBuckets = new Map();
+function rateLimited(key, maxPerMin) { const t = Date.now(); const arr = (rateBuckets.get(key) || []).filter(x => t - x < 60000);
+  arr.push(t); rateBuckets.set(key, arr); if (rateBuckets.size > 5000) rateBuckets.clear(); return arr.length > maxPerMin; }
 function authUser(req) {
   const m = /^Bearer (.+)$/.exec(req.headers.authorization || '');
   const id = m && db.tokens[m[1]];
@@ -131,13 +149,17 @@ const server = http.createServer(async (req, res) => {
   try {
     if (method === 'OPTIONS') return send(res, 204, {});
     // 静态：游戏页 + 后台页（局域网手机直接打开 http://电脑IP:8787/game 玩）
-    if (urlPath === '/' || urlPath === '/game') {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return fs.createReadStream(GAME_FILE).pipe(res);
-    }
-    if (urlPath === '/admin') {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return fs.createReadStream(ADMIN_FILE).pipe(res);
+    if (urlPath === '/' || urlPath === '/game' || urlPath === '/admin') {
+      const file = urlPath === '/admin' ? ADMIN_FILE : GAME_FILE;
+      const st = fs.statSync(file), etag = '"' + st.size + '-' + Math.floor(st.mtimeMs) + '"';
+      if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag }); return res.end(); }
+      const head = { 'Content-Type': 'text/html; charset=utf-8', ETag: etag, 'Cache-Control': 'no-cache' };
+      if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+        head['Content-Encoding'] = 'gzip'; res.writeHead(200, head);
+        return fs.createReadStream(file).pipe(zlib.createGzip()).pipe(res);
+      }
+      head['Content-Length'] = st.size; res.writeHead(200, head);
+      return fs.createReadStream(file).pipe(res);
     }
     if (urlPath === '/favicon.ico') { res.writeHead(204); return res.end(); }
     if (urlPath === '/health') return send(res, 200, { ok: true, users: Object.keys(db.users).length, houses: Object.keys(db.houses).length, time: new Date().toISOString() });
@@ -146,8 +168,10 @@ const server = http.createServer(async (req, res) => {
     // ----- 账号 -----
     if (urlPath === '/register' && method === 'POST') {
       const b = await readBody(req);
+      if (rateLimited('reg:' + req.socket.remoteAddress, 20)) return send(res, 429, { error: '注册太频繁，稍后再试' });
       if (!b || !b.account || !b.password) return send(res, 400, { error: '账号和密码不能为空' });
-      if (String(b.password).length < 6) return send(res, 400, { error: '密码至少6位' });
+      b.account = String(b.account).trim().slice(0, 32);
+      if (String(b.password).length < 6 || String(b.password).length > 128) return send(res, 400, { error: '密码需 6-128 位' });
       if (findByAccount(b.account)) return send(res, 409, { error: '账号已存在，直接登录' });
       const id = uid('u_'), salt = crypto.randomBytes(16).toString('hex');
       db.users[id] = { id, account: esc(b.account), salt, pw: hashPw(b.password, salt), pwAlgo: 'scrypt',
@@ -158,6 +182,8 @@ const server = http.createServer(async (req, res) => {
     }
     if (urlPath === '/login' && method === 'POST') {
       const b = await readBody(req);
+      if (b) b.account = String(b.account || '').trim().slice(0, 32);
+      if (rateLimited('login:' + req.socket.remoteAddress + ':' + (b && b.account), 15)) return send(res, 429, { error: '登录尝试太频繁，1 分钟后再试' });
       const u = b && findByAccount(b.account);
       if (!u || !verifyPw(b.password || '', u)) return send(res, 401, { error: '账号或密码不对（没注册先点注册）' });
       if (u.banned) return send(res, 403, { error: '账号已被封禁' });
@@ -187,7 +213,9 @@ const server = http.createServer(async (req, res) => {
     // ----- 后台 -----
     if (urlPath === '/admin/api/login' && method === 'POST') {
       const b = await readBody(req);
-      if (!b || b.password !== ADMIN_PASSWORD) return send(res, 401, { error: '管理员口令不对' });
+      const pwOk = b && crypto.timingSafeEqual(crypto.createHash('sha256').update(String(b.password || '')).digest(),
+        crypto.createHash('sha256').update(ADMIN_PASSWORD).digest());
+      if (!pwOk) return send(res, 401, { error: '管理员口令不对' });
       const t = crypto.randomBytes(24).toString('hex'); adminTokens.add(t);
       return send(res, 200, { token: t });
     }
@@ -203,7 +231,7 @@ const server = http.createServer(async (req, res) => {
       if (urlPath === '/admin/api/houses')
         return send(res, 200, { houses: Object.values(db.houses).map(h => ({ ...houseSummary(h), layoutCount: (h.layout || []).length, floor: h.floor, wall: h.wall })) });
       if (urlPath === '/admin/api/messages')
-        return send(res, 200, { messages: db.messages.filter(m => !m.deleted).slice(-300).reverse() });
+        return send(res, 200, { messages: db.messages.filter(m => !m.deleted).slice(-300).reverse().map(m => ({ ...m, houseNick: db.users[m.houseUserId] ? db.users[m.houseUserId].nick : '已注销' })) });
       if (urlPath === '/admin/api/raids')
         return send(res, 200, { raids: db.raids.slice(-300).reverse() });
       if (urlPath === '/admin/api/regions') return send(res, 200, regionStats());
@@ -226,7 +254,12 @@ const server = http.createServer(async (req, res) => {
       if (urlPath === '/admin/api/config' && method === 'PUT') {
         const b = await readBody(req);
         if (!b) return send(res, 400, { error: '参数无效' });
-        for (const k of Object.keys(DEFAULT_CONFIG)) if (b[k] !== undefined) db.config[k] = b[k];
+        const RANGES = { smashCardRate: [0, 1], raidCooldownSec: [0, 86400], protectMinutes: [0, 10080],
+          lootCoinRate: [0, 1], lootFragBase: [0, 1000], lootFragMax: [0, 1000], starterSmashCards: [0, 99], maxMessagesPerHouse: [1, 5000] };
+        for (const k of Object.keys(DEFAULT_CONFIG)) if (b[k] !== undefined) {
+          if (k === 'announcement') db.config[k] = String(b[k]).slice(0, 300);
+          else if (RANGES[k]) { const v = +b[k]; if (Number.isFinite(v)) db.config[k] = Math.max(RANGES[k][0], Math.min(RANGES[k][1], v)); }
+        }
         persist();
         return send(res, 200, { config: db.config });
       }
@@ -260,13 +293,17 @@ const server = http.createServer(async (req, res) => {
     if (urlPath === '/house' && method === 'PUT') {
       if (!needAuth()) return;
       const b = await readBody(req);
-      if (!b || !Array.isArray(b.layout) || b.layout.length > 300) return send(res, 400, { error: '布局清单无效' });
+      if (!b || !Array.isArray(b.layout) || b.layout.length > 300 ||
+          b.layout.some(a => !Array.isArray(a) || a.length > 8 || typeof a[0] !== 'string' || a[0].length > 40 ||
+            a.slice(1).some(v => v !== null && typeof v !== 'number' && typeof v !== 'string')))
+        return send(res, 400, { error: '布局清单无效' });
       if (!b.addr || !b.addr.prov || !b.addr.city) return send(res, 400, { error: '地址层级不完整（至少省市）' });
       const prev = db.houses[me.id] || {};
       if (b.nick) me.nick = esc(b.nick);
       db.houses[me.id] = {
         userId: me.id, layout: b.layout, area: +b.area || 100, floor: +b.floor || 0, wall: +b.wall || 0,
-        value: Math.max(0, Math.round(+b.value || 0)), deposit: Math.max(0, Math.round(+b.deposit || 0)),
+        value: Math.min(200000, Math.max(0, Math.round(+b.value || 0))),
+        deposit: Math.min(Math.min(200000, Math.max(0, Math.round(+b.value || 0))), Math.max(0, Math.round(+b.deposit || 0))), // 防砸金不得超过房屋等值价，防伪造数值刷金币
         addr: { prov: esc(b.addr.prov), city: esc(b.addr.city), district: esc(b.addr.district), town: esc(b.addr.town),
           community: esc(b.addr.community), building: +b.addr.building || 1, unit: +b.addr.unit || 1, room: +b.addr.room || 101 },
         intro: cleanText(b.intro || '温馨小家，欢迎来做客！'), look: (b.look && typeof b.look === 'object') ? b.look : null,
@@ -321,6 +358,7 @@ const server = http.createServer(async (req, res) => {
       if (sub === '/messages' && method === 'GET')
         return send(res, 200, { messages: db.messages.filter(m => m.houseUserId === targetId && !m.deleted).slice(-100) });
       if (sub === '/messages' && method === 'POST') {
+        if (rateLimited('msg:' + me.id, 20)) return send(res, 429, { error: '留言太频繁，歇一分钟' });
         const b = await readBody(req);
         const text = cleanText(b && b.text);
         if (!text) return send(res, 400, { error: '留言不能为空' });

@@ -94,6 +94,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     ok((await api('/admin/api/users/' + b.d.user.id + '/unban', { method: 'POST', admin: adm.d.token })).status === 200, '后台解封');
     ok((await api('/login', { method: 'POST', body: { account: 'bob', password: '123456' } })).status === 200, '解封后可登录');
     ok((await api('/admin/api/overview')).status === 401, '无后台 token 拒绝');
+    // 自查优化：参数钳制/防砸金封顶/gzip
+    const cfg2 = await api('/admin/api/config', { method: 'PUT', admin: adm.d.token, body: { smashCardRate: 99, raidCooldownSec: -5 } });
+    ok(cfg2.d.config.smashCardRate === 1 && cfg2.d.config.raidCooldownSec === 0, '后台参数钳制到合法范围');
+    const relogin = await api('/login', { method: 'POST', body: { account: 'alice', password: '123456' } });
+    const capped = await api('/house', { method: 'PUT', token: relogin.d.token, body: { layout, area: 100, value: 1000, deposit: 99999999, addr: addrA } });
+    ok(capped.d.house.deposit === 1000, '防砸金不得超过房屋等值价');
+    const gz = await fetch(BASE + '/game', { headers: { 'Accept-Encoding': 'gzip' } });
+    ok(gz.headers.get('content-encoding') === 'gzip' && !!gz.headers.get('etag'), '游戏页 gzip+ETag');
+    await gz.text();
   } catch (e) {
     fail++; console.log('FAIL 异常', e.message, srvErr.slice(0, 500));
   } finally {

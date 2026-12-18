@@ -132,7 +132,7 @@ check('qa hud cleared leaving raid', html.includes("raidTarget=null;$('hud').sty
 check('qa empty community reopens form', html.includes('小区名不能为空，请填写后再保存'));
 check('qa smash host children fall', html.includes("c.userData.hostRef===o){c.userData.hostRef=null;c.position.y=0}"));
 check('qa area rapid switch token', html.includes('areaAnimToken')&&html.includes('myToken!==areaAnimToken'));
-check('qa online daily caps', html.includes('S.online.frag<60')&&html.includes('S.online.coin<150'));
+check('qa online daily caps', html.includes('S.online.frag<60')&&html.includes('S.online.coin<500'));
 check('character third person walk swing owner talk dress', ['buildChar','playerChar','ownerChar','charSmash','startSwing','updateTalkBubble','negotiate','lookHTML','fpView','fpSmash'].every(k=>html.includes(k)));
 check('qa loader error after playable not fullscreen', html.includes('有家具没搬进来，其余可正常玩'));
 check('qa mobile header no overflow', html.includes('overflow-x:auto;scrollbar-width:none')&&html.includes('html,body{overflow-x:hidden}'));
@@ -168,6 +168,14 @@ check('no copy feature (user removed)', !html.includes('dupBtn')&&!html.includes
 check('camera zoom magnifier buttons', html.includes('camZoomIn')&&html.includes('camZoomOut')&&html.includes('camReset')&&html.includes('function camZoomBy'));
 check('pinch zoom canvas', html.includes('pinchZoom')&&html.includes('camZoomBy(lastDist/d)'));
 
+check('audit ad daily cap', html.includes('S.tasks.ad>=8'));
+check('audit adaptive pixel ratio', html.includes('fps<20')&&html.includes('fps>50'));
+check('multiplayer entry status badge bar', html.includes('btnSrv')&&html.includes('srvDot')&&html.includes('srvBadge')&&html.includes('srvBar'));
+check('multiplayer notifications inbox', html.includes('function srvPoll')&&html.includes('你家被砸了')&&html.includes('最近动态')&&html.includes('notifSeenAt'));
+check('multiplayer neighbor cards badges', html.includes('nbCard')&&html.includes('需打砸卡')&&html.includes('未放防砸金 · 可直接砸')&&html.includes('真实数据，不是模拟热度'));
+check('multiplayer board delete reltime', html.includes('data-delmsg')&&html.includes('function relTime'));
+check('modal above mobile bottom nav', html.includes('#modal{display:none;position:fixed;inset:0;background:rgba(50,35,20,.45);z-index:80'));
+check('dock collapse handle', html.includes('dockToggle')&&html.includes('applyDockCollapsed')&&html.includes('dockCollapsed')&&html.includes('#dock.collapsed'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)

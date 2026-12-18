@@ -39,3 +39,5 @@
 | 模板差异化+商城小物件22件 | [template-styles-small-items.md](template-styles-small-items.md) | 六模板风格全异/商城70件，游玩验收 |
 - [girl-vanity-noblack.md](girl-vanity-noblack.md) — 少女模板吊床/梳妆台/晾衣架/鞋柜 + 全局去黑
 - [character-third-person.md](character-third-person.md) — 角色进屋第三人称控制挥锤砸+房主迎客交涉+档案装扮换色
+| 正式服务端与后台管理 | [server-admin.md](server-admin.md) | v1 完成，本地部署可测 |
+| 多人在线UI双客户端对玩 | [multiplayer-ui.md](multiplayer-ui.md) | 入口/状态/公告条/被砸通知/邻居卡片优化，对玩验收 |
