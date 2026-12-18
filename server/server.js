@@ -171,6 +171,13 @@ const server = http.createServer(async (req, res) => {
       return fs.createReadStream(file).pipe(res);
     }
     if (urlPath === '/favicon.ico') { res.writeHead(204); return res.end(); }
+    if (method === 'GET' && /^\/assets\/characters\/[a-z0-9_-]+\.glb$/i.test(urlPath)) {
+      const f = path.join(__dirname, '..', urlPath.slice(1));
+      if (!fs.existsSync(f)) { res.writeHead(404); return res.end('Not found'); }
+      const st = fs.statSync(f);
+      res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Content-Length': st.size, 'Cache-Control': 'no-cache' });
+      return fs.createReadStream(f).pipe(res);
+    }
     if (urlPath === '/health') return send(res, 200, { ok: true, users: Object.keys(db.users).length, houses: Object.keys(db.houses).length, time: new Date().toISOString() });
     if (urlPath === '/config') return send(res, 200, { config: db.config });
 
