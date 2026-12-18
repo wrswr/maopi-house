@@ -9,3 +9,6 @@ assets/skins/*/raw/
 *.blend
 
 server/data.json
+server/.env
+server/game-data.json*
+assets/custom/

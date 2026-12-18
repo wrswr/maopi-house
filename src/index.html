@@ -111,11 +111,32 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .loadring.failed .st{color:#c0392b;font-size:9px;white-space:nowrap}
 .loadring.retry .ring-bar{stroke:#d98a2b}
 @keyframes ringspin{to{transform:rotate(360deg)}}
-#selBar{display:none;gap:6px;align-items:center;flex-wrap:nowrap;position:fixed;z-index:55;background:rgba(255,250,242,.97);border:1px solid #e8d9c4;border-radius:999px;padding:6px 8px;box-shadow:0 6px 20px rgba(90,60,30,.28);max-width:96vw}
-#selBar.dragging{opacity:.4;pointer-events:none}
-#selBar .sbtn{min-height:40px;padding:8px 14px;font-size:14px;border-radius:999px;touch-action:manipulation}
-@media(max-width:900px){#selBar .selHint{display:none}#selBar b{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-#selBar.show{display:flex}#selBar b{font-size:14px;margin-right:2px}
+#selBar{display:none;position:fixed;z-index:55;width:0;height:0;pointer-events:none}
+#selBar.show{display:block}
+#selBar.dragging{opacity:.35;pointer-events:none}
+#selBar::before{content:'';position:absolute;left:0;top:0;width:154px;height:154px;border-radius:50%;border:2px dashed rgba(201,111,59,.48);background:radial-gradient(circle,rgba(255,250,242,.08) 55%,rgba(201,111,59,.07) 100%);transform:translate(-50%,-50%);pointer-events:none}
+#selBar b{position:absolute;left:0;top:-92px;transform:translate(-50%,-50%);background:rgba(255,250,242,.96);border:1.5px solid #e3cda6;border-radius:999px;padding:4px 12px;font-size:13px;color:#5a4020;white-space:nowrap;box-shadow:0 4px 14px rgba(90,60,30,.22);pointer-events:auto}
+#selBar .selHint{display:none}
+#selBar .sbtn{position:absolute;width:48px;height:48px;padding:0;border-radius:50%;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 5px 16px rgba(90,60,30,.28);pointer-events:auto;touch-action:manipulation;transition:transform .12s}
+#selBar .sbtn:active{transform:translate(-50%,-50%) scale(.92)!important}
+#selBar .sbtn.sub{display:none;width:42px;height:42px;font-size:12px;background:#fffaf2;border:1.5px solid #c96f3b;color:#8a4b1f}
+#selBar .sbtn.active{background:#c96f3b;border-color:#c96f3b;color:#fff}
+#selBar #rotMenuBtn{left:-82px;top:-22px;transform:translate(-50%,-50%)}
+#selBar #moveMenuBtn{left:82px;top:-22px;transform:translate(-50%,-50%)}
+#selBar #tintBtn{left:-70px;top:52px;transform:translate(-50%,-50%)}
+#selBar #lockBtn{left:0;top:86px;transform:translate(-50%,-50%)}
+#selBar #lockBtn.locked{background:#e0a83c;border-color:#c98a2b;color:#fff}
+#selBar #delBtn{left:70px;top:52px;transform:translate(-50%,-50%);padding:0}
+#selBar #delBtn svg{width:14px;height:14px}
+#selBar.sub-rot #rotL,#selBar.sub-rot #rotR{display:flex}
+#selBar #rotL{left:-134px;top:-52px;transform:translate(-50%,-50%)}
+#selBar #rotR{left:-134px;top:6px;transform:translate(-50%,-50%)}
+#selBar.sub-move #mvU,#selBar.sub-move #mvD,#selBar.sub-move #mvL,#selBar.sub-move #mvR{display:flex}
+#selBar #mvU{left:134px;top:-66px;transform:translate(-50%,-50%)}
+#selBar #mvD{left:134px;top:22px;transform:translate(-50%,-50%)}
+#selBar #mvL{left:92px;top:-22px;transform:translate(-50%,-50%)}
+#selBar #mvR{left:176px;top:-22px;transform:translate(-50%,-50%)}
+#selBar.sub-move #moveMenuBtn{left:134px;top:-22px;opacity:.92}
 .sbtn{border:1px solid #e0cba8;background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;color:#6b4f33}
 .sbtn.danger{background:#c0392b;border-color:#a93226;color:#fff;display:inline-flex;align-items:center;gap:5px;padding:8px 16px;box-shadow:0 2px 8px rgba(192,57,43,.35)}
 .sbtn.danger:active{background:#a93226}
@@ -275,6 +296,41 @@ header{gap:5px;padding:6px 8px;overflow-x:auto;scrollbar-width:none}header::-web
 .avatarPick{width:42px;height:42px;border-radius:50%;border:3px solid transparent;color:#fff;font-weight:900;font-size:17px;cursor:pointer}
 .avatarPick.on{border-color:#8a4b1f;transform:scale(1.1)}
 .tapBtn{background:#2bb3a3}
+/* 档案页 Tab 切换：头/Tab/底栏固定，只滚当前 Tab 内容区，不再整页长滑 */
+#modal .box.profBox{display:flex;flex-direction:column;overflow:hidden;height:min(740px,calc(100vh - 36px));height:min(740px,calc(100dvh - 36px));padding:18px 18px 14px}
+.profBox h2{flex:none;margin-bottom:10px}
+.profBox #mBody{display:flex;flex-direction:column;flex:1;min-height:0;text-align:left}
+.profBox #mBtns{flex:none;display:flex;gap:8px}
+.profBox #mBtns .bigbtn{flex:1;margin-top:10px;padding:12px 4px;font-size:14.5px;min-height:46px}
+.profHead{flex:none}
+.profTabs{display:flex;gap:6px;margin:12px 0 10px;flex:none}
+.profTab{flex:1;border:2px solid #e8d9c4;background:#fff;border-radius:12px;padding:9px 2px;font-weight:800;font-size:14.5px;color:#96754e;cursor:pointer;min-height:44px;touch-action:manipulation}
+.profTab.on{background:#c96f3b;border-color:#c96f3b;color:#fff;box-shadow:0 4px 12px rgba(201,111,59,.35)}
+.profPane{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px;display:none;text-align:left}
+.profPane.on{display:block}
+.profPane .profGrid{margin:2px 0 8px}
+.profPane .profLab{margin:8px 0 5px}
+.profPane .bigbtn{padding:11px;font-size:14.5px}
+.profPane{font-size:13.5px;line-height:1.5}
+.profPane .profGrid{gap:6px}.profPane .profGrid div{padding:7px 10px}
+.profPane .avatarRow{gap:5px}.profPane .avatarPick{width:37px;height:37px;font-size:15px}
+.profPane .lookRow{margin:4px 0}.profPane .lookSw{width:27px;height:27px}
+.profPane .boardRow input{padding:8px 10px}
+@media(max-width:760px) and (orientation:portrait){
+ #modal{padding:10px}
+ #modal .box.profBox{height:calc(100dvh - 20px);padding:14px 14px 12px}
+ .profBox h2{font-size:20px;margin-bottom:6px}
+ .profHead .avatar{width:46px!important;height:46px!important;font-size:22px!important}
+ .profTabs{margin:9px 0 8px}.profTab{min-height:42px}
+ .profBox #mBtns .bigbtn{min-height:44px;padding:10px 4px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #modal .box.profBox{height:calc(100dvh - 20px);padding:12px 16px 10px}
+ .profBox h2{margin-bottom:6px;font-size:19px}
+ .profHead .avatar{width:40px!important;height:40px!important;font-size:19px!important}
+ .profTabs{margin:8px 0 8px}.profTab{min-height:38px;padding:6px 2px;font-size:13.5px}
+ .profBox #mBtns .bigbtn{min-height:40px;padding:9px 4px;margin-top:8px}
+}
 .codeBox{width:100%;height:74px;box-sizing:border-box;border:1.5px solid #e3c9a4;border-radius:10px;padding:9px;font-size:11px;word-break:break-all;background:#fff;margin-top:8px}
 .signGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
 .signCell{background:#fff;border:2px solid #e8d9c4;border-radius:12px;padding:9px 4px;text-align:center;position:relative}
@@ -516,8 +572,12 @@ if(window.__ld)window.__ld._el=el;})();
 </div></div>
 </div>
 <div id="selBar"><b id="selName"></b>
-<button class="sbtn" id="rotL">左转</button><button class="sbtn" id="rotR">右转</button>
+<button class="sbtn" id="rotMenuBtn">旋转</button>
+<button class="sbtn sub" id="rotL">左转</button><button class="sbtn sub" id="rotR">右转</button>
+<button class="sbtn" id="moveMenuBtn">移动</button>
+<button class="sbtn sub" id="mvU">上</button><button class="sbtn sub" id="mvD">下</button><button class="sbtn sub" id="mvL">左</button><button class="sbtn sub" id="mvR">右</button>
 <button class="sbtn" id="tintBtn">换色</button>
+<button class="sbtn" id="lockBtn" title="固定/解除固定">固定</button>
 <button class="sbtn danger" id="delBtn" title="删除这件家具（Delete键）"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M10 11v6M14 11v6"/></svg>删除</button>
 <span class="selHint" style="font-size:12px;color:#a07c55">拖动移动 · Delete键删除</span></div>
 <div id="dock">
@@ -4262,7 +4322,7 @@ let __saveHintT=0;function save(){store.set(JSON.stringify(S));const n=Date.now(
   if(e)e.textContent='已自动保存 '+String(new Date().getHours()).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0')}}
 const $=id=>document.getElementById(id);
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2400)}
-function modal(title,body,btns){$('mTitle').textContent=title;$('mBody').innerHTML=body;const b=$('mBtns');b.innerHTML='';
+function modal(title,body,btns){document.querySelector('#modal .box').classList.remove('profBox');$('mTitle').textContent=title;$('mBody').innerHTML=body;const b=$('mBtns');b.innerHTML='';
  btns.forEach(([label,fn,alt])=>{const btn=document.createElement('button');btn.className='bigbtn'+(alt?' alt':'');btn.textContent=label;btn.onclick=()=>{$('modal').style.display='none';fn&&fn()};b.appendChild(btn)});
  $('modal').style.display='flex'}
 // ---------- three ----------
@@ -4517,7 +4577,7 @@ function clearLoadError(id){if(!(id in loadErrors))return;delete loadErrors[id];
 let desiredLayout=null;const placedIdx=new Set();let placedByIdx={};
 function placeArrived(){if(!desiredLayout)return;
  desiredLayout.forEach((a,i)=>{if(placedIdx.has(i)||!proto[a[0]])return;
-  const o=spawn(a[0],a[1],a[2],a[3],a[4],null,a[5]);if(o){o.userData.hostIdx=(a[6]==null?-1:a[6]);placed.push(o);placedIdx.add(i);placedByIdx[i]=o}});
+  const o=spawn(a[0],a[1],a[2],a[3],a[4],null,a[5]);if(o){o.userData.hostIdx=(a[6]==null?-1:a[6]);o.userData.locked=!!a[7];placed.push(o);placedIdx.add(i);placedByIdx[i]=o}});
  desiredLayout.forEach((a,i)=>{const o=placedByIdx[i];if(o&&o.userData.hostIdx>=0&&placedByIdx[o.userData.hostIdx])o.userData.hostRef=placedByIdx[o.userData.hostIdx]});
  heroDecor.visible=layoutIsHero(desiredLayout)}
 function stageText(n){var r=n/CATALOG.length;return r<.25?'正在刷墙':r<.55?'正在搬家具':r<.85?'正在摆小物件':'正在开门'}
@@ -4626,7 +4686,7 @@ function spawn(id,x,z,rot,tint,parent,yOff){
 function clearPlaced(){dragObj=null;orbiting=false;placed.forEach(o=>{scene.remove(o);
   if(o.userData.decal)scene.remove(o.userData.decal)});placed=[];placedByIdx={};selected=null;updateSelBar();
  clearDebris();updateDamageVisuals(0)}
-function layoutData(){return placed.map(o=>[o.userData.id,+o.position.x.toFixed(2),+o.position.z.toFixed(2),+(o.rotation.y-(o.userData.baseRot||0)).toFixed(2),o.userData.tint||0,+o.position.y.toFixed(2),o.userData.hostRef?placed.indexOf(o.userData.hostRef):-1])}
+function layoutData(){return placed.map(o=>[o.userData.id,+o.position.x.toFixed(2),+o.position.z.toFixed(2),+(o.rotation.y-(o.userData.baseRot||0)).toFixed(2),o.userData.tint||0,+o.position.y.toFixed(2),o.userData.hostRef?placed.indexOf(o.userData.hostRef):-1,o.userData.locked?1:0])}
 function scaleLayout(layout){return layout.map(a=>{const b=[...a];
  b[1]=Math.max(-RW/2+.4,Math.min(RW/2-.4,a[1]*RW/12.4));
  b[2]=Math.max(-RD/2+.4,Math.min(RD/2-.4,a[2]*RD/8.4));return b})}
@@ -4732,8 +4792,115 @@ function openTemplate(name){if(mode!=='home'){toast('先回我的房间');return
   [[m.coin+' 金币补齐并套用',()=>tplConfirmBuy(name,'coin')],
    [m.frag+' 碎片补齐并套用',()=>tplConfirmBuy(name,'frag')],
    ['取消',null,true]])}
+function registerCustomItem(ci,autoPlace){
+ if(!ci||!ci.id)return;
+ const hMap={small:.28,medium:.48,large:.95},targetH=hMap[ci.sizeCat]||.35;
+ if(!CATALOG.some(c=>c.id===ci.id)){
+  CATALOG.push({id:ci.id,name:ci.name,cat:'自定义',cost:0,coin:0,hp:2,rotY:0});
+ }
+ ASSETS[ci.id]={thumb:ci.thumb,glb:''};
+ loadState[ci.id]={status:'loading',pct:30};
+ if(!S.unlocked.includes(ci.id))S.unlocked.push(ci.id);
+ S.counts[ci.id]=Math.max(1,S.counts[ci.id]||1);
+ save();
+ if(ci.mode==='standee'||!ci.glb){
+  const wrap=new THREE.Group();
+  const tex=new THREE.TextureLoader().load(ci.thumb,t=>{
+   const asp=(t.image&&t.image.width&&t.image.height)?(t.image.width/t.image.height):1;
+   const h=targetH*.92,w=Math.max(.14,Math.min(targetH*1.35,h*asp));
+   slab.scale.set(w/targetH,1,1);
+   base.scale.set(Math.max(1,w/targetH*1.08),1,1);
+  });
+  tex.encoding=THREE.sRGBEncoding;
+  const sideM=new THREE.MeshStandardMaterial({color:0xfff8ee,roughness:.25,transparent:true,opacity:.78});
+  const picM=new THREE.MeshStandardMaterial({map:tex,roughness:.38});
+  const slab=new THREE.Mesh(new THREE.BoxGeometry(targetH,targetH*.92,.028),[sideM,sideM,sideM,sideM,picM,picM]);
+  slab.position.y=targetH*.46+.035;slab.castShadow=true;slab.receiveShadow=true;wrap.add(slab);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(targetH*.34,targetH*.38,.038,24),new THREE.MeshStandardMaterial({color:0xd8b48a,roughness:.65}));
+  base.name='standeeBase';base.position.y=.019;base.scale.z=.52;base.castShadow=true;base.receiveShadow=true;wrap.add(base);
+  proto[ci.id]=wrap;loadState[ci.id]={status:'done',pct:100};
+  renderCards();
+  if(autoPlace&&mode==='home'){
+   const o=spawn(ci.id,(Math.random()-.5)*1.6,(Math.random()-.5)*1.2,0,0);
+   if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast('🎉 '+ci.name+' 已做成 3D 亚克力立牌并摆进房间！')}
+  }
+  return;
+ }
+ if(typeof THREE!=='undefined'&&THREE.GLTFLoader){
+  new THREE.GLTFLoader().load(ci.glb,gltf=>{
+   const root=gltf.scene,box=new THREE.Box3().setFromObject(root),sz=box.getSize(new THREE.Vector3());
+   const sc=targetH/Math.max(.01,Math.max(sz.x,sz.y,sz.z));root.scale.setScalar(sc);
+   const box2=new THREE.Box3().setFromObject(root);
+   root.position.set(-(box2.min.x+box2.max.x)/2,-box2.min.y,-(box2.min.z+box2.max.z)/2);
+   const wrap=new THREE.Group();wrap.add(root);
+   wrap.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+   proto[ci.id]=wrap;loadState[ci.id]={status:'done',pct:100};
+   renderCards();
+   if(autoPlace&&mode==='home'){
+    const o=spawn(ci.id,(Math.random()-.5)*1.6,(Math.random()-.5)*1.2,0,0);
+    if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast('🎉 '+ci.name+' 已生成 3D 并摆进房间！')}
+   }
+  },undefined,()=>{loadState[ci.id]={status:'failed',pct:0};renderCards()});
+ }
+ renderCards();
+}
+function loadServerCustomItems(){
+ if(location.protocol!=='http:'&&location.protocol!=='https:')return;
+ fetch('/custom-items').then(r=>r.json()).then(d=>{
+  if(d&&Array.isArray(d.items))d.items.forEach(ci=>registerCustomItem(ci,false));
+ }).catch(()=>{});
+}
+setTimeout(loadServerCustomItems,800);
+function openPhotoTo3D(){
+ let imgData='';
+ modal('📷 拍照造家具',
+  '<div style="text-align:left;font-size:13px;line-height:1.6">'
+  +'拍一张现实里的盆栽、猫、盲盒或拖入图片，秒变 3D 亚克力桌摆立牌放进房间！'
+  +'<div id="p3dDrop" style="margin:10px 0;padding:18px 12px;border:2px dashed #d8b48a;border-radius:14px;background:#fffaf2;text-align:center;cursor:pointer;transition:.15s;color:#8a5a2b;font-weight:700">'
+  +'拖入图片到这里，或点此选择/拍照<br><span style="font-size:11px;font-weight:400;color:#a07c55">支持 JPG / PNG / WebP，也可直接 Ctrl+V 粘贴截图</span>'
+  +'<input id="p3dFile" type="file" accept="image/*" capture="environment" style="display:none"></div>'
+  +'<img id="p3dPrev" style="display:none;width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#f5ead8;margin-bottom:8px">'
+  +'<div class="addrForm" style="margin-top:6px">'
+  +'<span>名称</span><input id="p3dName" maxlength="12" placeholder="如：我的盆栽 / 手机 / 盲盒" value="我的盆栽">'
+  +'<span>尺寸</span><select id="p3dSize"><option value="small">小物件（约 28cm，手机/钥匙/盲盒）</option><option value="medium" selected>桌面摆件（约 48cm，盆栽/立牌）</option><option value="large">落地立牌（约 95cm，人形/大摆件）</option></select>'
+  +'<span>模式</span><select id="p3dMode"><option value="standee" selected>0 元秒出 · 3D 亚克力立牌（推荐）</option><option value="tripo">AI 真 3D 模型（需 Tripo 余额）</option></select>'
+  +'</div>'
+  +'<div id="p3dStatus" style="margin-top:8px;font-size:12px;color:#b45a28;font-weight:700"></div></div>',
+  [['生成并放入背包',async()=>{
+   if(!imgData){toast('请先拖入、选择或拍摄一张照片');return}
+   const md=$('p3dMode').value;
+   const st=$('p3dStatus');if(st)st.textContent=md==='tripo'?'正在上传并调用 Tripo3D 生成 3D 模型（约 15~40 秒）…':'正在生成 3D 亚克力立牌…';
+   try{
+    const res=await fetch('/custom-items/from-photo',{method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({name:($('p3dName').value||'我的自拍物件').trim(),sizeCat:$('p3dSize').value,mode:md,imageDataUrl:imgData})});
+    const d=await res.json();
+    if(!res.ok||!d.ok)throw new Error(d.error||'生成失败');
+    $('modal').style.display='none';
+    registerCustomItem(d.item,true);
+   }catch(e){if(st)st.textContent='❌ '+e.message;toast(e.message)}
+   return false;
+  }],['关闭',null,true]]);
+ const loadFile=f=>{if(!f||!f.type.startsWith('image/')){toast('请拖入图片文件（JPG/PNG/WebP）');return}
+  const rd=new FileReader();rd.onload=()=>{imgData=rd.result;const p=$('p3dPrev');if(p){p.src=imgData;p.style.display='block'}
+   const nm=$('p3dName');if(nm&&nm.value==='我的盆栽'&&f.name){nm.value=f.name.replace(/\.[^.]+$/,'').slice(0,12)}};rd.readAsDataURL(f)};
+ const fi=$('p3dFile'),dz=$('p3dDrop');
+ if(fi)fi.onchange=()=>{if(fi.files&&fi.files[0])loadFile(fi.files[0])};
+ if(dz){
+  dz.onclick=()=>fi&&fi.click();
+  dz.ondragover=e=>{e.preventDefault();dz.style.borderColor='#c96f3b';dz.style.background='#fff1de'};
+  dz.ondragleave=()=>{dz.style.borderColor='#d8b48a';dz.style.background='#fffaf2'};
+  dz.ondrop=e=>{e.preventDefault();dz.style.borderColor='#d8b48a';dz.style.background='#fffaf2';
+   if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0])};
+ }
+ const onPaste=e=>{if($('modal').style.display==='none'){removeEventListener('paste',onPaste);return}
+  const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.type.startsWith('image/'));
+  if(it){const f=it.getAsFile();if(f)loadFile(f)}};
+ addEventListener('paste',onPaste);
+}
 function renderCards(){$('cards').innerHTML='';
- if(tab==='背包'){const owned=CATALOG.filter(item=>S.unlocked.includes(item.id));
+ if(tab==='背包'){
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffe7c2,#f2b872);display:flex;align-items:center;justify-content:center;font-size:26px">📷</div><b>拍照造家具</b><small>AI 拍啥变 3D</small>`,openPhotoTo3D);
+  const owned=CATALOG.filter(item=>S.unlocked.includes(item.id));
   if(!owned.length){const d=document.createElement('div');d.className='emptyBag';
    d.innerHTML='背包空空的，还没有家具<br><button id="goMallBtn">去商城逛逛</button>';
    $('cards').appendChild(d);$('goMallBtn').onclick=openHall;return}
@@ -4823,31 +4990,97 @@ $('hallSearch').addEventListener('input',renderHall);
 $('hallSort').addEventListener('change',renderHall);
 
 function persistLayout(){if(mode==='home'){S.layout=layoutData();save();srvSyncHouseSoon()}}
-function select(o){selected=o;updateSelBar()}
+function select(o){if(o!==selected)selSub='';selected=o;updateSelBar()}
 let selTopY=1;
 function updateSelBar(){$('selBar').className=selected&&mode==='home'?'show':'';$('selBar').id='selBar';
- if(selected){$('selName').textContent=CATALOG.find(c=>c.id===selected.userData.id).name;
+ if(selected){const nm=CATALOG.find(c=>c.id===selected.userData.id).name;
+  $('selName').textContent=(selected.userData.locked?'🔒 ':'')+nm;
+  const lb=$('lockBtn');if(lb){lb.textContent=selected.userData.locked?'🔒解锁':'固定';lb.classList.toggle('locked',!!selected.userData.locked)}
   try{const bb=new THREE.Box3().setFromObject(selected);selTopY=Math.max(.3,bb.max.y-selected.position.y)}catch(e){selTopY=1}
   positionSelBar()}}
 const _selV=new THREE.Vector3();
 function positionSelBar(){const bar=$('selBar');if(!selected||mode!=='home'||fp.active){bar.classList.remove('show');return}
  bar.classList.add('show');bar.classList.toggle('dragging',!!dragObj);
- _selV.set(selected.position.x,selected.position.y+selTopY,selected.position.z).project(camera);
+ _selV.set(selected.position.x,selected.position.y+selTopY*.5,selected.position.z).project(camera);
  const r=renderer.domElement.getBoundingClientRect();
- const x=r.left+(_selV.x*.5+.5)*r.width,y=r.top+(-_selV.y*.5+.5)*r.height;
- const w=bar.offsetWidth,h=bar.offsetHeight;
- let left=Math.max(6,Math.min(innerWidth-w-6,x-w/2));
- let top=y-h-12;if(top<56)top=y+16;
- top=Math.max(56,Math.min(innerHeight-h-6,top));
- bar.style.left=left+'px';bar.style.top=top+'px'}
+ let x=r.left+(_selV.x*.5+.5)*r.width,y=r.top+(-_selV.y*.5+.5)*r.height;
+ x=Math.max(108,Math.min(innerWidth-108,x));
+ y=Math.max(115,Math.min(innerHeight-95,y));
+ bar.style.left=x+'px';bar.style.top=y+'px'}
+let selSub='';
+function setSelSub(sub){selSub=(selSub===sub?'':sub);
+ const bar=$('selBar');if(!bar)return;
+ bar.classList.toggle('sub-rot',selSub==='rot');
+ bar.classList.toggle('sub-move',selSub==='move');
+ if($('rotMenuBtn'))$('rotMenuBtn').classList.toggle('active',selSub==='rot');
+ if($('moveMenuBtn'))$('moveMenuBtn').classList.toggle('active',selSub==='move')}
+const _clBox=new THREE.Box3(),_ovBoxA=new THREE.Box3(),_ovBoxB=new THREE.Box3();
+const FLAT_FLOOR_IDS=new Set(['rug','yoga_mat','led_strip']);
+function clampInRoom(o){
+ if(!o)return;
+ o.updateMatrixWorld(true);
+ _clBox.setFromObject(o);
+ const pad=.12;
+ let dx=0,dz=0;
+ if(_clBox.min.x<-RW/2+pad)dx=(-RW/2+pad)-_clBox.min.x;
+ else if(_clBox.max.x>RW/2-pad)dx=(RW/2-pad)-_clBox.max.x;
+ if(_clBox.min.z<-RD/2+pad)dz=(-RD/2+pad)-_clBox.min.z;
+ else if(_clBox.max.z>RD/2-pad)dz=(RD/2-pad)-_clBox.max.z;
+ if(dx||dz){
+  o.position.x+=dx;o.position.z+=dz;
+  placed.forEach(c=>{if(c.userData.hostRef===o){c.position.x+=dx;c.position.z+=dz}});
+ }
+}
+function hasFloorOverlap(o){
+ if(!o||FLAT_FLOOR_IDS.has(o.userData.id)||o.userData.hostRef||o.position.y>.22)return false;
+ o.updateMatrixWorld(true);_ovBoxA.setFromObject(o);
+ const m=.06;
+ for(const other of placed){
+  if(other===o||other.userData.hostRef===o||o.userData.hostRef===other)continue;
+  if(FLAT_FLOOR_IDS.has(other.userData.id)||other.position.y>.22)continue;
+  other.updateMatrixWorld(true);_ovBoxB.setFromObject(other);
+  if(_ovBoxA.min.x+m<_ovBoxB.max.x-m&&_ovBoxA.max.x-m>_ovBoxB.min.x+m&&
+     _ovBoxA.min.z+m<_ovBoxB.max.z-m&&_ovBoxA.max.z-m>_ovBoxB.min.z+m)return true;
+ }
+ return false;
+}
+function nudgeSel(dir){
+ if(!selected||mode!=='home')return;
+ if(selected.userData.locked){toast('已固定，先点解锁再移动');return}
+ const step=.16,o=selected,onWall=wallHeightFor(o.userData.id)!==undefined&&o.position.y>.2;
+ if(onWall&&(dir==='u'||dir==='d')){
+  o.position.y=Math.max(.35,Math.min(RH-.35,o.position.y+(dir==='u'?step:-step)));
+  persistLayout();return;
+ }
+ const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);fwd.y=0;if(fwd.lengthSq()<.001)fwd.set(0,0,-1);fwd.normalize();
+ const right=new THREE.Vector3(-fwd.z,0,fwd.x);
+ const dv=new THREE.Vector3();
+ if(dir==='u')dv.copy(fwd).multiplyScalar(step);
+ else if(dir==='d')dv.copy(fwd).multiplyScalar(-step);
+ else if(dir==='l')dv.copy(right).multiplyScalar(-step);
+ else if(dir==='r')dv.copy(right).multiplyScalar(step);
+ const ox=o.position.x,oz=o.position.z;
+ o.position.x+=dv.x;o.position.z+=dv.z;
+ clampInRoom(o);
+ if(hasFloorOverlap(o)){o.position.x=ox;o.position.z=oz;toast('碰到其他家具了');return}
+ const dx=o.position.x-ox,dz=o.position.z-oz;
+ placed.forEach(c=>{if(c.userData.hostRef===o){c.position.x+=dx;c.position.z+=dz}});
+ persistLayout();
+}
+$('rotMenuBtn').onclick=()=>setSelSub('rot');
+$('moveMenuBtn').onclick=()=>setSelSub('move');
+$('mvU').onclick=()=>nudgeSel('u');
+$('mvD').onclick=()=>nudgeSel('d');
+$('mvL').onclick=()=>nudgeSel('l');
+$('mvR').onclick=()=>nudgeSel('r');
 $('rotL').onclick=()=>rotateSel(Math.PI/8);
 $('rotR').onclick=()=>rotateSel(-Math.PI/8);
-function rotateSel(d){if(!selected)return;selected.rotation.y+=d;
+function rotateSel(d){if(!selected)return;if(selected.userData.locked){toast('已固定，先点解锁再旋转');return}selected.rotation.y+=d;
  placed.forEach(o=>{if(o.userData.hostRef===selected){const dx=o.position.x-selected.position.x,dz=o.position.z-selected.position.z;
   o.position.x=selected.position.x+dx*Math.cos(d)+dz*Math.sin(d);
-  o.position.z=selected.position.z-dx*Math.sin(d)+dz*Math.cos(d)}});persistLayout()}
+  o.position.z=selected.position.z-dx*Math.sin(d)+dz*Math.cos(d)}});clampInRoom(selected);persistLayout()}
 let lastDeleted=null,undoTimer=null;
-function deleteSelected(){if(!selected||mode!=='home')return;
+function deleteSelected(){if(!selected||mode!=='home')return;if(selected.userData.locked){toast('已固定，先点解锁再删除');return}
  const o=selected,idx=placed.indexOf(o);
  lastDeleted={data:[o.userData.id,o.position.x,o.position.z,o.rotation.y-(o.userData.baseRot||0),o.userData.tint||0,o.position.y],idx,
   name:CATALOG.find(c=>c.id===o.userData.id).name,hostRef:o.userData.hostRef||null,
@@ -4858,6 +5091,10 @@ function deleteSelected(){if(!selected||mode!=='home')return;
  $('undoToast').className='show';clearTimeout(undoTimer);
  undoTimer=setTimeout(()=>{$('undoToast').className='';lastDeleted=null},8000)}
 $('delBtn').onclick=deleteSelected;
+$('lockBtn').onclick=()=>{if(!selected||mode!=='home')return;
+ selected.userData.locked=!selected.userData.locked;
+ updateSelBar();persistLayout();
+ toast(selected.userData.locked?'已固定，不会误拖动/误删':'已解除固定，可自由拖动')};
 $('undoBtn').onclick=()=>{if(!lastDeleted)return;const d=lastDeleted;lastDeleted=null;
  clearTimeout(undoTimer);$('undoToast').className='';
  const o=spawn(d.data[0],d.data[1],d.data[2],d.data[3],d.data[4],null,d.data[5]);
@@ -5805,7 +6042,9 @@ const floorPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0),hitP=new THREE.Vect
 function setPtr(e){const r=renderer.domElement.getBoundingClientRect();
  ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1}
 // 堆叠规则化识别: 每件家具定义底座占地 foot[宽,深](米,接触面而非包围盒)与可支撑面 sup{y:支撑高度,w,d:支撑面尺寸,flat:是否平整,label}
-const WALL_ITEMS={wall_sticker:1.45,poster:1.3,led_strip:0,wind_chime:1.75};
+const WALL_ITEMS={wall_sticker:1.45,poster:1.35,photo_frame:1.45,wall_clock:1.85,aircon:2.15,mirror:1.35,led_strip:0,wind_chime:1.75};
+function wallHeightFor(id){if(WALL_ITEMS[id]!==undefined)return WALL_ITEMS[id];if(String(id||'').startsWith('cust_'))return 1.45;return undefined}
+function setStandeeBase(obj,vis){const b=obj&&obj.getObjectByName&&obj.getObjectByName('standeeBase');if(b)b.visible=vis}
 const PHYS={
  sofa:{foot:[2.3,.95],sup:{y:.5,w:2.0,d:.62,flat:1,label:'座面'}},
  coffee_table:{foot:[.71,1.42],sup:{y:.46,w:.66,d:1.36,flat:1,label:'桌面'}},
@@ -5880,7 +6119,7 @@ function pickFurniture(e){setPtr(e);ray.setFromCamera(ptr,camera);
 renderer.domElement.addEventListener('pointerdown',e=>{downAt=Date.now();moved=0;lastX=e.clientX;lastY=e.clientY;
  if(fp.active){fp.looking=true;return}
  const o=pickFurniture(e);
- if(mode==='home'&&o){dragObj=o;select(o)}
+ if(mode==='home'&&o){select(o);if(o.userData.locked){orbiting=true}else{dragObj=o;dragObj.userData._dragStart={x:o.position.x,y:o.position.y,z:o.position.z,rot:o.rotation.y,hostRef:o.userData.hostRef}}}
  else orbiting=true});
 renderer.domElement.addEventListener('pointermove',e=>{
  const dx=e.clientX-lastX,dy=e.clientY-lastY;moved+=Math.abs(dx)+Math.abs(dy);lastX=e.clientX;lastY=e.clientY;
@@ -5892,8 +6131,9 @@ renderer.domElement.addEventListener('pointermove',e=>{
    if(h){hitP.copy(hits[0].point);onTop=true}}
   if(onTop||ray.ray.intersectPlane(floorPlane,hitP)){
    const px=dragObj.position.x,pz=dragObj.position.z;
-   dragObj.position.x=Math.max(-RW/2+.4,Math.min(RW/2-.4,hitP.x));
-   dragObj.position.z=Math.max(-RD/2+.4,Math.min(RD/2-.4,hitP.z));
+   dragObj.position.x=Math.max(-RW/2+.15,Math.min(RW/2-.15,hitP.x));
+   dragObj.position.z=Math.max(-RD/2+.15,Math.min(RD/2-.15,hitP.z));
+   clampInRoom(dragObj);
    dragEval=evalStack(dragObj,dragObj.position.x,dragObj.position.z);
    dragObj.position.y=(dragEval&&dragEval.ok?dragEval.sy:0)+.07;
    const ddx=dragObj.position.x-px,ddz=dragObj.position.z-pz;
@@ -5910,10 +6150,19 @@ function canvasPointerUp(e){
      dragObj.position.z=Math.max(_box.min.z+.1,Math.min(_box.max.z-.1,dragObj.position.z));
      toast('已放到'+physName(host.userData.id)+'的'+PHYS[host.userData.id].sup.label+'上')}
     else{dragObj.userData.hostRef=null;dragObj.position.y=0;
-     const wy=WALL_ITEMS[dragObj.userData.id];
-     if(wy!==undefined&&dragObj.position.z<-RD/2+1.05){dragObj.position.z=-RD/2+.24;dragObj.position.y=wy;dragObj.rotation.y=dragObj.userData.baseRot||0;toast(physName(dragObj.userData.id)+'已贴到墙上')}
-     else if(wy!==undefined&&dragObj.position.x<-RW/2+1.05){dragObj.position.x=-RW/2+.24;dragObj.position.y=wy;dragObj.rotation.y=(dragObj.userData.baseRot||0)+Math.PI/2;toast(physName(dragObj.userData.id)+'已贴到墙上')}
-     else if(ev&&ev.inside)toast(ev.reason+'，已落回地面')}
+     const wy=wallHeightFor(dragObj.userData.id);
+     const nm=(CATALOG.find(c=>c.id===dragObj.userData.id)||{}).name||physName(dragObj.userData.id);
+     if(wy!==undefined&&dragObj.position.z<-RD/2+1.05){dragObj.position.z=-RD/2+.22;dragObj.position.y=wy;dragObj.rotation.y=dragObj.userData.baseRot||0;setStandeeBase(dragObj,false);toast(nm+' 已挂到后墙上')}
+     else if(wy!==undefined&&dragObj.position.x<-RW/2+1.05){dragObj.position.x=-RW/2+.22;dragObj.position.y=wy;dragObj.rotation.y=(dragObj.userData.baseRot||0)+Math.PI/2;setStandeeBase(dragObj,false);toast(nm+' 已挂到左墙上')}
+     else if(wy!==undefined&&dragObj.position.x>RW/2-1.05){dragObj.position.x=RW/2-.22;dragObj.position.y=wy;dragObj.rotation.y=(dragObj.userData.baseRot||0)-Math.PI/2;setStandeeBase(dragObj,false);toast(nm+' 已挂到右墙上')}
+     else{setStandeeBase(dragObj,true);clampInRoom(dragObj);
+     if(hasFloorOverlap(dragObj)&&dragObj.userData._dragStart){
+      const ds=dragObj.userData._dragStart;
+      const dx=ds.x-dragObj.position.x,dz=ds.z-dragObj.position.z;
+      dragObj.position.set(ds.x,ds.y,ds.z);dragObj.rotation.y=ds.rot;dragObj.userData.hostRef=ds.hostRef;
+      placed.forEach(c=>{if(c.userData.hostRef===dragObj){c.position.x+=dx;c.position.z+=dz}});
+      toast('不能和其他家具穿模重叠，已退回原位')}
+     else if(ev&&ev.inside)toast(ev.reason+'，已落回地面')}}
     showDropRing(null);dragEval=null;persistLayout()}dragObj=null}
  else if(mode==='raid'&&moved<8){const o=pickFurniture(e);if(o)smash(o)}
  else if(mode==='home'&&moved<8&&!pickFurniture(e)){selected=null;updateSelBar()}
@@ -6486,30 +6735,61 @@ function lookHTML(){ensureLook();
  return stRow+LOOK_PARTS.map(([k,label])=>
  '<div class="lookRow"><span>'+label+'</span>'+LOOK_COLORS[k].map(c=>
   '<button class="lookSw'+(S.look[k]===c?' on':'')+'" data-look="'+k+'" data-color="'+c+'" style="background:'+c+'" title="'+label+'"></button>').join('')+'</div>').join('')}
-function openProfile(){const p=ensureProfile();let selAvatar=p.avatar;
- const body='<div class="profHead">'+avatarHTML(p,58)+'<div><b style="font-size:18px">'+esc(p.nick)+'</b><br><small>游客ID '+esc(p.id)+' · '+(S.auth&&S.auth.account?('已登录 '+esc(S.auth.account)):'游客模式')+'</small></div></div>'
- +'<div class="profGrid"><div>地址<b>'+esc(addrStr())+'</b></div><div>房屋价值<b>约 '+houseValue()+' 金币</b></div>'
- +'<div>已摆家具<b>'+placed.length+' 件 · 拥有 '+S.unlocked.length+' 种</b></div><div>我家留言板<b>'+myBoardCount()+' 条留言</b></div></div>'
- +'<div style="display:flex;gap:8px;margin:8px 0"><button class="bigbtn alt" id="profMoveBtn" style="flex:1">搬家 / 自建地址</button></div><div style="font-size:12px;color:#96754e">想和谁住得近：在真人邻居卡片或邻居预览里点「搬到他附近」，一键搬到他同小区相邻门牌。搬家不丢布局、背包和防砸金。</div>'
- +'<label class="profLab">昵称</label><div class="boardRow"><input id="nickInput" maxlength="12" value="'+esc(p.nick)+'"></div>'
- +'<label class="profLab">选头像</label><div class="avatarRow" id="avatarRow">'
- +AVATARS.map((a,i)=>'<button data-av="'+i+'" class="avatarPick'+(i===selAvatar?' on':'')+'" style="background:'+a[0]+'">'+a[1]+'</button>').join('')+'</div>'
- +'<label class="profLab">角色装扮（进屋的你）</label>'+lookHTML()+depositHTML()
- +serverHTML()
- +'<button class="bigbtn tapBtn" id="tapLoginBtn">TapTap 登录（正式版接入）</button>'
- +'<div style="font-size:12px;color:#96754e;margin-top:6px">现在是游客模式，进度保存在本机。正式版接入 TapTap 登录后，档案与云存档跟账号走，换设备不丢。本地测试可用 ?test=1 打开测试面板连 mock 服务器。</div>'
- +'<div style="font-size:12px;color:#96754e;margin-top:4px" id="saveHint2">本地存档自动保存中</div>';
+// 档案页 Tab：概览/装扮/服务器/存档，头+Tab+底栏固定，只滚当前内容区
+let __profTab='overview',__profDraft=null;
+const PROF_TABS=[['overview','概览'],['look','装扮'],['server','服务器'],['save','存档']];
+function captureProfDraft(selAvatar){const g=id=>{const e=$(id);return e?e.value:undefined};
+ __profDraft={nick:g('nickInput'),avatar:selAvatar,srvUrl:g('srvUrl'),srvAccount:g('srvAccount'),srvPass:g('srvPass')}}
+function reopenProfile(){const sel=document.querySelector('.avatarPick.on');
+ captureProfDraft(sel?+sel.dataset.av:undefined);openProfile(__profTab)}
+function openProfile(tab){const p=ensureProfile();
+ if(typeof tab==='string'&&PROF_TABS.some(t=>t[0]===tab))__profTab=tab;
+ const draft=__profDraft||{};let selAvatar=(typeof draft.avatar==='number')?draft.avatar:p.avatar;
+ const pane=(id,html)=>'<div class="profPane'+(__profTab===id?' on':'')+'" data-pane="'+id+'">'+html+'</div>';
+ const overview='<div class="profGrid"><div>地址<b>'+esc(addrStr())+'</b></div><div>房屋价值<b>约 '+houseValue()+' 金币</b></div>'
+  +'<div>已摆家具<b>'+placed.length+' 件 · 拥有 '+S.unlocked.length+' 种</b></div><div>我家留言板<b>'+myBoardCount()+' 条留言</b></div></div>'
+  +'<button class="bigbtn alt" id="profMoveBtn" style="margin-top:0">搬家 / 自建地址</button>'
+  +'<div style="font-size:12px;color:#96754e;margin-top:6px">想和谁住得近：在真人邻居卡片或邻居预览里点「搬到他附近」，一键搬到他同小区相邻门牌。搬家不丢布局、背包和防砸金。</div>'
+  +'<label class="profLab">防砸金 · 保护房子</label>'+depositHTML();
+ const look='<label class="profLab" style="margin-top:2px">昵称</label><div class="boardRow"><input id="nickInput" maxlength="12" value="'+esc(draft.nick!=null?draft.nick:p.nick)+'"></div>'
+  +'<label class="profLab">选头像</label><div class="avatarRow" id="avatarRow">'
+  +AVATARS.map((a,i)=>'<button data-av="'+i+'" class="avatarPick'+(i===selAvatar?' on':'')+'" style="background:'+a[0]+'">'+a[1]+'</button>').join('')+'</div>'
+  +'<label class="profLab">角色装扮（进屋的你）</label>'+lookHTML()
+  +'<div style="font-size:12px;color:#96754e;margin-top:6px">换色点完立即生效；昵称头像改完点下方「保存昵称头像」。</div>';
+ const server=serverHTML()
+  +'<button class="bigbtn tapBtn" id="tapLoginBtn">TapTap 登录（正式版接入）</button>'
+  +'<div style="font-size:12px;color:#96754e;margin-top:6px">现在是游客模式，进度保存在本机。正式版接入 TapTap 登录后，档案与云存档跟账号走，换设备不丢。本地测试可用 ?test=1 打开测试面板连 mock 服务器。</div>';
+ const saveTab='<div class="profGrid"><div>每日签到<b>'+(signinClaimedToday()?'今天已签到，明天再来':'今天还没签到，有奖励可领')+'</b></div>'
+  +'<div>本地存档<b id="saveHint2">自动保存中</b></div></div>'
+  +'<button class="bigbtn" id="profSigninBtn" style="margin-top:0">每日签到</button>'
+  +'<button class="bigbtn alt" id="profSaveCodeBtn">存档码导出 / 导入</button>'
+  +'<div style="font-size:12px;color:#96754e;margin-top:8px">存档码带校验，复制到另一台设备导入即可恢复全部进度（家具/金币/地址/留言）；复制不完整会报错、不会覆盖现有存档。服务器模式下房屋还会同步到服务器，邻居能看到你的布置。</div>';
+ const body='<div class="profHead">'+avatarHTML(p,54)+'<div><b style="font-size:18px">'+esc(p.nick)+'</b><br><small>游客ID '+esc(p.id)+' · '+(S.auth&&S.auth.account?('已登录 '+esc(S.auth.account)):'游客模式')+'</small></div></div>'
+  +'<div class="profTabs" role="tablist">'+PROF_TABS.map(([id,label])=>
+   '<button class="profTab'+(__profTab===id?' on':'')+'" data-proftab="'+id+'" role="tab" aria-selected="'+(__profTab===id)+'">'+label+'</button>').join('')+'</div>'
+  +pane('overview',overview)+pane('look',look)+pane('server',server)+pane('save',saveTab);
  modal('我的档案',body,[['保存昵称头像',()=>{const nick=cleanText(($('nickInput').value||'').trim()).slice(0,12);
-   if(!nick){toast('昵称不能为空');openProfile();return}
-   p.nick=nick;p.avatar=selAvatar;save();renderProfileBtn();srvSyncHouseSoon();toast('档案已保存：'+nick);openProfile()}],
-  ['每日签到',openSignin],['存档码导出/导入',openSaveCode],['关闭',null,true]]);
+   if(!nick){toast('昵称不能为空');__profTab='look';reopenProfile();return}
+   p.nick=nick;p.avatar=selAvatar;save();renderProfileBtn();srvSyncHouseSoon();toast('档案已保存：'+nick);
+   __profDraft=null;openProfile(__profTab)}],
+  ['关闭',()=>{__profDraft=null},true]]);
+ document.querySelector('#modal .box').classList.add('profBox');
+ document.querySelectorAll('.profTab').forEach(el=>el.onclick=()=>{__profTab=el.dataset.proftab;
+  document.querySelectorAll('.profTab').forEach(x=>{const on=x.dataset.proftab===__profTab;
+   x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+  document.querySelectorAll('.profPane').forEach(x=>x.classList.toggle('on',x.dataset.pane===__profTab))});
  $('avatarRow').querySelectorAll('.avatarPick').forEach(el=>el.onclick=()=>{selAvatar=+el.dataset.av;
   $('avatarRow').querySelectorAll('.avatarPick').forEach(x=>x.classList.toggle('on',+x.dataset.av===selAvatar))});
- document.querySelectorAll('[data-style]').forEach(el=>el.onclick=()=>{ensureLook();S.look.style=el.dataset.style;save();applyLook();srvSyncHouseSoon();openProfile();toast('款式已切换，进屋看看新造型')});
- document.querySelectorAll('.lookSw').forEach(el=>el.onclick=()=>{ensureLook();S.look[el.dataset.look]=el.dataset.color;save();applyLook();srvSyncHouseSoon();openProfile();toast('装扮已换，进屋看看新造型')});
- $('profMoveBtn').onclick=()=>{$('modal').style.display='none';openAddrForm()};
- $('depPlaceBtn').onclick=()=>{placeDeposit();openProfile()};
- $('depWithdrawBtn').onclick=()=>{withdrawDeposit();openProfile()};
+ document.querySelectorAll('[data-style]').forEach(el=>el.onclick=()=>{ensureLook();S.look.style=el.dataset.style;save();applyLook();srvSyncHouseSoon();reopenProfile();toast('款式已切换，进屋看看新造型')});
+ document.querySelectorAll('.lookSw').forEach(el=>el.onclick=()=>{ensureLook();S.look[el.dataset.look]=el.dataset.color;save();applyLook();
+  if(typeof rtSendPos==='function')rtSendPos(true);
+  if(typeof srvSyncHouseSoon==='function')srvSyncHouseSoon();
+  reopenProfile();toast('装扮已换，进屋看看新造型')});
+ $('profMoveBtn').onclick=()=>{$('modal').style.display='none';__profDraft=null;openAddrForm()};
+ $('depPlaceBtn').onclick=()=>{placeDeposit();reopenProfile()};
+ $('depWithdrawBtn').onclick=()=>{withdrawDeposit();reopenProfile()};
+ $('profSigninBtn').onclick=()=>{__profDraft=null;openSignin()};
+ $('profSaveCodeBtn').onclick=()=>{__profDraft=null;openSaveCode()};
  $('tapLoginBtn').onclick=()=>toast('正式版接入 TapTap 登录；现在游客模式，本地测试请用 ?test=1 测试面板');bindServerUI()}
 // ---- save code ----
 function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}

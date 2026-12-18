@@ -18,6 +18,72 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'game-data.json');
 const GAME_FILE = path.join(__dirname, '..', 'src', 'index.html');
 const ADMIN_FILE = path.join(__dirname, 'admin.html');
+const CUSTOM_DIR = path.join(__dirname, '..', 'assets', 'custom');
+fs.mkdirSync(CUSTOM_DIR, { recursive: true });
+// 读取本地 server/.env（不入 git）
+try {
+  const envFile = path.join(__dirname, '.env');
+  if (fs.existsSync(envFile)) {
+    fs.readFileSync(envFile, 'utf8').split(/\r?\n/).forEach(line => {
+      const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+      if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
+    });
+  }
+} catch (e) {}
+const TRIPO_API_KEY = process.env.TRIPO_API_KEY || '';
+const TRIPO_API_BASE = (process.env.TRIPO_API_BASE || 'https://api.tripo3d.com/v2/openapi').replace(/\/$/, '');
+
+async function tripoImageToGlb(imgBuf, ext, outGlbPath) {
+  if (!TRIPO_API_KEY) throw new Error('服务端未配置 TRIPO_API_KEY（请在 server/.env 中填写）');
+  const headers = { Authorization: 'Bearer ' + TRIPO_API_KEY };
+  const fd = new FormData();
+  const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+  fd.append('file', new Blob([imgBuf], { type: mime }), 'photo.' + ext);
+  const upRes = await fetch(TRIPO_API_BASE + '/upload', { method: 'POST', headers, body: fd });
+  const upJson = await upRes.json().catch(() => ({}));
+  if (!upRes.ok || upJson.code !== 0 || !upJson.data || !upJson.data.image_token) {
+    throw new Error('Tripo 上传图片失败：' + (upJson.message || upRes.status));
+  }
+  const taskRes = await fetch(TRIPO_API_BASE + '/task', {
+    method: 'POST',
+    headers: { ...headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      type: 'image_to_model',
+      file: { type: ext === 'jpeg' ? 'jpg' : ext, file_token: upJson.data.image_token },
+      face_limit: 8000,
+      pbr: true
+    })
+  });
+  const taskJson = await taskRes.json().catch(() => ({}));
+  if (!taskRes.ok || taskJson.code !== 0 || !taskJson.data || !taskJson.data.task_id) {
+    const msg = taskJson.message || String(taskRes.status);
+    if (taskJson.code === 2010 || /credit|balance|insufficient|余额/i.test(msg)) {
+      throw new Error('Tripo3D 账户余额不足（当前 ¥0.00），请先到 https://developers.tripo3d.com/zh/billing 充值后再试');
+    }
+    throw new Error('Tripo 创建 3D 任务失败：' + msg);
+  }
+  const taskId = taskJson.data.task_id;
+  for (let i = 0; i < 45; i++) {
+    await new Promise(r => setTimeout(r, 2500));
+    const pRes = await fetch(TRIPO_API_BASE + '/task/' + encodeURIComponent(taskId), { headers });
+    const pJson = await pRes.json().catch(() => ({}));
+    const st = pJson.data && pJson.data.status;
+    if (st === 'success') {
+      const out = pJson.data.output || {};
+      const modelUrl = out.pbr_model || out.model || out.base_model;
+      if (!modelUrl) throw new Error('Tripo 任务完成但未返回 GLB 链接');
+      const gRes = await fetch(modelUrl);
+      if (!gRes.ok) throw new Error('下载 GLB 失败：HTTP ' + gRes.status);
+      const ab = await gRes.arrayBuffer();
+      fs.writeFileSync(outGlbPath, Buffer.from(ab));
+      return true;
+    }
+    if (st === 'failed' || st === 'cancelled' || st === 'banned' || st === 'expired') {
+      throw new Error('Tripo 生成失败：' + st);
+    }
+  }
+  throw new Error('Tripo 生成超时，请稍后重试');
+}
 
 // ---------- 数据层 ----------
 const DEFAULT_CONFIG = {
@@ -177,6 +243,49 @@ const server = http.createServer(async (req, res) => {
       const st = fs.statSync(f);
       res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Content-Length': st.size, 'Cache-Control': 'no-cache' });
       return fs.createReadStream(f).pipe(res);
+    }
+    if (method === 'GET' && /^\/assets\/custom\/[a-z0-9_-]+\.(glb|jpg|jpeg|png|webp)$/i.test(urlPath)) {
+      const f = path.join(__dirname, '..', urlPath.slice(1));
+      if (!fs.existsSync(f)) { res.writeHead(404); return res.end('Not found'); }
+      const st = fs.statSync(f), ext = path.extname(f).toLowerCase();
+      const ct = ext === '.glb' ? 'model/gltf-binary' : ext === '.png' ? 'image/png' : ext === '.webp' ? 'image/webp' : 'image/jpeg';
+      res.writeHead(200, { 'Content-Type': ct, 'Content-Length': st.size, 'Cache-Control': 'public, max-age=86400' });
+      return fs.createReadStream(f).pipe(res);
+    }
+    if (urlPath === '/custom-items' && method === 'GET') {
+      return send(res, 200, { ok: true, items: db.customItems || [], tripoReady: !!TRIPO_API_KEY });
+    }
+    if (urlPath === '/custom-items/from-photo' && method === 'POST') {
+      const chunks = []; let total = 0;
+      await new Promise((resolve, reject) => {
+        req.on('data', c => { total += c.length; if (total > 8 * 1024 * 1024) reject(new Error('图片过大（超过 8MB）')); else chunks.push(c); });
+        req.on('end', resolve); req.on('error', reject);
+      });
+      const b = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+      const name = String(b.name || '我的自拍物件').trim().slice(0, 14) || '我的自拍物件';
+      const sizeCat = ['small', 'medium', 'large'].includes(b.sizeCat) ? b.sizeCat : 'medium';
+      const genMode = b.mode === 'tripo' ? 'tripo' : 'standee';
+      const dataUrl = String(b.imageDataUrl || '');
+      const m = dataUrl.match(/^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/i);
+      if (!m) return send(res, 400, { error: '请先拍照或选择一张图片（JPG/PNG/WebP）' });
+      const ext = m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+      const imgBuf = Buffer.from(m[2], 'base64');
+      const id = 'cust_' + Date.now().toString(36) + '_' + crypto.randomBytes(2).toString('hex');
+      const thumbPath = path.join(CUSTOM_DIR, id + '.' + ext);
+      const glbPath = path.join(CUSTOM_DIR, id + '.glb');
+      fs.writeFileSync(thumbPath, imgBuf);
+      if (genMode === 'tripo') {
+        try {
+          await tripoImageToGlb(imgBuf, ext, glbPath);
+        } catch (err) {
+          return send(res, 400, { error: err.message });
+        }
+      }
+      const item = { id, name, sizeCat, mode: genMode, thumb: '/assets/custom/' + id + '.' + ext, glb: genMode === 'tripo' ? '/assets/custom/' + id + '.glb' : '', createdAt: Date.now() };
+      db.customItems = db.customItems || [];
+      db.customItems.unshift(item);
+      persist();
+      return send(res, 200, { ok: true, item });
     }
     if (urlPath === '/health') return send(res, 200, { ok: true, users: Object.keys(db.users).length, houses: Object.keys(db.houses).length, time: new Date().toISOString() });
     if (urlPath === '/config') return send(res, 200, { config: db.config });
