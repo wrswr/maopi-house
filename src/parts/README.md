@@ -1,6 +1,6 @@
 # 游戏单文件分片
 
-最新版 `src/index.html`（远程 b374c01 实时碰面/聊天面板/登录云端恢复/4 套 GLB 角色款式 + 档案四 Tab）约 8.14MB，GitHub 上 `src/index.html` 即最新全量版，可直接用；本目录 4 片是同一文件的分片备份，拼接后与 `src/index.html` 完全一致。
+最新版 `src/index.html`（远程 b374c01 实时碰面/聊天面板/登录云端恢复/4 套 GLB 角色款式 + 档案四 Tab）约 8.14MB，超过 GitHub 连接器单次推送上限，最新版在本目录 4 片里。**注意：GitHub 上直接看到的 `src/index.html` 是合并前的 b374c01 版（无档案 Tab），不要直接拿那个试玩/部署。** 先按下面还原拼回 `src/index.html`，再打开或启动服务端。
 
 ## 还原（Windows）
 
