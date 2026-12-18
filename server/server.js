@@ -362,7 +362,7 @@ const server = http.createServer(async (req, res) => {
       const u2 = uid2 && db.users[uid2];
       if (!u2 || u2.banned) return send(res, 401, { error: '未登录或登录已失效' });
       const house = q.get('house') || '';
-      if (!db.houses[house]) return send(res, 404, { error: '这户人家还没上传房屋' });
+      if (!db.houses[house] && house !== u2.id) return send(res, 404, { error: '这户人家还没上传房屋' });
       const room = rtRoom(house);
       if (room.size >= 20) return send(res, 429, { error: '这间屋里人太多了' });
       res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8',
