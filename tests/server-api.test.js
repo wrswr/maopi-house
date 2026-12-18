@@ -103,6 +103,36 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const gz = await fetch(BASE + '/game', { headers: { 'Accept-Encoding': 'gzip' } });
     ok(gz.headers.get('content-encoding') === 'gzip' && !!gz.headers.get('etag'), '游戏页 gzip+ETag');
     await gz.text();
+    // 实时碰面：SSE 房间频道 pos/chat 广播 + 在线状态
+    const aTok = relogin.d.token;
+    const bLogin = await api('/login', { method: 'POST', body: { account: 'bob', password: '123456' } });
+    const stream = async (token, house) => {
+      const ctrl = new AbortController();
+      const r = await fetch(BASE + '/rt/stream?house=' + house + '&token=' + token, { signal: ctrl.signal });
+      const events = []; let buf = '';
+      const reader = r.body.getReader(); const dec = new TextDecoder();
+      (async () => { try { for (;;) { const { done, value } = await reader.read(); if (done) break;
+        buf += dec.decode(value); let i; while ((i = buf.indexOf('\n\n')) >= 0) {
+          const line = buf.slice(0, i); buf = buf.slice(i + 2);
+          if (line.startsWith('data: ')) events.push(JSON.parse(line.slice(6))); } } } catch (e) {} })();
+      return { events, close: () => ctrl.abort() };
+    };
+    const aId = a.d.user.id;
+    const sa = await stream(aTok, aId); await sleep(200);
+    const sb = await stream(bLogin.d.token, aId); await sleep(300);
+    ok(sa.events.some(e => e.type === 'join'), '实时: 房主收到访客进门');
+    ok(sb.events.some(e => e.type === 'roster' && e.peers.length === 1), '实时: 访客看到屋里房主');
+    await api('/rt/send', { method: 'POST', token: bLogin.d.token, body: { house: aId, type: 'pos', x: 1.5, z: -2, face: 0, moving: true } });
+    await sleep(250);
+    ok(sa.events.some(e => e.type === 'pos' && e.x === 1.5 && e.moving), '实时: 位置同步广播');
+    const chat = await api('/rt/send', { method: 'POST', token: bLogin.d.token, body: { house: aId, type: 'chat', text: '别砸我家 加微信' } });
+    await sleep(250);
+    ok(chat.d.text.includes('***') && sa.events.some(e => e.type === 'chat'), '实时: 气泡交涉+敏感词过滤');
+    const nb2 = await api('/neighbors', { token: bLogin.d.token });
+    ok(nb2.d.neighbors.some(n => n.userId === aId && n.online && n.atHome), '实时: 邻居卡在线/在家中');
+    sb.close(); await sleep(300);
+    ok(sa.events.some(e => e.type === 'leave'), '实时: 离开广播');
+    sa.close();
   } catch (e) {
     fail++; console.log('FAIL 异常', e.message, srvErr.slice(0, 500));
   } finally {

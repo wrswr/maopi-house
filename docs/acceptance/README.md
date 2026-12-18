@@ -41,3 +41,5 @@
 - [character-third-person.md](character-third-person.md) — 角色进屋第三人称控制挥锤砸+房主迎客交涉+档案装扮换色
 | 正式服务端与后台管理 | [server-admin.md](server-admin.md) | v1 完成，本地部署可测 |
 | 多人在线UI双客户端对玩 | [multiplayer-ui.md](multiplayer-ui.md) | 入口/状态/公告条/被砸通知/邻居卡片优化，对玩验收 |
+| 真人实时碰面 | [realtime-presence.md](realtime-presence.md) | SSE房间频道/互相走动/气泡交涉/挥锤同步，双客户端对玩验收 |
+| 搬到好友附近+省市县补全 | [move-near-friend.md](move-near-friend.md) | 一键搬同小区相邻门牌/391城380城真实区县，双客户端对玩验收 |

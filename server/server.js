@@ -120,11 +120,20 @@ function authUser(req) {
 }
 function publicUser(u) { return { id: u.id, account: u.account, nick: u.nick, provider: u.provider, smashCards: u.wallet.smashCards, createdAt: u.createdAt }; }
 function findByAccount(account) { return Object.values(db.users).find(u => u.account === account); }
+// ---------- 实时碰面（SSE 下行 + POST 上行，零依赖） ----------
+const rtRooms=new Map(); // houseUserId -> Set<client>
+function rtRoom(house){if(!rtRooms.has(house))rtRooms.set(house,new Set());return rtRooms.get(house)}
+function rtOnline(userId){for(const set of rtRooms.values())for(const c of set)if(c.userId===userId)return true;return false}
+function rtAtHome(userId){const set=rtRooms.get(userId);if(!set)return false;for(const c of set)if(c.userId===userId)return true;return false}
+function rtPeer(c){return{userId:c.userId,nick:c.nick,look:c.look,x:c.x,z:c.z,face:c.face,moving:!!c.moving}}
+function rtBroadcast(house,evt,except){const set=rtRooms.get(house);if(!set)return;
+ const line='data: '+JSON.stringify(evt)+'\n\n';
+ for(const c of set){if(c===except)continue;try{c.res.write(line)}catch(e){}}}
 function houseSummary(h) {
   const u = db.users[h.userId];
   return { userId: h.userId, nick: u ? u.nick : '已注销', addr: h.addr, intro: h.intro, look: h.look,
     area: h.area, value: h.value, deposit: h.deposit, damaged: !!h.damaged,
-    protectionUntil: h.protectionUntil || 0, updatedAt: h.updatedAt,
+    protectionUntil: h.protectionUntil || 0, updatedAt: h.updatedAt, online: rtOnline(h.userId), atHome: rtAtHome(h.userId),
     messageCount: db.messages.filter(m => m.houseUserId === h.userId && !m.deleted).length };
 }
 function regionStats() {
@@ -339,6 +348,66 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { neighbor: houseSummary(h) });
     }
     if (urlPath === '/regions' && method === 'GET') return send(res, 200, regionStats());
+
+    // 实时碰面：SSE 订阅房屋频道（EventSource 不能带头，token 走 query）
+    if (urlPath === '/rt/stream' && method === 'GET') {
+      const uid2 = db.tokens[q.get('token') || ''];
+      const u2 = uid2 && db.users[uid2];
+      if (!u2 || u2.banned) return send(res, 401, { error: '未登录或登录已失效' });
+      const house = q.get('house') || '';
+      if (!db.houses[house]) return send(res, 404, { error: '这户人家还没上传房屋' });
+      const room = rtRoom(house);
+      if (room.size >= 20) return send(res, 429, { error: '这间屋里人太多了' });
+      res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache', Connection: 'keep-alive', 'Access-Control-Allow-Origin': '*' });
+      const h0 = db.houses[u2.id];
+      const client = { res, userId: u2.id, nick: u2.nick, look: h0 ? h0.look : null,
+        x: 0, z: 2, face: Math.PI, moving: false, lastPos: 0 };
+      // 同账号旧连接踢掉，避免自己看见自己
+      for (const c of [...room]) if (c.userId === u2.id) { try { c.res.end(); } catch (e) {} room.delete(c); }
+      room.add(client);
+      const peers = [...room].filter(c => c !== client).map(rtPeer);
+      res.write('data: ' + JSON.stringify({ type: 'roster', house, peers }) + '\n\n');
+      rtBroadcast(house, { type: 'join', peer: rtPeer(client) }, client);
+      const hb = setInterval(() => { try { res.write(': hb\n\n'); } catch (e) {} }, 25000);
+      req.on('close', () => { clearInterval(hb); room.delete(client);
+        rtBroadcast(house, { type: 'leave', userId: u2.id }); });
+      return;
+    }
+    if (urlPath === '/rt/send' && method === 'POST') {
+      if (!needAuth()) return;
+      const b = await readBody(req);
+      if (!b || !b.house || !b.type) return send(res, 400, { error: '缺少频道或类型' });
+      const room = rtRooms.get(b.house);
+      const client = room && [...room].find(c => c.userId === me.id);
+      if (!client) return send(res, 200, { ok: false, ignored: true }); // 频道未就绪/已离开，静默忽略不报错
+      if (b.type === 'pos') {
+        const t = Date.now(); if (t - client.lastPos < 60) return send(res, 200, { ok: true, throttled: true });
+        client.lastPos = t;
+        client.x = Math.max(-30, Math.min(30, +b.x || 0));
+        client.z = Math.max(-30, Math.min(30, +b.z || 0));
+        client.face = +b.face || 0; client.moving = !!b.moving;
+        if (b.look && typeof b.look === 'object') client.look = b.look;
+        if (b.nick) client.nick = esc(b.nick);
+        rtBroadcast(b.house, { type: 'pos', userId: me.id, nick: client.nick, look: client.look,
+          x: client.x, z: client.z, face: client.face, moving: client.moving }, client);
+        return send(res, 200, { ok: true });
+      }
+      if (b.type === 'chat') {
+        if (rateLimited('rtchat:' + me.id, 30)) return send(res, 429, { error: '说话太频繁，歇一分钟' });
+        const text = cleanText(b.text).slice(0, 60);
+        if (!text) return send(res, 400, { error: '说点什么吧' });
+        rtBroadcast(b.house, { type: 'chat', userId: me.id, nick: client.nick, text, at: Date.now() });
+        return send(res, 200, { ok: true, text });
+      }
+      if (b.type === 'hammer') {
+        if (rateLimited('rthammer:' + me.id, 120)) return send(res, 429, { error: '挥锤太频繁' });
+        rtBroadcast(b.house, { type: 'hammer', userId: me.id, nick: client.nick,
+          idx: Math.max(-1, Math.min(299, Math.floor(+b.idx))), fid: esc(b.fid || '') }, client);
+        return send(res, 200, { ok: true });
+      }
+      return send(res, 400, { error: '未知实时消息类型' });
+    }
 
     // 房屋详情（含布局）/ 访问记录 / 留言板
     const houseM = /^\/houses\/([^/]+)(\/visit|\/messages)?$/.exec(urlPath);

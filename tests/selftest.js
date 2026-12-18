@@ -109,7 +109,7 @@ check('enter province cities fog grid', html.includes('function enterProv')&&htm
 check('province neighbor address+raid flow', html.includes('tileAddr(t)')&&html.includes('previewNeighbor(t)')&&html.includes('S.mapProv=prov'));
 check('street block base map', html.includes('function streetSVG')&&html.includes('小区大门')&&html.includes('街心公园')&&html.includes('菜市场')&&html.includes('实验小学')&&html.includes('便利店')&&html.includes('绿化带')&&html.includes('roadNames'));
 check('building doorplate tiles', html.includes('BLD_SVG')&&html.includes('?号楼')&&html.includes('号楼')&&html.includes('单元')&&html.includes('doorPlate'));
-check('self-build address form+save', html.includes('function openAddrForm')&&html.includes('function saveAddrForm')&&html.includes('S.addr=a')&&html.includes('afCommSel')&&html.includes('__custom')&&html.includes('搬家/自建地址'));
+check('self-build address form+save', html.includes('function openAddrForm')&&html.includes('function saveAddrForm')&&html.includes('confirmMove(a')&&html.includes('afCommSel')&&html.includes('__custom')&&html.includes('搬家/自建地址'));
 check('kinds placed by zone pref', html.includes('ZONE_PREF')&&html.includes("chest:['park'")&&html.includes("dog:['park'")&&html.includes('const ZONES=['));
 check('full address string', html.includes("a.prov+'·'+a.city+'·'+(a.district?a.district+'·':'')+(a.town?a.town+'·':'')+a.community+a.building+'号楼'+a.unit+'单元'+a.room"));
 check('map viewport pan zoom no overflow', html.includes('id="gridViewport"')&&html.includes('function initMapViewport')&&html.includes('zoomMapAt')&&html.includes('id="zoomIn"')&&html.includes('id="zoomReset"')&&html.includes('text-overflow:ellipsis')&&html.includes('touch-action:none'));
@@ -176,6 +176,11 @@ check('multiplayer neighbor cards badges', html.includes('nbCard')&&html.include
 check('multiplayer board delete reltime', html.includes('data-delmsg')&&html.includes('function relTime'));
 check('modal above mobile bottom nav', html.includes('#modal{display:none;position:fixed;inset:0;background:rgba(50,35,20,.45);z-index:80'));
 check('dock collapse handle', html.includes('dockToggle')&&html.includes('applyDockCollapsed')&&html.includes('dockCollapsed')&&html.includes('#dock.collapsed'));
+check('realtime presence sse peers chat', html.includes('/rt/stream')&&html.includes('function rtJoin')&&html.includes('RT_QUICK')&&html.includes('rtChat'));
+check('realtime hammer sync + online tag', html.includes('rtSendHammer')&&html.includes('在线 · 在家中')&&html.includes('function rtSmashVisual'));
+check('move near friend + confirm + cooldown fee', html.includes('function moveNearFriend')&&html.includes('搬到他附近')&&html.includes('data-srvmove')&&html.includes('moveNearBtn')&&html.includes('function confirmMove')&&html.includes('moveCooldownLeft')&&html.includes('profMoveBtn'));
+check('admin divisions expanded cities districts', html.includes("'喀什'")&&html.includes("'唐山'")&&html.includes("'路南区'")&&html.includes("'义乌市'")&&html.includes("'延边'")&&html.includes('districtsOf')&&html.includes('模拟名称'));
+check('floating selbar beside model', html.includes('function positionSelBar')&&html.includes('#selBar.dragging')&&html.includes('position:fixed;z-index:55'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
