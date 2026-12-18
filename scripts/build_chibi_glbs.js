@@ -252,9 +252,10 @@ function buildGLB(style) {
   const torsoMesh = addMesh('Torso', torsoPrims);
 
   // --- 2. Head (big adorable vinyl-toy chibi head + style hat/ears + glossy eyes + smile) ---
+  const hasHat = style !== 'pet';
   const headPrims = [
     { geo: makeSphere(0.30, 0.275, 0.285, 28, 20), mat: 'skin' },
-    { geo: transformGeo(makeSphere(0.325, 0.30, 0.305, 28, 20), { ty: 0.04, tz: -0.035 }), mat: 'hair' },
+    { geo: transformGeo(makeSphere(hasHat ? 0.305 : 0.325, hasHat ? 0.265 : 0.30, hasHat ? 0.29 : 0.305, 28, 20), { ty: hasHat ? 0.01 : 0.04, tz: -0.035 }), mat: 'hair' },
     // Soft puffy bangs
     { geo: mergeGeos([
       transformGeo(makeSphere(0.095, 0.065, 0.06, 14, 10), { tx: -0.115, ty: 0.18, tz: 0.215 }),

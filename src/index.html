@@ -87,7 +87,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #cards .emptyBag{flex:1;text-align:center;padding:14px 10px;color:#96754e;font-size:13px;font-weight:700}
 #cards .emptyBag button{display:block;margin:8px auto 0;border:0;background:#c96f3b;color:#fff;border-radius:999px;padding:9px 22px;font-weight:800;font-size:14px;cursor:pointer}
 #mallBanner{margin:0 16px 4px;background:linear-gradient(90deg,#c96f3b,#e0a83c);color:#fff;border-radius:13px;padding:9px 14px;font-size:13.5px;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hcard .deal{position:absolute;top:8px;right:8px;background:#c0392b;color:#fff;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:800;z-index:2}
+.hcard .deal{position:absolute;top:34px;right:8px;background:#c0392b;color:#fff;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:800;z-index:2}
 .hcard .newTag{position:absolute;bottom:8px;right:8px;background:#5d7a68;color:#fff;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:700}
 .hcard .price s{color:#b89a76;font-weight:400;font-size:12px}
 .flyDot{position:fixed;z-index:90;width:44px;height:44px;border-radius:12px;object-fit:contain;background:#fffaf2;border:2px solid #e0a83c;pointer-events:none;box-shadow:0 8px 20px rgba(120,70,30,.35)}
@@ -144,7 +144,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #undoToast{position:fixed;left:50%;bottom:238px;transform:translateX(-50%);background:rgba(60,42,26,.94);color:#fff;padding:9px 10px 9px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;display:flex;gap:12px;align-items:center;max-width:92vw}
 #undoToast.show{opacity:1;pointer-events:auto}
 #undoBtn{background:#e8873a;color:#fff;border:0;border-radius:999px;padding:6px 16px;font-weight:800;cursor:pointer;font-size:14px}
-#toast{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);background:rgba(60,42,26,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:85;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:228px;transform:translateX(-50%);background:rgba(60,42,26,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:85;max-width:90vw;text-align:center}
 #modal{display:none;position:fixed;inset:0;background:rgba(50,35,20,.45);z-index:80;align-items:center;justify-content:center;padding:18px}
 #modal .box{background:#fffaf2;border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 #modal h2{margin:0 0 8px}#modal #mBody{line-height:1.6;color:#6b4f33}
@@ -161,6 +161,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #fpTitle{background:rgba(255,250,242,.92);border:1px solid #e8d9c4;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}
 #fpExit{margin-left:auto;pointer-events:auto;border:0;background:#c96f3b;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(120,70,30,.35)}
 #fpCross{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);opacity:.85}
+#fpCross.hide{display:none}
 #fpCross:before,#fpCross:after{content:'';position:absolute;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.6);border-radius:2px}
 #fpCross:before{left:6px;top:0;width:2px;height:14px}#fpCross:after{left:0;top:6px;width:14px;height:2px}
 #fpBtns{position:absolute;right:16px;top:64px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:auto}
@@ -184,7 +185,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #talkBubble.show{display:block}
 #talkBubble b{color:#b45a28}
 #talkBubble .tbBtns{margin-top:8px;display:flex;gap:8px;justify-content:center}
-#talkBubble button{border:0;background:#c96f3b;color:#fff;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer}
+#talkBubble button{border:0;background:#c96f3b;color:#fff;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer;white-space:nowrap}
 #talkBubble button.ghost{background:#f3e7d2;color:#6b4a26}
 #rtChat{display:none;flex-direction:column;gap:5px;padding:6px 8px 8px;border-top:1px solid #eadbc4;background:rgba(248,240,226,.72);pointer-events:auto}
 #rtChat.show{display:flex}
@@ -4424,7 +4425,8 @@ const curtainMats=[];let sheerMat=null;
  sheerMat=drape(WX,WW-.1,0xfff6e6,.34).material;
  curtainMats.push(drape(WX-WW/2-.18,.58,0xe6d3b4,1).material,drape(WX+WW/2+.18,.58,0xe6d3b4,1).material);
  roomGroup.add(g)})();
-function applyRoomStyle(){floorMat.map=floorTexture(S.floor);floorMat.needsUpdate=true;wallMat.color.set(WALLS[S.wall][1])}
+function applyRoomStyle(){floorMat.map=floorTexture(S.floor);floorMat.needsUpdate=true;const wc=(WALLS[S.wall]||WALLS[0])[1];wallMat.color.set(wc);rightWallMat.color.set(wc);wallMat.needsUpdate=true;rightWallMat.needsUpdate=true}
+renderer.domElement.addEventListener('webglcontextrestored',()=>{applyRoomStyle()});
 applyRoomStyle();
 const TPL_STYLE={
  '温馨':{wall:3,floor:0,curtain:0xb9c4a8,sheer:0xf6f2df,sun:0xffdfae,sunI:1.45,warm:0xffc98a,warmI:.85,hemi:0xfff4e0},
@@ -4917,7 +4919,8 @@ function renderCards(){$('cards').innerHTML='';
  else if(tab==='墙面地板'){
   AREAS.forEach(cfg=>card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#f6e7cf,#e8cfa8);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#8a4b1f">${cfg.area}㎡</div><b>${cfg.area} 平方</b><small>${S.area===cfg.area?'使用中':cfg.w+'×'+cfg.d+'m · 点我切换'}</small>`,
    ()=>{if(mode!=='home'){toast('先回我的房间再换面积');return}applyArea(cfg.area)}));
-  FLOORS.forEach((f,i)=>card(`<img src="${ASSETS.rug.thumb}"><b>${f}</b><small>${S.floor===i?'使用中':'点我更换'}</small>`,
+  const flSw=['linear-gradient(135deg,#c9945c,#a8703b 50%,#c48c52)','linear-gradient(135deg,#f5f2ec,#dcd7ce 50%,#f0ede6)','linear-gradient(135deg,#b8b5ae,#96938c 50%,#a8a59e)'];
+  FLOORS.forEach((f,i)=>card(`<div style="height:58px;border-radius:9px;background:${flSw[i]||flSw[0]}"></div><b>${f}</b><small>${S.floor===i?'使用中':'点我更换'}</small>`,
    ()=>{S.floor=i;applyRoomStyle();save();renderCards()}));
   WALLS.forEach((w,i)=>card(`<div style="height:58px;border-radius:9px;background:#${w[1].toString(16).padStart(6,'0')}"></div><b>${w[0]}墙</b><small>${S.wall===i?'使用中':'点我更换'}</small>`,
    ()=>{S.wall=i;applyRoomStyle();save();renderCards()}))}
@@ -4992,12 +4995,16 @@ $('hallSort').addEventListener('change',renderHall);
 function persistLayout(){if(mode==='home'){S.layout=layoutData();save();srvSyncHouseSoon()}}
 function select(o){if(o!==selected)selSub='';selected=o;updateSelBar()}
 let selTopY=1;
-function updateSelBar(){$('selBar').className=selected&&mode==='home'?'show':'';$('selBar').id='selBar';
+function updateSelBar(){const bar=$('selBar');bar.className=selected&&mode==='home'?'show':'';bar.id='selBar';
  if(selected){const nm=CATALOG.find(c=>c.id===selected.userData.id).name;
   $('selName').textContent=(selected.userData.locked?'🔒 ':'')+nm;
   const lb=$('lockBtn');if(lb){lb.textContent=selected.userData.locked?'🔒解锁':'固定';lb.classList.toggle('locked',!!selected.userData.locked)}
+  bar.classList.toggle('sub-rot',selSub==='rot');bar.classList.toggle('sub-move',selSub==='move');
+  if($('rotMenuBtn'))$('rotMenuBtn').classList.toggle('active',selSub==='rot');
+  if($('moveMenuBtn'))$('moveMenuBtn').classList.toggle('active',selSub==='move');
   try{const bb=new THREE.Box3().setFromObject(selected);selTopY=Math.max(.3,bb.max.y-selected.position.y)}catch(e){selTopY=1}
-  positionSelBar()}}
+  positionSelBar()}
+ else{selSub='';if($('rotMenuBtn'))$('rotMenuBtn').classList.remove('active');if($('moveMenuBtn'))$('moveMenuBtn').classList.remove('active')}}
 const _selV=new THREE.Vector3();
 function positionSelBar(){const bar=$('selBar');if(!selected||mode!=='home'||fp.active){bar.classList.remove('show');return}
  bar.classList.add('show');bar.classList.toggle('dragging',!!dragObj);
@@ -5093,7 +5100,7 @@ function deleteSelected(){if(!selected||mode!=='home')return;if(selected.userDat
 $('delBtn').onclick=deleteSelected;
 $('lockBtn').onclick=()=>{if(!selected||mode!=='home')return;
  selected.userData.locked=!selected.userData.locked;
- updateSelBar();persistLayout();
+ selSub='';updateSelBar();persistLayout();
  toast(selected.userData.locked?'已固定，不会误拖动/误删':'已解除固定，可自由拖动')};
 $('undoBtn').onclick=()=>{if(!lastDeleted)return;const d=lastDeleted;lastDeleted=null;
  clearTimeout(undoTimer);$('undoToast').className='';
@@ -6298,6 +6305,7 @@ function enterFP(title,plate,ret){
  fp.view=fp.view||'third';fp.face=Math.PI;fp.swingT=-1;fp.auto=null;ensureChars();
  playerChar.g.visible=fp.view==='third';playerChar.g.position.set(fp.pos.x,0,fp.pos.z);playerChar.g.rotation.y=fp.face;
  $('fpView').textContent=fp.view==='third'?'第三人称':'第一人称';
+ if($('fpCross'))$('fpCross').classList.toggle('hide',fp.view==='third');
  $('fpSmash').style.display=mode==='raid'?'':'none';
  doorPivot.rotation.y=0;fpGroup.visible=true;setPlate(plate);
  $('fpTitle').textContent=title;$('fpUI').className='show';$('app').classList.add('fp-on');
@@ -6334,6 +6342,7 @@ $('btnDoor').onclick=enterHomeFP;
 $('fpExit').onclick=()=>exitFP();
 $('fpView').onclick=()=>{fp.view=fp.view==='third'?'first':'third';
  $('fpView').textContent=fp.view==='third'?'第三人称':'第一人称';
+ if($('fpCross'))$('fpCross').classList.toggle('hide',fp.view==='third');
  if(playerChar)playerChar.g.visible=fp.active&&fp.view==='third';
  toast(fp.view==='third'?'第三人称：看着角色走动打砸':'第一人称：自己眼睛看')};
 $('fpSmash').onclick=()=>{if(mode!=='raid'||fp.phase!=='roam')return;
@@ -6727,7 +6736,7 @@ function depositHTML(){const v=homeValue(),d=depositDiff(),dep=S.deposit||0;
   +'<div>打砸卡<b>'+(S.smashCards||0)+' 张（抽卡15%掉落，突破别人防砸金用）</b></div></div>'
   +'<div style="display:flex;gap:8px;margin-top:8px"><button class="bigbtn" id="depPlaceBtn" style="flex:1">'
   +(dep<=0?'放置防砸金 '+v+' 金币':d!==0?'补足/退回差额':'防砸金已足额')+'</button>'
-  +'<button class="bigbtn alt" id="depWithdrawBtn" style="flex:1">撤回防砸金</button></div>'
+  +'<button class="bigbtn alt" id="depWithdrawBtn" style="flex:1'+(dep<=0?';opacity:.45':'')+'"'+(dep<=0?' disabled':'')+'>撤回防砸金</button></div>'
   +'<div style="font-size:12px;color:#96754e;margin-top:6px">防砸金是装扮好后提前放置的等值价：放置=想保留，别人不能砸只能参观留言；对方抽到打砸卡才能突破一次，防砸金抵扣保留房子原样并消耗，需重新放置。没放置默认不赎回。</div>'}
 function lookHTML(){ensureLook();
  const stRow='<div class="lookRow"><span>款式</span>'+LOOK_STYLES.map(([k,label])=>
@@ -6749,6 +6758,7 @@ function openProfile(tab){const p=ensureProfile();
  const overview='<div class="profGrid"><div>地址<b>'+esc(addrStr())+'</b></div><div>房屋价值<b>约 '+houseValue()+' 金币</b></div>'
   +'<div>已摆家具<b>'+placed.length+' 件 · 拥有 '+S.unlocked.length+' 种</b></div><div>我家留言板<b>'+myBoardCount()+' 条留言</b></div></div>'
   +'<button class="bigbtn alt" id="profMoveBtn" style="margin-top:0">搬家 / 自建地址</button>'
+  +'<button class="bigbtn alt" id="profHelpBtn" style="margin-top:6px">玩法说明</button>'
   +'<div style="font-size:12px;color:#96754e;margin-top:6px">想和谁住得近：在真人邻居卡片或邻居预览里点「搬到他附近」，一键搬到他同小区相邻门牌。搬家不丢布局、背包和防砸金。</div>'
   +'<label class="profLab">防砸金 · 保护房子</label>'+depositHTML();
  const look='<label class="profLab" style="margin-top:2px">昵称</label><div class="boardRow"><input id="nickInput" maxlength="12" value="'+esc(draft.nick!=null?draft.nick:p.nick)+'"></div>'
@@ -6786,6 +6796,7 @@ function openProfile(tab){const p=ensureProfile();
   if(typeof srvSyncHouseSoon==='function')srvSyncHouseSoon();
   reopenProfile();toast('装扮已换，进屋看看新造型')});
  $('profMoveBtn').onclick=()=>{$('modal').style.display='none';__profDraft=null;openAddrForm()};
+ if($('profHelpBtn'))$('profHelpBtn').onclick=()=>{$('modal').style.display='none';__profDraft=null;$('btnMore').click()};
  $('depPlaceBtn').onclick=()=>{placeDeposit();reopenProfile()};
  $('depWithdrawBtn').onclick=()=>{withdrawDeposit();reopenProfile()};
  $('profSigninBtn').onclick=()=>{__profDraft=null;openSignin()};
@@ -6889,7 +6900,7 @@ async function authLogin(account,password){const d=await api('/login',{method:'P
 
 // ---------- 真人实时碰面（SSE 下行 + POST 上行；断了不影响异步玩法） ----------
 let rtES=null,rtHouse=null,rtPeers=new Map(),rtLastSend=0,rtRetries=0,rtWantHouse=null;
-const RT_QUICK=['别砸我家！','欢迎来玩','我放了防砸金','交个朋友吧','手下留情','你家真好看'];
+const RT_QUICK=['👋 挥手打招呼','别砸我家！','欢迎来玩','我放了防砸金','交个朋友吧','手下留情','你家真好看'];
 function rtLabel(text,bg,fg){const c=document.createElement('canvas');c.width=320;c.height=96;
  const x=c.getContext('2d');x.fillStyle=bg;const r=34;
  x.beginPath();x.moveTo(10+r,8);x.arcTo(310,8,310,88,r);x.arcTo(310,88,10,88,r);x.arcTo(10,88,10,8,r);x.arcTo(10,8,310,8,r);x.closePath();x.fill();
@@ -6960,7 +6971,8 @@ function rtLogAdd(who,text,kind){const list=$('rtLogList');if(!list)return;
  list.appendChild(d);
  while(list.children.length>30)list.removeChild(list.firstChild);
  list.scrollTop=list.scrollHeight}
-function rtLogClear(){const list=$('rtLogList');if(list)list.innerHTML='<div class="rtMsg sys">实时聊天已就绪</div>'}
+function rtLogClear(){const list=$('rtLogList');if(list)list.innerHTML='<div class="rtMsg sys">实时聊天已就绪</div>';
+ const box=$('rtLog');if(box&&innerWidth<=760){box.classList.add('collapsed');if($('rtLogToggle'))$('rtLogToggle').textContent='展开'}}
 if($('rtLogToggle'))$('rtLogToggle').onclick=()=>{const box=$('rtLog');if(!box)return;
  const col=box.classList.toggle('collapsed');$('rtLogToggle').textContent=col?'展开':'收起'};
 function rtSay(text){text=String(text||'').trim().slice(0,60);if(!text)return;
