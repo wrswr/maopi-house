@@ -90,7 +90,7 @@ const DEFAULT_CONFIG = {
   announcement: '',
   smashCardRate: 0.15,        // 抽卡出打砸卡概率（下发游戏端）
   raidCooldownSec: 300,       // 同一攻击者对同一目标的冷却
-  protectMinutes: 30,         // 被砸后保护期
+  protectMinutes: 1440,       // 被砸后保护期（24小时）
   lootCoinRate: 0.5,          // 防砸金抵扣比例下限系数（实际按破坏度）
   lootFragBase: 4, lootFragMax: 20,
   starterSmashCards: 1,       // 新账号初始打砸卡（体验突破用，非测试充值）
@@ -109,6 +109,7 @@ function loadDB() {
   for (const k of ['users', 'tokens', 'houses']) if (!db[k]) db[k] = {};
   for (const k of ['messages', 'raids', 'visits']) if (!Array.isArray(db[k])) db[k] = [];
   db.config = { ...DEFAULT_CONFIG, ...(db.config || {}) };
+  if (db.config.protectMinutes === 30) db.config.protectMinutes = 1440;
 }
 // 兼容旧 mock：首次启动把 mock-auth-server 的账号/云存档迁进来，不丢测试账号
 function importMock() {
@@ -184,7 +185,27 @@ function authUser(req) {
   const u = id && db.users[id];
   return u || null;
 }
-function publicUser(u) { return { id: u.id, account: u.account, nick: u.nick, provider: u.provider, smashCards: u.wallet.smashCards, createdAt: u.createdAt }; }
+const SMASH_TIERS = [
+  { lvl: 1, name: '铜锤卡', icon: '🥉', maxVal: 10000, price: 500 },
+  { lvl: 2, name: '银锤卡', icon: '🥈', maxVal: 100000, price: 3000 },
+  { lvl: 3, name: '金锤卡', icon: '🥇', maxVal: 1000000, price: 18000 },
+  { lvl: 4, name: '钻锤卡', icon: '💎', maxVal: Infinity, price: 80000 }
+];
+function ensureCardTiers(w) {
+  if (!w) return { 1: 0, 2: 0, 3: 0, 4: 0 };
+  if (!w.smashCardTiers || typeof w.smashCardTiers !== 'object') {
+    w.smashCardTiers = { 1: Math.max(0, w.smashCards || 0), 2: 0, 3: 0, 4: 0 };
+  }
+  for (const k of [1, 2, 3, 4]) w.smashCardTiers[k] = Math.max(0, Math.floor(+w.smashCardTiers[k] || 0));
+  w.smashCards = w.smashCardTiers[1] + w.smashCardTiers[2] + w.smashCardTiers[3] + w.smashCardTiers[4];
+  return w.smashCardTiers;
+}
+function reqSmashTier(val) { const v = +val || 0; return v <= 10000 ? 1 : v <= 100000 ? 2 : v <= 1000000 ? 3 : 4; }
+function pickSmashTier(tiers, reqLvl) {
+  for (let l = reqLvl; l <= 4; l++) if ((tiers[l] || 0) > 0) return l;
+  return 0;
+}
+function publicUser(u) { const tiers = ensureCardTiers(u.wallet); return { id: u.id, account: u.account, nick: u.nick, provider: u.provider, smashCards: u.wallet.smashCards, smashCardTiers: tiers, createdAt: u.createdAt }; }
 function findByAccount(account) { return Object.values(db.users).find(u => u.account === account); }
 // ---------- 实时碰面（SSE 下行 + POST 上行，零依赖） ----------
 const rtRooms=new Map(); // houseUserId -> Set<client>
@@ -254,6 +275,12 @@ const server = http.createServer(async (req, res) => {
     }
     if (urlPath === '/custom-items' && method === 'GET') {
       return send(res, 200, { ok: true, items: db.customItems || [], tripoReady: !!TRIPO_API_KEY });
+    }
+    if (method === 'DELETE' && /^\/custom-items\/[a-z0-9_-]+$/i.test(urlPath)) {
+      const cid = urlPath.slice('/custom-items/'.length);
+      db.customItems = (db.customItems || []).filter(x => x.id !== cid);
+      persist();
+      return send(res, 200, { ok: true });
     }
     if (urlPath === '/custom-items/from-photo' && method === 'POST') {
       const chunks = []; let total = 0;
@@ -471,9 +498,10 @@ const server = http.createServer(async (req, res) => {
       const u2 = uid2 && db.users[uid2];
       if (!u2 || u2.banned) return send(res, 401, { error: '未登录或登录已失效' });
       const house = q.get('house') || '';
-      if (!db.houses[house]) return send(res, 404, { error: '这户人家还没上传房屋' });
+      const isLobby = house.startsWith('lobby_');
+      if (!isLobby && !db.houses[house]) return send(res, 404, { error: '这户人家还没上传房屋' });
       const room = rtRoom(house);
-      if (room.size >= 20) return send(res, 429, { error: '这间屋里人太多了' });
+      if (room.size >= (isLobby ? 100 : 20)) return send(res, 429, { error: isLobby ? '这层走廊人太多了' : '这间屋里人太多了' });
       res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8',
         'Cache-Control': 'no-cache', Connection: 'keep-alive', 'Access-Control-Allow-Origin': '*' });
       const h0 = db.houses[u2.id];
@@ -568,6 +596,18 @@ const server = http.createServer(async (req, res) => {
     }
 
     // 打砸/夺取结算：服务器校验防砸金、打砸卡、冷却、保护期、防重复
+    if (urlPath === '/shop/smash-card' && method === 'POST') {
+      if (!needAuth()) return;
+      const b = await readBody(req);
+      const lvl = Math.floor(+(b && b.level) || 0);
+      const tier = SMASH_TIERS.find(t => t.lvl === lvl);
+      if (!tier) return send(res, 400, { error: '无效的打砸卡等级（1~4）' });
+      const tiers = ensureCardTiers(me.wallet);
+      tiers[lvl] = (tiers[lvl] || 0) + 1;
+      ensureCardTiers(me.wallet);
+      persist();
+      return send(res, 200, { ok: true, level: lvl, price: tier.price, smashCards: me.wallet.smashCards, smashCardTiers: tiers });
+    }
     if (urlPath === '/raids' && method === 'POST') {
       if (!needAuth()) return;
       const b = await readBody(req);
@@ -588,9 +628,15 @@ const server = http.createServer(async (req, res) => {
       const pct = type === 'seize' ? 1 : Math.max(0, Math.min(1, +b.pct || 0));
       if (pct <= 0) return send(res, 400, { error: '破坏度为0，先砸点东西再结算' });
       let lootCoin = 0, lootFrag = 0, usedCard = false;
-      if (h.deposit > 0) { // 事前防砸金：须打砸卡突破，抵扣保留房子原样
-        if (me.wallet.smashCards < 1) return send(res, 403, { error: '对方放了防砸金，你没有打砸卡，只能参观留言' });
-        me.wallet.smashCards--; usedCard = true;
+      if (h.deposit > 0) { // 事前防砸金：须对应等级打砸卡突破，抵扣保留房子原样
+        const tiers = ensureCardTiers(me.wallet);
+        const reqLvl = reqSmashTier(h.value);
+        const useLvl = pickSmashTier(tiers, reqLvl);
+        if (!useLvl) {
+          const need = SMASH_TIERS[reqLvl - 1];
+          return send(res, 403, { error: `对方房屋价值 ${h.value} 金币，需要 ${need.icon}${need.name}（${reqLvl}级）或更高级打砸卡` });
+        }
+        tiers[useLvl]--; ensureCardTiers(me.wallet); usedCard = true;
         lootCoin = Math.max(10, Math.round(h.deposit * pct));
         h.deposit = 0; h.damaged = false;
       } else { // 没放防砸金 = 默认不赎回，受损降级
@@ -602,7 +648,7 @@ const server = http.createServer(async (req, res) => {
         targetUserId: b.targetUserId, targetNick: target.nick, type, pct: +pct.toFixed(3),
         lootCoin, lootFrag, usedCard, at: now() };
       db.raids.push(raid); persist();
-      return send(res, 200, { raid, smashCards: me.wallet.smashCards, targetDeposit: h.deposit, protectionUntil: h.protectionUntil });
+      return send(res, 200, { raid, smashCards: me.wallet.smashCards, smashCardTiers: ensureCardTiers(me.wallet), targetDeposit: h.deposit, protectionUntil: h.protectionUntil });
     }
     if (urlPath === '/raids/mine' && method === 'GET') {
       if (!needAuth()) return;

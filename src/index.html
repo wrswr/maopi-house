@@ -16,11 +16,36 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #mapPanel h3{margin:2px 0 4px;font-size:16px}#mapPanel p{margin:0 0 10px;font-size:12px;color:#8a6f52}
 #gridViewport{position:relative;width:min(100%,440px,max(250px,calc(100dvh - 475px)));aspect-ratio:1;margin:0 auto;border-radius:18px;overflow:hidden;border:2px solid #c9a877;box-shadow:0 6px 20px rgba(120,80,40,.18);background:#eef0d8;touch-action:none;cursor:grab}
 #gridViewport:active{cursor:grabbing}
-#grid{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#grid{position:absolute;left:0;top:0;width:100%;transform-origin:0 0;will-change:transform}
+.bldgWrap{background:linear-gradient(180deg,#d8e8f2 0%,#f5e9d4 26%,#eedec0 100%);padding:10px 8px 14px;min-height:100%;box-sizing:border-box}
+.bldgRoof{margin:0 auto;max-width:96%;background:linear-gradient(180deg,#b8633b,#8f4725);color:#fff8ea;border-radius:12px 12px 2px 2px;padding:7px 10px;text-align:center;font-size:12px;font-weight:900;letter-spacing:.5px;box-shadow:0 3px 0 #6e3318;position:relative}
+.bldgRoof::before{content:'📡';position:absolute;left:10px;top:5px;font-size:12px}
+.bldgRoof::after{content:'☀️';position:absolute;right:10px;top:5px;font-size:12px}
+.bldgBody{margin:0 auto;max-width:96%;background:linear-gradient(180deg,#f6ebd6,#ebd8b7);border:2px solid #c9a676;border-top:0;border-bottom:0;padding:5px 4px;display:flex;flex-direction:column;gap:4px}
+.bldgRow{display:grid;grid-template-columns:26px repeat(5,1fr);gap:4px;align-items:center}
+.bldgFl{font-size:9px;font-weight:900;color:#8a643b;text-align:center;background:rgba(255,250,242,.7);border-radius:5px;padding:3px 0}
+.bldgWin{position:relative;height:36px;border-radius:6px 6px 2px 2px;border:1.5px solid #9c7b52;border-bottom:3px solid #8a643b;background:linear-gradient(180deg,#647d91,#475d70);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;overflow:visible;transition:transform .12s,box-shadow .12s}
+.bldgWin:hover{transform:scale(1.06);z-index:3}
+.bldgWin.lit{background:linear-gradient(180deg,#fff3c4,#f6cc78);border-color:#c98a3b}
+.bldgWin.homeWin{background:linear-gradient(180deg,#dff5d5,#9fd18b);border-color:#5c8a47}
+.bldgWin.legWin{background:linear-gradient(180deg,#fff0a8,#f0b33a);border-color:#c97b1e;box-shadow:0 0 8px rgba(240,179,58,.55)}
+.bldgWin.sel{outline:2.5px solid #e0583c;outline-offset:1px;z-index:4;box-shadow:0 0 12px rgba(224,88,60,.45)}
+.bldgWin .wBang{position:absolute;top:-7px;right:-4px;width:15px;height:15px;border-radius:50%;background:#e0583c;color:#fff;font-size:9px;font-weight:900;line-height:15px;text-align:center;border:1.5px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.25);z-index:3}
+.bldgWin.homeWin .wBang{background:#5c8a47}
+.bldgWin.legWin .wBang{background:#d98a16}
+.bldgWin.onlineWin .wBang{background:#2ecc71}
+.bldgWin .wNum{font-size:8px;font-weight:800;color:rgba(255,255,255,.78);line-height:1}
+.bldgWin.lit .wNum,.bldgWin.homeWin .wNum,.bldgWin.legWin .wNum{color:#7a4e24}
+.bldgWin .wDesc{display:none;font-size:6.5px;line-height:1.15;color:#4a321a;font-weight:800;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+#grid.zoomed .bldgWin .wDesc{display:block}
+#grid.zoomed .bldgWin .wNum{font-size:6.5px;opacity:.75}
+.bldgLobby{margin:0 auto;max-width:96%;background:linear-gradient(180deg,#c9a06c,#a67c4b);border:2px solid #8a643b;border-radius:0 0 10px 10px;padding:6px;text-align:center;color:#fff8ea;font-size:11px;font-weight:800}
 #grid svg.streetBg{position:absolute;inset:0;width:100%;height:100%}
-#zoomCtrl{position:absolute;right:8px;bottom:8px;z-index:6;display:flex;gap:5px}
-#zoomCtrl button{border:1.5px solid #d8bf98;background:rgba(255,250,242,.94);color:#6b4f33;border-radius:9px;min-width:32px;height:32px;padding:0 8px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 2px 6px rgba(120,80,40,.22)}
-#mapHint{position:absolute;left:8px;bottom:8px;z-index:6;font-size:10px;font-weight:700;color:#7a5c38;background:rgba(255,248,234,.88);border:1px solid #d8bf98;border-radius:7px;padding:2px 7px;pointer-events:none;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mapCtrlBar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,440px);margin:7px auto 4px}
+#zoomCtrl{display:flex;gap:5px}
+#zoomCtrl button{border:1.5px solid #d8bf98;background:#fffaf2;color:#6b4f33;border-radius:9px;min-width:30px;height:28px;padding:0 9px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 rgba(140,95,45,.18)}
+#zoomCtrl button:active{transform:translateY(1px)}
+#mapHint{font-size:11px;font-weight:700;color:#8a6b44;background:rgba(255,250,242,.88);border:1px solid #e6d3b3;border-radius:999px;padding:4px 10px;white-space:nowrap}
 #crumbs{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;font-weight:700;color:#96754e}
 #crumbs button{border:1.5px solid #e3c9a4;background:#fffaf2;color:#7a5636;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;cursor:pointer;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #crumbs button.cur{background:#c96f3b;color:#fff;border-color:#c96f3b;cursor:default}
@@ -42,17 +67,23 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .roadTag{position:absolute;z-index:4;pointer-events:none;font-size:10px;font-weight:800;color:#7a5c38;background:rgba(255,248,234,.88);padding:1px 6px;border-radius:6px;border:1px solid #d8bf98}
 .tile.homeTile{border-color:#e0a83c;box-shadow:0 0 0 3px #e0a83c,0 0 16px rgba(224,168,60,.8)}
 .tile.legendTile{border-color:#e0a83c;background:linear-gradient(165deg,#fff6da,#f7df9e)}
-.tile.fog{background:linear-gradient(165deg,rgba(185,196,201,.92),rgba(126,147,158,.92));color:#eef4f6;border-color:#6d858f}
-.tile.fog.z-park,.tile.fog.z-green{background:linear-gradient(165deg,rgba(168,190,150,.92),rgba(116,146,104,.92));border-color:#7d9a6c}
-.tile.fog.z-market,.tile.fog.z-store,.tile.fog.z-school{background:linear-gradient(165deg,rgba(205,182,140,.92),rgba(168,140,100,.92));border-color:#a98a5c}
-.tile.fog .tlabel{color:#f2f7f8}.tile.fog .tsub{color:#d7e4e8}
-.tile.sel{outline:3px solid #c96f3b;transform:scale(1.07);z-index:3}
+.tile.fog,.tile.fog.z-park,.tile.fog.z-green,.tile.fog.z-market,.tile.fog.z-store,.tile.fog.z-school{background:transparent!important;border:0!important;box-shadow:none!important;color:#5a4020}
+.tile{background:transparent!important;border:0!important;box-shadow:none!important}
+.tile .tlabel{color:#4a321a!important;text-shadow:0 1px 2px rgba(255,250,242,.95),0 0 4px rgba(255,250,242,.9)!important;font-weight:800}
+.tile .tsub{color:#7a5c38!important;text-shadow:0 1px 2px rgba(255,250,242,.95)!important}
+.tile.sel{outline:0!important;background:radial-gradient(circle,rgba(232,135,58,.28) 0%,rgba(232,135,58,0) 70%)!important;transform:translateY(-3px) scale(1.1);z-index:4;box-shadow:none!important}
+.miniSay{position:absolute;top:-5px;left:50%;transform:translateX(-50%);background:#fffdf7;color:#6b4a26;border:1px solid #e0a83c;border-radius:999px;padding:0 5px;font-size:8.5px;font-weight:800;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px rgba(120,75,30,.18);z-index:3;pointer-events:none}
+@keyframes bangBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.bangPop{animation:bangBob 1.3s ease-in-out infinite}
 .tile .clue{position:absolute;right:4px;top:3px;width:10px;height:10px;border-radius:50%}
-#cnMap{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:4px 0 8px}
-.cnTile{aspect-ratio:1.45;border-radius:7px;border:1.5px solid rgba(160,110,60,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;line-height:1.15;padding:1px;transition:.15s;color:#5d3d20}
-.cnTile:hover{transform:scale(1.12);z-index:2;box-shadow:0 3px 10px rgba(120,70,30,.35)}
-.cnTile b{font-size:10px;white-space:nowrap}.cnTile span{font-size:9px;opacity:.85;font-variant-numeric:tabular-nums}
-.cnTile.mine{outline:3px solid #c96f3b;outline-offset:1px}
+#cnMap{position:relative;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin:6px 0 10px;padding:12px 8px 14px;border-radius:18px;background:radial-gradient(circle at 65% 38%,#fdf6e6 0%,#f3e6cc 58%,#dce9ec 100%);border:2px solid #dec6a0;box-shadow:inset 0 0 24px rgba(180,140,85,.22),0 6px 18px rgba(120,85,40,.14);overflow:hidden}
+#cnMap::before{content:'';position:absolute;inset:6px;border:1px dashed rgba(176,141,87,.45);border-radius:12px;pointer-events:none}
+#cnMap::after{content:'🧭 寻宝图';position:absolute;left:14px;bottom:10px;font-size:11px;font-weight:800;color:#8a6b44;opacity:.75;pointer-events:none;letter-spacing:1px}
+.cnTile{min-width:0;min-height:34px;padding:2px 1px;border-radius:8px;border:1.5px solid rgba(150,100,45,.42);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;line-height:1.15;color:#5d3d20;transition:transform .14s,box-shadow .14s;box-shadow:0 2.5px 0 rgba(130,85,35,.26),inset 0 1px 0 rgba(255,255,255,.55);position:relative;z-index:1}
+.cnTile:hover{transform:translateY(-2px) scale(1.08);z-index:3;box-shadow:0 5px 12px rgba(120,70,30,.32)}
+.cnTile:active{transform:translateY(1px) scale(.98)}
+.cnTile b{font-size:10px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.cnTile span{font-size:8.5px;line-height:1.1;opacity:.88;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnTile.mine{outline:2.5px solid #c96f3b;outline-offset:1px;box-shadow:0 0 0 4px rgba(201,111,59,.22),0 3px 8px rgba(180,85,30,.35)}
 .cnTile .homeMark{font-size:10px;color:#a33b12;font-weight:900}
 #cnRank{background:#fffaf2;border:1px solid #e8d9c4;border-radius:14px;padding:8px 12px;font-size:12.5px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}#cnRank>b{grid-column:1/-1}
 #cnRank b{color:#8a4b1f}#cnRank .rk{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px dashed #ecd9ba}
@@ -83,6 +114,8 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .card b{display:block;font-size:12px;margin-top:3px}.card small{color:#a07c55;font-size:11px}
 .card.locked img{filter:grayscale(.9);opacity:.55}
 .card .qty{position:absolute;top:4px;left:4px;padding:1px 6px;font-weight:800;color:#fff;background:#c96f3b;border-radius:7px;font-size:10px;z-index:4}
+.card .bagDel{position:absolute;top:3px;right:3px;width:19px;height:19px;border-radius:50%;border:0;background:rgba(90,60,30,.55);color:#fff;font-size:12px;line-height:19px;text-align:center;padding:0;cursor:pointer;z-index:5}
+.card .bagDel:hover{background:#c0392b}
 .card b,.card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cards .emptyBag{flex:1;text-align:center;padding:14px 10px;color:#96754e;font-size:13px;font-weight:700}
 #cards .emptyBag button{display:block;margin:8px auto 0;border:0;background:#c96f3b;color:#fff;border-radius:999px;padding:9px 22px;font-weight:800;font-size:14px;cursor:pointer}
@@ -111,6 +144,32 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .loadring.failed .st{color:#c0392b;font-size:9px;white-space:nowrap}
 .loadring.retry .ring-bar{stroke:#d98a2b}
 @keyframes ringspin{to{transform:rotate(360deg)}}
+#gachaStage{position:relative;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:4px 0 8px;border-radius:16px;background:radial-gradient(circle at 50% 45%,#fff8e6,#f6e3c2);border:1.5px solid #ead2ad;overflow:hidden}
+.taskList{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px;text-align:left}
+.taskCard{background:#fff;border:1.5px solid #e8d9c4;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.taskCard.done{background:#f4faef;border-color:#b8d4a7}
+.taskIco{width:38px;height:38px;border-radius:11px;background:#faf0df;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.taskCard.done .taskIco{background:#dff0d8}
+.taskMain{flex:1;min-width:0}
+.taskTop{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:800;color:#5a4020}
+.taskTop small{font-size:12px;color:#96754e;font-weight:700}
+.taskCard.done .taskTop small{color:#5c8a47}
+.taskBar{height:7px;border-radius:999px;background:#f0e3ce;overflow:hidden;margin-top:6px}
+.taskBar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e0a83c,#c96f3b);transition:width .25s}
+.taskCard.done .taskBar i{background:linear-gradient(90deg,#8bb872,#5d8c4a)}
+.taskGo{border:0;background:#f3e7d2;color:#7a5636;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.taskGo:hover{background:#e8d3b2}
+.taskReward{background:linear-gradient(135deg,#fff6e3,#f7e4c2);border:1.5px dashed #e0a83c;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:800;color:#8a4b1f;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#gachaBall{width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,#e07842 0 48%,#5a3d24 48% 53%,#fffaf2 53% 100%);border:3px solid #5a3d24;box-shadow:0 8px 18px rgba(120,70,25,.28),inset -6px -6px 12px rgba(0,0,0,.1);position:relative;transition:transform .2s}
+#gachaBall::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;background:#fffaf2;border:3px solid #5a3d24;transform:translate(-50%,-50%)}
+#gachaBall.shaking{animation:gShake .55s ease-in-out}
+#gachaBall.burst{animation:gPop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes gShake{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-18deg) scale(1.08)}40%{transform:rotate(18deg) scale(1.12)}60%{transform:rotate(-14deg) scale(1.15)}80%{transform:rotate(12deg) scale(1.18)}}
+@keyframes gPop{0%{transform:scale(1.25);opacity:1}50%{transform:scale(1.45);opacity:.6}100%{transform:scale(1);opacity:1}}
+#gachaRes{margin-top:6px;font-size:15px;font-weight:900;color:#b45a28;min-height:22px}
+#gachaRes.rare{color:#d43a2e;text-shadow:0 0 10px rgba(240,180,50,.7)}
+.gSpark{position:absolute;left:50%;top:45%;font-size:16px;pointer-events:none;animation:gFly .75s ease-out forwards}
+@keyframes gFly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot));opacity:0}}
 #selBar{display:none;position:fixed;z-index:55;width:0;height:0;pointer-events:none}
 #selBar.show{display:block}
 #selBar.dragging{opacity:.35;pointer-events:none}
@@ -297,6 +356,17 @@ header{gap:5px;padding:6px 8px;overflow-x:auto;scrollbar-width:none}header::-web
 .avatarPick{width:42px;height:42px;border-radius:50%;border:3px solid transparent;color:#fff;font-weight:900;font-size:17px;cursor:pointer}
 .avatarPick.on{border-color:#8a4b1f;transform:scale(1.1)}
 .tapBtn{background:#2bb3a3}
+.depCards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
+.depCard{position:relative;border-radius:14px;padding:11px 12px;border:1.5px solid #e8d9c4;background:linear-gradient(145deg,#fffdf8,#f9efe0);box-shadow:0 3px 10px rgba(120,80,35,.08)}
+.depCard.shield.on{background:linear-gradient(145deg,#f2faee,#e2f2d8);border-color:#a8cf94}
+.depCard .dcTop{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#8a6a44}
+.depCard .dcVal{font-size:17px;font-weight:900;color:#4a321a;margin-top:4px;line-height:1.25}
+.depCard.shield.on .dcVal{color:#3f7a2d}
+.depCard .dcSub{font-size:11px;color:#96754e;margin-top:2px}
+.helpQ{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;border:1.5px solid #d8bfa0;background:#fffaf2;color:#8a5a2b;font-size:11px;font-weight:900;line-height:17px;text-align:center;padding:0;cursor:pointer}
+.helpQ:hover{background:#c96f3b;color:#fff;border-color:#c96f3b}
+.depTip{display:none;margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff8eb;border:1px dashed #e0a83c;font-size:12px;color:#7a5636;line-height:1.55}
+.depTip.show{display:block}
 /* 档案页 Tab 切换：头/Tab/底栏固定，只滚当前 Tab 内容区，不再整页长滑 */
 #modal .box.profBox{display:flex;flex-direction:column;overflow:hidden;height:min(740px,calc(100vh - 36px));height:min(740px,calc(100dvh - 36px));padding:18px 18px 14px}
 .profBox h2{flex:none;margin-bottom:10px}
@@ -513,6 +583,55 @@ header{gap:5px;padding:6px 8px;overflow-x:auto;scrollbar-width:none}header::-web
  #app.fp-on #btnSrv{display:none}
  #srvBar{font-size:12.5px;padding:6px 10px}
 }
+/* 寻宝模式占满全屏（电脑端 & 手机端） */
+#stage.explore #view{display:none!important}
+#stage.explore #mapPanel{display:flex!important;flex-direction:column;width:100%!important;max-width:none!important;flex:1 1 100%!important;max-height:none!important;height:100%!important;border-right:0!important;border-bottom:0!important;padding:12px 16px!important;overflow-y:auto!important}
+#stage.explore #gridViewport{width:100%!important;max-width:1280px!important;height:calc(100dvh - 180px)!important;min-height:360px!important;aspect-ratio:auto!important;margin:6px auto 0!important}
+#stage.explore #cnMap{max-width:980px!important;width:100%!important;margin:0 auto!important}
+/* ===== 精品休闲手游 UI 质感升级（奶油暖木 + 玻璃拟态 + 立体微动效） ===== */
+:root{--ui-ink:#3f2a18;--ui-sub:#7f6346;--ui-accent:#df6d35;--ui-accent2:#f08c4b;--ui-card:#fffdf8;--ui-line:rgba(168,128,82,.22)}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Hiragino Sans GB",sans-serif;color:var(--ui-ink);-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(168,128,82,.35);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* 顶部栏：奶油毛玻璃 + 立体胶囊资源条 */
+header{background:rgba(255,250,240,.88)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ui-line)!important;box-shadow:0 4px 18px rgba(92,58,26,.07)!important;padding:8px 14px!important}
+header h1{font-weight:900;letter-spacing:.5px;color:#4a2f18;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.res{background:#fff8eb!important;border:1px solid rgba(210,165,105,.38)!important;border-radius:999px!important;padding:5px 12px!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 2px 6px rgba(120,80,40,.06)!important;font-weight:800!important}
+.hbtn,.sbtn{border-radius:999px!important;border:1px solid rgba(176,134,86,.35)!important;background:linear-gradient(180deg,#ffffff,#faf2e3)!important;color:#4e341c!important;font-weight:800!important;box-shadow:0 2px 6px rgba(100,64,28,.08),inset 0 1px 0 rgba(255,255,255,.95)!important;transition:transform .12s ease,box-shadow .15s ease,filter .15s ease!important}
+.hbtn:hover,.sbtn:hover{filter:brightness(1.03);box-shadow:0 4px 12px rgba(120,76,34,.14)!important;transform:translateY(-1px)}
+.hbtn:active,.sbtn:active{transform:translateY(0) scale(.96)!important}
+.hbtn.on,.bigbtn{background:linear-gradient(180deg,#ea7b42,#cf5d26)!important;color:#fff!important;border:none!important;box-shadow:0 4px 12px rgba(207,93,38,.32),inset 0 1px 0 rgba(255,255,255,.35)!important;text-shadow:0 1px 1px rgba(120,40,10,.25)}
+.bigbtn{border-radius:14px!important;padding:10px 16px!important;font-weight:800!important;letter-spacing:.3px;transition:transform .12s ease,box-shadow .15s ease!important}
+.bigbtn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(207,93,38,.38)!important}
+.bigbtn:active{transform:scale(.97)!important}
+.bigbtn.alt{background:linear-gradient(180deg,#6e8b74,#55725b)!important;box-shadow:0 4px 10px rgba(85,114,91,.24),inset 0 1px 0 rgba(255,255,255,.25)!important}
+
+/* 底部抽屉与物品卡片 */
+#tray{background:rgba(255,251,243,.94)!important;backdrop-filter:blur(14px);border-top:1px solid var(--ui-line)!important;box-shadow:0 -8px 26px rgba(92,58,26,.1)!important;border-radius:20px 20px 0 0}
+#tabs button{border-radius:999px!important;font-weight:800!important;transition:all .15s ease!important}
+.card,.hcard{background:var(--ui-card)!important;border:1.5px solid rgba(188,150,104,.28)!important;border-radius:16px!important;box-shadow:0 3px 10px rgba(110,72,34,.07)!important;transition:transform .15s ease,box-shadow .18s ease,border-color .15s ease!important}
+.card:hover,.hcard:hover{transform:translateY(-2px);border-color:rgba(223,109,53,.55)!important;box-shadow:0 8px 20px rgba(130,82,36,.13)!important}
+
+/* 弹窗与家具商城：精致手绘圆角卡片 + 弹性入场 */
+@keyframes uiModalPop{0%{opacity:0;transform:scale(.94) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+#modal{backdrop-filter:blur(6px);background:rgba(46,30,16,.42)!important}
+#modal .box{background:linear-gradient(180deg,#fffdf8,#fbf3e4)!important;border:1.5px solid rgba(200,158,108,.45)!important;border-radius:22px!important;box-shadow:0 22px 56px rgba(42,24,10,.28),inset 0 1px 0 rgba(255,255,255,.95)!important;padding:20px 20px 18px!important;animation:uiModalPop .18s cubic-bezier(.22,1,.36,1)}
+#modal .box h3{font-size:18px!important;font-weight:900!important;color:#422914!important;margin-bottom:10px!important}
+#hall{background:linear-gradient(180deg,#fdf7eb,#f6ead4)!important}
+.hallTop{background:rgba(255,251,243,.92)!important;backdrop-filter:blur(12px);border-bottom:1px solid var(--ui-line)!important;box-shadow:0 4px 14px rgba(90,56,24,.06)}
+#mallBanner{background:linear-gradient(90deg,#e06d35,#eb9548)!important;color:#fff!important;border-radius:14px!important;box-shadow:0 4px 14px rgba(224,109,53,.24)!important;border:none!important}
+.hcat{border-radius:999px!important;border:1px solid rgba(176,134,86,.3)!important;font-weight:700!important;transition:all .15s ease!important}
+.hcat.on{background:linear-gradient(180deg,#ea7b42,#cf5d26)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 3px 10px rgba(207,93,38,.28)!important}
+
+/* 寻宝全屏 & 3D 公寓/走廊控制顶条 */
+#stage.explore #mapPanel{background:radial-gradient(circle at 20% 0%,#fbf3e2,#efe0c4 75%)!important}
+#mapHead{background:rgba(255,251,243,.9)!important;backdrop-filter:blur(10px);border:1px solid rgba(188,150,104,.32);border-radius:16px;padding:10px 14px;margin-bottom:8px;box-shadow:0 4px 14px rgba(100,66,30,.08)}
+#stage.explore #gridViewport{border:3px solid rgba(255,250,240,.92)!important;border-radius:20px!important;box-shadow:0 12px 32px rgba(84,52,22,.18),0 0 0 1px rgba(176,134,86,.35)!important}
+.nbCard{border-radius:16px!important;border:1.5px solid rgba(188,150,104,.28)!important;box-shadow:0 3px 12px rgba(100,66,30,.06)!important;padding:13px 15px!important}
+.nbTag{border-radius:999px!important;font-weight:700!important;padding:3px 9px!important}
+#toast{border-radius:999px!important;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(40,22,8,.28)!important;font-weight:700!important;letter-spacing:.2px}
 </style></head><body>
 <div id="loader"><div class="ld-house"><div class="ld-roof"></div><div class="ld-body"></div><div class="ld-win"></div><div class="ld-door"></div></div>
 <div class="ld-title">开局一间<span>毛坯房</span></div><div class="ld-sub">家具全靠抢 · 豪宅全靠砸</div>
@@ -555,12 +674,12 @@ if(window.__ld)window.__ld._el=el;})();
 <div class="sp"></div>
 <button class="hbtn" id="btnHome">我的房间</button>
 <button class="hbtn" id="btnExplore">寻宝探索</button>
-<button class="hbtn" id="btnSrv" title="真人邻居（服务器模式）"><span class="srvDot" id="srvDot"></span>真人邻居<span class="srvBadge" id="srvBadge"></span></button>
+<button class="hbtn" id="btnSrv" title="已装修邻居"><span class="srvDot" id="srvDot"></span>已装修邻居<span class="srvBadge" id="srvBadge"></span></button>
 <button class="hbtn" id="btnDoor">开门进屋</button>
 <button class="hbtn" id="btnMore">玩法</button></header>
 <div id="srvBar"><span class="grow" id="srvBarTxt"></span><button id="srvBarBtn" style="display:none"></button><button id="srvBarX">知道了</button></div>
 <div id="stage">
-<aside id="mapPanel"><div id="mapHead"></div><div id="cnWrap"></div><div id="provWrap" style="display:none"><div id="crumbs"></div><div id="cityChips" style="display:none"></div><div id="regionWrap"></div><div id="gridViewport"><div id="grid"></div><div id="mapHint">拖拽平移 · 滚轮/双指缩放</div><div id="zoomCtrl"><button id="zoomIn" title="放大">+</button><button id="zoomOut" title="缩小">−</button><button id="zoomReset" title="复位">复位</button></div></div></div><div id="previewCard">点一个省份，进省里寻宝。颜色越深，那里玩的人越多。</div></aside>
+<aside id="mapPanel"><div id="mapHead"></div><div id="cnWrap"></div><div id="provWrap" style="display:none"><div id="crumbs"></div><div id="cityChips" style="display:none"></div><div id="regionWrap"></div><div id="gridViewport"><div id="grid"></div></div><div id="mapCtrlBar"><div id="mapHint">拖拽平移 · 滚轮/双指缩放</div><div id="zoomCtrl"><button id="zoomIn" title="放大">+</button><button id="zoomOut" title="缩小">−</button><button id="zoomReset" title="复位">复位</button></div></div></div><div id="previewCard">点一个省份，进省里寻宝。颜色越深，那里玩的人越多。</div></aside>
 <div id="view"><div id="hud"></div><div id="camZoom"><button id="camZoomIn" title="放大模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="camZoomOut" title="缩小模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg></button><button id="camReset" title="复位视角" style="font-size:12px">复位</button></div>
 <div id="fpUI"><div id="fpGlow"></div><div id="fpFade"></div>
 <div id="fpTop"><div id="fpTitle">开门进屋</div><button id="fpExit">退出进屋</button></div>
@@ -4323,8 +4442,9 @@ let __saveHintT=0;function save(){store.set(JSON.stringify(S));const n=Date.now(
   if(e)e.textContent='已自动保存 '+String(new Date().getHours()).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0')}}
 const $=id=>document.getElementById(id);
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2400)}
-function modal(title,body,btns){document.querySelector('#modal .box').classList.remove('profBox');$('mTitle').textContent=title;$('mBody').innerHTML=body;const b=$('mBtns');b.innerHTML='';
- btns.forEach(([label,fn,alt])=>{const btn=document.createElement('button');btn.className='bigbtn'+(alt?' alt':'');btn.textContent=label;btn.onclick=()=>{$('modal').style.display='none';fn&&fn()};b.appendChild(btn)});
+let __modalSeq=0;
+function modal(title,body,btns){const seq=++__modalSeq;document.querySelector('#modal .box').classList.remove('profBox');$('mTitle').textContent=title;$('mBody').innerHTML=body;const b=$('mBtns');b.innerHTML='';
+ btns.forEach(([label,fn,alt])=>{const btn=document.createElement('button');btn.className='bigbtn'+(alt?' alt':'');btn.textContent=label;btn.onclick=()=>{if(fn&&fn()===false)return;if(__modalSeq===seq)$('modal').style.display='none'};b.appendChild(btn)});
  $('modal').style.display='flex'}
 // ---------- three ----------
 const view=$('view'),scene=new THREE.Scene();scene.background=new THREE.Color(0xe9f0f2);
@@ -4755,7 +4875,7 @@ function applyDockCollapsed(animate){const dock=$('dock'),c=!!S.dockCollapsed,st
 $('dockToggle').onclick=()=>{S.dockCollapsed=S.dockCollapsed?0:1;save();applyDockCollapsed(true)};
 applyDockCollapsed(false);
 let tab='背包';
-function renderTabs(){const tabs=['背包','商城','模板','墙面地板','赚钱'];$('tabs').innerHTML='';
+function renderTabs(){const tabs=['背包','商城','模板','墙面地板','福利'];$('tabs').innerHTML='';
  tabs.forEach(t=>{const b=document.createElement('button');b.className='tab'+(tab===t?' on':'');b.textContent=t;
   b.onclick=()=>{if(t==='商城'){openHall();return}tab=t;renderTabs();renderCards()};$('tabs').appendChild(b)})}
 if(!S.counts)S.counts={};
@@ -4773,7 +4893,7 @@ function tplMissing(name){const need={};TEMPLATES[name].forEach(a=>{need[a[0]]=(
 function applyTemplateNow(name){applyTplStyle(name);applyLayout(TEMPLATES[name].map(a=>normEntry(a)),true);persistLayout();renderCards();toast(name+'模板已套用（墙面/地板/窗帘/灯光已切换）')}
 function tplPayShort(name,pay,total){const have=pay==='coin'?S.coin:S.frag,unit=pay==='coin'?'金币':'碎片';
  modal('余额不足','补齐「'+name+'」模板需 '+total+' '+unit+'，你只有 '+have+'，还差 '+(total-have)+' '+unit+'。<br>先去赚钱或到商城看看，不扣费、模板未套用。',
- [['去赚钱',()=>{tab='赚钱';renderTabs();renderCards()}],['去商城',openHall],['取消',null,true]])}
+ [['去福利领币',()=>{tab='福利';renderTabs();renderCards()}],['去商城',openHall],['取消',null,true]])}
 function tplConfirmBuy(name,pay){const m=tplMissing(name);if(!m.list.length){applyTemplateNow(name);return}
  const total=pay==='coin'?m.coin:m.frag,have=pay==='coin'?S.coin:S.frag;
  if(have<total){tplPayShort(name,pay,total);return}
@@ -4906,13 +5026,49 @@ function renderCards(){$('cards').innerHTML='';
   if(!owned.length){const d=document.createElement('div');d.className='emptyBag';
    d.innerHTML='背包空空的，还没有家具<br><button id="goMallBtn">去商城逛逛</button>';
    $('cards').appendChild(d);$('goMallBtn').onclick=openHall;return}
+function openBagRemove(item){
+ const isCust=item.cat==='自定义'||String(item.id).startsWith('cust_');
+ const cnt=bagCount(item.id);
+ const refCoin=isCust?10:Math.max(15,Math.round((item.coin||item.cost*19)*.4));
+ const refFrag=isCust?0:Math.max(1,Math.round((item.cost||2)*.4));
+ const doRemove=(recycle)=>{
+  const nextCnt=cnt-1;
+  if(nextCnt<=0){
+   S.unlocked=S.unlocked.filter(id=>id!==item.id);
+   delete S.counts[item.id];
+   // 移除房间里多余的该物品
+   placed.filter(o=>o.userData.id===item.id).forEach(o=>{scene.remove(o);if(selected===o){selected=null;updateSelBar()}});
+   placed=placed.filter(o=>o.userData.id!==item.id);
+   if(isCust){
+    const ci=CATALOG.findIndex(c=>c.id===item.id);if(ci>=0)CATALOG.splice(ci,1);
+    fetch('/custom-items/'+encodeURIComponent(item.id),{method:'DELETE'}).catch(()=>{});
+   }
+  }else{
+   S.counts[item.id]=nextCnt;
+   const inRoom=placed.filter(o=>o.userData.id===item.id);
+   if(inRoom.length>nextCnt){const rm=inRoom[inRoom.length-1];scene.remove(rm);placed=placed.filter(o=>o!==rm);if(selected===rm){selected=null;updateSelBar()}}
+  }
+  persistLayout();
+  if(recycle){gain(refFrag,refCoin,'♻️ 已置换「'+item.name+'」：金币+'+refCoin+(refFrag?' 碎片+'+refFrag:''))}
+  else{save();toast('🗑️ 已销毁 1 件「'+item.name+'」')}
+  renderCards();
+ };
+ modal('处理背包物品',
+  '<b>'+esc(item.name)+'</b>（当前拥有 ×'+cnt+'）<br>请选择置换回收或直接销毁 1 件：'
+  +'<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff6e3;border:1px dashed #e0a83c;font-size:13px;color:#8a4b1f;font-weight:700">'
+  +'♻️ 置换可得：金币 +'+refCoin+(refFrag?' · 碎片 +'+refFrag:'')+'</div>',
+  [['♻️ 置换回收',()=>doRemove(true)],
+   ['🗑️ 直接销毁',()=>doRemove(false),true],
+   ['取消',null,true]]);
+}
   owned.forEach(item=>{const inRoom=placed.filter(o=>o.userData.id===item.id).length;
-  card(`<div class="thumbwrap"><img src="${ASSETS[item.id].thumb}">${ringHTML(item)}</div><span class="qty">×${bagCount(item.id)}</span><b>${item.name}</b><small>${inRoom?'已摆 '+inRoom+' 件':'点我摆放'}</small>`,
+  card(`<div class="thumbwrap"><img src="${ASSETS[item.id].thumb}">${ringHTML(item)}</div><span class="qty">×${bagCount(item.id)}</span><button class="bagDel" title="销毁/置换">×</button><b>${item.name}</b><small>${inRoom?'已摆 '+inRoom+' 件':'点我摆放'}</small>`,
   ()=>{if(mode!=='home'){toast('先回我的房间再摆家具');return}
    if(bagFull(item.id)){toast(item.name+'已摆满背包数量 ×'+bagCount(item.id)+'，去商城再买一件');return}
    if(!proto[item.id]){const wasFailed=loadState[item.id].status==='failed';pendingPlace.push(item.id);boostLoad(item.id);toast(wasFailed?'重新搬运'+item.name+'，好了自动摆进房间':'正在优先搬'+item.name+'，好了自动摆进房间');return}
    const o=spawn(item.id,(Math.random()-.5)*2,(Math.random()-.5)*1.6,0,0);
-   if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast(item.name+' 已放进房间，拖动它摆位置')}})})}
+   if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast(item.name+' 已放进房间，拖动它摆位置')}});
+  const el=$('cards').lastElementChild,db=el&&el.querySelector('.bagDel');if(db)db.onclick=e=>{e.stopPropagation();openBagRemove(item)}})}
  else if(tab==='模板'){Object.keys(TEMPLATES).forEach(name=>{const m=tplMissing(name);
   card(`<img src="${TPL_THUMBS[name]||ASSETS[TEMPLATES[name][1][0]].thumb}"><b>${name}模板</b><small>${TEMPLATES[name].length}件 · ${m.list.length?'缺'+m.pieces+'件 · 补齐'+m.coin+'金币/'+m.frag+'碎片':'已齐全 · 免费套用'}</small>`,
    ()=>openTemplate(name))})}
@@ -4925,10 +5081,11 @@ function renderCards(){$('cards').innerHTML='';
   WALLS.forEach((w,i)=>card(`<div style="height:58px;border-radius:9px;background:#${w[1].toString(16).padStart(6,'0')}"></div><b>${w[0]}墙</b><small>${S.wall===i?'使用中':'点我更换'}</small>`,
    ()=>{S.wall=i;applyRoomStyle();save();renderCards()}))}
  else{
-  card(`<img src="${ASSETS.duck.thumb}"><b>抽卡</b><small>50 金币 · 10抽保底 · 15%出打砸卡(现${S.smashCards||0}张)</small>`,gacha);
-  card(`<img src="${ASSETS.football.thumb}"><b>每日任务</b><small>碎片+探索点</small>`,tasks);
-  card(`<img src="${ASSETS.basket.thumb}"><b>看广告</b><small>随机碎片</small>`,watchAd);
-  card(`<img src="${ASSETS.plant.thumb}"><b>在线产出</b><small>挂着自动得</small>`,()=>toast('在线每30秒：碎片+1 金币+3，探索点每60秒+1'))}
+  S.piggy=S.piggy||{coin:0,frag:0};
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffe2b8,#f5b064);display:flex;align-items:center;justify-content:center;font-size:28px">🎁</div><b>扭蛋抽奖</b><small>50金币/抽 · 15%打砸卡(现${S.smashCards||0}张)</small>`,openGachaModal);
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#dff0d8,#a9d19c);display:flex;align-items:center;justify-content:center;font-size:28px">📋</div><b>每日任务</b><small>领碎片+金币+探索点</small>`,tasks);
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffd6d6,#f29b9b);display:flex;align-items:center;justify-content:center;font-size:28px">🎬</div><b>看广告领币</b><small>+300金币 +8碎片(今日${(S.tasks&&S.tasks.ad)||0}/8)</small>`,watchAd);
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#fce3b6,#e8b95b);display:flex;align-items:center;justify-content:center;font-size:28px">🐷</div><b>挂机存钱罐</b><small>${S.piggy.coin>0?('可领 '+S.piggy.coin+' 金币！'):'每30秒自动攒钱'}</small>`,openPiggy)}
 }
 
 // ---------- 家具商城(原家具大厅升级) ----------
@@ -4937,7 +5094,36 @@ function dealOf(item){const h=hashStr(item.id+today());if(h%5!==0)return null;
  return{off:7,frag:Math.max(1,Math.round(item.cost*.7)),coin:Math.max(10,Math.round((item.coin||item.cost*19)*.7))}}
 function priceOf(item){const d=dealOf(item);
  return d?{frag:d.frag,coin:d.coin,deal:d}:{frag:item.cost,coin:item.coin||item.cost*19,deal:null}}
-const HALL_CATS=['全部','客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'];
+const SMASH_TIERS=[
+ {lvl:1,name:'铜锤卡',icon:'🥉',maxVal:10000,price:500,desc:'可突破 ≤1万 金币房屋'},
+ {lvl:2,name:'银锤卡',icon:'🥈',maxVal:100000,price:3000,desc:'可突破 ≤10万 金币房屋'},
+ {lvl:3,name:'金锤卡',icon:'🥇',maxVal:1000000,price:18000,desc:'可突破 ≤100万 金币房屋'},
+ {lvl:4,name:'钻锤卡',icon:'💎',maxVal:Infinity,price:80000,desc:'可突破 100万+ 顶级豪宅'}
+];
+function ensureCardTiers(){
+ if(!S.smashCardTiers||typeof S.smashCardTiers!=='object')S.smashCardTiers={1:Math.max(0,S.smashCards||0),2:0,3:0,4:0};
+ for(const k of [1,2,3,4])S.smashCardTiers[k]=Math.max(0,Math.floor(+S.smashCardTiers[k]||0));
+ S.smashCards=S.smashCardTiers[1]+S.smashCardTiers[2]+S.smashCardTiers[3]+S.smashCardTiers[4];
+ return S.smashCardTiers;
+}
+function reqSmashTier(val){const v=+val||0;return v<=10000?1:v<=100000?2:v<=1000000?3:4}
+function pickSmashTier(reqLvl){const t=ensureCardTiers();for(let l=reqLvl;l<=4;l++)if((t[l]||0)>0)return l;return 0}
+function smashTierInfo(lvl){return SMASH_TIERS[Math.max(0,Math.min(3,(lvl||1)-1))]}
+function smashCardBrief(){const t=ensureCardTiers();return `🥉${t[1]} 🥈${t[2]} 🥇${t[3]} 💎${t[4]}`}
+async function buySmashCard(lvl){
+ const tier=smashTierInfo(lvl);
+ if(S.coin<tier.price){toast(`金币不足！${tier.icon}${tier.name}需 ${tier.price} 金币，还差 ${tier.price-S.coin}`);return}
+ S.coin-=tier.price;
+ const t=ensureCardTiers();t[lvl]=(t[lvl]||0)+1;ensureCardTiers();
+ save();refreshRes();
+ if(srvOn()&&authState().token){
+  try{const r=await api('/shop/smash-card',{method:'POST',body:{level:lvl}});
+   if(r&&r.smashCardTiers){S.smashCardTiers=r.smashCardTiers;ensureCardTiers();save()}}catch(e){}
+ }
+ toast(`购买成功！获得 ${tier.icon}${tier.name} ×1（现有 ${t[lvl]} 张）`);
+ if($('hall').classList.contains('open'))renderHall();
+}
+const HALL_CATS=['全部','打砸卡','客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'];
 let hallCat='全部',hallItem=null;
 function openHall(){$('hall').classList.add('open');
  const now=new Date(),mid=new Date(now);mid.setHours(24,0,0,0);
@@ -4949,10 +5135,24 @@ function renderHallCats(){$('hallCats').innerHTML='';HALL_CATS.forEach(c=>{const
  b.className='hcat'+(hallCat===c?' on':'');b.textContent=c;b.onclick=()=>{hallCat=c;renderHallCats();renderHall()};$('hallCats').appendChild(b)})}
 function renderHall(){$('hallRes').textContent='碎片 '+S.frag+' · 金币 '+S.coin+' · 已拥有 '+S.unlocked.length+'/'+CATALOG.length+' 件';
  const q=($('hallSearch').value||'').trim(),sort=$('hallSort').value;
- let list=CATALOG.filter(c=>(hallCat==='全部'||c.cat===hallCat)&&(!q||c.name.includes(q)||c.cat.includes(q)));
+ let list=CATALOG.filter(c=>c.cat!=='自定义'&&(hallCat==='全部'||c.cat===hallCat)&&(!q||c.name.includes(q)||c.cat.includes(q)));
  if(sort==='coinAsc')list.sort((a,b)=>priceOf(a).coin-priceOf(b).coin);else if(sort==='coinDesc')list.sort((a,b)=>priceOf(b).coin-priceOf(a).coin);
  else if(sort==='fragAsc')list.sort((a,b)=>priceOf(a).frag-priceOf(b).frag);else if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'zh'));
- const g=$('hallGrid');g.innerHTML=list.length?'':'<div id="hallEmpty">没找到这种家具，换个关键词试试</div>';
+ const g=$('hallGrid');g.innerHTML='';
+ if((hallCat==='全部'||hallCat==='打砸卡')&&(!q||'打砸卡铜锤银锤金锤钻锤'.includes(q))){
+  const tiers=ensureCardTiers();
+  SMASH_TIERS.forEach(tr=>{
+   const d=document.createElement('div');d.className='hcard';
+   d.style.cssText='border-color:#d9a46c;background:linear-gradient(160deg,#fffaf0,#f7ebd4)';
+   d.innerHTML=`<span class="catTag" style="background:#b3541e;color:#fff">Lv.${tr.lvl} 打砸卡</span><span class="own">持有 ×${tiers[tr.lvl]||0}</span>`
+    +`<div style="font-size:40px;line-height:60px;margin-top:14px;text-align:center">${tr.icon}</div>`
+    +`<b>${tr.name}</b><small>${tr.desc}</small><div class="price" style="color:#b3541e;font-weight:800">${tr.price} 金币购买</div>`;
+   d.onclick=()=>buySmashCard(tr.lvl);
+   g.appendChild(d);
+  });
+ }
+ if(hallCat==='打砸卡')return;
+ if(!list.length&&!g.children.length){g.innerHTML='<div id="hallEmpty">没找到这种家具，换个关键词试试</div>';return}
  list.forEach(item=>{const own=S.unlocked.includes(item.id);const pr=priceOf(item);const d=document.createElement('div');d.className='hcard';d.dataset.id=item.id;
   d.innerHTML=`<span class="catTag">${item.cat}</span>${own?'<span class="own">已拥有 ×'+bagCount(item.id)+'</span>':''}${pr.deal?'<span class="deal">限时7折</span>':''}${NEW_IDS.includes(item.id)?'<span class="newTag">新品</span>':''}<img src="${ASSETS[item.id].thumb}"><b>${item.name}</b><small>${own?'点开可直接摆放':'未拥有 · 买完入背包'}</small><div class="price">${pr.deal?`<s>${item.cost} 碎片</s> `:''}${pr.frag} 碎片 或 ${pr.coin} 金币</div>`;
   d.onclick=()=>hallPreview(item);g.appendChild(d)})}
@@ -5116,21 +5316,97 @@ $('tintBtn').onclick=()=>{if(!selected)return;const cur=TINTS.indexOf(selected.u
  placed[placed.indexOf(selected)]=o;kids.forEach(c=>{c.userData.hostRef=o;c.position.y=supportY(o)});select(o);persistLayout()};
 // ---------- economy ----------
 function gain(f,c,msg){S.frag+=f;S.coin+=c;save();refreshRes();if(msg)toast(msg)}
-function gacha(){if(S.coin<50){toast('金币不够，去寻宝砸邻居');return}ensureDay();S.tasks.gacha=(S.tasks.gacha||0)+1;S.coin-=50;S.pity++;
- let msg;const r=Math.random();
- if(S.pity>=10||r<.12){S.pity=0;gain(18,0);msg='稀有！碎片 +18'}
- else if(r<.12+(window.__srvCfg?__srvCfg.smashCardRate:.15)){S.smashCards=(S.smashCards||0)+1;msg='打砸卡 +1（现有 '+S.smashCards+' 张，可突破防砸金）'}
- else if(r<.55){gain(6,0);msg='碎片 +6'}else if(r<.82){gain(0,70);msg='金币 +70'}else{gain(3,20);msg='碎片+3 金币+20'}
- save();refreshRes();toast('抽卡：'+msg+'（保底 '+S.pity+'/10）')}
+function gacha(){if(S.coin<50){toast('金币不够，去寻宝砸邻居');return null}ensureDay();S.tasks.gacha=(S.tasks.gacha||0)+1;S.coin-=50;S.pity++;
+ let msg,rare=false;const r=Math.random();
+ if(S.pity>=10||r<.12){S.pity=0;gain(18,0);msg='✨ 稀有！碎片 +18';rare=true}
+ else if(r<.12+(window.__srvCfg?__srvCfg.smashCardRate:.15)){S.smashCards=(S.smashCards||0)+1;msg='🔨 打砸卡 +1（现有 '+S.smashCards+' 张）';rare=true}
+ else if(r<.55){gain(6,0);msg='🧩 碎片 +6'}else if(r<.82){gain(0,70);msg='🪙 金币 +70'}else{gain(3,20);msg='🎁 碎片+3 金币+20'}
+ save();refreshRes();toast('抽卡：'+msg+'（保底 '+S.pity+'/10）');return{msg,rare}}
 function today(){return new Date().toDateString()}
 function ensureDay(){if(S.day!==today()){S.day=today();S.tasks={}}}
-function tasks(){ensureDay()
- const list=[['explore','探索3块地块',3],['raid','打砸结算1次',1],['gacha','抽卡1次',1]];
- modal('每日任务',list.map(([k,n,t])=>`${n}：${Math.min(S.tasks[k]||0,t)}/${t}`).join('<br>')+'<br>全部完成领碎片+15、金币+150、探索点+2',
- [['领取奖励',()=>{if(list.every(([k,,t])=>(S.tasks[k]||0)>=t)&&!S.tasks.claimed){S.tasks.claimed=1;S.points=Math.min(9,S.points+2);gain(15,150,'任务奖励：碎片+15 金币+150 探索点+2')}else toast('还没全部完成或已领取')}],['关闭',null,true]])}
-let adBusy=false;function watchAd(){ensureDay();S.tasks.ad=S.tasks.ad||0;if(S.tasks.ad>=8){toast('今天广告奖励已领满 8 次，明天再来');return}if(adBusy){toast('广告播放中，看完再点');return}adBusy=true;S.tasks.ad++;toast('广告播放中…');setTimeout(()=>{adBusy=false;const f=4+Math.floor(Math.random()*9);S.points=Math.min(9,S.points+1);gain(f,0,'广告奖励：碎片+'+f+' 探索点+1（今日 '+S.tasks.ad+'/8）');renderMap()},900)}
-setInterval(()=>{ensureDay();S.online=S.online||{frag:0,coin:0};if(S.onlineDay!==today()){S.onlineDay=today();S.online={frag:0,coin:0}}
- const f=S.online.frag<60?1:0,c=S.online.coin<500?5:0;if(f||c){S.online.frag+=f;S.online.coin+=c;gain(f,c)}},30000);
+function tasks(){ensureDay();
+ const list=[
+  ['explore','🗺️','探索 3 块地块',3,'explore'],
+  ['raid','🔨','打砸结算 1 次',1,'explore'],
+  ['gacha','🎁','扭蛋抽卡 1 次',1,'gacha']
+ ];
+ const doneAll=list.every(([k,,,t])=>(S.tasks[k]||0)>=t);
+ const cardsHtml=list.map(([k,ico,name,t,go])=>{
+  const cur=Math.min(S.tasks[k]||0,t),ok=cur>=t,pct=Math.round(cur/t*100);
+  return '<div class="taskCard'+(ok?' done':'')+'"><div class="taskIco">'+ico+'</div>'
+   +'<div class="taskMain"><div class="taskTop"><span>'+name+'</span><small>'+(ok?'已完成 ✓':(cur+'/'+t))+'</small></div>'
+   +'<div class="taskBar"><i style="width:'+pct+'%"></i></div></div>'
+   +(ok?'':'<button class="taskGo" data-tgo="'+go+'">去完成</button>')+'</div>';
+ }).join('');
+ const body='<div class="taskList">'+cardsHtml+'</div>'
+  +'<div class="taskReward"><span>🏆 全完成奖励：</span><span>🧩 碎片 +15</span><span>🪙 金币 +150</span><span>⚡ 探索点 +2</span></div>';
+ const claimTxt=S.tasks.claimed?'今日已领取':(doneAll?'🎉 领取全部奖励':'未全部完成');
+ modal('📋 每日任务',body,
+  [[claimTxt,()=>{if(doneAll&&!S.tasks.claimed){S.tasks.claimed=1;S.points=Math.min(9,S.points+2);gain(15,150,'任务奖励：碎片+15 金币+150 探索点+2');tasks()}else toast(S.tasks.claimed?'今天已经领过啦':'还有任务没完成，点「去完成」试试')},!doneAll||!!S.tasks.claimed],
+   ['关闭',null,true]]);
+ document.querySelectorAll('[data-tgo]').forEach(b=>b.onclick=()=>{
+  $('modal').style.display='none';
+  if(b.dataset.tgo==='gacha')openGachaModal();
+  else $('btnExplore').click();
+ })}
+let gachaBusy=false;
+function playGachaFX(free){
+ if(gachaBusy)return;
+ if(!free&&S.coin<50){toast('金币不够，去寻宝砸邻居或看广告领币');return}
+ gachaBusy=true;
+ const ball=$('gachaBall'),res=$('gachaRes'),st=$('gachaStage');
+ if(res){res.className='';res.textContent='扭蛋摇晃中…'}
+ if(ball){ball.classList.remove('shaking','burst');void ball.offsetWidth;ball.classList.add('shaking')}
+ setTimeout(()=>{
+  if(free)S.coin+=50;
+  const out=gacha();
+  if(ball){ball.classList.remove('shaking');ball.classList.add('burst')}
+  if(st&&out){
+   const syms=out.rare?['✨','🌟','🎉','🔨','💫','🎊']:['✨','⭐','🎉','🪙'];
+   for(let i=0;i<(out.rare?14:8);i++){
+    const sp=document.createElement('span');sp.className='gSpark';
+    sp.textContent=syms[i%syms.length];
+    const ang=(Math.PI*2*i/(out.rare?14:8))+(Math.random()-.5)*.4,dist=48+Math.random()*58;
+    sp.style.setProperty('--dx',Math.round(Math.cos(ang)*dist)+'px');
+    sp.style.setProperty('--dy',Math.round(Math.sin(ang)*dist)+'px');
+    sp.style.setProperty('--rot',Math.round((Math.random()-.5)*160)+'deg');
+    st.appendChild(sp);setTimeout(()=>sp.remove(),780);
+   }
+  }
+  if(res&&out){res.textContent=out.msg;res.className=out.rare?'rare':''}
+  const info=$('gachaInfo');
+  if(info)info.innerHTML='每次消耗 50 金币，10 抽保底出稀有碎片 +18，15% 概率出 <b>打砸卡</b>（现有 '+(S.smashCards||0)+' 张，当前保底 '+(S.pity||0)+'/10）。';
+  gachaBusy=false;
+ },560);
+}
+function openGachaModal(){
+ modal('🎁 扭蛋抽奖',
+  '<div id="gachaStage"><div id="gachaBall"></div><div id="gachaRes">点下方按钮开启扭蛋！</div></div>'
+  +'<div id="gachaInfo" style="font-size:13px;line-height:1.55">每次消耗 50 金币，10 抽保底出稀有碎片 +18，15% 概率出 <b>打砸卡</b>（现有 '+(S.smashCards||0)+' 张，当前保底 '+(S.pity||0)+'/10）。</div>'
+  +'<small style="color:#96754e">也可以看广告免费抽 1 次（每天限 8 次广告额度）。</small>',
+  [['50 金币抽 1 次',()=>{playGachaFX(false);return false}],
+   ['🎬 看广告免费抽 1 次',()=>{watchAdFreeGacha();return false},true],
+   ['关闭',null,true]])}
+function watchAdFreeGacha(){
+ ensureDay();S.tasks.ad=S.tasks.ad||0;
+ if(S.tasks.ad>=8){toast('今天广告次数已用完（8/8），明天再来');return}
+ if(adBusy||gachaBusy){toast('广告或抽奖进行中，稍等一下');return}
+ adBusy=true;S.tasks.ad++;toast('广告播放中…');
+ setTimeout(()=>{adBusy=false;renderCards();playGachaFX(true)},900)}
+function openPiggy(){
+ S.piggy=S.piggy||{coin:0,frag:0};
+ const c=S.piggy.coin||0,f=S.piggy.frag||0;
+ modal('🐷 挂机存钱罐',
+  (c>0||f>0)?('已攒下 <b>'+c+' 金币</b>、<b>'+f+' 碎片</b>！<br>每 30 秒自动存入 5 金币 + 1 碎片（存满上限 300 金币）。')
+   :'存钱罐还是空的，在线每 30 秒自动存入 5 金币 + 1 碎片，稍后再来收菜吧！',
+  (c>0||f>0)?[
+   ['直接领取',()=>{S.piggy={coin:0,frag:0};gain(f,c,'存钱罐收菜：金币+'+c+' 碎片+'+f);renderCards()}],
+   ['🎬 看广告双倍领取',()=>{ensureDay();S.tasks.ad=S.tasks.ad||0;if(S.tasks.ad>=8){toast('今天广告次数已用完');return}if(adBusy)return;adBusy=true;S.tasks.ad++;toast('广告播放中…');setTimeout(()=>{adBusy=false;S.piggy={coin:0,frag:0};gain(f*2,c*2,'双倍收菜：金币+'+(c*2)+' 碎片+'+(f*2));renderCards()},900)}],
+   ['关闭',null,true]
+  ]:[['知道了',null,true]])}
+let adBusy=false;function watchAd(){ensureDay();S.tasks.ad=S.tasks.ad||0;if(S.tasks.ad>=8){toast('今天广告奖励已领满 8 次，明天再来');return}if(adBusy){toast('广告播放中，看完再点');return}adBusy=true;S.tasks.ad++;toast('广告播放中…');setTimeout(()=>{adBusy=false;S.points=Math.min(9,S.points+1);gain(8,300,'广告豪礼：金币+300 碎片+8 探索点+1（今日 '+S.tasks.ad+'/8）');renderMap();renderCards()},900)}
+setInterval(()=>{ensureDay();S.piggy=S.piggy||{coin:0,frag:0};
+ if(S.piggy.coin<300){S.piggy.coin=Math.min(300,S.piggy.coin+5);S.piggy.frag=Math.min(60,S.piggy.frag+1);save();if(tab==='福利')renderCards()}},30000);
 setInterval(()=>{if(S.points<9){S.points++;save();renderMap()}},60000);
 // ---------- treasure map ----------
 // ---------- 中国省份寻宝地图 ----------
@@ -5572,8 +5848,8 @@ S.myProv=S.addr.prov;
 function fillAddrAdmin(a){if(!a.district)a.district=districtsOf(a.prov,a.city).list[0];
  if(!a.town)a.town=townsOf(a.prov,a.city,a.district).list[0];return a}
 fillAddrAdmin(S.addr);
-function addrStr(a){a=a||S.addr;return a.prov+'·'+a.city+'·'+(a.district?a.district+'·':'')+(a.town?a.town+'·':'')+a.community+a.building+'号楼'+a.unit+'单元'+a.room}
-function doorPlate(a){return a.building+'号楼'+a.unit+'单元'+a.room}
+function addrStr(a){a=a||S.addr;return a.prov+'·'+a.city+'·'+(a.district?a.district+'·':'')+(a.town?a.town+'·':'')+a.community}
+function doorPlate(a){return (a&&a.community)||''}
 function tileAddr(t){return t.addr?addrStr(t.addr):curProv+'·'+(t.city||'')}
 function roadNames(prov){let h=0;for(const c of prov)h=(h*31+c.charCodeAt(0))%997;
  return [ROAD_POOL[h%ROAD_POOL.length],ROAD_POOL[(h+3)%ROAD_POOL.length]]}
@@ -5645,6 +5921,36 @@ function bindCrumbs(){document.querySelectorAll('[data-crumb]').forEach(b=>b.onc
  const v=b.dataset.crumb;if(v===mapView)return;
  if(v==='china'){mapView='china';renderMap();preview('点一个省份，进省里寻宝。颜色越深，那里玩的人越多。')}
  else{mapView=v;renderMap()}})}
+async function randomVisitNeighbor(){
+ if(srvOn()&&authState().token){
+  try{
+   let d=await api('/neighbors?prov='+encodeURIComponent(curProv)+'&random=1&limit=1');
+   let n=(d.neighbors&&d.neighbors[0])||null;
+   if(!n){d=await api('/neighbors?random=1&limit=1');n=(d.neighbors&&d.neighbors[0])||null}
+   if(n){
+    const full=await api('/houses/'+encodeURIComponent(n.userId));
+    const t={kind:'neighbor',name:n.nick+'家',addr:n.addr,tpl:'温馨',intro:n.intro,look:n.look,
+     deposit:n.deposit,_value:n.value,serverUserId:n.userId,layout:full.house.layout,open:true,
+     messageCount:n.messageCount,protectionUntil:n.protectionUntil,damaged:n.damaged};
+    toast('🎲 随机匹配到真人邻居：'+t.name);
+    previewNeighbor(t);
+    const pc=$('previewCard');if(pc)pc.scrollIntoView({behavior:'smooth',block:'nearest'});
+    return;
+   }
+  }catch(e){}
+ }
+ const P=PROV[curProv]||PROVINCES[0];
+ const city=P.cities[Math.floor(Math.random()*P.cities.length)];
+ const dists=districtsOf(curProv,city).list,dist=dists[Math.floor(Math.random()*dists.length)];
+ const towns=townsOf(curProv,city,dist).list,town=towns[Math.floor(Math.random()*towns.length)];
+ const ni=Math.floor(Math.random()*NICKS.length);
+ const t={kind:'neighbor',open:true,city,name:NICKS[ni]+'家',tpl:TPLS[Math.floor(Math.random()*TPLS.length)],
+  addr:fillAddrAdmin({prov:curProv,city,district:dist,town,community:COMMUNITIES[Math.floor(Math.random()*COMMUNITIES.length)],
+   building:1+Math.floor(Math.random()*12),unit:1+Math.floor(Math.random()*3),room:(1+Math.floor(Math.random()*9))*100+1+Math.floor(Math.random()*4)})};
+ toast('🎲 随机匹配到：'+t.name);
+ previewNeighbor(t);
+ const pc=$('previewCard');if(pc)pc.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 function renderRegion(){const head=$('mapHead');if(!head)return;
  $('cnWrap').style.display='none';$('provWrap').style.display='block';
  $('gridViewport').style.display='none';const rw=$('regionWrap');rw.style.display='block';
@@ -5665,8 +5971,9 @@ function renderRegion(){const head=$('mapHead');if(!head)return;
    mine:curProv===S.addr.prov&&curCity===S.addr.city&&curDistrict===S.addr.district&&x===S.addr.town}));
   onPick=x=>enterTown(x)}
  const maxH=Math.max(...items.map(i=>i.heat),1);
- head.innerHTML=`<div class="mapBar"><h3 style="margin:0">${esc(title)}</h3><button class="sbtn" id="addrBtn3">搬家/自建地址</button></div>
- <p>${fmtHeat(base)} 位玩家在${curProv} · 颜色条越长该地玩的人越多，点进去继续下钻到小区街区寻宝。</p>`;
+ head.innerHTML=`<div class="mapBar"><h3 style="margin:0">${esc(title)}</h3><button class="sbtn" id="randVisitBtn" style="background:#c96f3b;color:#fff;border-color:#c96f3b">🎲 随机进入</button><button class="sbtn" id="addrBtn3">搬家/自建地址</button></div>
+ <p>${fmtHeat(base)} 热度在${curProv} · 点「🎲 随机进入」可直接匹配一家串门，或点下方城市逐级下钻。</p>`;
+ $('randVisitBtn').onclick=randomVisitNeighbor;
  $('addrBtn3').onclick=openAddrForm;
  rw.innerHTML=(note?`<p class="regionNote">${note}</p>`:'')+'<div class="regionList">'
   +items.map(i=>`<button class="regionCard${i.mine?' mine':''}" data-region="${esc(i.name)}"><b>${i.mine?'⌂ ':''}${esc(i.name)}</b><small>${fmtHeat(i.heat)} 位玩家</small><div class="heatBar"><i style="width:${Math.max(6,Math.round(i.heat/maxH*100))}%"></i></div></button>`).join('')
@@ -5685,9 +5992,11 @@ function enterTown(t){curTown=t;mapView='prov';resetMapZoom();
 // ---- 街区地图视口: 拖拽平移 + 滚轮/双指缩放, 固定容器不溢出 ----
 const mapZoom={s:1,x:0,y:0};let mapVpInit=false,suppressTileClick=false;
 function applyMapTransform(){const vp=$('gridViewport'),g=$('grid');if(!vp||!g)return;
- const w=vp.clientWidth||300;mapZoom.s=Math.max(1,Math.min(2.6,mapZoom.s));
- mapZoom.x=Math.max(w-w*mapZoom.s,Math.min(0,mapZoom.x));
- mapZoom.y=Math.max(w-w*mapZoom.s,Math.min(0,mapZoom.y));
+ const vw=vp.clientWidth||300,vh=vp.clientHeight||300,gh=Math.max(vh,g.scrollHeight||vh);
+ mapZoom.s=Math.max(1,Math.min(2.6,mapZoom.s));
+ mapZoom.x=Math.max(vw-vw*mapZoom.s,Math.min(0,mapZoom.x));
+ mapZoom.y=Math.max(vh-gh*mapZoom.s,Math.min(0,mapZoom.y));
+ g.classList.toggle('zoomed',mapZoom.s>=1.32);
  g.style.transform=`translate(${mapZoom.x}px,${mapZoom.y}px) scale(${mapZoom.s})`}
 function resetMapZoom(){mapZoom.s=1;mapZoom.x=0;mapZoom.y=0;applyMapTransform()}
 function zoomMapAt(cx,cy,factor){const vp=$('gridViewport');if(!vp)return;const r=vp.getBoundingClientRect();
@@ -5717,42 +6026,63 @@ function initMapViewport(){if(mapVpInit)return;mapVpInit=true;const vp=$('gridVi
  $('zoomIn').onclick=()=>{const r=vp.getBoundingClientRect();zoomMapAt(r.left+r.width/2,r.top+r.height/2,1.3)};
  $('zoomOut').onclick=()=>{const r=vp.getBoundingClientRect();zoomMapAt(r.left+r.width/2,r.top+r.height/2,0.77)};
  $('zoomReset').onclick=resetMapZoom}
-function renderChina(){const head=$('mapHead'),wrap=$('cnWrap');if(!wrap)return;
+let __realRegions=null,__realRegionsAt=0;
+function srvLoadRegions(){
+ if(!srvOn()||Date.now()-__realRegionsAt<5000)return;
+ __realRegionsAt=Date.now();
+ api('/regions').then(d=>{if(d&&d.prov){__realRegions=d;if(mapView==='china')renderChina()}}).catch(()=>{});
+}
+function renderChina(){disposeBldg3D();const head=$('mapHead'),wrap=$('cnWrap');if(!wrap)return;
  $('provWrap').style.display='none';wrap.style.display='block';
+ const useReal=srvOn();if(useReal)srvLoadRegions();
+ const rp=(useReal&&__realRegions&&__realRegions.prov)||{};
  const total=PROVINCES.reduce((a,p)=>a+provHeat(p.n),0);
- head.innerHTML=`<h3>中国寻宝地图</h3><p>全国 ${fmtHeat(total)} 位玩家在布置自己的家，颜色越深人越多。点省份进省寻宝，房子价值和布置开门才知道。</p>
+ const sub=useReal
+  ?(__realRegions?`全服真实玩家 <b>${__realRegions.totalPlayers||0}</b> 人 · <b>${__realRegions.totalHouses||0}</b> 户已建房（<b style="color:#4b8a3a">绿色高亮省份有真人</b>，点进去就能碰面）。`:'正在同步全服真实玩家分布…')
+  :`单机寻宝热度 ${fmtHeat(total)}（开启服务器模式可查看全服真人分布）。点省份进省寻宝，房子价值和布置开门才知道。`;
+ head.innerHTML=`<h3>中国寻宝地图</h3><p>${sub}</p>
  <div class="mapBar"><span style="font-size:13px;font-weight:700">我家在</span>
  <select id="myProvSel">${PROVINCES.map(p=>`<option ${p.n===S.myProv?'selected':''}>${p.n}</option>`).join('')}</select>
- <button class="sbtn" id="goMyProv">去我家省份</button><button class="sbtn" id="addrBtn">自建我家地址</button></div>
+ <button class="sbtn" id="cnRandBtn" style="background:#c96f3b;color:#fff;border-color:#c96f3b">🎲 随机串门</button><button class="sbtn" id="goMyProv">去我家省份</button><button class="sbtn" id="addrBtn">自建我家地址</button></div>
  <p style="margin:0 0 6px">⌂ 我家：<b>${esc(addrStr())}</b></p>
- <div class="heatLegend"><span>人少</span><div class="bar"></div><span>人多</span></div>`;
+ <div class="heatLegend"><span>${useReal?'无真人':'热度低'}</span><div class="bar"${useReal?' style="background:linear-gradient(90deg,#f3e9d8,#9ed18b,#4f9a3d)"':''}></div><span>${useReal?'有真人建房':'热度高'}</span></div>`;
  $('myProvSel').onchange=e=>setMyProv(e.target.value);
+ $('cnRandBtn').onclick=randomVisitNeighbor;
  $('goMyProv').onclick=()=>enterProv(S.myProv);
  $('addrBtn').onclick=openAddrForm;
- wrap.innerHTML='<div id="cnMap">'+PROVINCES.map(p=>{const v=provHeat(p.n);
-  return `<div class="cnTile${p.n===S.myProv?' mine':''}" data-prov="${p.n}" title="${p.n} · ${v}位玩家" style="grid-column:${p.x+1};grid-row:${p.y+1};background:${heatColor(v)}"><b>${p.n===S.myProv?'⌂':''}${p.n}</b><span data-heat="${p.n}">${fmtHeat(v)}</span></div>`}).join('')+'</div>'
-  +'<div id="cnRank"><b>玩家热度榜</b>'+[...PROVINCES].sort((a,b)=>provHeat(b.n)-provHeat(a.n)).slice(0,8)
-   .map((p,i)=>`<div class="rk"><span>${i+1}. ${p.n}${p.n===S.myProv?' ⌂':''}</span><span data-heat="${p.n}">${fmtHeat(provHeat(p.n))} 人</span></div>`).join('')+'</div>';
- wrap.querySelectorAll('.cnTile').forEach(el=>el.onclick=()=>enterProv(el.dataset.prov))}
+ wrap.innerHTML='<div id="cnMap">'+PROVINCES.map(p=>{
+  const rc=rp[p.n]||0,v=provHeat(p.n);
+  const bg=useReal?(rc>0?(rc>=3?'#4f9a3d':'#7eb86a'):'#f3e9d8'):heatColor(v);
+  const fg=useReal&&rc>0?';color:#fff':'';
+  const lbl=useReal?(rc>0?('真人'+rc+'户'):'0户'):fmtHeat(v);
+  const shortN=p.n==='黑龙江'?'黑龙':p.n==='内蒙古'?'内蒙':p.n;
+  return `<div class="cnTile${p.n===S.myProv?' mine':''}" data-prov="${p.n}" title="${p.n} · ${useReal?(rc+'户真人'):(v+'热度')}" style="grid-column:${p.x+1};grid-row:${p.y+1};background:${bg}${fg}"><b>${p.n===S.myProv?'⌂':''}${shortN}</b><span data-heat="${p.n}"${useReal&&rc>0?' style="color:#fff;font-weight:800"':''}>${lbl}</span></div>`}).join('')+'</div>'
+  +(useReal
+   ?('<div id="cnRank"><b>全服真人分布（点省份直达）</b>'+(()=>{
+     const realList=PROVINCES.filter(p=>(rp[p.n]||0)>0).sort((a,b)=>(rp[b.n]||0)-(rp[a.n]||0));
+     return realList.length?realList.map((p,i)=>`<div class="rk" data-prov="${p.n}" style="cursor:pointer"><span>${i+1}. ${p.n}${p.n===S.myProv?' ⌂':''}</span><span style="color:#4b8a3a;font-weight:800">真人 ${rp[p.n]} 户</span></div>`).join('')
+      :'<div class="rk"><span>暂无其他真人上传房屋</span><span>去档案上传吧</span></div>';
+    })()+'</div>')
+   :('<div id="cnRank"><b>单机寻宝热度榜</b>'+[...PROVINCES].sort((a,b)=>provHeat(b.n)-provHeat(a.n)).slice(0,8)
+    .map((p,i)=>`<div class="rk" data-prov="${p.n}" style="cursor:pointer"><span>${i+1}. ${p.n}${p.n===S.myProv?' ⌂':''}</span><span data-heat="${p.n}">${fmtHeat(provHeat(p.n))} 热度</span></div>`).join('')+'</div>'));
+ wrap.querySelectorAll('[data-prov]').forEach(el=>el.onclick=()=>enterProv(el.dataset.prov))}
 function setMyProv(p){if(!PROV[p]||p===S.myProv)return;S.myProv=p;
  S.addr.prov=p;S.addr.city=PROV[p].cities[0];S.addr.district=null;S.addr.town=null;fillAddrAdmin(S.addr);S.mapLoc=null;save();
  renderMap();toast('我家搬到'+addrStr())}
 // ---- 自建/搬家地址表单 ----
 function openAddrForm(){const a=S.addr;
+ const hist=(S.addrHistory||[]).slice(0,5);
+ const histHtml=hist.length?('<div style="grid-column:1/-1;margin-bottom:4px"><div style="font-size:12px;color:#96754e;margin-bottom:4px">🕒 居住历史（点击一键快填）</div><div style="display:flex;gap:5px;flex-wrap:wrap">'
+  +hist.map((h,i)=>'<button type="button" class="sbtn" data-ah="'+i+'" style="padding:4px 9px;font-size:11.5px;border-radius:999px">'+esc(h.city+'·'+h.community)+'</button>').join('')+'</div></div>'):'';
  const commOpts=COMMUNITIES.map(c=>`<option ${c===a.community?'selected':''}>${c}</option>`).join('')
   +`<option value="__custom" ${COMMUNITIES.includes(a.community)?'':'selected'}>自定义小区名…</option>`;
- modal('自建我家地址',`<div class="addrForm">
+ modal('自建我家地址',`<div class="addrForm">${histHtml}
   <span>省份</span><select id="afProv">${PROVINCES.map(p=>`<option ${p.n===a.prov?'selected':''}>${p.n}</option>`).join('')}</select>
   <span>城市</span><select id="afCity"></select>
   <span>区/县</span><select id="afDistrict"></select>
   <span>镇/街道</span><select id="afTown"></select>
   <span>小区</span><select id="afCommSel">${commOpts}</select>
-  <span></span><input id="afComm" maxlength="12" placeholder="自定义小区名" value="${COMMUNITIES.includes(a.community)?'':esc(a.community)}" style="display:${COMMUNITIES.includes(a.community)?'none':'block'}">
-  <span>门牌</span><div class="row3">
-   <input id="afBuilding" type="number" min="1" max="99" value="${a.building}" title="楼号">
-   <input id="afUnit" type="number" min="1" max="9" value="${a.unit}" title="单元">
-   <input id="afRoom" type="number" min="101" max="9999" value="${a.room}" title="房号"></div>
-  <span></span><div style="font-size:11px;color:#96754e;font-weight:400">依次填 楼号 / 单元 / 房号，如 3 / 1 / 502</div>
+  <input id="afComm" maxlength="12" placeholder="自定义小区名" value="${COMMUNITIES.includes(a.community)?'':esc(a.community)}" style="grid-column:2;display:${COMMUNITIES.includes(a.community)?'none':'block'}">
   <div id="afPreview"></div></div>`,
   [['保存地址',saveAddrForm],['取消',null,true]]);
  const fillCities=()=>{const prov=$('afProv').value;
@@ -5765,24 +6095,35 @@ function openAddrForm(){const a=S.addr;
   $('afTown').innerHTML=townsOf(prov,city,dist).list.map(t=>`<option ${t===a.town&&prov===a.prov&&city===a.city&&dist===a.district?'selected':''}>${t}</option>`).join('')};
  const readForm=()=>({prov:$('afProv').value,city:$('afCity').value,district:$('afDistrict').value,town:$('afTown').value,
   community:($('afCommSel').value==='__custom'?$('afComm').value.trim():$('afCommSel').value),
-  building:Math.max(1,Math.min(99,parseInt($('afBuilding').value)||1)),
-  unit:Math.max(1,Math.min(9,parseInt($('afUnit').value)||1)),
-  room:Math.max(101,Math.min(9999,parseInt($('afRoom').value)||101))});
+  building:a.building||1,unit:a.unit||1,room:a.room||101});
  const upd=()=>{$('afPreview').textContent='⌂ '+addrStr(readForm())};
  fillCities();upd();
  $('afProv').onchange=()=>{fillCities();upd()};
  $('afCity').onchange=()=>{fillDistricts();upd()};
  $('afDistrict').onchange=()=>{fillTowns();upd()};
  $('afCommSel').onchange=()=>{$('afComm').style.display=$('afCommSel').value==='__custom'?'block':'none';upd()};
- ['afTown','afComm','afBuilding','afUnit','afRoom'].forEach(id=>$(id).oninput=upd);
+ document.querySelectorAll('[data-ah]').forEach(btn=>btn.onclick=()=>{
+  const h=hist[+btn.dataset.ah];if(!h)return;
+  $('afProv').value=h.prov;fillCities();
+  $('afCity').value=h.city;fillDistricts();
+  $('afDistrict').value=h.district;fillTowns();
+  $('afTown').value=h.town;
+  if(COMMUNITIES.includes(h.community)){$('afCommSel').value=h.community;$('afComm').style.display='none'}
+  else{$('afCommSel').value='__custom';$('afComm').value=h.community;$('afComm').style.display='block'}
+  upd();toast('已快速填充历史地址');
+ });
+ ['afTown','afComm'].forEach(id=>$(id).oninput=upd);
  window.__readAddrForm=readForm}
 function saveAddrForm(){const a=window.__readAddrForm?window.__readAddrForm():null;if(!a)return;
  if(!a.community){toast('小区名不能为空，请填写后再保存');setTimeout(()=>{openAddrForm();const sel=$('afCommSel');if(sel){sel.value='__custom';sel.dispatchEvent(new Event('change'));const inp=$('afComm');if(inp)inp.focus()}},60);return}
  confirmMove(a,'确认搬家到新地址','新家安好了。')}
 // ---- 搬家: 搬到好友附近 / 统一搬家入口 (布局背包防砸金不动, 只换地址) ----
 function moveCooldownLeft(){const last=S.lastMoveAt||0;return Math.max(0,3600000-(Date.now()-last))}
-function applyMove(newAddr,why){const old=addrStr();
+function applyMove(newAddr,why){const old=addrStr(),prevAddr=Object.assign({},S.addr);
  S.addr=fillAddrAdmin(newAddr);S.myProv=S.addr.prov;curProv=S.addr.prov;curCity=S.addr.city;curDistrict=S.addr.district;curTown=S.addr.town;
+ S.addrHistory=S.addrHistory||[];
+ [S.addr,prevAddr].forEach(ad=>{if(ad&&ad.prov){const k=addrStr(ad);S.addrHistory=[Object.assign({},ad),...S.addrHistory.filter(h=>addrStr(h)!==k)]}});
+ S.addrHistory=S.addrHistory.slice(0,5);
  S.lastMoveAt=Date.now();S.moveCount=(S.moveCount||0)+1;selTile=null;resetMapZoom();
  newMap(S.addr.prov,{city:S.addr.city,district:S.addr.district,town:S.addr.town});
  save();renderMap();srvSyncHouseSoon();
@@ -5877,7 +6218,7 @@ function openBoard(t){if(t.serverUserId&&srvOn()&&authState().token){openBoardSe
  modal((t.kind==='home'?'我家':'「'+t.name+'」')+'门口留言板',
   '<div style="font-size:12px;color:#96754e">'+esc(tileAddr(t))+' · 共 '+msgs.length+' 条留言</div>'
   +'<div class="boardList">'+msgs.map(m=>'<div class="boardMsg"><b>'+esc(m.nick)+'</b> · '+esc(m.addr)+'<br>'+esc(m.text)+'<small>'+esc(m.time)+'</small></div>').join('')+'</div>'
-  +'<div class="boardRow"><input id="boardInput" maxlength="60" placeholder="在人家门口留句话…"><button id="boardSend">发布</button></div>',
+  +'<div class="boardRow"><input id="boardInput" maxlength="60" placeholder="'+(t.kind==='home'?'回复邻居或给自己家留句话…':'在人家门口留句话…')+'"><button id="boardSend">发布</button></div>',
   [['关闭',null,true]]);
  const send=()=>{const inp=$('boardInput');const text=cleanText(inp.value.trim());
   if(!text){toast('先写点什么再发布');inp.focus();return}
@@ -5895,15 +6236,34 @@ function tipHTML(t){const tags=(STYLE_TAGS[t.tpl]||['温馨']).map(x=>'<span>'+x
  return '<span class="tip"><b>'+(t.kind==='home'?'⌂ 我家':esc(t.name))+'</b> · '+esc(doorPlate(t.addr))+'<br>'
   +'<span class="intro">“'+esc(tileIntro(t))+'”</span><br>'
   +'<span class="tags">'+tags+'</span><br>房屋价值约 '+tileValue(t)+' 金币 · 留言 '+boardMsgs(t).length+' 条</span>'}
+const PERSON_SVG=(fog,seed,badge)=>{
+ const isGirl=(Math.abs(seed||0)%2)===1;
+ const hair=isGirl?'#6b4226':'#4a3828';
+ const shirt=isGirl?(fog?'#f0b8c8':'#e87ca0'):(fog?'#9ec4db':'#5b9bd5');
+ const skin='#ffe0c2';
+ const bCol=badge==='★'?'#e0a83c':badge==='⌂'?'#5c8a47':'#e0583c';
+ return `<svg viewBox="0 0 44 44" style="width:36px;height:36px;overflow:visible">`
+  +`<g class="bangPop"><circle cx="22" cy="4" r="6.5" fill="${bCol}" stroke="#fff" stroke-width="1.5"/>`
+  +`<text x="22" y="7.2" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">${badge||'!'}</text></g>`
+  +`<ellipse cx="22" cy="41" rx="11" ry="2.8" fill="rgba(90,60,30,.22)"/>`
+  +(isGirl?`<circle cx="12.5" cy="19" r="4" fill="${hair}"/><circle cx="31.5" cy="19" r="4" fill="${hair}"/>`:'')
+  +`<path d="M12 40 C12 31 32 31 32 40 Z" fill="${shirt}" stroke="#fff" stroke-width="1.4"/>`
+  +`<circle cx="22" cy="24" r="9.5" fill="${skin}" stroke="rgba(90,60,30,.2)" stroke-width="1.2"/>`
+  +`<path d="M12.5 23 C12.5 14.5 31.5 14.5 31.5 23 C28 19.2 16 19.2 12.5 23 Z" fill="${hair}"/>`
+  +`<circle cx="18.8" cy="24.8" r="1.35" fill="#4a3220"/><circle cx="25.2" cy="24.8" r="1.35" fill="#4a3220"/>`
+  +`<ellipse cx="16" cy="27.2" rx="1.9" ry="1" fill="#f5a5a5"/><ellipse cx="28" cy="27.2" rx="1.9" ry="1" fill="#f5a5a5"/>`
+  +`</svg>`;
+};
 function tileInner(t,i){const z=ZONES[i];
  if(!t.open)return ''
-  +`<span class="ticon">${z==='bld'?BLD_SVG(true,i):zoneSVG(z,true)}</span>`
-  +`<span class="tlabel">${z==='bld'?'?号楼':ZONE_LABEL[z]}</span><span class="tsub">迷雾中</span>`
-  +`<span class="ticon" style="position:absolute;inset:auto 2px 12px 2px;opacity:.9">${CLOUD_SVG}</span>`;
- if(t.kind==='home')return tipHTML(t)+`<span class="ticon">${BLD_SVG(false,4)}</span><span class="tlabel">⌂ 我家</span><span class="tsub">${esc(t.addr.community)}</span><span class="tsub">${doorPlate(t.addr)}</span>`;
- if(t.kind==='neighbor'||t.kind==='legend')return tipHTML(t)+`<span class="ticon">${BLD_SVG(false,hashStr(tileAddr(t)))}</span>`
-  +`<span class="tlabel">${t.kind==='legend'?'★':''}${esc(t.addr.community)}${t.addr.building}号楼</span>`
-  +`<span class="tsub">${t.addr.unit}单元${t.addr.room} · ${esc(t.name)}</span>`;
+  +`<span class="ticon">${z==='bld'?PERSON_SVG(true,i,'!'):zoneSVG(z,true)}</span>`
+  +`<span class="tlabel">${z==='bld'?'神秘住户':ZONE_LABEL[z]}</span><span class="tsub">点击探索</span>`;
+ if(t.kind==='home'){const intro=esc((S.homeIntro||'欢迎来做客').slice(0,8));
+  return tipHTML(t)+`<span class="miniSay">${intro}</span><span class="ticon">${PERSON_SVG(false,4,'⌂')}</span><span class="tlabel">⌂ 我家</span><span class="tsub">${esc(t.addr.community)}</span>`}
+ if(t.kind==='neighbor'||t.kind==='legend'){const intro=esc((tileIntro(t)||'欢迎来做客').slice(0,8));
+  return tipHTML(t)+`<span class="miniSay">${intro}</span><span class="ticon">${PERSON_SVG(false,hashStr(tileAddr(t)),t.kind==='legend'?'★':'!')}</span>`
+  +`<span class="tlabel">${t.kind==='legend'?'★':''}${esc(t.name)}</span>`
+  +`<span class="tsub">${esc(t.addr.community)}</span>`}
  const lab={chest:['▣','宝箱'],mine:['◆','材料堆'],dog:['!','看门狗'],event:['?','神秘事件'],empty:['·','空地']}[t.kind];
  return `<span class="zoneTag">${ZONE_LABEL[z]}</span><span class="ticon">${zoneSVG(z,false)}</span><span class="tlabel">${lab[1]}</span><span class="tsub">${placeName(i,t)}</span>`}
 let __mapSrvKey='',__mapSrvAt=0;
@@ -5932,36 +6292,549 @@ async function srvInjectMapNeighbors(){
   if(changed&&mapView==='prov'){save();renderProv()}
  }catch(e){}
 }
-function renderProv(){const head=$('mapHead'),g=$('grid');if(!g)return;srvInjectMapNeighbors();
- backfillMap();initMapViewport();
+let __b3d=null;
+function disposeBldg3D(){
+ if(!__b3d)return;
+ cancelAnimationFrame(__b3d.raf);
+ if(__b3d.cleanup)try{__b3d.cleanup()}catch(e){}
+ try{__b3d.renderer.dispose();__b3d.renderer.forceContextLoss()}catch(e){}
+ __b3d=null;
+}
+function getAptUnit(fl,u){
+ const idx=(20-fl)*5+(u-1),tileIdx=idx<25?idx:-1,unitNo=fl*100+u;
+ if(tileIdx>=0&&S.map&&S.map.tiles[tileIdx])return{t:S.map.tiles[tileIdx],wi:idx,ti:tileIdx,unitNo,fl,u};
+ const vacant={kind:'vacant',open:true,city:curCity,name:'待入住',intro:'招租中 · 欢迎搬来这里安家',
+  addr:fillAddrAdmin({prov:curProv,city:curCity,district:curDistrict,town:curTown,community:curTown+'公寓'})};
+ return{t:vacant,wi:idx,ti:-1,unitNo,fl,u};
+}
+function openAptUnitAction(t,unitNo){
+ if(!t)return;
+ if(t.kind==='vacant'){
+  modal(`🏢 ${unitNo}室 · 招租中`,`当前房间暂无住户，欢迎搬来 <b>${esc(curTown)}</b> 安家落户！`,[
+   ['🚚 搬来这里安家',()=>{
+    S.homeAddr=fillAddrAdmin({prov:curProv,city:curCity,district:curDistrict,town:curTown,community:curTown+'公寓'});
+    save();if(srvOn()&&authState().token)srvSyncHouse().catch(()=>{});
+    toast(`已搬家到 ${curProv}·${curCity}·${curTown}！`);
+   }],
+   ['关闭',null,true]
+  ]);return;
+ }
+ if(t.kind==='home'){
+  pickTile(selTile,true);
+  modal('⌂ 我家 · '+unitNo+'室',`${esc(addrStr(t.addr))}<br>“${esc(S.homeIntro)}”`,[
+   ['查看我家留言板',()=>openBoard(t)],
+   ['编辑我家介绍',()=>editHomeIntro()],
+   ['关闭',null,true]
+  ]);return;
+ }
+ if(!t.open){
+  pickTile(selTile,true);
+  const c=clueFor(selTile);
+  const clueText=c?{neighbor:'附近有脚印，像是有人家',legend:'金光很盛，不寻常',chest:'隐约有金光',mine:'地下有叮当声',dog:'有狗叫声，小心',event:'气氛怪怪的'}[c]:'一点线索都没有，全凭运气';
+  modal(`🏢 ${unitNo}室 · 神秘住户`,`线索：${clueText}<br>探索后即可查看屋内情况并参观/打砸。`,[
+   ['探索这里（耗1探索点）',()=>{dig(selTile)}],
+   ['取消',null,true]
+  ]);return;
+ }
+ if(t.kind==='neighbor'||t.kind==='legend'){
+  if(mode==='home')homeLayoutCache=layoutData();
+  const value=t._value||(t._value=tileValue(t));
+  const dep=tileDeposit(t,value),reqLvl=reqSmashTier(value),need=smashTierInfo(reqLvl),useLvl=pickSmashTier(reqLvl);
+  const protMs=t.serverUserId?Math.max(0,(t.protectionUntil||0)-Date.now()):0;
+  const blocked=(dep>0&&!useLvl)||protMs>0;
+  const msgCnt=t.serverUserId?(t.messageCount||0):boardMsgs(t).length;
+  const statusTxt=protMs>0?`保护期中（约 ${fmtProt(protMs)}）`:dep>0?`已放防砸金 ${dep} 币（需 ${need.icon}${need.name}，${useLvl?'已具备':'缺卡'}）`:'未放防砸金（可直接打砸）';
+  modal(`🏠 ${esc(t.name)}（${unitNo}室）`,
+   `${esc(tileAddr(t))} · ${t.tpl}风格<br>“${esc(tileIntro(t))}”<br>房屋价值约 <b>${value}</b> 金币 · ${statusTxt}`,[
+    ['🚪 开门参观',()=>enterNeighborFP(t,value,true)],
+    [dep>0?`🔨 用${need.icon}${need.name}打砸`:'🔨 开门进屋打砸',()=>{
+     if(blocked){
+      if(protMs>0){toast('他家在保护期中，暂时不能砸，只能参观留言');return false}
+      toast(`对方房价 ${value} 金币，需要 ${need.icon}${need.name}，去商城购买吧！`);
+      $('modal').style.display='none';hallCat='打砸卡';openHall();return false;
+     }
+     enterNeighborFP(t,value);
+    }],
+    [`💬 门口留言板（${msgCnt}）`,()=>openBoard(t)],
+    ['取消',null,true]
+   ]);return;
+ }
+ pickTile(selTile,true);
+}
+function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');if(!g||!vp)return;srvInjectMapNeighbors();
+ backfillMap();
  $('cnWrap').style.display='none';$('provWrap').style.display='block';
- $('regionWrap').style.display='none';$('gridViewport').style.display='block';
+ $('regionWrap').style.display='none';vp.style.display='block';
+ if($('previewCard'))$('previewCard').style.display='none';
  $('crumbs').innerHTML=crumbsHTML();bindCrumbs();
- const opened=S.map.tiles.filter(t=>t.open).length;
  head.innerHTML=`<div class="mapBar"><button class="sbtn" id="backChina">← 中国地图</button>
- <h3 style="margin:0">${esc(curTown)}街区寻宝</h3><button class="sbtn" id="addrBtn2">搬家/自建地址</button></div>
- <p>${curProv}·${curCity}·${curDistrict}·${curTown}${curProv===S.addr.prov&&curTown===S.addr.town?' · ⌂我家：<b>'+esc(addrStr())+'</b>':''}<br>
- 第${S.map.level}张图 · 已探索 ${opened}/25 · 探索点 ${S.points} · 藏宝图碎片 ${S.map.pieces}/3</p>`;
- $('backChina').onclick=()=>{mapView='china';renderMap();preview('点一个省份，进省里街区寻宝。颜色越深，那里玩的人越多。')};
+ <h3 style="margin:0">${esc(curTown)} · 3D 20层公寓</h3><button class="sbtn" id="enterLobbyBtn" style="background:#d46b34;color:#fff;border-color:#c25a24">🚪 进楼坐电梯</button><button class="sbtn" id="addrBtn2">搬家/自建地址</button></div>
+ <p>${curProv}·${curCity}·${curDistrict}·${curTown}（20 层 × 5 户 = 100 户）· <b>滚轮放大看窗户昵称，点窗户/红框进屋，或进楼坐电梯逛走廊</b> · 探索点 ${S.points}</p>`;
+ $('backChina').onclick=()=>{disposeBldg3D();if($('previewCard'))$('previewCard').style.display='';mapView='china';renderMap();preview('点一个省份，进省里寻宝。')};
+ $('enterLobbyBtn').onclick=()=>enterAptLobby(1,0);
  $('addrBtn2').onclick=openAddrForm;
- const cityCount={};S.map.tiles.forEach(t=>{if(t.city&&(t.kind==='neighbor'||t.kind==='legend'))cityCount[t.city]=(cityCount[t.city]||0)+1});
- $('cityChips').innerHTML=PROV[curProv].cities.map(c=>`<span class="cityChip">${c} <b>${cityCount[c]||0}户</b></span>`).join('');
- g.innerHTML=streetSVG(curProv);applyMapTransform();
- S.map.tiles.forEach((t,i)=>{const d=document.createElement('div');
-  d.className='tile z-'+ZONES[i]+(i<5?' tipDown':'')+(t.open?'':' fog')+(selTile===i?' sel':'')
-   +(t.kind==='home'?' homeTile':'')+(t.open&&t.kind==='legend'?' legendTile':'');
-  d.dataset.i=i;d.style.left=((i%5)*20+1.3)+'%';d.style.top=(((i/5)|0)*20+1.3)+'%';
-  d.innerHTML=tileInner(t,i);
-  d.title=t.open?tileAddr(t)+(t.name?' '+t.name:''):placeName(i,t)+'（迷雾中）';
-  if(!t.open){const c=clueFor(i);if(c){const sp=document.createElement('span');sp.className='clue';sp.style.background=CLUE[c];d.appendChild(sp)}
-   if(t.kind==='legend'&&S.map.pieces>=3)d.style.boxShadow='0 0 0 3px #e0a83c,0 0 18px #e0a83c'}
-  d.onclick=()=>pickTile(i);g.appendChild(d)})}
+ disposeBldg3D();
+ g.style.transform='';g.innerHTML='';
+ const w=vp.clientWidth||360,h=vp.clientHeight||360;
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0xdcebf4);sc.fog=new THREE.Fog(0xdcebf4,18,42);
+ const cam=new THREE.PerspectiveCamera(40,w/h,.1,80);
+ const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(w,h);ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ ren.domElement.style.cssText='width:100%;height:100%;display:block;border-radius:16px';
+ g.appendChild(ren.domElement);
+ sc.add(new THREE.HemisphereLight(0xfff6e5,0x8ea8b8,.95));
+ const dl=new THREE.DirectionalLight(0xffe7c2,1.1);dl.position.set(8,18,12);sc.add(dl);
+ // 地面 + 绿化草坪 + 1楼大厅
+ const gnd=new THREE.Mesh(new THREE.PlaneGeometry(36,36),new THREE.MeshStandardMaterial({color:0xdde6c8,roughness:.95}));
+ gnd.rotation.x=-Math.PI/2;sc.add(gnd);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(36,4.2),new THREE.MeshStandardMaterial({color:0xc9c2b2,roughness:.95}));
+ road.rotation.x=-Math.PI/2;road.position.set(0,.01,4.8);sc.add(road);
+ // 20层主楼体 (高 14.8m, 宽 5.4m, 深 3.0m)
+ const FLOORS_N=20,FL_H=.7,BLDG_H=FLOORS_N*FL_H+.8,BLDG_W=5.4,BLDG_D=3.0;
+ const wallM=new THREE.MeshStandardMaterial({color:0xf5ead4,roughness:.85});
+ const trimM=new THREE.MeshStandardMaterial({color:0xdcc5a1,roughness:.8});
+ const roofM=new THREE.MeshStandardMaterial({color:0xb8633b,roughness:.75});
+ const railM=new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:.7});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(BLDG_W,BLDG_H,BLDG_D),wallM);
+ body.position.y=BLDG_H/2;sc.add(body);
+ // 楼顶女儿墙 + 水箱
+ const para=new THREE.Mesh(new THREE.BoxGeometry(BLDG_W+.2,.32,BLDG_D+.2),roofM);
+ para.position.y=BLDG_H+.16;sc.add(para);
+ const tank=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.85,16),new THREE.MeshStandardMaterial({color:0xd8e0e6,roughness:.5}));
+ tank.position.set(-1.3,BLDG_H+.72,-.2);sc.add(tank);
+ // 1楼雨棚与大门
+ const canopy=new THREE.Mesh(new THREE.BoxGeometry(2.2,.14,1.1),roofM);canopy.position.set(0,.88,BLDG_D/2+.5);sc.add(canopy);
+ const doorM=new THREE.Mesh(new THREE.BoxGeometry(1.1,.8,.08),new THREE.MeshStandardMaterial({color:0x6e4728,roughness:.7}));
+ doorM.position.set(0,.4,BLDG_D/2+.02);doorM.userData={isLobbyDoor:true};sc.add(doorM);
+ // 门前小树
+ [-3.6,-2.9,2.9,3.6].forEach(tx=>{
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.7,8),railM);tr.position.set(tx,.35,2.4);sc.add(tr);
+  const lf=new THREE.Mesh(new THREE.SphereGeometry(.48,12,10),new THREE.MeshStandardMaterial({color:0x7aa864,roughness:.85}));
+  lf.position.set(tx,1.0,2.4);sc.add(lf);
+ });
+ // 20层 × 5扇 3D 窗户 + 阳台 + 悬浮 ! 标牌
+ const winMeshes=[doorM],descMeshes=[];
+ const darkGlass=new THREE.MeshStandardMaterial({color:0x4e677a,roughness:.35});
+ const litGlass=new THREE.MeshStandardMaterial({color:0xffe49e,emissive:0xffbe4f,emissiveIntensity:.55,roughness:.25});
+ const homeGlass=new THREE.MeshStandardMaterial({color:0xb8e6a3,emissive:0x6db852,emissiveIntensity:.55,roughness:.25});
+ const legGlass=new THREE.MeshStandardMaterial({color:0xffdf78,emissive:0xf0a824,emissiveIntensity:.75,roughness:.2});
+ const frameGeo=new THREE.BoxGeometry(.76,.46,.08),glassGeo=new THREE.BoxGeometry(.64,.36,.1),sillGeo=new THREE.BoxGeometry(.84,.06,.24),cardGeo=new THREE.PlaneGeometry(.66,.38);
+ const TPL_SAY={'温馨':'暖光温馨小屋，欢迎来做客','少女':'少女心满满，进来看看呀','运动':'阳光活力风，一起嗨','猫奴':'屋里有猫，进门轻点哦','电竞':'氛围灯拉满，开黑基地'};
+ const makeWinCard=(title,desc,accent,opened)=>{
+  const cv=document.createElement('canvas');cv.width=240;cv.height=136;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle=opened?'rgba(255,250,240,.96)':'rgba(232,238,244,.94)';
+  ctx.fillRect(0,0,240,136);
+  ctx.fillStyle=accent;ctx.fillRect(0,0,240,16);
+  ctx.fillStyle='#3d2817';ctx.font='bold 30px sans-serif';ctx.textBaseline='top';
+  ctx.fillText(title.slice(0,8),12,26);
+  ctx.fillStyle='#6b5139';ctx.font='22px sans-serif';
+  const d1=desc.slice(0,10),d2=desc.length>10?desc.slice(10,19)+(desc.length>19?'…':''):'';
+  ctx.fillText(d1,12,68);if(d2)ctx.fillText(d2,12,98);
+  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+  return new THREE.MeshBasicMaterial({map:tex});
+ };
+ for(let fl=1;fl<=FLOORS_N;fl++){
+  const fy=.85+(fl-1)*FL_H;
+  if(fl%5===0){const band=new THREE.Mesh(new THREE.BoxGeometry(BLDG_W+.08,.07,BLDG_D+.08),trimM);band.position.y=fy-.32;sc.add(band)}
+  for(let u=1;u<=5;u++){
+   const wx=-2.0+(u-1)*1.0,idx=(20-fl)*5+(u-1),tileIdx=idx<25?idx:-1,t=tileIdx>=0?S.map.tiles[tileIdx]:null;
+   const unitNo=fl*100+u,isHome=t&&t.kind==='home',isLeg=t&&t.kind==='legend';
+   const isLit=!!(t&&(t.open||isHome||t.serverUserId));
+   const isOnline=!!(t&&(t.atHome||t.online));
+   const fr=new THREE.Mesh(frameGeo,railM);fr.position.set(wx,fy,BLDG_D/2+.02);
+   fr.userData={wi:idx,ti:tileIdx,unitNo,fl};sc.add(fr);winMeshes.push(fr);
+   const sill=new THREE.Mesh(sillGeo,trimM);sill.position.set(wx,fy-.24,BLDG_D/2+.1);sc.add(sill);
+   const gl=new THREE.Mesh(glassGeo,isHome?homeGlass:isLeg&&t.open?legGlass:isLit?litGlass:darkGlass);
+   gl.position.set(wx,fy,BLDG_D/2+.05);
+   gl.userData={wi:idx,ti:tileIdx,unitNo,fl};
+   sc.add(gl);winMeshes.push(gl);
+   // 放大后在窗户上展示昵称与房屋描述
+   let wTitle='',wDesc='',wAcc='#c87d4b',wOpen=true;
+   if(t){
+    if(isHome){wTitle='⌂ 我家';wDesc=S.homeIntro||'欢迎来做客';wAcc='#5c8a47'}
+    else if(!t.open){wTitle=unitNo+'室 神秘户';wDesc='点击红框探索屋内';wAcc='#e0583c';wOpen=false}
+    else if(t.kind==='neighbor'||t.kind==='legend'){wTitle=(isLeg?'★':'')+t.name;wDesc=tileIntro(t)||'欢迎来做客';wAcc=isLeg?'#d98a16':isOnline?'#2ecc71':'#e0583c'}
+    else{wTitle=unitNo+'室';wDesc=t.result||'已探索';wAcc='#8c7a6b'}
+   }else{
+    wTitle=unitNo+'室 待入住';wDesc='招租中 · 点击搬家入住';wAcc='#8c9aa6';wOpen=false;
+   }
+   const cm=new THREE.Mesh(cardGeo,makeWinCard(wTitle,wDesc,wAcc,wOpen));
+   cm.position.set(wx,fy,BLDG_D/2+.115);cm.visible=false;
+   cm.userData={wi:idx,ti:tileIdx,unitNo,fl};sc.add(cm);winMeshes.push(cm);descMeshes.push(cm);
+   if(isHome||isLeg||isOnline||(t&&(!t.open||t.kind==='neighbor'))){
+    const bc=isHome?'#5c8a47':isLeg?'#d98a16':isOnline?'#2ecc71':'#e0583c';
+    const bTxt=isHome?'⌂':isLeg?'★':isOnline?'●':'!';
+    const sp=rtLabel(bTxt,bc,'#fff');sp.scale.set(.32,.32,1);sp.position.set(wx+.26,fy+.22,BLDG_D/2+.26);
+    sp.userData={wi:idx,ti:tileIdx,unitNo,fl};sc.add(sp);winMeshes.push(sp);
+   }
+  }
+ }
+ // 选中窗户的 3D 高亮框
+ const selRing=new THREE.Mesh(new THREE.BoxGeometry(.9,.58,.14),new THREE.MeshBasicMaterial({color:0xff5a36,wireframe:true}));
+ selRing.visible=false;sc.add(selRing);
+ // 3D 交互：拖动旋转/上下浏览楼层，滚轮缩放，放大看窗户昵称与描述，点击窗户或红框弹出参观/打砸
+ const st={yaw:.25,y:8.5,dist:11.5,dragging:false,lx:0,ly:0,moved:0,selMesh:null};
+ const updCam=()=>{
+  st.dist=Math.max(4.5,Math.min(20,st.dist));st.y=Math.max(1.5,Math.min(BLDG_H,st.y));
+  st.yaw=Math.max(-.95,Math.min(.95,st.yaw));
+  cam.position.set(Math.sin(st.yaw)*st.dist,st.y+1.2,Math.cos(st.yaw)*st.dist+1.5);
+  cam.lookAt(0,st.y,1.2);
+  const showDesc=st.dist<8.2;
+  for(let k=0;k<descMeshes.length;k++)descMeshes[k].visible=showDesc;
+ };
+ updCam();
+ const rc=new THREE.Raycaster(),pv=new THREE.Vector2();
+ ren.domElement.onpointerdown=e=>{st.dragging=true;st.lx=e.clientX;st.ly=e.clientY;st.moved=0;ren.domElement.setPointerCapture(e.pointerId)};
+ ren.domElement.onpointermove=e=>{if(!st.dragging)return;const dx=e.clientX-st.lx,dy=e.clientY-st.ly;st.lx=e.clientX;st.ly=e.clientY;st.moved+=Math.hypot(dx,dy);
+  st.yaw-=dx*.007;st.y+=dy*.035;updCam()};
+ ren.domElement.onpointerup=e=>{st.dragging=false;if(st.moved>8)return;
+  const r=ren.domElement.getBoundingClientRect();
+  pv.x=((e.clientX-r.left)/r.width)*2-1;pv.y=-((e.clientY-r.top)/r.height)*2+1;
+  rc.setFromCamera(pv,cam);const hits=rc.intersectObjects(winMeshes,false);
+  if(!hits.length)return;
+  const u=hits[0].object.userData;
+  if(u.isLobbyDoor){enterAptLobby(1,0);return}
+  selTile=u.ti>=0?u.ti:u.wi;
+  const wx=-2.0+((u.unitNo%100)-1)*1.0,fy=.85+(u.fl-1)*FL_H;
+  selRing.position.set(wx,fy,BLDG_D/2+.06);selRing.visible=true;
+  if(u.ti>=0){openAptUnitAction(S.map.tiles[u.ti],u.unitNo);return}
+  const info=getAptUnit(u.fl,u.unitNo%100);
+  openAptUnitAction(info.t,u.unitNo);
+ };
+ ren.domElement.addEventListener('wheel',e=>{e.preventDefault();st.dist+=e.deltaY*.01;updCam()},{passive:false});
+ $('zoomIn').onclick=()=>{st.dist-=2;updCam()};
+ $('zoomOut').onclick=()=>{st.dist+=2;updCam()};
+ $('zoomReset').onclick=()=>{st.yaw=.25;st.y=8.5;st.dist=11.5;updCam()};
+ const tick=()=>{__b3d.raf=requestAnimationFrame(tick);ren.render(sc,cam)};
+ __b3d={renderer:ren,raf:0};tick();}
+// 3D 公寓内部走廊 + 电梯选层传送 + 门牌直达
+function enterAptLobby(startFloor=1,focusUnit=0){
+ const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');if(!g||!vp)return;
+ if($('previewCard'))$('previewCard').style.display='none';
+ disposeBldg3D();
+ let curFl=Math.max(1,Math.min(20,startFloor||1)),lobbyViewTP=true,lobbyOnlineCnt=1;
+ const renderHead=()=>{
+  head.innerHTML=`<div class="mapBar" style="flex-wrap:wrap;gap:6px">
+   <button class="sbtn" id="exitLobbyBtn">← 看楼外观</button>
+   <h3 style="margin:0;font-size:15px">🏢 ${curFl}F 走廊</h3>
+   <span id="lobbyCntBadge" style="font-size:12px;padding:3px 8px;border-radius:999px;background:#e8f3e4;color:#3d6b2e;font-weight:700">👥 本层 ${lobbyOnlineCnt} 人</span>
+   <button class="sbtn" id="openElevBtn" style="background:#3a6b8c;color:#fff;border-color:#2c5673">🛗 坐电梯</button>
+   <button class="sbtn" id="toggleLobbyViewBtn">${lobbyViewTP?'👁️ 切第一人称':'👁️ 切第三人称'}</button>
+   <span style="display:inline-flex;align-items:center;gap:4px">
+    <input id="directUnitInp" type="number" placeholder="门牌如1203" style="width:104px;padding:4px 8px;border:1px solid #d5c3a8;border-radius:8px;font-size:12px">
+    <button class="sbtn" id="directUnitBtn">直达</button>
+   </span></div>
+   <p style="margin:4px 0 0;font-size:12px"><b>WASD / 方向键走动 · 拖动旋转视角 · 点防盗门敲门进屋 · 点电梯选 1~20 层（支持多人同层实时相遇）</b></p>`;
+  $('exitLobbyBtn').onclick=()=>renderProv();
+  $('openElevBtn').onclick=()=>openElevatorModal();
+  $('toggleLobbyViewBtn').onclick=()=>{lobbyViewTP=!lobbyViewTP;myAvatar.g.visible=lobbyViewTP;renderHead()};
+  const goDirect=()=>{
+   const v=parseInt(($('directUnitInp').value||'').trim(),10);
+   const fl=Math.floor(v/100),u=v%100;
+   if(!v||fl<1||fl>20||u<1||u>5){toast('请输入有效门牌：101~2005（尾号1~5）');return}
+   toast(`直达 ${fl}楼 ${v}室门口！`);
+   switchFloor(fl,u);
+  };
+  $('directUnitBtn').onclick=goDirect;
+  $('directUnitInp').onkeydown=e=>{if(e.key==='Enter')goDirect()};
+ };
+ renderHead();
+ g.style.transform='';g.innerHTML='';
+ const w=vp.clientWidth||360,h=vp.clientHeight||360;
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0xefe6d8);
+ const cam=new THREE.PerspectiveCamera(58,w/h,.1,45);
+ const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(w,h);ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ ren.domElement.style.cssText='width:100%;height:100%;display:block;border-radius:16px';
+ g.appendChild(ren.domElement);
+ sc.add(new THREE.HemisphereLight(0xfff9ee,0xb8a48c,1.1));
+ const dl=new THREE.DirectionalLight(0xfff0d4,.85);dl.position.set(2,6,4);sc.add(dl);
+ // 走廊结构：长 18m (x: -9..9), 宽 4.2m (z: -2.1..2.1), 高 3.2m
+ const floorM=new THREE.Mesh(new THREE.PlaneGeometry(18,4.2),new THREE.MeshStandardMaterial({color:0xd8ccb8,roughness:.75}));
+ floorM.rotation.x=-Math.PI/2;sc.add(floorM);
+ const ceilM=new THREE.Mesh(new THREE.PlaneGeometry(18,4.2),new THREE.MeshStandardMaterial({color:0xf8f3ea,roughness:.9}));
+ ceilM.rotation.x=Math.PI/2;ceilM.position.y=3.2;sc.add(ceilM);
+ const wallMat=new THREE.MeshStandardMaterial({color:0xf3eadb,roughness:.88});
+ const backW=new THREE.Mesh(new THREE.BoxGeometry(18,3.2,.16),wallMat);backW.position.set(0,1.6,-2.1);sc.add(backW);
+ const frontW=new THREE.Mesh(new THREE.BoxGeometry(18,3.2,.16),wallMat);frontW.position.set(0,1.6,2.1);sc.add(frontW);
+ const leftW=new THREE.Mesh(new THREE.BoxGeometry(.16,3.2,4.2),wallMat);leftW.position.set(-9,1.6,0);sc.add(leftW);
+ const rightW=new THREE.Mesh(new THREE.BoxGeometry(.16,3.2,4.2),wallMat);rightW.position.set(9,1.6,0);sc.add(rightW);
+ // 吊顶暖光灯条
+ for(let lx=-6;lx<=6;lx+=3){
+  const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.1,.06,.35),new THREE.MeshBasicMaterial({color:0xfff6dd}));
+  lamp.position.set(lx,3.16,0);sc.add(lamp);
+ }
+ // 左侧 3D 电梯间 (x = -8.85)
+ const elevMetal=new THREE.MeshStandardMaterial({color:0x9aa4ad,metalness:.55,roughness:.35});
+ const elevFrame=new THREE.Mesh(new THREE.BoxGeometry(.2,2.45,1.8),new THREE.MeshStandardMaterial({color:0x59626a,roughness:.5}));
+ elevFrame.position.set(-8.88,1.22,0);sc.add(elevFrame);
+ const elevL=new THREE.Mesh(new THREE.BoxGeometry(.14,2.25,.78),elevMetal);elevL.position.set(-8.82,1.12,-.4);
+ const elevR=new THREE.Mesh(new THREE.BoxGeometry(.14,2.25,.78),elevMetal);elevR.position.set(-8.82,1.12,.4);
+ elevL.userData={isElev:true};elevR.userData={isElev:true};sc.add(elevL);sc.add(elevR);
+ // 电梯顶部 LED 楼层屏
+ const makeLedTex=fl=>{
+  const cv=document.createElement('canvas');cv.width=128;cv.height=64;
+  const ctx=cv.getContext('2d');ctx.fillStyle='#1a1e22';ctx.fillRect(0,0,128,64);
+  ctx.fillStyle='#ff5233';ctx.font='bold 42px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(fl+'F',64,34);
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;return tx;
+ };
+ const ledMat=new THREE.MeshBasicMaterial({map:makeLedTex(curFl)});
+ const ledScr=new THREE.Mesh(new THREE.PlaneGeometry(.7,.35),ledMat);
+ ledScr.rotation.y=Math.PI/2;ledScr.position.set(-8.76,2.68,0);ledScr.userData={isElev:true};sc.add(ledScr);
+ // 电梯外呼按钮盒
+ const callBox=new THREE.Mesh(new THREE.BoxGeometry(.08,.36,.2),new THREE.MeshStandardMaterial({color:0xd8dce0,metalness:.4}));
+ callBox.position.set(-8.82,1.2,1.15);callBox.userData={isElev:true};sc.add(callBox);
+ // 走廊 5 扇防盗门组（换楼层时动态刷新门牌与状态）
+ const clickables=[elevL,elevR,ledScr,callBox];
+ const doorGroup=new THREE.Group();sc.add(doorGroup);
+ const doorX=[-5.6,-2.8,0,2.8,5.6];
+ const selDoorRing=new THREE.Mesh(new THREE.BoxGeometry(1.38,2.38,.12),new THREE.MeshBasicMaterial({color:0xff5a36,wireframe:true}));
+ selDoorRing.visible=false;sc.add(selDoorRing);
+ const TPL_SAY={'温馨':'暖光温馨小屋，欢迎来做客','少女':'少女心满满，进来看看呀','运动':'阳光活力风，一起嗨','猫奴':'屋里有猫，进门轻点哦','电竞':'氛围灯拉满，开黑基地'};
+ const makeDoorSign=(unitNo,title,desc,tag,accent)=>{
+  const cv=document.createElement('canvas');cv.width=280;cv.height=168;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#fffaf2';ctx.fillRect(0,0,280,168);
+  ctx.fillStyle=accent;ctx.fillRect(0,0,280,40);
+  ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.textBaseline='middle';
+  ctx.fillText(unitNo+'室 · '+tag,14,20);
+  ctx.fillStyle='#3d2817';ctx.font='bold 30px sans-serif';ctx.textBaseline='top';
+  ctx.fillText(title.slice(0,9),14,52);
+  ctx.fillStyle='#6b5139';ctx.font='21px sans-serif';
+  ctx.fillText(desc.slice(0,12),14,96);
+  if(desc.length>12)ctx.fillText(desc.slice(12,23)+(desc.length>23?'…':''),14,126);
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshBasicMaterial({map:tx});
+ };
+ const buildFloorDoors=()=>{
+  while(doorGroup.children.length)doorGroup.remove(doorGroup.children[0]);
+  clickables.length=4;
+  for(let u=1;u<=5;u++){
+   const info=getAptUnit(curFl,u),t=info.t,dx=doorX[u-1];
+   const isHome=t.kind==='home',isLeg=t.kind==='legend',isVacant=t.kind==='vacant',isOnline=!!(t.atHome||t.online);
+   const doorCol=isHome?0x5c8a47:isLeg?0xc88a28:isVacant?0x7d8c99:!t.open?0x6c7a86:0x8c5636;
+   const fr=new THREE.Mesh(new THREE.BoxGeometry(1.26,2.28,.14),new THREE.MeshStandardMaterial({color:0x4a3423,roughness:.7}));
+   fr.position.set(dx,1.14,-1.99);doorGroup.add(fr);
+   const dp=new THREE.Mesh(new THREE.BoxGeometry(1.12,2.18,.12),new THREE.MeshStandardMaterial({color:doorCol,roughness:.55}));
+   dp.position.set(dx,1.1,-1.96);dp.userData=info;doorGroup.add(dp);clickables.push(dp);
+   const knob=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),new THREE.MeshStandardMaterial({color:0xe8c468,metalness:.7,roughness:.25}));
+   knob.position.set(dx+.42,1.02,-1.87);doorGroup.add(knob);
+   const mat=new THREE.Mesh(new THREE.BoxGeometry(1.0,.02,.52),new THREE.MeshStandardMaterial({color:0xb5895a,roughness:.95}));
+   mat.position.set(dx,.01,-1.58);doorGroup.add(mat);
+   const title=isHome?'⌂ 我家':isVacant?'待入住':!t.open?'神秘住户':(isLeg?'★':'')+t.name;
+   const desc=isHome?(S.homeIntro||'欢迎来做客'):isVacant?'招租中 · 点门搬来安家':!t.open?'点击防盗门探索屋内':(tileIntro(t)||TPL_SAY[t.tpl]||'欢迎来做客');
+   const tag=isHome?'我家':isVacant?'招租中':isOnline?'在线':!t.open?'未探索':'可拜访';
+   const acc=isHome?'#5c8a47':isVacant?'#7d8c99':isOnline?'#2ecc71':!t.open?'#e0583c':isLeg?'#d98a16':'#c86d3b';
+   const sign=new THREE.Mesh(new THREE.PlaneGeometry(.96,.58),makeDoorSign(info.unitNo,title,desc,tag,acc));
+   sign.position.set(dx,1.62,-1.88);sign.userData=info;doorGroup.add(sign);clickables.push(sign);
+  }
+ };
+ buildFloorDoors();
+ // 玩家自己的 Q 版小人（默认第三人称）
+ const myAvatar=buildChar(ensureLook(),false);
+ myAvatar.g.scale.setScalar(.82);
+ const myTag=rtLabel((S.nick||'我').slice(0,8),'#5c8a47','#fff');
+ myTag.scale.set(.42,.14,1);myTag.position.set(0,1.62,0);myAvatar.g.add(myTag);
+ myAvatar.g.visible=lobbyViewTP;sc.add(myAvatar.g);
+ // 多人在线小人容器（上限同屏渲染 24 个最近玩家，人多也不卡）
+ const MAX_LOBBY_AVATARS=24;
+ const remoteMap=new Map(),npcList=[];
+ const spawnNpcWalkers=()=>{
+  npcList.forEach(n=>sc.remove(n.ch.g));npcList.length=0;
+  for(let k=0;k<2;k++){
+   const stName=LOOK_STYLES[(curFl+k)%LOOK_STYLES.length][0];
+   const ch=buildChar({style:stName,hair:LOOK_COLORS.hair[(curFl+k)%6],top:LOOK_COLORS.top[(curFl+k+1)%6],pants:LOOK_COLORS.pants[(curFl+k+2)%6],shoes:LOOK_COLORS.shoes[0]},false);
+   ch.g.scale.setScalar(.8);
+   const nick=NICKS[(curFl*5+k*3+curProv.length)%NICKS.length];
+   const tg=rtLabel(nick,'#6b5139','#fff');tg.scale.set(.58,.18,1);tg.position.set(0,1.65,0);ch.g.add(tg);
+   const nx=-3.6+k*2.8,nz=.05+k*.5;ch.g.position.set(nx,0,nz);sc.add(ch.g);
+   npcList.push({ch,x:nx,z:nz,dir:k===0?1:-1,spd:.018+k*.006});
+  }
+ };
+ spawnNpcWalkers();
+ let curLobbyRoom='',lastMovePush=0,lobbyEs=null;
+ const getLobbyRoomId=fl=>'lobby_'+curProv+'_'+curTown+'_'+fl;
+ const closeLobbyStream=()=>{if(lobbyEs){try{lobbyEs.close()}catch(e){}lobbyEs=null}};
+ const updLobbyPeersUI=()=>{
+  const n=remoteMap.size;
+  lobbyOnlineCnt=1+n;
+  if($('lobbyCntBadge'))$('lobbyCntBadge').textContent=`👥 本层 ${lobbyOnlineCnt} 人${n>MAX_LOBBY_AVATARS?'（近处24）':''}`;
+  npcList.forEach(np=>{np.ch.g.visible=(n===0)});
+  if(n>MAX_LOBBY_AVATARS){
+   const arr=[...remoteMap.values()].sort((a,b)=>Math.hypot(a.tx-st.x,a.tz-st.z)-Math.hypot(b.tx-st.x,b.tz-st.z));
+   arr.forEach((r,i)=>{r.ch.g.visible=(i<MAX_LOBBY_AVATARS)});
+  }
+ };
+ const upsertPeer=m=>{
+  if(!m||!m.userId||m.userId===authState().userId)return;
+  let r=remoteMap.get(m.userId);
+  if(!r){
+   const ch=buildChar(m.look||ensureLook(),false);ch.g.scale.setScalar(.82);
+   const tg=rtLabel((m.nick||'邻居').slice(0,8),'#3a6b8c','#fff');tg.scale.set(.58,.18,1);tg.position.set(0,1.65,0);ch.g.add(tg);
+   ch.g.position.set(m.x||0,0,m.z||.5);sc.add(ch.g);
+   r={ch,tx:m.x||0,tz:m.z||.5,tyaw:m.face||0};remoteMap.set(m.userId,r);
+  }else{r.tx=m.x!=null?m.x:r.tx;r.tz=m.z!=null?m.z:r.tz;if(m.face!=null)r.tyaw=m.face}
+  updLobbyPeersUI();
+ };
+ const joinLobbyRoom=fl=>{
+  closeLobbyStream();
+  curLobbyRoom=getLobbyRoomId(fl);
+  remoteMap.forEach(r=>sc.remove(r.ch.g));remoteMap.clear();
+  updLobbyPeersUI();
+  if(!srvOn()||!authState().token)return;
+  try{
+   const base=srvUrl().replace(/\/+$/,'');
+   lobbyEs=new EventSource(`${base}/rt/stream?token=${encodeURIComponent(authState().token)}&house=${encodeURIComponent(curLobbyRoom)}`);
+   lobbyEs.onmessage=ev=>{
+    try{
+     const msg=JSON.parse(ev.data);
+     if(msg.type==='roster'&&Array.isArray(msg.peers)){msg.peers.forEach(upsertPeer);updLobbyPeersUI()}
+     else if(msg.type==='join'&&msg.peer)upsertPeer(msg.peer);
+     else if(msg.type==='pos')upsertPeer(msg);
+     else if(msg.type==='leave'&&msg.userId){
+      const r=remoteMap.get(msg.userId);if(r){sc.remove(r.ch.g);remoteMap.delete(msg.userId);updLobbyPeersUI()}
+     }
+    }catch(e){}
+   };
+  }catch(e){}
+ };
+ // 玩家位置与视角控制
+ const st={x:-7.2,z:.4,yaw:-Math.PI/2,charYaw:Math.PI/2,dragging:false,lx:0,ly:0,moved:0,keys:{},elevAnim:0};
+ const focusDoor=(uIdx)=>{
+  const tx=doorX[Math.max(0,Math.min(4,uIdx-1))];
+  st.x=tx;st.z=.85;st.yaw=0;st.charYaw=Math.PI;
+  selDoorRing.position.set(tx,1.14,-1.95);selDoorRing.visible=true;
+ };
+ if(focusUnit>0){const fu=focusUnit%100;if(fu>=1&&fu<=5)focusDoor(fu)}
+ joinLobbyRoom(curFl);
+ const switchFloor=(newFl,targetU=0)=>{
+  curFl=Math.max(1,Math.min(20,newFl));
+  st.elevAnim=1;
+  renderHead();
+  ledMat.map=makeLedTex(curFl);ledMat.needsUpdate=true;
+  buildFloorDoors();
+  spawnNpcWalkers();
+  selDoorRing.visible=false;
+  if(targetU>=1&&targetU<=5)focusDoor(targetU);
+  else{st.x=-7.2;st.z=.4;st.yaw=-Math.PI/2}
+  joinLobbyRoom(curFl);
+ };
+ const openElevatorModal=()=>{
+  let gridHtml='<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px">';
+  for(let f=20;f>=1;f--){
+   const act=f===curFl?'background:#d46b34;color:#fff;font-weight:700':'background:#f7efe3;color:#4a3220';
+   gridHtml+=`<button class="sbtn elevFlBtn" data-fl="${f}" style="${act};padding:8px 0">${f}F</button>`;
+  }
+  gridHtml+='</div>';
+  modal('🛗 电梯选层（当前 '+curFl+'F）','选择要前往的楼层，电梯将直接传送过去：'+gridHtml,[['取消',null,true]]);
+  document.querySelectorAll('.elevFlBtn').forEach(b=>b.onclick=()=>{
+   const f=parseInt(b.dataset.fl,10);
+   $('modal').style.display='none';
+   toast(`🛗 电梯叮咚！到达 ${f} 楼`);
+   switchFloor(f,0);
+  });
+ };
+ const onKD=e=>{st.keys[e.key.toLowerCase()]=true};
+ const onKU=e=>{st.keys[e.key.toLowerCase()]=false};
+ window.addEventListener('keydown',onKD);window.addEventListener('keyup',onKU);
+ const rc=new THREE.Raycaster(),pv=new THREE.Vector2();
+ ren.domElement.onpointerdown=e=>{st.dragging=true;st.lx=e.clientX;st.ly=e.clientY;st.moved=0;ren.domElement.setPointerCapture(e.pointerId)};
+ ren.domElement.onpointermove=e=>{if(!st.dragging)return;const dx=e.clientX-st.lx,dy=e.clientY-st.ly;st.lx=e.clientX;st.ly=e.clientY;st.moved+=Math.hypot(dx,dy);
+  st.yaw-=dx*.006};
+ ren.domElement.onpointerup=e=>{st.dragging=false;if(st.moved>8)return;
+  const r=ren.domElement.getBoundingClientRect();
+  pv.x=((e.clientX-r.left)/r.width)*2-1;pv.y=-((e.clientY-r.top)/r.height)*2+1;
+  rc.setFromCamera(pv,cam);const hits=rc.intersectObjects(clickables,false);
+  if(!hits.length)return;
+  const d=hits[0].object.userData;
+  if(d.isElev){openElevatorModal();return}
+  selTile=d.ti>=0?d.ti:d.wi;
+  selDoorRing.position.set(doorX[d.u-1],1.14,-1.95);selDoorRing.visible=true;
+  openAptUnitAction(d.t,d.unitNo);
+ };
+ // 复用右下角缩放按钮作为走廊快捷移动/电梯键
+ $('zoomIn').onclick=()=>{st.x=Math.min(7.5,st.x+1.6)};
+ $('zoomOut').onclick=()=>{st.x=Math.max(-7.8,st.x-1.6)};
+ $('zoomReset').onclick=()=>openElevatorModal();
+ let prevT=performance.now();
+ const setAnim=(ch,moving)=>{
+  if(!ch||!ch.actions)return;
+  const want=moving&&ch.actions.walk?'walk':'idle';
+  if(ch.curAct!==want&&ch.actions[want]){
+   if(ch.curAct&&ch.actions[ch.curAct])ch.actions[ch.curAct].fadeOut(.15);
+   ch.actions[want].reset().fadeIn(.15).play();ch.curAct=want;
+  }
+ };
+ const tick=()=>{
+  __b3d.raf=requestAnimationFrame(tick);
+  const now=performance.now(),dt=Math.min(.05,(now-prevT)/1000);prevT=now;
+  const spd=.085;
+  const fw=(st.keys['w']||st.keys['arrowup']?1:0)-(st.keys['s']||st.keys['arrowdown']?1:0);
+  const rt=(st.keys['d']||st.keys['arrowright']?1:0)-(st.keys['a']||st.keys['arrowleft']?1:0);
+  const moving=!!(fw||rt);
+  if(moving){
+   const vx=Math.sin(st.yaw)*(-fw)*spd+Math.cos(st.yaw)*rt*spd;
+   const vz=Math.cos(st.yaw)*(-fw)*spd-Math.sin(st.yaw)*rt*spd;
+   st.x=Math.max(-8.1,Math.min(8.2,st.x+vx));st.z=Math.max(-1.2,Math.min(1.5,st.z+vz));
+   const targetYaw=Math.atan2(vx,vz);
+   let diff=targetYaw-st.charYaw;
+   while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;
+   st.charYaw+=diff*.25;
+   if(curLobbyRoom&&srvOn()&&authState().token&&now-lastMovePush>160){
+    lastMovePush=now;
+    api('/rt/send',{method:'POST',body:{house:curLobbyRoom,type:'pos',x:st.x,z:st.z,face:st.charYaw,moving:true,nick:S.nick||'玩家',look:ensureLook()}}).catch(()=>{});
+   }
+  }
+  // 更新自己的小人位置与动画（按移动方向自然转身）
+  myAvatar.g.position.set(st.x,0,st.z);
+  myAvatar.g.rotation.y=st.charYaw;
+  setAnim(myAvatar,moving);
+  if(myAvatar.mixer)myAvatar.mixer.update(dt);
+  // 更新其他真实玩家小人（平滑插值）
+  remoteMap.forEach(r=>{
+   const dx=r.tx-r.ch.g.position.x,dz=r.tz-r.ch.g.position.z,dist=Math.hypot(dx,dz);
+   r.ch.g.position.x+=dx*.16;r.ch.g.position.z+=dz*.16;
+   r.ch.g.rotation.y=r.tyaw;
+   setAnim(r.ch,dist>.03);
+   if(r.ch.mixer)r.ch.mixer.update(dt);
+  });
+  // 更新空闲漫步 NPC 小人
+  npcList.forEach(n=>{
+   if(!n.ch.g.visible)return;
+   n.x+=n.dir*n.spd;
+   if(n.x>6.8||n.x<-6.8)n.dir*=-1;
+   n.ch.g.position.set(n.x,0,n.z);
+   n.ch.g.rotation.y=n.dir>0?Math.PI/2:-Math.PI/2;
+   setAnim(n.ch,true);
+   if(n.ch.mixer)n.ch.mixer.update(dt);
+  });
+  if(st.elevAnim>0){
+   st.elevAnim=Math.max(0,st.elevAnim-.035);
+   const openAmt=Math.sin(st.elevAnim*Math.PI)*.42;
+   elevL.position.z=-.4-openAmt;elevR.position.z=.4+openAmt;
+  }
+  if(lobbyViewTP){
+   const cx=Math.max(-8.4,Math.min(8.4,st.x+Math.sin(st.yaw)*2.1));
+   const cz=Math.max(-1.6,Math.min(1.85,st.z+Math.cos(st.yaw)*2.1));
+   cam.position.set(cx,1.85,cz);
+   cam.lookAt(st.x-Math.sin(st.yaw)*2.2,1.15,st.z-Math.cos(st.yaw)*2.2);
+  }else{
+   cam.position.set(st.x,1.55,st.z);
+   cam.lookAt(st.x-Math.sin(st.yaw)*4,1.45,st.z-Math.cos(st.yaw)*4);
+  }
+  ren.render(sc,cam);
+ };
+ __b3d={renderer:ren,raf:0,cleanup:()=>{
+  window.removeEventListener('keydown',onKD);window.removeEventListener('keyup',onKU);
+  closeLobbyStream();
+ }};
+ tick();
+}
 // 玩家人数动态微增, 模拟各地持续有人入住
 setInterval(()=>{for(let k=0;k<3;k++){const p=PROVINCES[Math.floor(Math.random()*PROVINCES.length)];
   S.heat[p.n]=(S.heat[p.n]||0)+1+Math.floor(Math.random()*4)}
  if(mapView==='china'&&mode==='explore'&&document.activeElement.id!=='myProvSel')renderChina()},25000);
 function preview(html){$('previewCard').innerHTML=html}
-function pickTile(i){selTile=i;backfillMap();renderMap();const t=S.map.tiles[i];
+function pickTile(i,skipRender){selTile=i;backfillMap();if(!skipRender)renderMap();const t=S.map.tiles[i];
  if(!t.open){const c=clueFor(i);const clueText=c?{neighbor:'附近有脚印，像是有人家',legend:'金光很盛，不寻常',chest:'隐约有金光',mine:'地下有叮当声',dog:'有狗叫声，小心',event:'气氛怪怪的'}[c]:'一点线索都没有，全凭运气';
   const where=ZONES[i]==='bld'?'迷雾中的居民楼，楼牌被雾遮住了':placeName(i,t);
   preview(`<b>${where}</b> · ${curProv}<br>线索：${clueText}（只提示这块或旁边）<br><button class="bigbtn" id="digBtn">探索这里（耗1探索点）</button>`);
@@ -5985,6 +6858,7 @@ function dig(i){const _t=S.map.tiles[i];if(!_t||_t.open)return;if(S.points<1){mo
 function maybePiece(t,p){if(Math.random()<p&&S.map.pieces<3){S.map.pieces++;t.result+='，还掉了一块藏宝图碎片（'+S.map.pieces+'/3）';if(S.map.pieces>=3)toast('藏宝图集齐！传说豪宅已金圈标记')}}
 let homeLayoutCache=null;
 function showHomeLayout(){if(mode!=='home')applyLayout(homeLayoutCache||S.layout||defaultLayout())}
+function fmtProt(ms){const m=Math.max(1,Math.ceil(ms/60000));return m>=60?Math.floor(m/60)+' 小时'+(m%60?' '+m%60+' 分钟':''):m+' 分钟'}
 function previewNeighbor(t){if(mode==='home')homeLayoutCache=layoutData();
  applyLayout(homeLayoutCache||S.layout||defaultLayout());
  const value=t._value||(t._value=tileValue(t));
@@ -5992,12 +6866,12 @@ function previewNeighbor(t){if(mode==='home')homeLayoutCache=layoutData();
  const protMs=t.serverUserId?Math.max(0,(t.protectionUntil||0)-Date.now()):0;
  const blocked=(dep>0&&cards<1)||protMs>0;
  const hint={'温馨':'门缝里透出暖光，有电视的声音','少女':'门上贴着贴纸，隐约有甜香','运动':'屋里有球鞋摩擦地板的动静','猫奴':'隔着门听见猫叫，门垫上全是猫毛','电竞':'门缝闪着氛围灯的光，有键盘声'}[t.tpl]||'屋里很安静';
- const depLine=protMs>0?'<b style="color:#4a6a96">保护期中</b>：刚被砸过，约 '+Math.max(1,Math.ceil(protMs/60000))+' 分钟内不能再砸，只能参观留言。'
+ const depLine=protMs>0?'<b style="color:#4a6a96">保护期中</b>：刚被砸过，约 '+fmtProt(protMs)+' 内不能再砸，只能参观留言。'
   :dep>0
   ?'<b style="color:#b3541e">已放置防砸金 '+dep+' 金币（=房屋等值价）</b>：房主想保留，你'+(cards<1?'没有打砸卡，只能参观留言，不能砸。抽卡15%出打砸卡。':'可用打砸卡突破一次（现有 '+cards+' 张），防砸金抵扣保留他家原样并消耗。')
   :'<b>未放置防砸金</b>：默认不赎回，可以直接砸，砸完按受损降级结算，没有事后赎回。';
  const msgCnt=t.serverUserId?(t.messageCount||0):boardMsgs(t).length;
- preview(`<b>${t.name}</b>${t.serverUserId?' <span class="nbTag open">真人玩家</span>':''} · ${esc(tileAddr(t))} · ${t.tpl}风格<div class="introCard"><span class="intro">“${esc(tileIntro(t))}”</span></div>房屋价值约 ${value} 金币 · 门口留言 ${msgCnt} 条${t.damaged?' · <b style="color:#b3541e">受损待修复</b>':''}<br>${depLine}<br>${hint}。<br>布置细节开门才看清，谁都不知道里面摆了什么。<br>
+ preview(`<b>${t.name}</b>${t.serverUserId?' <span class="nbTag open">已装修</span>':''} · ${esc(tileAddr(t))} · ${t.tpl}风格<div class="introCard"><span class="intro">“${esc(tileIntro(t))}”</span></div>房屋价值约 ${value} 金币 · 门口留言 ${msgCnt} 条${t.damaged?' · <b style="color:#b3541e">受损待修复</b>':''}<br>${depLine}<br>${hint}。<br>布置细节开门才看清，谁都不知道里面摆了什么。<br>
  <button class="bigbtn" id="visitBtn">开门参观</button>
  <button class="bigbtn" id="doorBtn" ${blocked?'disabled style="opacity:.45"':''}>${dep>0?'用打砸卡开门打砸':'开门进屋打砸'}</button>
  <button class="bigbtn alt" id="raidBtn" ${blocked?'disabled style="opacity:.45"':''}>${dep>0?'用打砸卡俯视打砸':'俯视打砸'}</button><button class="bigbtn alt" id="seizeBtn" ${blocked?'disabled style="opacity:.45"':''}>直接夺取</button><button class="bigbtn alt" id="boardBtn">门口留言板（${msgCnt}）</button><button class="bigbtn alt" id="moveNearBtn">搬到他附近</button>`);
@@ -6010,8 +6884,10 @@ function previewNeighbor(t){if(mode==='home')homeLayoutCache=layoutData();
  $('seizeBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观留言':'他家放了防砸金，你没有打砸卡，只能参观留言');return}
   applyLayout((t.layout&&t.layout.length?t.layout:TEMPLATES[t.tpl]).map(a=>normEntry(a)),true);startRaid(t,value,true)}}
 function startRaid(t,value,seize){const dep=tileDeposit(t,value);let usedCard=false;
- if(dep>0){if((S.smashCards||0)<1){toast('他家放了防砸金，你没有打砸卡，只能参观留言');return}
-  usedCard=true;if(!t.serverUserId){S.smashCards--;save()}toast('打砸卡突破防砸金！'+(t.serverUserId?'结算时服务器扣卡':'剩余 '+S.smashCards+' 张'))}
+ if(dep>0){const reqLvl=reqSmashTier(value),need=smashTierInfo(reqLvl),useLvl=pickSmashTier(reqLvl);
+  if(!useLvl){toast(`对方房价 ${value} 金币，需要 ${need.icon}${need.name}，去商城购买吧！`);return}
+  usedCard=true;if(!t.serverUserId){const tiers=ensureCardTiers();tiers[useLvl]--;ensureCardTiers();save()}
+  toast(`${smashTierInfo(useLvl).icon}${smashTierInfo(useLvl).name}突破防砸金！`+(t.serverUserId?'结算时服务器扣卡':'剩余 '+smashCardBrief()))}
  mode='raid';raidTarget={t,value,usedCard,seize:!!seize,clientRaidId:'c'+Date.now()+'_'+Math.random().toString(36).slice(2,8)};raidDamage=0;
  raidTotal=placed.reduce((s,o)=>s+o.userData.maxHp,0);
  $('hud').style.display='block';updateHud();toast('点家具打砸，砸够了点结算');renderTabs();
@@ -6035,7 +6911,7 @@ function redeemLocal(t,value,ransom,frags){if(redeeming)return;redeeming=true;ex
  save();
  modal(title,body,
   [['回我家',goHome],['继续寻宝',()=>{redeeming=false;raidTarget=null;showHomeLayout();mode='explore';mapView='prov';renderMap();previewNeighbor(t)}]])}
-function goHome(){exitFP(true);rtJoinOwn();redeeming=false;raidTarget=null;$('hud').style.display='none';mode='home';$('stage').className='';$('btnHome').className='hbtn on';$('btnExplore').className='hbtn';
+function goHome(){disposeBldg3D();exitFP(true);rtJoinOwn();redeeming=false;raidTarget=null;$('hud').style.display='none';mode='home';$('stage').className='';$('btnHome').className='hbtn on';$('btnExplore').className='hbtn';
  applyLayout(homeLayoutCache||S.layout||defaultLayout());selected=null;updateSelBar();resize()}
 $('btnHome').onclick=goHome;
 $('btnExplore').onclick=()=>{exitFP(true);if(mode==='raid'||mode==='visit'){$('hud').style.display='none';raidTarget=null}if(mode==='home')homeLayoutCache=layoutData();mode='explore';mapView='china';
@@ -6713,7 +7589,8 @@ function houseValue(){let v=Math.round((S.area||100)*2);
 function homeValue(){let v=Math.round((S.area||100)*2);
  const lay=(mode==='home')?layoutData():(homeLayoutCache||S.layout||[]);
  lay.forEach(a=>{const it=CATALOG.find(c=>c.id===a[0]);if(it)v+=it.coin||it.cost*18});return v}
-function depositDiff(){return homeValue()-(S.deposit||0)}
+function depositTarget(){return Math.max(500,Math.round(homeValue()*.2))}
+function depositDiff(){return depositTarget()-(S.deposit||0)}
 function placeDeposit(){const v=homeValue(),d=v-(S.deposit||0);
  if(d>0){if(S.coin<d){toast('金币不够补防砸金，还差 '+d+'（房屋等值价 '+v+'）');return}
   S.coin-=d;S.deposit=v;toast('防砸金已放置 '+v+' 金币（=房屋等值价）：别人只能参观留言，抽到打砸卡才能突破')}
@@ -6727,17 +7604,19 @@ function tileDeposit(t,value){if(t.deposit===undefined)
   t.deposit=(t.kind==='legend'||hashStr(tileAddr(t)+(t.name||'')+'dep')%2===0)?value:0;
  return t.deposit}
 function myBoardCount(){return 3+((S.boards&&S.boards[addrStr()])||[]).length}
-function depositHTML(){const v=homeValue(),d=depositDiff(),dep=S.deposit||0;
- const st=dep<=0?'未放置：被砸默认不赎回，房子受损降级'
-  :d>0?'已放置 '+dep+'，房屋升值还差 '+d+'，补足才足额保护'
-  :d<0?'已放置 '+dep+'，房屋降值可退回 '+(-d)
-  :'已足额放置 '+dep+'（=房屋等值价）：别人只能参观留言';
- return '<div class="profGrid"><div>防砸金<b>'+st+'</b></div>'
-  +'<div>打砸卡<b>'+(S.smashCards||0)+' 张（抽卡15%掉落，突破别人防砸金用）</b></div></div>'
-  +'<div style="display:flex;gap:8px;margin-top:8px"><button class="bigbtn" id="depPlaceBtn" style="flex:1">'
+function depositHTML(){const v=depositTarget(),d=depositDiff(),dep=S.deposit||0;
+ const st=dep<=0?'未放置':(d>0?('已放 '+dep+'（差'+d+'）'):'已保护 '+dep);
+ const sub=dep<=0?'被砸默认不赎回':(d>0?'房屋升值需补足':'访客仅可参观');
+ return '<div class="depCards">'
+  +'<div class="depCard shield'+(dep>0?' on':'')+'"><button class="helpQ" data-dq="dep" type="button" title="查看说明">?</button>'
+  +'<div class="dcTop">🛡️ 防砸金</div><div class="dcVal">'+st+'</div><div class="dcSub">'+sub+'</div></div>'
+  +'<div class="depCard"><button class="helpQ" data-dq="card" type="button" title="查看说明">?</button>'
+  +'<div class="dcTop">🔨 打砸卡</div><div class="dcVal">'+(S.smashCards||0)+' 张</div><div class="dcSub">突破防砸金专用</div></div>'
+  +'</div>'
+  +'<div id="depTipBox" class="depTip"></div>'
+  +'<div style="display:flex;gap:8px;margin-top:6px"><button class="bigbtn" id="depPlaceBtn" style="flex:1">'
   +(dep<=0?'放置防砸金 '+v+' 金币':d!==0?'补足/退回差额':'防砸金已足额')+'</button>'
-  +'<button class="bigbtn alt" id="depWithdrawBtn" style="flex:1'+(dep<=0?';opacity:.45':'')+'"'+(dep<=0?' disabled':'')+'>撤回防砸金</button></div>'
-  +'<div style="font-size:12px;color:#96754e;margin-top:6px">防砸金是装扮好后提前放置的等值价：放置=想保留，别人不能砸只能参观留言；对方抽到打砸卡才能突破一次，防砸金抵扣保留房子原样并消耗，需重新放置。没放置默认不赎回。</div>'}
+  +'<button class="bigbtn alt" id="depWithdrawBtn" style="flex:1'+(dep<=0?';opacity:.45':'')+'"'+(dep<=0?' disabled':'')+'>撤回防砸金</button></div>'}
 function lookHTML(){ensureLook();
  const stRow='<div class="lookRow"><span>款式</span>'+LOOK_STYLES.map(([k,label])=>
   '<button class="sbtn'+(S.look.style===k?' on':'')+'" data-style="'+k+'" style="padding:5px 10px;font-size:12px;'+(S.look.style===k?'background:#c96f3b;color:#fff;border-color:#c96f3b':'')+'">'+label+'</button>').join('')+'</div>';
@@ -6756,10 +7635,10 @@ function openProfile(tab){const p=ensureProfile();
  const draft=__profDraft||{};let selAvatar=(typeof draft.avatar==='number')?draft.avatar:p.avatar;
  const pane=(id,html)=>'<div class="profPane'+(__profTab===id?' on':'')+'" data-pane="'+id+'">'+html+'</div>';
  const overview='<div class="profGrid"><div>地址<b>'+esc(addrStr())+'</b></div><div>房屋价值<b>约 '+houseValue()+' 金币</b></div>'
-  +'<div>已摆家具<b>'+placed.length+' 件 · 拥有 '+S.unlocked.length+' 种</b></div><div>我家留言板<b>'+myBoardCount()+' 条留言</b></div></div>'
+  +'<div>已摆家具<b>'+placed.length+' 件 · 拥有 '+S.unlocked.length+' 种</b></div><div id="profBoardCard" style="cursor:pointer;border-color:#e0a83c">我家留言板<b style="color:#c96f3b">'+myBoardCount()+' 条留言 ›</b></div></div>'
   +'<button class="bigbtn alt" id="profMoveBtn" style="margin-top:0">搬家 / 自建地址</button>'
   +'<button class="bigbtn alt" id="profHelpBtn" style="margin-top:6px">玩法说明</button>'
-  +'<div style="font-size:12px;color:#96754e;margin-top:6px">想和谁住得近：在真人邻居卡片或邻居预览里点「搬到他附近」，一键搬到他同小区相邻门牌。搬家不丢布局、背包和防砸金。</div>'
+  +'<div style="font-size:12px;color:#96754e;margin-top:6px">想和谁住得近：在已装修邻居卡片或邻居预览里点「搬到他附近」，一键搬到他同小区相邻门牌。搬家不丢布局、背包和防砸金。</div>'
   +'<label class="profLab">防砸金 · 保护房子</label>'+depositHTML();
  const look='<label class="profLab" style="margin-top:2px">昵称</label><div class="boardRow"><input id="nickInput" maxlength="12" value="'+esc(draft.nick!=null?draft.nick:p.nick)+'"></div>'
   +'<label class="profLab">选头像</label><div class="avatarRow" id="avatarRow">'
@@ -6774,7 +7653,7 @@ function openProfile(tab){const p=ensureProfile();
   +'<button class="bigbtn" id="profSigninBtn" style="margin-top:0">每日签到</button>'
   +'<button class="bigbtn alt" id="profSaveCodeBtn">存档码导出 / 导入</button>'
   +'<div style="font-size:12px;color:#96754e;margin-top:8px">存档码带校验，复制到另一台设备导入即可恢复全部进度（家具/金币/地址/留言）；复制不完整会报错、不会覆盖现有存档。服务器模式下房屋还会同步到服务器，邻居能看到你的布置。</div>';
- const body='<div class="profHead">'+avatarHTML(p,54)+'<div><b style="font-size:18px">'+esc(p.nick)+'</b><br><small>游客ID '+esc(p.id)+' · '+(S.auth&&S.auth.account?('已登录 '+esc(S.auth.account)):'游客模式')+'</small></div></div>'
+ const body='<div class="profHead">'+avatarHTML(p,54)+'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:18px">'+esc(p.nick)+'</b><button class="sbtn" id="copyIdBtn" type="button" style="padding:3px 10px;font-size:12px;border-radius:999px">复制 ID</button></div></div>'
   +'<div class="profTabs" role="tablist">'+PROF_TABS.map(([id,label])=>
    '<button class="profTab'+(__profTab===id?' on':'')+'" data-proftab="'+id+'" role="tab" aria-selected="'+(__profTab===id)+'">'+label+'</button>').join('')+'</div>'
   +pane('overview',overview)+pane('look',look)+pane('server',server)+pane('save',saveTab);
@@ -6784,10 +7663,13 @@ function openProfile(tab){const p=ensureProfile();
    __profDraft=null;openProfile(__profTab)}],
   ['关闭',()=>{__profDraft=null},true]]);
  document.querySelector('#modal .box').classList.add('profBox');
+ const syncSaveBtn=()=>{const b0=$('mBtns')&&$('mBtns').children[0];if(b0)b0.style.display=__profTab==='look'?'':'none'};
+ syncSaveBtn();
  document.querySelectorAll('.profTab').forEach(el=>el.onclick=()=>{__profTab=el.dataset.proftab;
   document.querySelectorAll('.profTab').forEach(x=>{const on=x.dataset.proftab===__profTab;
    x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
-  document.querySelectorAll('.profPane').forEach(x=>x.classList.toggle('on',x.dataset.pane===__profTab))});
+  document.querySelectorAll('.profPane').forEach(x=>x.classList.toggle('on',x.dataset.pane===__profTab));
+  syncSaveBtn()});
  $('avatarRow').querySelectorAll('.avatarPick').forEach(el=>el.onclick=()=>{selAvatar=+el.dataset.av;
   $('avatarRow').querySelectorAll('.avatarPick').forEach(x=>x.classList.toggle('on',+x.dataset.av===selAvatar))});
  document.querySelectorAll('[data-style]').forEach(el=>el.onclick=()=>{ensureLook();S.look.style=el.dataset.style;save();applyLook();srvSyncHouseSoon();reopenProfile();toast('款式已切换，进屋看看新造型')});
@@ -6796,9 +7678,23 @@ function openProfile(tab){const p=ensureProfile();
   if(typeof srvSyncHouseSoon==='function')srvSyncHouseSoon();
   reopenProfile();toast('装扮已换，进屋看看新造型')});
  $('profMoveBtn').onclick=()=>{$('modal').style.display='none';__profDraft=null;openAddrForm()};
+ if($('copyIdBtn'))$('copyIdBtn').onclick=()=>{const uid=(S.auth&&S.auth.userId)||p.id;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(uid).then(()=>toast('ID 复制成功：'+uid)).catch(()=>toast('ID：'+uid))}
+  else{const ta=document.createElement('textarea');ta.value=uid;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('ID 复制成功：'+uid)}catch(e){toast('ID：'+uid)}ta.remove()}};
+ if($('profBoardCard'))$('profBoardCard').onclick=()=>{__profDraft=null;openBoard({kind:'home',name:'我家',addr:S.addr,serverUserId:(srvOn()&&authState().userId)||null})};
  if($('profHelpBtn'))$('profHelpBtn').onclick=()=>{$('modal').style.display='none';__profDraft=null;$('btnMore').click()};
  $('depPlaceBtn').onclick=()=>{placeDeposit();reopenProfile()};
  $('depWithdrawBtn').onclick=()=>{withdrawDeposit();reopenProfile()};
+ document.querySelectorAll('[data-dq]').forEach(q=>q.onclick=()=>{
+  const box=$('depTipBox');if(!box)return;
+  const k=q.dataset.dq;
+  if(box.dataset.cur===k&&box.classList.contains('show')){box.classList.remove('show');box.dataset.cur='';return}
+  box.dataset.cur=k;
+  box.innerHTML=k==='dep'
+   ?'<b>🛡️ 防砸金说明：</b>按房屋价值 20% 提前放置。放置后别人只能参观留言不能砸；若对方用打砸卡突破，防砸金将自动抵扣并保住房子原样（抵扣后消耗，需重新放置）。未放置被砸默认不赎回。'
+   :'<b>🔨 打砸卡说明：</b>在「福利 → 扭蛋抽奖」有 15% 概率掉落。当邻居家放了防砸金时，消耗 1 张打砸卡即可强行突破进屋打砸。';
+  box.classList.add('show');
+ });
  $('profSigninBtn').onclick=()=>{__profDraft=null;openSignin()};
  $('profSaveCodeBtn').onclick=()=>{__profDraft=null;openSaveCode()};
  $('tapLoginBtn').onclick=()=>toast('正式版接入 TapTap 登录；现在游客模式，本地测试请用 ?test=1 测试面板');bindServerUI()}
@@ -7096,7 +7992,7 @@ function serverHTML(){const a=authState();
  +'<div class="boardRow" style="margin-top:6px"><input id="srvUrl" value="'+esc(serverUrl())+'" placeholder="服务器地址 http://127.0.0.1:8787"></div>'
  +'<div class="boardRow"><input id="srvAccount" value="'+esc(a.account||'')+'" placeholder="账号"><input id="srvPass" type="password" placeholder="密码"></div>'
  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'
- +'<button class="bigbtn" id="srvToggle" style="flex:1">'+(srvOn()?'关闭服务器模式':'开启服务器模式')+'</button>'
+ +'<button class="bigbtn" id="srvToggle" style="flex:1;white-space:nowrap;font-size:13px">'+(srvOn()?'关闭服务器':'开启服务器')+'</button>'
  +'<button class="bigbtn alt" id="srvReg" style="flex:1">注册</button>'
  +'<button class="bigbtn alt" id="srvLogin" style="flex:1">登录</button></div>'
  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'
@@ -7134,37 +8030,48 @@ function bindServerUI(){const a=authState();
   toast(restored?'登录成功，已恢复云端房屋与地址':'登录成功，房屋已同步');openProfile()}catch(e){toast('登录失败：'+e.message)}};
  $('srvSync').onclick=async()=>{readUrl();try{await srvSyncHouse();toast('房屋已上传，邻居能看到你的布置了')}catch(e){toast('上传失败：'+e.message)}};
  $('srvNeighbors').onclick=()=>{readUrl();openServerNeighbors()}}
-async function openServerNeighbors(){
+async function openServerNeighbors(onlyOnline=false){
  if(!srvOn()||!authState().token){openProfile();toast('先在档案里开启服务器模式并注册/登录，就能看到真人邻居');return}
- let d;try{d=await api('/neighbors?limit=30');__srvOnline=true}catch(e){__srvOnline=false;renderSrvBtn();
+ let d;try{d=await api('/neighbors?limit=50');__srvOnline=true}catch(e){__srvOnline=false;renderSrvBtn();
   srvBarShow('拉真人邻居失败，服务器可能断了，已降级单机。','重新连接',async()=>{
-   authState().serverMode=true;save();srvBarHide();if(await srvConnect())openServerNeighbors()});
+   authState().serverMode=true;save();srvBarHide();if(await srvConnect())openServerNeighbors(onlyOnline)});
   toast('拉邻居失败，已降级单机：'+e.message);return}
  await srvPoll(true);
- const list=d.neighbors||[],reg=d.regions||{},cards=S.smashCards||0;
+ const rawList=(d.neighbors||[]).slice().sort((a,b)=>((b.atHome?2:b.online?1:0)-(a.atHome?2:a.online?1:0)));
+ const onlineCnt=rawList.filter(n=>n.atHome||n.online).length;
+ const list=onlyOnline?rawList.filter(n=>n.atHome||n.online):rawList;
+ const reg=d.regions||{},cards=S.smashCards||0;
  const inbox=__srvEvents.length?'<div class="nbInbox"><h3>最近动态'+(__srvUnread?'（'+__srvUnread+' 条新的）':'')+'</h3>'
   +__srvEvents.slice(0,5).map(e=>'<div class="nbEvt'+(e.unread?' unread':'')+'">'+e.text+'<small>'+relTime(e.at)+'</small></div>').join('')+'</div>':'';
+ const filterBar='<div style="display:flex;gap:8px;margin-bottom:10px">'
+  +'<button class="sbtn'+(onlyOnline?'':' hbtn on')+'" id="nbAllBtn">已装修（'+rawList.length+'）</button>'
+  +'<button class="sbtn'+(onlyOnline?' hbtn on':'')+'" id="nbOnBtn">● 仅看在线（'+onlineCnt+'）</button></div>';
  const cardsHtml=list.length?list.map((n,i)=>{
    const protMs=Math.max(0,(n.protectionUntil||0)-Date.now());
-   const raidOff=protMs>0||(n.deposit>0&&cards<1);
-   const raidLabel=protMs>0?'保护期中':(n.deposit>0?(cards<1?'需打砸卡':'用卡打砸'):'打砸');
-   return '<div class="nbCard"><div class="nbName">'+esc(n.nick)+'家</div>'
+   const reqLvl=reqSmashTier(n.value),need=smashTierInfo(reqLvl),useLvl=pickSmashTier(reqLvl);
+   const raidOff=protMs>0||(n.deposit>0&&!useLvl);
+   const raidLabel=protMs>0?'保护期中':(n.deposit>0?(!useLvl?`需${need.icon}${need.name}`:`用${need.icon}打砸`):'打砸');
+   const isOn=!!(n.atHome||n.online);
+   const stateBadge=n.atHome?'<span class="nbTag" style="background:#3d8b40;color:#fff;font-weight:700">● 在家可碰面</span>'
+    :n.online?'<span class="nbTag" style="background:#e3f5e4;color:#2e7031;font-weight:700">● 在线中</span>'
+    :'<span class="nbTag" style="opacity:.75">已装修 · 离线</span>';
+   return '<div class="nbCard" style="'+(isOn?'border-color:#6db852;background:#f8fcf6':'')+'"><div class="nbName" style="display:flex;align-items:center;justify-content:space-between"><span>'+esc(n.nick)+'家</span>'+stateBadge+'</div>'
    +'<div class="nbAddr">'+esc(addrStr(n.addr))+'</div>'
    +(n.intro?'<div class="nbIntro">“'+esc(n.intro)+'”</div>':'')
    +'<div class="nbTags"><span class="nbTag">价值 '+n.value+' 金币</span><span class="nbTag">'+(n.area||100)+'㎡</span>'
    +(n.deposit>0?'<span class="nbTag dep">防砸金 '+n.deposit+' · 需打砸卡</span>':'<span class="nbTag open">未放防砸金 · 可直接砸</span>')
-   +(protMs>0?'<span class="nbTag prot">保护期约 '+Math.max(1,Math.ceil(protMs/60000))+' 分钟</span>':'')
-   +(n.atHome?'<span class="nbTag open">在线 · 在家中</span>':n.online?'<span class="nbTag">在线</span>':'<span class="nbTag">离线</span>')
+   +(protMs>0?'<span class="nbTag prot">保护期约 '+fmtProt(protMs)+'</span>':'')
    +(n.damaged?'<span class="nbTag dep">受损待修复</span>':'')
    +'<span class="nbTag">留言 '+(n.messageCount||0)+' 条</span></div>'
    +'<div class="nbBtns"><button data-srvvisit="'+i+'">开门参观</button>'
    +'<button class="alt" data-srvraid="'+i+'"'+(raidOff?' disabled':'')+'>'+raidLabel+'</button>'
    +'<button class="alt" data-srvboard="'+i+'">留言板</button>'
    +'<button class="alt" data-srvmove="'+i+'">搬到他附近</button></div></div>'}).join('')
-  :'<div class="nbCard">还没有其他真人邻居。让朋友也开服务器模式注册上传，就能互看互砸了。</div>';
- const body='<div class="nbHead">服务器真实玩家 <b>'+((reg.totalPlayers)||0)+' 人</b> · 房屋 <b>'+((reg.totalHouses)||0)+' 户</b>（真实数据，不是模拟热度）<br>我的打砸卡 <b>'+cards+' 张</b>（抽卡15%掉落，突破别人防砸金用）</div>'
-  +inbox+cardsHtml;
- modal('真人邻居',body,[['刷新',()=>openServerNeighbors()],['关闭',null,true]]);
+  :'<div class="nbCard">'+(onlyOnline?'当前暂时没有其他在线邻居，切到「已装修」依然可以参观/留言/打砸哦。':'还没有其他已装修的邻居，快去邀请朋友一起装修串门吧。')+'</div>';
+ const body=filterBar+inbox+cardsHtml;
+ modal('已装修邻居',body,[['刷新',()=>openServerNeighbors(onlyOnline)],['关闭',null,true]]);
+ if($('nbAllBtn'))$('nbAllBtn').onclick=()=>openServerNeighbors(false);
+ if($('nbOnBtn'))$('nbOnBtn').onclick=()=>openServerNeighbors(true);
  authState().notifSeenAt=Date.now();save();__srvUnread=0;renderSrvBtn();
  const toTile=async n=>{const full=await api('/houses/'+encodeURIComponent(n.userId));
   return{kind:'neighbor',name:n.nick+'家',addr:n.addr,tpl:'温馨',intro:n.intro,look:n.look,
@@ -7175,28 +8082,32 @@ async function openServerNeighbors(){
   catch(e){toast('打开邻居失败：'+e.message)}};
  document.querySelectorAll('[data-srvvisit]').forEach(b=>b.onclick=()=>go(+b.dataset.srvvisit,t=>enterNeighborFP(t,t._value,true)));
  document.querySelectorAll('[data-srvraid]').forEach(b=>b.onclick=()=>go(+b.dataset.srvraid,t=>previewNeighbor(t)));
- document.querySelectorAll('[data-srvboard]').forEach(b=>b.onclick=()=>go(+b.dataset.srvboard,t=>openBoard(t)));
+ document.querySelectorAll('[data-srvboard]').forEach(b=>b.onclick=()=>{
+  const n=list[+b.dataset.srvboard];if(!n)return;
+  const t={kind:'neighbor',name:n.nick+'家',addr:n.addr,serverUserId:n.userId};
+  openBoardServer(t,()=>openServerNeighbors(onlyOnline));
+ });
  document.querySelectorAll('[data-srvmove]').forEach(b=>b.onclick=()=>{const n=list[+b.dataset.srvmove];$('modal').style.display='none';moveNearFriend({name:n.nick+'家',addr:n.addr})})}
 function srvVisit(t){api('/houses/'+encodeURIComponent(t.serverUserId)+'/visit',{method:'POST'}).catch(()=>{})}
-async function openBoardServer(t){
+async function openBoardServer(t,onBack){
  let msgs=[];try{msgs=(await api('/houses/'+encodeURIComponent(t.serverUserId)+'/messages')).messages||[]}
  catch(e){toast('留言拉取失败：'+e.message)}
  const myId=authState().userId;
  modal('「'+t.name+'」门口留言板（服务器）',
-  '<div style="font-size:12px;color:#96754e;text-align:left">'+esc(tileAddr(t))+' · 共 '+msgs.length+' 条真人留言</div>'
+  '<div style="font-size:12px;color:#96754e;text-align:left">'+esc(tileAddr(t))+' · 共 '+msgs.length+' 条留言</div>'
   +'<div class="boardList">'+(msgs.length?msgs.map(m=>'<div class="boardMsg" style="text-align:left">'
     +((m.authorId===myId||t.serverUserId===myId)?'<button class="boardDel" data-delmsg="'+esc(m.id)+'">删除</button>':'')
     +'<b>'+esc(m.nick)+'</b> · '+esc(m.addr||'')+'<br>'+esc(m.text)
     +'<small>'+relTime(m.at)+'</small></div>').join('')
     :'<div class="boardMsg" style="text-align:left">门口还空着，留第一句话吧。</div>')+'</div>'
-  +'<div class="boardRow"><input id="boardInput" maxlength="60" placeholder="在人家门口留句话…（60字内）"><button id="boardSend">发布</button></div>',
-  [['关闭',null,true]]);
+  +'<div class="boardRow"><input id="boardInput" maxlength="60" placeholder="'+(t.kind==='home'||t.serverUserId===myId?'回复邻居或给自己家留句话…（60字内）':'在人家门口留句话…（60字内）')+'"><button id="boardSend">发布</button></div>',
+  [[onBack?'返回':'关闭',onBack?()=>{onBack();return false}:null,true]]);
  document.querySelectorAll('[data-delmsg]').forEach(b=>b.onclick=async()=>{
   try{await api('/messages/'+encodeURIComponent(b.dataset.delmsg),{method:'DELETE'});
-   toast('留言已删除');openBoardServer(t)}catch(e){toast('删除失败：'+e.message)}});
+   toast('留言已删除');openBoardServer(t,onBack)}catch(e){toast('删除失败：'+e.message)}});
  const send=async()=>{const text=$('boardInput').value.trim();if(!text){toast('先写点什么再发布');return}
   try{await api('/houses/'+encodeURIComponent(t.serverUserId)+'/messages',{method:'POST',body:{text}});
-   toast('留言已贴在门口');openBoardServer(t)}catch(e){toast('留言失败：'+e.message)}};
+   toast('留言已贴在门口');openBoardServer(t,onBack)}catch(e){toast('留言失败：'+e.message)}};
  $('boardSend').onclick=send;$('boardInput').onkeydown=e=>{if(e.key==='Enter')send()}}
 async function srvSettle(t){ // 返回 true=服务器已结算；false=调用方降级本地结算
  const pct=raidTotal?Math.min(1,raidDamage/Math.max(1,raidTotal)):1;
@@ -7208,12 +8119,12 @@ async function srvSettle(t){ // 返回 true=服务器已结算；false=调用方
   const r=d.raid;if(typeof d.smashCards==='number')S.smashCards=d.smashCards;
   if(r.lootCoin)gain(0,r.lootCoin);if(r.lootFrag)gain(r.lootFrag,0);
   t.deposit=d.targetDeposit;save();
-   const protMin=Math.max(1,Math.round(((d.protectionUntil||0)-Date.now())/60000));
+   const protMin=fmtProt((d.protectionUntil||0)-Date.now());
    modal(r.usedCard?'防砸金抵扣，'+t.name+' 保住了家':t.name+' 没放防砸金，默认不赎回',
     '<div class="nbHead" style="margin:0">破坏度 <b>'+Math.round(pct*100)+'%</b>（服务器结算）<br>'+(r.usedCard
     ?'你用打砸卡突破，防砸金抵扣：<b>金币 +'+r.lootCoin+'</b>，他家保留原样，防砸金已消耗，需重新放置才再受保护。'
     :'他没提前放置防砸金=默认不赎回：<b>碎片 +'+r.lootFrag+'</b>'+(r.lootCoin?'、<b>金币 +'+r.lootCoin+'</b>':'')+'，他家受损降级。')
-    +'<br>我的打砸卡还剩 <b>'+(S.smashCards||0)+' 张</b> · 对方保护期约 '+protMin+' 分钟，期间不能再砸。</div>',
+    +'<br>我的打砸卡还剩 <b>'+(S.smashCards||0)+' 张</b> · 对方保护期约 '+protMin+'，期间不能再砸。</div>',
     [['回我家',goHome],['真人邻居',()=>openServerNeighbors()],
      ['继续寻宝',()=>{redeeming=false;raidTarget=null;showHomeLayout();mode='explore';renderMap()}]]);
   return true}catch(e){toast('服务器结算失败（'+e.message+'），降级本地结算');return false}}
