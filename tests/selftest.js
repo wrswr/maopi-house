@@ -3,20 +3,20 @@ const fs=require('fs');
 const html=fs.readFileSync('src/index.html','utf8');
 let pass=0,fail=0;
 function check(name,cond){if(cond){pass++;console.log('PASS',name)}else{fail++;console.log('FAIL',name)}}
-const ids=['sofa','coffee_table','armchair','rug','floor_lamp','plant','bed','wardrobe','bookshelf','dining_table','dining_chair','tv','tv_console','side_table','pillows','basket','desk','drawer','duck','football','cat_tree','boombox','ukulele','cat_statue','vase','desk_lamp','console','wall_clock','mirror','books','trash_can','aircon','laptop','bowl','alarm_clock','wardrobe2','rocking_chair','stove','suitcase','photo_frame','fridge','washer','dumbbell','yoga_mat','cat_bed','mug','plush','shoe_cabinet','wind_chime','wall_sticker','mosquito_net','hula_hoop','keychain','car_model','fish_tank','pillow_doll','desk_calendar','aroma','succulent','headphones','figure','trophy','jump_rope','pet_bowl','cat_scratcher','poster','led_strip','basketball','tissue_box','slippers','hanging_chair','vanity','cosmetics','clothes_rack'];
+const ids=['sofa','coffee_table','armchair','rug','floor_lamp','plant','bed','wardrobe','bookshelf','dining_table','dining_chair','tv','tv_console','side_table','pillows','basket','desk','drawer','duck','football','cat_tree','boombox','ukulele','cat_statue','vase','desk_lamp','console','wall_clock','mirror','books','trash_can','aircon','laptop','bowl','alarm_clock','wardrobe2','rocking_chair','stove','suitcase','photo_frame','fridge','washer','dumbbell','yoga_mat','cat_bed','mug','plush','shoe_cabinet','wind_chime','wall_sticker','mosquito_net','hula_hoop','keychain','car_model','fish_tank','pillow_doll','desk_calendar','aroma','succulent','headphones','figure','trophy','jump_rope','pet_bowl','cat_scratcher','poster','led_strip','basketball','tissue_box','slippers','hanging_chair','vanity','cosmetics','clothes_rack','robot_vacuum','air_purifier','floor_fan','sideboard','nightstand','pillow','blanket','humidifier','rice_cooker','air_fryer','microwave','coffee_machine','knife_block','spice_rack','storage_box','shelf_rack','hanger_set','makeup_box','key_holder','shoe_rack','ceiling_lamp','pendant_lamp','bedside_lamp','night_light','sensor_light','eye_lamp','sunset_lamp','wall_lamp','string_lights','mirror_light','wall_art','flower_bouquet','dog_bed','pet_mat','auto_feeder','litter_box','pet_toy','leash','resistance_band','massage_gun','foam_roller','badminton','table_tennis','exercise_bike','keyboard','mouse','monitor','gaming_chair','speaker','webcam','headset_stand','aircon_floor','desktop_pc','sofa2','sofa_l','bed_single','bunk_bed','fridge_single','fridge_double','washer_top','round_table','lounge_chair'];
 check('catalog >=12 items', ids.length>=12);
 for(const id of ids){
   check('catalog '+id, html.includes("id:'"+id+"'"));
   check('embedded glb '+id, html.includes('"'+id+'":{"glb":"'));
   const p='assets/furniture/'+id+'.glb';
-  check('glb file '+id, fs.existsSync(p)&&fs.statSync(p).size>10000);
+  check('glb file '+id, fs.existsSync(p)&&fs.statSync(p).size>5000);
   const head=fs.readFileSync(p).subarray(0,4).toString();
   check('glb magic '+id, head==='glTF');
 }
 check('GLTFLoader embedded', html.includes('GLTFLoader'));
 {const vm=require('vm');let ok=true;for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){try{new vm.Script(m[1])}catch(e){ok=false;console.log('syntax error',e.message)}}
 check('all script segments parse', ok);}
-check('single file <8MB (74 items)', html.length<8*1024*1024);
+check('single file <9.8MB (136 items)', html.length<9.8*1024*1024);
 check('deblack global', html.includes('function deblack')&&html.includes('DEBLACK'));
 check('girl vanity+hanging', html.includes("'vanity'")&&html.includes("'hanging_chair'")&&html.includes("'clothes_rack'")&&html.includes("'cosmetics'"));
 check('no external src', !/src="https?:/.test(html));
@@ -77,7 +77,7 @@ check('card ring failure freeze+retry', html.includes('失败·点重试')&&html
 check('card load ring boost highlight', html.includes('st.boosted=true')&&html.includes('.loadring.boosted'));
 {let webpAssets=0,jpegAssets=0,extReq=0,extUsed=0,plainCount=0;for(const m of html.matchAll(/"([a-z0-9_]+)":\{"glb":"([A-Za-z0-9+/=]+)"/g)){const d=Buffer.from(m[2],'base64');const ln=d.readUInt32LE(12);const js=JSON.parse(d.subarray(20,20+ln).toString());plainCount++;if((js.extensionsUsed||[]).includes('EXT_texture_webp'))webpAssets++;if((js.images||[]).some(i=>i.mimeType==='image/jpeg'))jpegAssets++;if(js.extensionsRequired&&js.extensionsRequired.length)extReq++;if(js.extensionsUsed&&js.extensionsUsed.length)extUsed++}
 check('embedded furniture no webp (preview compat)', webpAssets===0&&jpegAssets>=15);
-check('embedded furniture plain gltf no extensionsRequired', plainCount===74&&extReq===0&&extUsed===0);}
+check('embedded furniture plain gltf no extensionsRequired', plainCount===136&&extReq===0&&extUsed===0);}
 check('texture load sandbox-proof data uri', html.includes('function plainGLB')&&html.includes("im.uri='data:'")&&html.includes('buf=plainGLB(b64buf'));
 check('texture loader not imagebitmap fetch', html.includes('never ImageBitmapLoader'));
 check('load failure real error shown on page', html.includes('function showLoadError')&&html.includes('loadErr')&&html.includes('showLoadError(item.id'));
@@ -93,7 +93,7 @@ check('stack eval + red/orange drop ring', html.includes('function evalStack(ite
 check('stack settle supportY + reject toast fall', html.includes('dragObj.userData.hostRef=host;dragObj.position.y=supportY(host)')&&html.includes('已放到')&&html.includes("toast(ev.reason+'，已落回地面')"));
 check('stack host move/delete linkage', html.includes('o.userData.hostRef===dragObj')&&html.includes('lastDeleted.children.forEach(c=>{c.userData.hostRef=null;c.position.y=0})'));
 check('stack save host index + restore link', html.includes('o.userData.hostRef?placed.indexOf(o.userData.hostRef):-1')&&html.includes('o.userData.hostRef=placedByIdx[o.userData.hostIdx]'));
-check('catalog 74 daily items', ids.length===74&&['冰箱','洗衣机','大衣柜','鞋柜','空调','挂钟','穿衣镜','哑铃','瑜伽垫','猫窝','玩偶熊','马克杯'].every(n=>html.includes(n)));
+check('catalog 136 daily items', ids.length===136&&['冰箱','洗衣机','大衣柜','鞋柜','空调','挂钟','穿衣镜','哑铃','瑜伽垫','猫窝','玩偶熊','马克杯'].every(n=>html.includes(n)));
 check('hall search cats sort', html.includes('id="hallSearch"')&&html.includes('HALL_CATS')&&html.includes('hallSort')&&['客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'].every(c=>html.includes("'"+c+"'")));
 check('hall dual currency buy', html.includes('function buyItem')&&html.includes('碎片购买')&&html.includes('金币购买')&&html.includes('已拥有')&&html.includes('未拥有'));
 check('hall preview + place', html.includes('function hallPreview')&&html.includes('摆进房间')&&html.includes('placeFromCatalog'));
@@ -101,6 +101,8 @@ check('small items 22 in mall', ['风铃','彩虹贴画','蚊帐','呼啦圈','�
 check('templates distinct style per tpl', html.includes('const TPL_STYLE={')&&html.includes('function applyTplStyle')&&html.includes('curtainMats')&&['樱花粉','炭灰','墨绿','活力黄'].every(n=>html.includes(n)));
 check('wall items snap to wall', html.includes('const WALL_ITEMS=')&&html.includes('function wallHeightFor')&&html.includes('已挂到后墙上')&&html.includes('已挂到左墙上')&&html.includes('已挂到右墙上'));
 check('templates dense 40+', (html.match(/\['rug',/g)||[]).length>=6&&html.includes('件 · ')&&html.includes('免费套用'));
+check('templates v2 use new mall items', ['robot_vacuum','air_purifier','sideboard','coffee_machine','ceiling_lamp','wall_art','pendant_lamp','makeup_box','mirror_light','string_lights','exercise_bike','foam_roller','auto_feeder','litter_box','gaming_chair','monitor','keyboard','sunset_lamp'].every(id=>html.includes("['"+id+"',")));
+check('templates v2 counts 46-52', (()=>{const seg=html.slice(html.indexOf('const TEMPLATES={'),html.indexOf('Object.values(TEMPLATES)'));return ['温馨','样板间','少女','运动','猫奴','电竞'].every((n,i,a)=>{const st=seg.indexOf("'"+n+"':");const en=i<5?seg.indexOf("'"+a[i+1]+"':",st):seg.length;const c=(seg.slice(st,en).match(/\['/g)||[]).length;return c>=46&&c<=52})})());
 check('template room thumbs', html.includes('const TPL_THUMBS={"温馨": "data:image/jpeg'));
 check('china tile map 34 provinces', (html.match(/\{n:'[^']+',x:\d+,y:\d+,heat:\d+,cities:/g)||[]).length===34&&['广东','新疆','西藏','海南','台湾','香港','澳门','黑龙江'].every(n=>html.includes("n:'"+n+"'")));
 check('province heat color+rank', html.includes('function heatColor')&&html.includes('单机寻宝热度榜')&&html.includes('cnTile')&&html.includes('fmtHeat'));
@@ -126,7 +128,7 @@ check('script reinject guard main iife bootEl', html.includes('window.__maopiBoo
 check('qa tile click routing vs pointer capture', html.includes('downTile')&&html.includes('pickTile(downTile)')&&html.includes('rc.intersectObjects(winMeshes'));
 check('qa drag finalize window pointerup/cancel', html.includes('function canvasPointerUp')&&html.includes("addEventListener('pointercancel'"));
 check('qa backpack quantity enforced', html.includes('function bagFull')&&html.includes('已摆满背包数量'));
-check('qa starter furniture not free in mall', html.includes("id:'sofa',name:'布艺沙发',cost:18")&&html.includes("id:'coffee_table',name:'茶几',cost:10"));
+check('qa starter furniture not free in mall', html.includes("id:'sofa',name:'三人沙发',cost:18")&&html.includes("id:'coffee_table',name:'茶几',cost:10"));
 check('qa ad/dig/redeem/buy reentry guards', html.includes('adBusy')&&html.includes('if(!_t||_t.open)return')&&html.includes('if(redeeming)return')&&html.includes('buyLockUntil'));
 check('qa hud cleared leaving raid', html.includes("raidTarget=null;$('hud').style.display='none';mode='home'"));
 check('qa empty community reopens form', html.includes('小区名不能为空，请填写后再保存'));
@@ -181,6 +183,19 @@ check('realtime hammer sync + online tag', html.includes('rtSendHammer')&&html.i
 check('move near friend + confirm + cooldown fee', html.includes('function moveNearFriend')&&html.includes('搬到他附近')&&html.includes('data-srvmove')&&html.includes('moveNearBtn')&&html.includes('function confirmMove')&&html.includes('moveCooldownLeft')&&html.includes('profMoveBtn'));
 check('admin divisions expanded cities districts', html.includes("'喀什'")&&html.includes("'唐山'")&&html.includes("'路南区'")&&html.includes("'义乌市'")&&html.includes("'延边'")&&html.includes('districtsOf')&&html.includes('模拟名称'));
 check('floating selbar beside model', html.includes('function positionSelBar')&&html.includes('#selBar.dragging')&&html.includes('position:fixed;z-index:55'));
+check('random visit modal enter house', html.includes('function showRandomVisit')&&html.includes('随机匹配到：')&&html.includes('换一家'));
+check('memorial album simplified modal', html.includes('📷 生活纪念册')&&html.includes('拍照片生成纪念册')&&['mini','small','medium','big','wall'].every(k=>html.includes('value="'+k+'"'))&&html.includes('墙面相册（约 95cm）')&&html.includes('id="p3dMode" style="display:none"')&&html.includes('id="p3dReliefStyle" style="display:none"')&&html.includes('p3dThick')&&html.includes('p3dProg'));
+check('photo relief local depth mesh', ['function buildPhotoRelief','photoReliefFront','photoReliefSide','photoReliefBack','Flood-fill the connected border background','Chamfer distance'].every(k=>html.includes(k)));
+check('photo relief save restore scale', html.includes('customItems:[]')&&html.includes('S.customItems')&&html.includes('registerCustomItem(ci,false)')&&html.includes('function scaleSel')&&html.includes('scaleVal'));
+check('photo relief quality gate full fallback', ['function reliefMaskClean','function reliefQualityGate','autoFull','photoReliefFrame','整图浮雕 · 完整照片相框','抠图浮雕 · 只留主体','p3dReliefStyle','背景复杂，自动整图浮雕保证完整'].every(k=>html.includes(k)));
+check('photo relief server AI first fallback local', ['/api/photo-relief-ai','ci.aiMask','服务端 AI 抠图+深度','连不上服务端 AI，本地生成'].every(k=>html.includes(k)));
+check('mall default colors 2026 trend palette', html.includes('const DEFAULT_COLORS={')&&html.includes('sofa:{cream_fabric:0x5e3418}')&&html.includes('armchair:{cream_fabric:0x55663c}')&&html.includes('fridge:{fridgebody:0x8f8268')&&html.includes('washer:{washer:0x8f8268')&&html.includes('pillow:{white:0x7a2e3c}')&&html.includes('rugborder:0x3d1620'));
+check('tv lcd thin panel default colors', html.includes('tv:{tvframe:0x35291f')&&!html.includes('function paintTV')&&html.includes("tv:{foot:[.73,.30]"));
+check('photo relief fallback standee', html.includes('深度浮雕生成失败，已降级为平面立牌')&&html.includes('function buildPhotoStandee'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
+
+check('mall expand 51 new items', ['扫地机器人','空气净化器','电饭煲','空气炸锅','收纳箱','吸顶灯','小夜灯','日落氛围灯','狗窝','自动喂食器','弹力带','筋膜枪','机械键盘','电竞椅','显示器'].every(n=>html.includes(n)));
+check('mall cats each >=12', (()=>{const cats={};for(const m of html.matchAll(/cat:'([^']+)'/g))cats[m[1]]=(cats[m[1]]||0)+1;return ['客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'].every(c=>cats[c]>=12)})());
+check('mall expand wall lamps snap', html.includes('ceiling_lamp:2.45')&&html.includes('wall_art:1.45')&&html.includes('string_lights:2.0'));

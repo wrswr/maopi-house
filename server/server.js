@@ -4,6 +4,8 @@
 //           ADMIN_PASSWORD(后台口令，默认 admin123 仅限本地，公网必须改)
 //           DATA_FILE(数据文件，默认 server/game-data.json)
 //           TAPTAP_MOCK=1 时 /auth/taptap 用 code 模拟 openid（仅本地联调）
+//           AI_RELIEF=0 关闭可选 AI 抠图+深度 worker（默认开，装不上自动降级）
+//           AI_PYTHON 指定 Python 命令（默认 python3，Windows 可设 python）
 // 数据层：JSON 文件整库读写，表结构按关系库设计（users/houses/messages/raids/visits），
 //         迁 PostgreSQL 时把 loadDB/persist 换成 SQL 即可，接口层不动。
 const http = require('http');
@@ -11,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
+const { spawn } = require('child_process');
 
 const PORT = +(process.env.PORT || 8787);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -233,6 +236,49 @@ function regionStats() {
   return { prov, city, totalPlayers: Object.values(db.users).filter(u => !u.banned).length, totalHouses: Object.keys(db.houses).length };
 }
 
+// ---------- 可选 AI 拍照浮雕（抠图+深度） ----------
+// 主服务保持零依赖；AI 部分是独立 Python worker（server/ai_relief_worker.py，
+// rembg u2netp + Depth-Anything-V2-Small 量化，CPU 推理），首次请求懒启动，
+// 串行队列。没装 Python/onnxruntime/模型时接口返回 503，游戏端降级本地启发式。
+let aiWorker = null, aiSeq = 0, aiQueue = Promise.resolve();
+const aiPending = new Map();
+function aiReliefCall(payload, timeoutMs) {
+  if (process.env.AI_RELIEF === '0') return Promise.reject(new Error('AI_RELIEF=0 已关闭'));
+  return new Promise((resolve, reject) => {
+    const run = () => new Promise((res2, rej2) => {
+      try {
+        if (!aiWorker) {
+          const py = process.env.AI_PYTHON || 'python3';
+          aiWorker = spawn(py, [path.join(__dirname, 'ai_relief_worker.py')],
+            { stdio: ['pipe', 'pipe', 'pipe'], env: process.env });
+          let buf = '';
+          aiWorker.stdout.on('data', c => {
+            buf += c; let i;
+            while ((i = buf.indexOf('\n')) >= 0) {
+              const line = buf.slice(0, i); buf = buf.slice(i + 1);
+              try { const m = JSON.parse(line); const p = aiPending.get(m.id);
+                if (p) { aiPending.delete(m.id); m.ok ? p.res(m) : p.rej(new Error(m.error || 'AI worker 失败')); } } catch (e) {}
+            }
+          });
+          aiWorker.stderr.on('data', c => console.error('[ai-relief]', String(c).slice(0, 300)));
+          aiWorker.on('error', e => { aiWorker = null;
+            aiPending.forEach(p => p.rej(new Error('AI worker 启动失败（需 Python+onnxruntime）：' + e.message)));
+            aiPending.clear(); });
+          aiWorker.on('exit', () => { aiWorker = null;
+            aiPending.forEach(p => p.rej(new Error('AI worker 已退出'))); aiPending.clear(); });
+        }
+        const id = 'ai' + (++aiSeq);
+        const timer = setTimeout(() => { aiPending.delete(id); rej2(new Error('AI 生成超时')); }, timeoutMs || 60000);
+        aiPending.set(id, { res: v => { clearTimeout(timer); res2(v); },
+                            rej: e => { clearTimeout(timer); rej2(e); } });
+        aiWorker.stdin.write(JSON.stringify({ id, ...payload }) + '\n');
+      } catch (e) { rej2(e); }
+    });
+    aiQueue = aiQueue.then(run, run);
+    aiQueue.then(resolve, reject);
+  });
+}
+
 // ---------- 管理员 ----------
 const adminTokens = new Set();
 function isAdmin(req) { return adminTokens.has(req.headers['x-admin-token'] || ''); }
@@ -313,6 +359,29 @@ const server = http.createServer(async (req, res) => {
       db.customItems.unshift(item);
       persist();
       return send(res, 200, { ok: true, item });
+    }
+if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
+      if (rateLimited('airelief:' + req.socket.remoteAddress, 20))
+        return send(res, 429, { ok: false, error: 'AI 生成太频繁，稍后再试' });
+      const chunks = []; let total = 0;
+      await new Promise((resolve, reject) => {
+        req.on('data', c => { total += c.length; if (total > 8 * 1024 * 1024) reject(new Error('图片过大（超过 8MB）')); else chunks.push(c); });
+        req.on('end', resolve); req.on('error', reject);
+      }).catch(e => { throw e; });
+      const b = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+      const dataUrl = String(b.imageDataUrl || '');
+      if (!/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(dataUrl))
+        return send(res, 400, { ok: false, error: '请先拍照或选择一张图片（JPG/PNG/WebP）' });
+      try {
+        const r = await aiReliefCall({ imageDataUrl: dataUrl }, 90000);
+        return send(res, 200, { ok: true, mask: r.mask, depth: r.depth, cover: r.cover, ms: r.ms, models: r.models });
+      } catch (e) {
+        return send(res, 503, { ok: false, error: 'AI 抠图深度不可用：' + e.message });
+      }
+    }
+    if (urlPath === '/api/photo-relief-ai/health' && method === 'GET') {
+      try { await aiReliefCall({ ping: true }, 15000); return send(res, 200, { ok: true }); }
+      catch (e) { return send(res, 503, { ok: false, error: e.message }); }
     }
     if (urlPath === '/health') return send(res, 200, { ok: true, users: Object.keys(db.users).length, houses: Object.keys(db.houses).length, time: new Date().toISOString() });
     if (urlPath === '/config') return send(res, 200, { config: db.config });

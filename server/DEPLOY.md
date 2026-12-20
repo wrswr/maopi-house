@@ -86,3 +86,30 @@ openid 建号发 token。本地联调设环境变量 `TAPTAP_MOCK=1` 后 code �
 node tests/server-api.test.js   # 接口全流程 32 项（注册→邻居→留言→结算→后台）
 node tests/qa-server.mjs        # 游戏端双账号真实游玩验收（需本机 Chromium）
 ```
+
+## 可选：AI 拍照浮雕（抠图 + 深度）
+
+拍照造家具的深度浮雕优先走服务端 AI：rembg `u2netp` 抠图 +
+Depth-Anything-V2-Small 量化深度，CPU 推理约 3–5 秒/张。
+主服务仍零依赖，AI 是独立 Python worker，没装也不影响游戏
+（自动降级本地启发式浮雕/整图浮雕）。
+
+安装（电脑上做一次）：
+
+```sh
+pip install onnxruntime pillow numpy
+python3 server/download-ai-models.py   # 模型约 43MB，下载到 server/ai-models/（不入 git）
+node server/server.js
+```
+
+Windows：`pip install onnxruntime pillow numpy` 后
+`python server\download-ai-models.py`，再双击 `server\start.bat`；
+若 `python3` 命令不存在，启动前设 `AI_PYTHON=python`。
+关闭 AI：设环境变量 `AI_RELIEF=0`。
+
+接口：`POST /api/photo-relief-ai`（body `{imageDataUrl}`，返回 mask/depth
+灰度图 data URL）；`GET /api/photo-relief-ai/health` 查模型是否就绪。
+模型来源：u2netp 来自 danielgatis/rembg GitHub release（4.6MB）；
+Depth-Anything-V2-Small 量化 ONNX 来自 onnx-community Hugging Face
+（0.2MB + 38.4MB 外置权重）。公网部署注意：该接口未做账号鉴权，
+只有限流，正式上线应加登录校验与图片内容审核。

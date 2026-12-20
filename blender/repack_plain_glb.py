@@ -40,7 +40,8 @@ IDS = ['sofa', 'coffee_table', 'armchair', 'rug', 'floor_lamp', 'plant',
        'wall_clock','mirror','books','trash_can','aircon','laptop','bowl',
        'alarm_clock','wardrobe2','rocking_chair','stove','suitcase','photo_frame',
        'fridge','washer','dumbbell','yoga_mat','cat_bed','mug','plush','shoe_cabinet',
-       'wind_chime','wall_sticker','mosquito_net','hula_hoop','keychain','car_model','fish_tank','pillow_doll','desk_calendar','aroma','succulent','headphones','figure','trophy','jump_rope','pet_bowl','cat_scratcher','poster','led_strip','basketball','tissue_box','slippers','hanging_chair','vanity','cosmetics','clothes_rack']
+       'wind_chime','wall_sticker','mosquito_net','hula_hoop','keychain','car_model','fish_tank','pillow_doll','desk_calendar','aroma','succulent','headphones','figure','trophy','jump_rope','pet_bowl','cat_scratcher','poster','led_strip','basketball','tissue_box','slippers','hanging_chair','vanity','cosmetics','clothes_rack',
+       'robot_vacuum','air_purifier','floor_fan','sideboard','nightstand','pillow','blanket','humidifier','rice_cooker','air_fryer','microwave','coffee_machine','knife_block','spice_rack','storage_box','shelf_rack','hanger_set','makeup_box','key_holder','shoe_rack','ceiling_lamp','pendant_lamp','bedside_lamp','night_light','sensor_light','eye_lamp','sunset_lamp','wall_lamp','string_lights','mirror_light','wall_art','flower_bouquet','dog_bed','pet_mat','auto_feeder','litter_box','pet_toy','leash','resistance_band','massage_gun','foam_roller','badminton','table_tennis','exercise_bike','keyboard','mouse','monitor','gaming_chair','speaker','webcam','headset_stand','aircon_floor','desktop_pc','sofa2','sofa_l','bed_single','bunk_bed','fridge_single','fridge_double','washer_top','round_table','lounge_chair']
 
 CT = {5120: 'i1', 5121: 'u1', 5122: 'i2', 5123: 'u2', 5125: 'u4', 5126: 'f4'}
 NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}

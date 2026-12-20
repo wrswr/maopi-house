@@ -12,3 +12,6 @@ server/data.json
 server/.env
 server/game-data.json*
 assets/custom/
+
+# optional AI photo-relief models (download via server/download-ai-models.py)
+server/ai-models/
