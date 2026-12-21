@@ -760,6 +760,19 @@ header{background:rgba(250,246,238,.94)!important;box-shadow:0 1px 0 rgba(120,90
 .tab,.hbtn,.card,.hcard,.regionCard,.cnTile{transition:transform .16s ease,box-shadow .16s ease,background .15s ease!important}
 #view::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(70,50,30,.13) 100%);z-index:2}
 @media(max-width:760px) and (orientation:portrait){#btnHome.on,#btnExplore.on,#btnSrv.on,#btnDoor{box-shadow:0 2px 8px rgba(150,80,40,.28)!important}}
+/* ===== UI 审美报告专项升级（关闭按钮降级 / 福利卡去糖果风 / 横屏重排 / 进屋不遮挡） ===== */
+#modal .box .bigbtn.alt{background:transparent!important;color:#7a5c3e!important;border:1.5px solid rgba(168,128,82,.38)!important;box-shadow:none!important;text-shadow:none!important;padding:8px 14px!important;font-size:13px!important}
+#modal .box .bigbtn.alt:hover{background:rgba(168,128,82,.08)!important}
+/* 福利卡统一为奶油陶土风（去糖果渐变 AI 味） */
+.welCard{background:linear-gradient(180deg,#fffdf8,#f8efe0)!important;border:1.5px solid rgba(188,150,104,.35)!important;color:#4a3220!important;box-shadow:0 4px 14px rgba(100,66,30,.08)!important}
+/* 横屏小屏优化：收紧底部家具坞，Toast 上移不盖 Tab，房间居中放大 */
+@media(orientation:landscape) and (max-height:520px){
+ #tray{max-height:34vh!important;padding:6px 10px!important}
+ #toast{top:52px!important;bottom:auto!important}
+ #moodBar{top:auto!important;bottom:10px!important;right:10px!important}
+}
+/* 进屋第一/第三人称时错开右上角退出按钮，杜绝遮挡 */
+body.in-fp #moodBar{top:56px!important;right:12px!important}
 </style></head><body>
 <div id="loader"><div class="ld-house"><div class="ld-roof"></div><div class="ld-body"></div><div class="ld-win"></div><div class="ld-door"></div></div>
 <div class="ld-title">开局一间<span>毛坯房</span></div><div class="ld-sub">家具全靠抢 · 豪宅全靠砸</div>
@@ -4604,6 +4617,7 @@ const fill=new THREE.DirectionalLight(0xdfeaf2,.38);fill.position.set(-9,7,10);s
 // 主游戏光影氛围一键切换（午后阳光 / 黄昏落日 / 暖光夜晚）
 (function(){
  const bar=document.createElement('div');
+ bar.id='moodBar';
  bar.style.cssText='position:absolute;top:10px;right:12px;z-index:5;display:flex;gap:5px;background:rgba(255,250,242,.82);backdrop-filter:blur(10px);padding:4px 6px;border-radius:999px;border:1px solid rgba(176,134,86,.3);box-shadow:0 4px 12px rgba(80,50,20,.1)';
  const moods=[['day','☀️ 午后'],['sunset','🌅 黄昏'],['night','🌙 夜晚']];
  const setMood=k=>{
@@ -7006,7 +7020,7 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
  disposeBldg3D();
  g.style.transform='';g.innerHTML='';
  const w=vp.clientWidth||360,h=vp.clientHeight||360;
- const sc=new THREE.Scene();sc.background=new THREE.Color(0xdcebf4);sc.fog=new THREE.Fog(0xdcebf4,18,42);
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0xf2e8d8);sc.fog=new THREE.Fog(0xf2e8d8,24,52);
  const cam=new THREE.PerspectiveCamera(40,w/h,.1,80);
  const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(w,h);ren.setPixelRatio(Math.min(devicePixelRatio,2));
  ren.domElement.style.cssText='width:100%;height:100%;display:block;border-radius:16px';
@@ -7026,6 +7040,13 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
  const railM=new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:.7});
  const body=new THREE.Mesh(new THREE.BoxGeometry(BLDG_W,BLDG_H,BLDG_D),wallM);
  body.position.y=BLDG_H/2;sc.add(body);
+ // 加载 Blender 5.3 高精 20 层暖奶油公寓模型（带阳台、金属护栏、绿植、空调外机与陶土腰线）
+ if(location.protocol==='http:'||location.protocol==='https:'){
+  new THREE.GLTFLoader().load('/assets/building/apt20.glb',gltf=>{
+   const b=gltf.scene;b.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+   sc.add(b);body.visible=false;
+  },undefined,()=>{});
+ }
  // 楼顶女儿墙 + 水箱
  const para=new THREE.Mesh(new THREE.BoxGeometry(BLDG_W+.2,.32,BLDG_D+.2),roofM);
  para.position.y=BLDG_H+.16;sc.add(para);
@@ -7103,11 +7124,11 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
  const selRing=new THREE.Mesh(new THREE.BoxGeometry(.9,.58,.14),new THREE.MeshBasicMaterial({color:0xff5a36,wireframe:true}));
  selRing.visible=false;sc.add(selRing);
  // 3D 交互：拖动旋转/上下浏览楼层，滚轮缩放，放大看窗户昵称与描述，点击窗户或红框弹出参观/打砸
- const st={yaw:.25,y:8.5,dist:11.5,dragging:false,lx:0,ly:0,moved:0,selMesh:null};
+ const st={yaw:.22,y:7.4,dist:24.5,dragging:false,lx:0,ly:0,moved:0,selMesh:null};
  const updCam=()=>{
-  st.dist=Math.max(4.5,Math.min(20,st.dist));st.y=Math.max(1.5,Math.min(BLDG_H,st.y));
+  st.dist=Math.max(4.5,Math.min(32,st.dist));st.y=Math.max(1.5,Math.min(BLDG_H,st.y));
   st.yaw=Math.max(-.95,Math.min(.95,st.yaw));
-  cam.position.set(Math.sin(st.yaw)*st.dist,st.y+1.2,Math.cos(st.yaw)*st.dist+1.5);
+  cam.position.set(Math.sin(st.yaw)*st.dist,st.y+.6,Math.cos(st.yaw)*st.dist+1.5);
   cam.lookAt(0,st.y,1.2);
   const showDesc=st.dist<8.2;
   for(let k=0;k<descMeshes.length;k++)descMeshes[k].visible=showDesc;
@@ -7134,7 +7155,7 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
  ren.domElement.addEventListener('wheel',e=>{e.preventDefault();st.dist+=e.deltaY*.01;updCam()},{passive:false});
  $('zoomIn').onclick=()=>{st.dist-=2;updCam()};
  $('zoomOut').onclick=()=>{st.dist+=2;updCam()};
- $('zoomReset').onclick=()=>{st.yaw=.25;st.y=8.5;st.dist=11.5;updCam()};
+ $('zoomReset').onclick=()=>{st.yaw=.22;st.y=7.4;st.dist=24.5;updCam()};
  const tick=()=>{__b3d.raf=requestAnimationFrame(tick);ren.render(sc,cam)};
  __b3d={renderer:ren,raf:0};tick();}
 // 3D 公寓内部走廊 + 电梯选层传送 + 门牌直达
@@ -7185,7 +7206,7 @@ function enterAptLobby(startFloor=1,focusUnit=0){
  sc.add(new THREE.HemisphereLight(0xfff9ee,0xb8a48c,1.1));
  const dl=new THREE.DirectionalLight(0xfff0d4,.85);dl.position.set(2,6,4);sc.add(dl);
  // 走廊结构：长 18m (x: -9..9), 宽 4.2m (z: -2.1..2.1), 高 3.2m
- const floorM=new THREE.Mesh(new THREE.PlaneGeometry(18,4.2),new THREE.MeshStandardMaterial({color:0xd8ccb8,roughness:.75}));
+ const floorM=new THREE.Mesh(new THREE.PlaneGeometry(18,4.2),new THREE.MeshStandardMaterial({color:0xc7b9a3,roughness:.82}));
  floorM.rotation.x=-Math.PI/2;sc.add(floorM);
  const ceilM=new THREE.Mesh(new THREE.PlaneGeometry(18,4.2),new THREE.MeshStandardMaterial({color:0xf8f3ea,roughness:.9}));
  ceilM.rotation.x=Math.PI/2;ceilM.position.y=3.2;sc.add(ceilM);
@@ -8759,7 +8780,15 @@ function bindServerUI(){const a=authState();
  $('srvSync').onclick=async()=>{readUrl();try{await srvSyncHouse();toast('房屋已上传，邻居能看到你的布置了')}catch(e){toast('上传失败：'+e.message)}};
  $('srvNeighbors').onclick=()=>{readUrl();openServerNeighbors()}}
 async function openServerNeighbors(onlyOnline=false){
- if(!srvOn()||!authState().token){openProfile();toast('先在档案里开启服务器模式并注册/登录，就能看到真人邻居');return}
+ if(!srvOn()||!authState().token){
+  modal('🏘️ 已装修邻居',
+   '<div style="text-align:center;padding:12px 6px">'
+   +'<div style="font-size:44px;margin-bottom:8px">🏡</div>'
+   +'<div style="font-size:15px;font-weight:800;color:#4a3220;margin-bottom:6px">开启联机后即可串门、留言与实时碰面</div>'
+   +'<div style="font-size:12.5px;color:#8a6f52;line-height:1.6">当前为单机模式。前往「我的档案 → 服务器」开启服务器模式并登录，就能拜访全国各地玩家的已装修小屋。</div></div>',
+   [['去开启服务器模式',()=>{openProfile();return false}],['暂不开启',null,true]]);
+  return;
+ }
  let d;try{d=await api('/neighbors?limit=50');__srvOnline=true}catch(e){__srvOnline=false;renderSrvBtn();
   srvBarShow('拉真人邻居失败，服务器可能断了，已降级单机。','重新连接',async()=>{
    authState().serverMode=true;save();srvBarHide();if(await srvConnect())openServerNeighbors(onlyOnline)});

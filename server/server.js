@@ -291,6 +291,13 @@ const server = http.createServer(async (req, res) => {
   try {
     if (method === 'OPTIONS') return send(res, 204, {});
     // 静态：游戏页 + 后台页（局域网手机直接打开 http://电脑IP:8787/game 玩）
+    const bldgM = /^\/assets\/building\/([a-z0-9_-]+)\.glb$/i.exec(urlPath);
+    if (bldgM && method === 'GET') {
+      const fp = path.join(__dirname, '..', 'assets', 'building', bldgM[1] + '.glb');
+      if (!fs.existsSync(fp)) return send(res, 404, { error: 'building glb not found' });
+      res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Cache-Control': 'public, max-age=86400' });
+      return res.end(fs.readFileSync(fp));
+    }
     const furnM = /^\/assets\/furniture\/([a-z0-9_-]+)\.glb$/i.exec(urlPath);
     if (furnM && method === 'GET') {
       const fp = path.join(__dirname, '..', 'assets', 'furniture', furnM[1] + '.glb');
