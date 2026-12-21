@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开局一间毛坯房 · 全品类 Blender 5.3 高精家具展厅</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#1a1714;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI",sans-serif;color:#f5efe6}
+#c{width:100%;height:100%;display:block}
+.hud{position:fixed;top:14px;left:14px;background:rgba(28,23,19,.76);backdrop-filter:blur(14px);border:1px solid rgba(255,240,220,.16);border-radius:16px;padding:12px 16px;max-width:340px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.hud h1{font-size:15px;font-weight:800;margin-bottom:4px;color:#fff8ee}
+.hud p{font-size:12px;line-height:1.55;color:rgba(255,245,232,.78)}
+.bar{position:fixed;top:14px;right:14px;display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;max-width:480px}
+.btn{border:1px solid rgba(255,240,220,.22);background:rgba(28,23,19,.74);backdrop-filter:blur(12px);color:#f7efe4;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
+.btn:hover{background:rgba(55,44,35,.9);transform:translateY(-1px)}
+.btn.on{background:linear-gradient(180deg,#e58548,#c76228);border-color:transparent;color:#fff}
+.tip{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(28,23,19,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,240,220,.14);border-radius:999px;padding:6px 15px;font-size:12px;color:rgba(255,245,232,.85);pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <h1>🏛️ 全品类 Blender 5.3 高精家具展厅</h1>
+  <p id="st">⏳ 正在加载 9 大类代表性高精 .glb 模型…</p>
+</div>
+<div class="bar">
+  <button class="btn on" id="mDay">☀️ 午后</button>
+  <button class="btn" id="mSunset">🌅 黄昏</button>
+  <button class="btn" id="mNight">🌙 夜晚</button>
+  <button class="btn on" id="mTag">🏷️ 显示标签</button>
+  <button class="btn" onclick="location.href='/game'">← 返回游戏</button>
+</div>
+<div class="tip">左键拖拽 360° 环绕 · 滚轮拉近看细节 · 右键平移</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdcd6ca);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 80);
+camera.position.set(0, 7.2, 11.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.target.set(0, 0.9, 0);
+controls.maxPolarAngle = Math.PI / 2 - 0.03;
+
+// 12m × 8.5m 大平层展厅地面与墙体
+const floor = new THREE.Mesh(new THREE.BoxGeometry(12.4, 0.16, 8.8), new THREE.MeshPhysicalMaterial({ color: 0xb68d62, roughness: 0.38, clearcoat: 0.25 }));
+floor.position.y = -0.08; floor.receiveShadow = true; scene.add(floor);
+const wallMat = new THREE.MeshStandardMaterial({ color: 0xf4eee4, roughness: 0.88 });
+const backW = new THREE.Mesh(new THREE.BoxGeometry(12.4, 3.4, 0.18), wallMat);
+backW.position.set(0, 1.7, -4.4); backW.receiveShadow = true; scene.add(backW);
+const leftW = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.4, 8.8), wallMat);
+leftW.position.set(-6.2, 1.7, 0); leftW.receiveShadow = true; scene.add(leftW);
+const rightW = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.4, 8.8), wallMat);
+rightW.position.set(6.2, 1.7, 0); rightW.receiveShadow = true; scene.add(rightW);
+
+// 光照
+const hemi = new THREE.HemisphereLight(0xfff6e8, 0x8a7560, 0.65); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff0da, 2.2);
+sun.position.set(-7, 10, 6); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -8; sun.shadow.camera.right = 8; sun.shadow.camera.top = 7; sun.shadow.camera.bottom = -7;
+sun.shadow.bias = -0.0004; scene.add(sun);
+const warm = new THREE.PointLight(0xffbe74, 1.2, 16); warm.position.set(0, 3.0, 0); scene.add(warm);
+
+// 9 大类代表性高精家具（按真实生活分区摆放）
+const ITEMS = [
+  // 客厅区（左后）
+  { id: 'sofa_l', label: '客厅 · L型沙发', x: -4.2, z: -2.8, rot: 0 },
+  { id: 'coffee_table', label: '客厅 · 玻璃茶几', x: -3.8, z: -0.9, rot: 0 },
+  { id: 'tv_console', label: '客厅 · 格栅电视柜', x: -4.0, z: 1.4, rot: Math.PI },
+  { id: 'tv', label: '客厅 · 全面屏电视', x: -4.0, z: 1.4, rot: Math.PI, y: 0.48 },
+  // 卧室区（右后）
+  { id: 'bed', label: '卧室 · 奶油双人床', x: 3.8, z: -2.7, rot: 0 },
+  { id: 'wardrobe2', label: '收纳 · 双门大衣柜', x: 5.2, z: -0.4, rot: -Math.PI / 2 },
+  { id: 'vanity', label: '卧室 · 梳妆台', x: 1.5, z: -3.6, rot: 0 },
+  // 餐厨区（中右）
+  { id: 'dining_table', label: '餐厨 · 实木餐桌', x: 1.2, z: 0.6, rot: 0 },
+  { id: 'dining_chair', label: '餐厨 · 北欧餐椅', x: 1.2, z: 1.45, rot: Math.PI },
+  { id: 'fridge_double', label: '餐厨 · 对开双门冰箱', x: 5.2, z: 2.3, rot: -Math.PI / 2 },
+  // 电竞区（中后）
+  { id: 'desk', label: '电竞 · 实木电竞桌', x: -0.6, z: -3.5, rot: 0 },
+  { id: 'gaming_chair', label: '电竞 · 人体工学电竞椅', x: -0.6, z: -2.55, rot: Math.PI },
+  { id: 'monitor', label: '电竞 · 显示器', x: -0.6, z: -3.65, rot: 0, y: 0.76 },
+  // 照明 & 装饰（中前）
+  { id: 'floor_lamp', label: '照明 · 黄铜落地灯', x: -2.2, z: -3.4, rot: 0 },
+  { id: 'plant', label: '装饰 · 陶瓷龟背竹', x: -5.4, z: -3.6, rot: 0 },
+  { id: 'bookshelf', label: '收纳 · 多层书架', x: -5.5, z: 2.8, rot: Math.PI / 2 },
+  // 宠物 & 运动（前排）
+  { id: 'cat_tree', label: '宠物 · 多层猫爬架', x: -1.8, z: 2.8, rot: 0 },
+  { id: 'exercise_bike', label: '运动 · 动感单车', x: 3.2, z: 2.8, rot: -0.5 },
+];
+
+const tags = [];
+function makeTag(txt) {
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 56;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = 'rgba(32,24,18,0.82)';
+  ctx.beginPath(); ctx.roundRect(4, 4, 248, 48, 24); ctx.fill();
+  ctx.fillStyle = '#fff8ee'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, 128, 29);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false }));
+  sp.scale.set(1.35, 0.3, 1);
+  return sp;
+}
+
+const loader = new GLTFLoader();
+let loaded = 0;
+ITEMS.forEach(it => {
+  loader.load(`/assets/furniture/${it.id}.glb`, gltf => {
+    const g = gltf.scene;
+    g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    const box = new THREE.Box3().setFromObject(g);
+    g.position.set(it.x, (it.y || 0) - box.min.y, it.z);
+    g.rotation.y = it.rot || 0;
+    scene.add(g);
+    const sp = makeTag(it.label);
+    sp.position.set(it.x, (it.y || 0) + (box.max.y - box.min.y) + 0.25, it.z);
+    scene.add(sp); tags.push(sp);
+    loaded++;
+    document.getElementById('st').textContent = `✅ 已加载 ${loaded}/${ITEMS.length} 件全品类 Blender 5.3 高精模型（覆盖 客厅/卧室/餐厨/收纳/照明/装饰/宠物/运动/电竞 9 大类）`;
+  });
+});
+
+let showTags = true;
+document.getElementById('mTag').onclick = () => {
+  showTags = !showTags;
+  tags.forEach(t => t.visible = showTags);
+  document.getElementById('mTag').classList.toggle('on', showTags);
+};
+function setMood(m) {
+  ['mDay', 'mSunset', 'mNight'].forEach(id => document.getElementById(id).classList.remove('on'));
+  document.getElementById(m === 'day' ? 'mDay' : m === 'sunset' ? 'mSunset' : 'mNight').classList.add('on');
+  if (m === 'day') { scene.background.setHex(0xdcd6ca); sun.color.setHex(0xfff0da); sun.intensity = 2.2; hemi.intensity = 0.65; warm.intensity = 1.2; }
+  else if (m === 'sunset') { scene.background.setHex(0xd4b698); sun.color.setHex(0xff9a52); sun.intensity = 2.5; hemi.intensity = 0.42; warm.intensity = 2.2; }
+  else { scene.background.setHex(0x1a2030); sun.color.setHex(0x5d7eb8); sun.intensity = 0.45; hemi.intensity = 0.22; warm.intensity = 4.2; }
+}
+document.getElementById('mDay').onclick = () => setMood('day');
+document.getElementById('mSunset').onclick = () => setMood('sunset');
+document.getElementById('mNight').onclick = () => setMood('night');
+window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+</script>
+</body>
+</html>

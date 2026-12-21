@@ -291,6 +291,31 @@ const server = http.createServer(async (req, res) => {
   try {
     if (method === 'OPTIONS') return send(res, 204, {});
     // 静态：游戏页 + 后台页（局域网手机直接打开 http://电脑IP:8787/game 玩）
+    const furnM = /^\/assets\/furniture\/([a-z0-9_-]+)\.glb$/i.exec(urlPath);
+    if (furnM && method === 'GET') {
+      const fp = path.join(__dirname, '..', 'assets', 'furniture', furnM[1] + '.glb');
+      if (!fs.existsSync(fp)) return send(res, 404, { error: 'furniture glb not found' });
+      res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Cache-Control': 'public, max-age=86400' });
+      return res.end(fs.readFileSync(fp));
+    }
+    if (urlPath === '/demo/realistic_furniture.glb' && method === 'GET') {
+      const fp = path.join(__dirname, '..', 'demo', 'realistic_furniture.glb');
+      if (!fs.existsSync(fp)) return send(res, 404, { error: 'glb not found' });
+      res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Cache-Control': 'no-cache' });
+      return res.end(fs.readFileSync(fp));
+    }
+    if (urlPath === '/demo/showcase.html' && method === 'GET') {
+      const fp = path.join(__dirname, '..', 'demo', 'showcase.html');
+      if (!fs.existsSync(fp)) return send(res, 404, { error: 'showcase not found' });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(fs.readFileSync(fp));
+    }
+    if (urlPath === '/demo/realistic.html' && method === 'GET') {
+      const fp = path.join(__dirname, '..', 'demo', 'realistic.html');
+      if (!fs.existsSync(fp)) return send(res, 404, { error: 'demo not found' });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(fs.readFileSync(fp));
+    }
     if (urlPath === '/' || urlPath === '/game' || urlPath === '/admin') {
       const file = urlPath === '/admin' ? ADMIN_FILE : GAME_FILE;
       const st = fs.statSync(file), etag = '"' + st.size + '-' + Math.floor(st.mtimeMs) + '"';
@@ -515,7 +540,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       if (!needAuth()) return;
       const b = await readBody(req);
       if (!b || !Array.isArray(b.layout) || b.layout.length > 300 ||
-          b.layout.some(a => !Array.isArray(a) || a.length > 8 || typeof a[0] !== 'string' || a[0].length > 40 ||
+          b.layout.some(a => !Array.isArray(a) || a.length > 12 || typeof a[0] !== 'string' || a[0].length > 40 ||
             a.slice(1).some(v => v !== null && typeof v !== 'number' && typeof v !== 'string')))
         return send(res, 400, { error: '布局清单无效' });
       if (!b.addr || !b.addr.prov || !b.addr.city) return send(res, 400, { error: '地址层级不完整（至少省市）' });
