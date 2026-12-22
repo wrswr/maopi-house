@@ -28,6 +28,8 @@ check('layout save', html.includes('maopi_diy')&&html.includes('persistLayout'))
 check('fragment unlock items', html.includes('碎片解锁')&&html.includes('S.unlocked'));
 check('treasure map split', html.includes('mapPanel')&&html.includes('previewNeighbor')&&html.includes('clueFor'));
 check('raid smash redeem', html.includes('startRaid')&&html.includes('smash')&&html.includes('redeem'));
+check('player bounty ui+escrow', ['openPlayerBounty','pbSimBounties','pbCheckExpiry','pbountyBtn','自己发的 · 不可接单','预付发布（挂24小时）'].every(k=>html.includes(k)));
+check('player bounty settle payout', html.includes('玩家悬赏完成，赏金')&&html.includes("/claim'")&&html.includes('pbMarkSimDone'));
 check('gacha pity/tasks/ads/online', html.includes('S.pity')&&html.includes('watchAd')&&html.includes('setInterval'));
 check('FP door entry button', html.includes('btnDoor')&&html.includes('开门进屋'));
 check('FP door build+plate+creak', ['buildDoor','doorPivot','setPlate','creak','fpGlow'].every(k=>html.includes(k)));
@@ -203,8 +205,11 @@ check('fun smash charge combo sound vibrate', ['function smashSound','comboN','c
 check('fun tutorial 3 steps skip legacy', ['function tutInit','TUT_STEPS','新手剧本','跳过引导','legacy:1','启动金已到账'].every(k=>html.includes(k)));
 check('fun daily bounty double loot', ['function dailyBounty','bountyCardHTML','今日悬赏','战利品双倍','lootRainHTML'].every(k=>html.includes(k)));
 check('layout3 three-bedroom walls doors labels', ['三室一厅','LAYOUT_SEGS','layoutGroup','roomLabel','客厅','主卧','次卧','书房','门洞'].every(k=>html.includes(k)));
+check('wedding template three-bedroom decor', html.includes("TEMPLATES['中式婚房']")&&html.includes('weddingDecor')&&html.includes('xiTexture')&&html.includes('medallionTexture')&&html.includes("'中式婚房':{wall:0")&&html.includes('"中式婚房":"data:image/jpeg'));
 check('layout3 switch save template value', html.includes('function applyLayoutType')&&html.includes("layoutType:'single'")&&html.includes("TEMPLATES['三室一厅']")&&html.includes("S.layoutType==='three'?5:2"));
 check('layout3 furniture+fp partition collision', html.includes('layoutSegsWorld')&&html.includes('家具不得穿内墙')&&html.includes('内墙碰撞, 门洞可穿行'));
+check('room focus switch below coin capsule', ['roomFocusEl','function focusRoom','客厅','主卧','次卧','书房','全屋','__roomFocus'].every(k=>html.includes(k))&&html.includes('#roomFocus{position:absolute')); 
+check('house polish wainscot panel inlay facade', ['housePolish','__housePolish','墙裙分色','地面拼花边','砖砌基座','前院木平台'].every(k=>html.includes(k)));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)

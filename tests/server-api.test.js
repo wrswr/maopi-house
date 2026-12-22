@@ -103,6 +103,43 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const gz = await fetch(BASE + '/game', { headers: { 'Accept-Encoding': 'gzip' } });
     ok(gz.headers.get('content-encoding') === 'gzip' && !!gz.headers.get('etag'), '游戏页 gzip+ETag');
     await gz.text();
+    // 玩家悬赏：发布托管/列表/自己不可接/无打砸记录不可领/砸成领赏/防重复/到期退款
+    const carol = await api('/register', { method: 'POST', body: { account: 'carol', password: '123456', nick: '阿May' } });
+    const dave = await api('/register', { method: 'POST', body: { account: 'dave', password: '123456', nick: '老周' } });
+    await api('/house', { method: 'PUT', token: dave.d.token, body: { layout, area: 100, value: 800, deposit: 0,
+      addr: { prov: '广东', city: '东莞', district: '南城街道', town: '南城街道', community: '临江苑', building: 2, unit: 1, room: 301 }, intro: '老周家', nick: '老周' } });
+    const bobTok = (await api('/login', { method: 'POST', body: { account: 'bob', password: '123456' } })).d.token;
+    ok((await api('/bounties', { method: 'POST', token: carol.d.token, body: { targetUserId: carol.d.user.id, reward: 500 } })).status === 400, '悬赏: 不能悬赏自己');
+    ok((await api('/bounties', { method: 'POST', token: carol.d.token, body: { targetUserId: dave.d.user.id, reward: 50 } })).status === 400, '悬赏: 赏金低于下限拒绝');
+    const pub = await api('/bounties', { method: 'POST', token: carol.d.token, body: { targetUserId: dave.d.user.id, reward: 500 } });
+    ok(pub.status === 200 && pub.d.bounty.fee === 50 && pub.d.total === 550 && pub.d.bounty.status === 'open'
+      && pub.d.bounty.expiresAt - pub.d.bounty.createdAt >= 23.9 * 3600000, '悬赏: 发布托管 赏金500+手续费50 挂24h');
+    const bid = pub.d.bounty.id;
+    ok((await api('/bounties', { method: 'POST', token: carol.d.token, body: { targetUserId: dave.d.user.id, reward: 300 } })).status === 409, '悬赏: 同发布者同目标重复挂单拒绝');
+    const blist = await api('/bounties', { token: bobTok });
+    ok(blist.d.bounties.some(x => x.id === bid && !x.mine && x.targetNick === '老周' && x.reward === 500), '悬赏: 猎人列表可见可接单');
+    const mlist = await api('/bounties', { token: carol.d.token });
+    ok(mlist.d.bounties.some(x => x.id === bid && x.mine), '悬赏: 发布者列表标记 mine');
+    ok((await api('/bounties/' + bid + '/claim', { method: 'POST', token: carol.d.token, body: {} })).status === 403, '悬赏: 自己发的不能自己接单领赏');
+    ok((await api('/bounties/' + bid + '/claim', { method: 'POST', token: bobTok, body: {} })).status === 409, '悬赏: 没砸成不能领赏');
+    const braid = await api('/raids', { method: 'POST', token: bobTok, body: { targetUserId: dave.d.user.id, clientRaidId: 'bounty-raid-1', type: 'smash', pct: 0.5 } });
+    ok(braid.status === 200 && braid.d.raid.pct === 0.5, '悬赏: 猎人砸成目标结算');
+    const claim = await api('/bounties/' + bid + '/claim', { method: 'POST', token: bobTok, body: { raidId: braid.d.raid.id } });
+    ok(claim.status === 200 && claim.d.reward === 500 && claim.d.bounty.status === 'claimed', '悬赏: 砸成领赏500');
+    ok((await api('/bounties/' + bid + '/claim', { method: 'POST', token: bobTok, body: {} })).status === 409, '悬赏: 防重复领取');
+    ok((await api('/bounties/' + bid + '/refund', { method: 'POST', token: carol.d.token, body: {} })).status === 409, '悬赏: 已完成不可退款');
+    // 到期退款：后台把挂单时长调 0 小时模拟到期
+    await api('/admin/api/config', { method: 'PUT', admin: adm.d.token, body: { bountyTtlHours: 0 } });
+    const pub2 = await api('/bounties', { method: 'POST', token: carol.d.token, body: { targetUserId: dave.d.user.id, reward: 300 } });
+    const bid2 = pub2.d.bounty.id;
+    const elist = await api('/bounties', { token: carol.d.token });
+    ok(elist.d.bounties.some(x => x.id === bid2 && x.status === 'expired'), '悬赏: 到期自动标记 expired');
+    ok((await api('/bounties/' + bid2 + '/claim', { method: 'POST', token: bobTok, body: {} })).status === 409, '悬赏: 到期不可领赏');
+    ok((await api('/bounties/' + bid2 + '/refund', { method: 'POST', token: bobTok, body: {} })).status === 403, '悬赏: 非发布者不能领退款');
+    const refund = await api('/bounties/' + bid2 + '/refund', { method: 'POST', token: carol.d.token, body: {} });
+    ok(refund.status === 200 && refund.d.refund === 300 && refund.d.feeKept === 30, '悬赏: 到期退赏金300 手续费30不退');
+    ok((await api('/bounties/' + bid2 + '/refund', { method: 'POST', token: carol.d.token, body: {} })).status === 409, '悬赏: 退款防重复');
+    await api('/admin/api/config', { method: 'PUT', admin: adm.d.token, body: { bountyTtlHours: 24 } });
     // 实时碰面：SSE 房间频道 pos/chat 广播 + 在线状态
     const aTok = relogin.d.token;
     const bLogin = await api('/login', { method: 'POST', body: { account: 'bob', password: '123456' } });

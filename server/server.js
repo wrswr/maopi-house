@@ -98,10 +98,14 @@ const DEFAULT_CONFIG = {
   lootFragBase: 4, lootFragMax: 20,
   starterSmashCards: 1,       // 新账号初始打砸卡（体验突破用，非测试充值）
   maxMessagesPerHouse: 200,
+  bountyFeeRate: 0.1,         // 玩家悬赏手续费率（发布时预付，赏金+手续费）
+  bountyTtlHours: 24,         // 玩家悬赏挂单时长（小时）
+  bountyMinReward: 100,       // 玩家悬赏赏金下限（金币）
+  bountyMaxReward: 100000,    // 玩家悬赏赏金上限（金币）
 };
 let db = null;
 function freshDB() {
-  return { version: 1, users: {}, tokens: {}, houses: {}, messages: [], raids: [], visits: [], config: { ...DEFAULT_CONFIG } };
+  return { version: 1, users: {}, tokens: {}, houses: {}, messages: [], raids: [], visits: [], bounties: [], config: { ...DEFAULT_CONFIG } };
 }
 function loadDB() {
   try { db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); }
@@ -110,7 +114,7 @@ function loadDB() {
       try { fs.renameSync(DATA_FILE, q); console.log('[server] 数据文件损坏，已隔离保留: ' + q); } catch (_) {} }
     if (!process.env.DATA_FILE) importMock(); }
   for (const k of ['users', 'tokens', 'houses']) if (!db[k]) db[k] = {};
-  for (const k of ['messages', 'raids', 'visits']) if (!Array.isArray(db[k])) db[k] = [];
+  for (const k of ['messages', 'raids', 'visits', 'bounties']) if (!Array.isArray(db[k])) db[k] = [];
   db.config = { ...DEFAULT_CONFIG, ...(db.config || {}) };
   if (db.config.protectMinutes === 30) db.config.protectMinutes = 1440;
 }
@@ -234,6 +238,30 @@ function regionStats() {
     if (h.addr && h.addr.prov && h.addr.city) { const k = h.addr.prov + '·' + h.addr.city; city[k] = (city[k] || 0) + 1; }
   }
   return { prov, city, totalPlayers: Object.values(db.users).filter(u => !u.banned).length, totalHouses: Object.keys(db.houses).length };
+}
+
+// ---------- 玩家悬赏（赏金托管记录） ----------
+// 经济口径边界：金币余额在游戏端本地存档，服务端只有打砸卡钱包、没有金币余额。
+// 因此服务端托管的是「悬赏记录」而非金币本身：发布者游戏端预付扣赏金+手续费，
+// 接单者结算后凭服务端校验结果在游戏端入账赏金。服务端负责防刷校验：
+// 不能悬赏自己/自己接单、到期不可领、同一悬赏只能领一次、领赏必须有悬赏
+// 发布之后对目标的真实打砸结算记录（破坏度>0）且同一打砸记录不能重复领多单。
+// 全经济上服务器（金币钱包服务端化）后，发布扣款与领赏入账应改到服务端完成。
+function bountyLazyExpire() {
+  let changed = false;
+  for (const b of db.bounties) if (b.status === 'open' && now() >= b.expiresAt) { b.status = 'expired'; changed = true; }
+  if (changed) persist();
+}
+function publicBounty(b, meId) {
+  const pub = db.users[b.publisherId], tgt = db.users[b.targetUserId], h = db.houses[b.targetUserId];
+  return { id: b.id, publisherId: b.publisherId, publisherNick: pub ? pub.nick : '已注销',
+    targetUserId: b.targetUserId, targetNick: tgt ? tgt.nick : '已注销',
+    reward: b.reward, fee: b.fee, status: b.status, mine: b.publisherId === meId,
+    createdAt: b.createdAt, expiresAt: b.expiresAt,
+    claimedByNick: b.claimedBy && db.users[b.claimedBy] ? db.users[b.claimedBy].nick : null,
+    target: h ? { addr: h.addr, value: h.value, deposit: h.deposit, damaged: !!h.damaged,
+      protectionUntil: h.protectionUntil || 0, area: h.area, layoutType: h.layoutType || 'single',
+      intro: h.intro, look: h.look, online: rtOnline(h.userId), atHome: rtAtHome(h.userId) } : null };
 }
 
 // ---------- 可选 AI 拍照浮雕（抠图+深度） ----------
@@ -496,7 +524,8 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
         const b = await readBody(req);
         if (!b) return send(res, 400, { error: '参数无效' });
         const RANGES = { smashCardRate: [0, 1], raidCooldownSec: [0, 86400], protectMinutes: [0, 10080],
-          lootCoinRate: [0, 1], lootFragBase: [0, 1000], lootFragMax: [0, 1000], starterSmashCards: [0, 99], maxMessagesPerHouse: [1, 5000] };
+          lootCoinRate: [0, 1], lootFragBase: [0, 1000], lootFragMax: [0, 1000], starterSmashCards: [0, 99], maxMessagesPerHouse: [1, 5000],
+          bountyFeeRate: [0, 0.5], bountyTtlHours: [0, 168], bountyMinReward: [1, 100000], bountyMaxReward: [100, 1000000] };
         for (const k of Object.keys(DEFAULT_CONFIG)) if (b[k] !== undefined) {
           if (k === 'announcement') db.config[k] = String(b[k]).slice(0, 300);
           else if (RANGES[k]) { const v = +b[k]; if (Number.isFinite(v)) db.config[k] = Math.max(RANGES[k][0], Math.min(RANGES[k][1], v)); }
@@ -742,6 +771,79 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
     if (urlPath === '/raids/mine' && method === 'GET') {
       if (!needAuth()) return;
       return send(res, 200, { raids: db.raids.filter(r => r.attackerId === me.id || r.targetUserId === me.id).slice(-50).reverse() });
+    }
+
+    // 玩家悬赏：发布（预付赏金+10%手续费，游戏端扣币、服务端托管记录）/ 列表 / 接单领赏 / 到期退款
+    if (urlPath === '/bounties' && method === 'POST') {
+      if (!needAuth()) return;
+      if (rateLimited('bounty:' + me.id, 10)) return send(res, 429, { error: '发布悬赏太频繁，歇一分钟' });
+      const b = await readBody(req);
+      if (!b || !b.targetUserId) return send(res, 400, { error: '请选择悬赏目标邻居' });
+      if (b.targetUserId === me.id) return send(res, 400, { error: '不能悬赏自己家' });
+      const target = db.users[b.targetUserId], th = db.houses[b.targetUserId];
+      if (!target || !th) return send(res, 404, { error: '目标邻居还没上传房屋' });
+      if (target.banned) return send(res, 403, { error: '对方账号已被封禁' });
+      const reward = Math.floor(+b.reward || 0);
+      if (reward < db.config.bountyMinReward || reward > db.config.bountyMaxReward)
+        return send(res, 400, { error: '赏金需在 ' + db.config.bountyMinReward + '–' + db.config.bountyMaxReward + ' 金币之间' });
+      bountyLazyExpire();
+      const open = db.bounties.filter(x => x.status === 'open');
+      if (open.some(x => x.publisherId === me.id && x.targetUserId === b.targetUserId))
+        return send(res, 409, { error: '你已经对这户人家挂了悬赏，等它完成或到期再发' });
+      if (open.filter(x => x.publisherId === me.id).length >= 5)
+        return send(res, 409, { error: '你同时挂着的悬赏已达 5 单上限' });
+      if (open.filter(x => x.targetUserId === b.targetUserId).length >= 5)
+        return send(res, 409, { error: '这户人家头上的悬赏已经够多了，换个目标吧' });
+      const fee = Math.ceil(reward * db.config.bountyFeeRate);
+      const bounty = { id: uid('b_'), publisherId: me.id, targetUserId: b.targetUserId,
+        reward, fee, status: 'open', createdAt: now(),
+        expiresAt: now() + db.config.bountyTtlHours * 3600000,
+        claimedBy: null, claimedAt: null, claimRaidId: null, refundedAt: null };
+      db.bounties.push(bounty);
+      if (db.bounties.length > 2000) db.bounties = db.bounties.slice(-2000);
+      persist();
+      return send(res, 200, { ok: true, bounty: publicBounty(bounty, me.id), total: reward + fee });
+    }
+    if (urlPath === '/bounties' && method === 'GET') {
+      if (!needAuth()) return;
+      bountyLazyExpire();
+      const list = db.bounties.filter(x => x.status === 'open'
+        || (x.publisherId === me.id && (x.status === 'expired'
+          || (x.status === 'claimed' && now() - (x.claimedAt || 0) < 7 * 86400000)
+          || (x.status === 'refunded' && now() - (x.refundedAt || 0) < 86400000))));
+      list.sort((a, b2) => b2.createdAt - a.createdAt);
+      return send(res, 200, { bounties: list.slice(0, 100).map(x => publicBounty(x, me.id)),
+        feeRate: db.config.bountyFeeRate, ttlHours: db.config.bountyTtlHours,
+        minReward: db.config.bountyMinReward, maxReward: db.config.bountyMaxReward, serverTime: now() });
+    }
+    const bountyM = /^\/bounties\/([^/]+)\/(claim|refund)$/.exec(urlPath);
+    if (bountyM && method === 'POST') {
+      if (!needAuth()) return;
+      const b = await readBody(req) || {};
+      bountyLazyExpire();
+      const bounty = db.bounties.find(x => x.id === decodeURIComponent(bountyM[1]));
+      if (!bounty) return send(res, 404, { error: '悬赏不存在' });
+      if (bountyM[2] === 'refund') { // 到期未完成：赏金退回发布者，手续费不退；只能退一次
+        if (bounty.publisherId !== me.id) return send(res, 403, { error: '只有发布者能领到期退款' });
+        if (bounty.status === 'refunded') return send(res, 409, { error: '这单悬赏已经退过款了' });
+        if (bounty.status === 'claimed') return send(res, 409, { error: '悬赏已被接单完成，赏金已发给猎人' });
+        if (bounty.status !== 'expired') return send(res, 409, { error: '悬赏还没到期，不能退款' });
+        bounty.status = 'refunded'; bounty.refundedAt = now(); persist();
+        return send(res, 200, { ok: true, refund: bounty.reward, feeKept: bounty.fee, bounty: publicBounty(bounty, me.id) });
+      }
+      // claim：接单砸成领赏。防刷：非发布者/非目标、未过期、未被领、须有发布后真实打砸记录
+      if (bounty.publisherId === me.id) return send(res, 403, { error: '自己发的悬赏不能自己接单领赏' });
+      if (bounty.targetUserId === me.id) return send(res, 403, { error: '不能领悬赏自己家的赏金' });
+      if (bounty.status === 'claimed') return send(res, 409, { error: '这单悬赏已被别人拿下了' });
+      if (bounty.status !== 'open') return send(res, 409, { error: '悬赏已到期，赏金退回发布者' });
+      const usedRaidIds = new Set(db.bounties.filter(x => x.claimRaidId).map(x => x.claimRaidId));
+      const raid = [...db.raids].reverse().find(r => r.attackerId === me.id
+        && r.targetUserId === bounty.targetUserId && r.at >= bounty.createdAt && r.pct > 0
+        && !usedRaidIds.has(r.id) && (!b.raidId || r.id === b.raidId));
+      if (!raid) return send(res, 409, { error: '还没砸成这户人家：先开门打砸并结算（破坏度>0）再来领赏' });
+      bounty.status = 'claimed'; bounty.claimedBy = me.id; bounty.claimedAt = now();
+      bounty.claimRaidId = raid.id; persist();
+      return send(res, 200, { ok: true, reward: bounty.reward, bounty: publicBounty(bounty, me.id) });
     }
 
     return send(res, 404, { error: '接口不存在: ' + method + ' ' + urlPath });
