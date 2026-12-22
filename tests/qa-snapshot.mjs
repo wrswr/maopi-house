@@ -84,7 +84,7 @@ const P=await makePage(1280,800,false);
 await skipTutorial(P);
 // stub prompt for naming
 await P.eval(`window.prompt=()=>'婚房纪念';true`);
-ok('click template tab',await P.clickText('#tabs .tab','模板'));await sleep(600);
+ok('click snapshot tab',await P.clickText('#tabs .tab','快照'));await sleep(600);
 await P.shot('desk-template-snap');
 ok('snapshot empty slots visible',await P.eval(`document.getElementById('cards').innerText.includes('存装修快照')&&document.getElementById('cards').innerText.includes('免费槽 1/3')`));
 const pieces0=await P.eval(`__maopi.placed().length`);
@@ -97,7 +97,7 @@ await P.eval(`(()=>{const pl=__maopi.placed();window.__removed=[pl[0].userData.i
 await P.eval(`(()=>{const S=__maopi.state();S.layout=__maopi.snapshots()[0].layout.slice(2);localStorage.setItem('maopi_diy',JSON.stringify(S));location.reload();return true})()`);
 await P.waitFor('window.__maopi&&window.__ld');await P.waitFor('__ld.done');await sleep(1800);
 await skipTutorial(P);await P.eval(`window.prompt=()=>'x';true`);
-ok('click template tab after reload',await P.clickText('#tabs .tab','模板'));await sleep(600);
+ok('click snapshot tab after reload',await P.clickText('#tabs .tab','快照'));await sleep(600);
 const diff=await P.eval(`__maopi.snapDiff(0)`);
 console.log('DIFF',JSON.stringify(diff));
 ok('diff detects missing pieces priced',diff.pieces>=1&&diff.coin>0&&diff.frag>0);
@@ -126,7 +126,7 @@ await P.eval(`(()=>{const S=__maopi.state();S.coin=0;S.frag=0;S.layout=__maopi.s
 await P.waitFor('window.__maopi&&window.__ld');await P.waitFor('__ld.done');await sleep(1800);
 await skipTutorial(P);
 ok('snapshot persists after refresh',await P.eval(`__maopi.snapshots().length===1&&__maopi.snapSlots()===4`));
-await P.clickText('#tabs .tab','模板');await sleep(500);
+await P.clickText('#tabs .tab','快照');await sleep(500);
 await P.clickText('#cards .card','婚房纪念');await sleep(500);
 await P.clickText('#mBtns button','一键恢复');await sleep(500);
 await P.clickText('#mBtns button','金币恢复');await sleep(600);
@@ -135,7 +135,7 @@ await P.shot('desk-insufficient');
 // mobile viewport snapshot tab
 const M=await makePage(390,844,true);
 await skipTutorial(M);
-await M.clickText('#tabs .tab','模板');await sleep(700);
+await M.clickText('#tabs .tab','快照');await sleep(700);
 await M.shot('mob-template');
 ok('mobile snapshot cards visible',await M.eval(`document.getElementById('cards').innerText.includes('存装修快照')`));
 const realErrors=errors.filter(e=>!e.includes('404')&&!e.includes('Failed to load resource'));

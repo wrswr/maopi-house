@@ -44,7 +44,7 @@ check('damage cracks/debris/hole/lamp tip', ['crackTexture','updateDamageVisuals
 check('right wall cutaway+fp full', html.includes('rightWallLow')&&html.includes('rightWallMat.opacity')&&html.includes('rpArt'));
 check('area tiers 60/100/150/200', html.includes('AREAS=')&&html.includes('area:60,w:9,d:6.7')&&html.includes('area:100,w:12.4,d:8.4')&&html.includes('area:200,w:17,d:11.8'));
 check('area parametric rebuild', html.includes('roomGroup.scale')&&html.includes('function applyArea')&&html.includes('scaleLayout'));
-check('area ui + save', html.includes('平方')&&html.includes('S.area=cfg.area')&&html.includes('applyArea(S.area,false)'));
+check('area ui + save', html.includes('areaBadge')&&html.includes('㎡')&&html.includes('S.area=cfg.area')&&html.includes('applyArea(S.area,false)'));
 check('reload area restore keeps layout', html.includes('if(placed.length)persistLayout()')&&html.includes('S.layout&&S.layout.length'));
 check('paintings/fireplace', ['painting(1.2','fireplace on right wall','artTexture'].every(k=>html.includes(k)));
 // map composition simulation
@@ -119,7 +119,7 @@ check('full address string', html.includes("a.prov+'·'+a.city+'·'+(a.district?
 check('map viewport pan zoom no overflow', html.includes('id="gridViewport"')&&html.includes('function initMapViewport')&&html.includes('zoomMapAt')&&html.includes('id="zoomIn"')&&html.includes('id="zoomReset"')&&html.includes('text-overflow:ellipsis')&&html.includes('touch-action:none'));
 check('admin drill prov city district town', html.includes('REAL_DISTRICTS')&&html.includes('鼓楼区')&&html.includes('闽侯县')&&html.includes('REAL_TOWNS')&&html.includes('鼓东街道')&&html.includes('function enterCity')&&html.includes('function enterDistrict')&&html.includes('function enterTown')&&html.includes('crumbsHTML')&&html.includes('模拟名称'));
 check('address form district town', html.includes('id="afDistrict"')&&html.includes('id="afTown"')&&html.includes('fillDistricts')&&html.includes('fillTowns'));
-check('backpack mall tabs', html.includes("const tabs=['背包','商城','模板','墙面地板','福利']")&&html.includes('家具商城')&&html.includes('emptyBag')&&html.includes('去商城逛逛'));
+check('backpack mall tabs', html.includes("const tabs=['背包','商城','模板','墙面地板','福利','快照']")&&html.includes('家具商城')&&html.includes('emptyBag')&&html.includes('去商城逛逛'));
 check('backpack owned only qty badge', html.includes("CATALOG.filter(item=>S.unlocked.includes(item.id))")&&html.includes('class="qty"')&&html.includes('function bagCount'));
 check('mall deals new fly to bag', html.includes('限时7折')&&html.includes('NEW_IDS')&&html.includes('新品')&&html.includes('function flyToBag')&&html.includes('已入背包'));
 check('heat dynamic increment', html.includes('S.heat[p.n]=(S.heat[p.n]||0)+1')&&html.includes('renderChina()'));
@@ -211,7 +211,9 @@ check('layout3 switch save template value', html.includes('function applyLayoutT
 check('layout3 furniture+fp partition collision', html.includes('layoutSegsWorld')&&html.includes('家具不得穿内墙')&&html.includes('内墙碰撞, 门洞可穿行'));
 check('room focus switch below coin capsule', ['roomFocusEl','function focusRoom','客厅','主卧','次卧','书房','全屋','__roomFocus'].every(k=>html.includes(k))&&html.includes('#roomFocus{position:absolute')); 
 check('house polish wainscot panel inlay facade', ['housePolish','__housePolish','墙裙分色','地面拼花边','砖砌基座','前院木平台'].every(k=>html.includes(k)));
-check('snapshot save restore slots', ['SNAP_FREE=3','SNAP_SLOT_PRICE','function snapSave','function snapRestore','function snapDiff','一键恢复','扩快照槽','不会往背包里复制'].every(k=>html.includes(k)));
+check('snapshot tab right of welfare', ['SNAP_FREE=3','SNAP_SLOT_PRICE','function snapSave','function snapRestore','function snapDiff','一键恢复','扩快照槽','不会往背包里复制',"'福利','快照'","tab==='快照'"].every(k=>html.includes(k)) && !html.includes("tab==='模板'){renderSnapCards"));
+check('topbar no logo home-door adjacent', !html.includes('<div class="logo">') && html.indexOf('id="btnHome"')<html.indexOf('id="btnDoor"') && html.indexOf('id="btnDoor"')<html.indexOf('id="btnExplore"') && html.indexOf('id="btnExplore"')<html.indexOf('id="btnSrv"'));
+check('currency icons not text', html.includes('class="curIco"') && html.includes('title="碎片"') && html.includes('title="金币"') && !html.includes('<div class="pill">碎片') && !html.includes('<div class="pill">金币'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
