@@ -17,6 +17,7 @@
 ## 验收
 - `tests/qa-wedding.mjs` 客户真实点击：模板卡→补齐弹窗（缺 56 件清单）→套用自动切三室，61 件四房间分布（客厅24/主卧16/次卧8/书房13），进屋客厅成功。截图 `wedding-desk-template-cards.jpg`、`wedding-desk-wedding.jpg`、`wedding-desk-enter-living.jpg`。
 - 并行三路 QA 抢 CPU，脚本在进屋截图后超时（560s），刷新/移动端段未跑完；桌面套用+进屋已实测通过。
+- 2026-12-22 串行补跑 `qa-wedding.mjs` 全脚本 12/12 通过：刷新后仍三室+`tplStyle=中式婚房`+61 件（截图 `wedding-desk-refresh.jpg`）；手机竖屏真实点击套用 61 件（`wedding-mob-wedding.jpg`）、横屏呈现正常（`wedding-land-wedding.jpg`，目检无溢出）；控制台零错误（已知角色 `pet.glb` 404 除外）。未发现功能 bug。
 - 自测新增 wedding 检查；接口不回归。
 
 ## 已知限制

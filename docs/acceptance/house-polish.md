@@ -18,6 +18,7 @@
 - `tests/qa-house-polish.mjs`：桌面单间截图 → 真实点击模板页套三室一厅模板 → 桌面三室截图 → 竖屏/横屏截图，控制台零错误（已知角色 GLB 404 除外）。
 - 截图 `house-polish-*`（含三室打磨前对比 `house-polish-desk-three-before.jpg`）。
 - 自测新增 `house polish wainscot panel inlay facade` 一项；接口不回归。
+- 2026-12-22 串行补跑 `qa-house-polish.mjs` 全脚本 6/6 通过：打磨组 139 件、真实点击套三室模板 31 件，桌面三室（`house-polish-desk-three-after.jpg`）、竖屏（`house-polish-mob-three-after.jpg`）、横屏（`house-polish-land-three-after.jpg`）截图齐全并目检，控制台零错误。未发现功能 bug。
 
 ## 已知限制
 - 无头软件渲染与并行任务抢 CPU，验收耗时长；真机帧率/色差待真机确认。

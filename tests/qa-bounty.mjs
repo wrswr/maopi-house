@@ -83,6 +83,9 @@ async function skipTutorial(P){
   await P.eval(`document.getElementById('modal').style.display='none';true`).catch(()=>{});await sleep(300);
 }
 
+// QA_SEGMENT=land 只跑横屏段(低负载复跑用,桌面/竖屏已过时避免整脚本超时)
+const LAND_ONLY=process.env.QA_SEGMENT==='land';
+if(!LAND_ONLY){
 // ---------- desktop ----------
 const P = await makePage(1024, 700, false);
 await skipTutorial(P);
@@ -172,17 +175,22 @@ console.log('MOB MODAL', JSON.stringify(mbox));
 ok('mob bounty list modal within viewport', !!mbox && mbox.left>=0 && mbox.right<=392 && mbox.bottom<=846);
 ok('mob list has accept+publish', await M.eval(`document.querySelectorAll('[data-pbaccept]').length===3&&!!document.getElementById('pbPublish')`));
 
+}
 // ---------- landscape ----------
-await send('Target.closeTarget', { targetId: M.targetId }).catch(()=>{});
+if(!LAND_ONLY) await send('Target.closeTarget', { targetId: M.targetId }).catch(()=>{});
 const L = await makePage(844, 390, true);
 await skipTutorial(L);
 ok('land click 寻宝探索', await L.clickSel('#btnExplore')); await sleep(1200);
 await L.shot('land-map');
+const lr = await L.rect('#pbountyCard');
+console.log('LAND PB CARD', JSON.stringify(lr));
+ok('land player bounty card within viewport', !!lr && lr.left>=0 && lr.right<=846);
 ok('land click 悬赏榜', await L.clickSel('#pbountyBtn')); await sleep(900);
 await L.shot('land-list');
 const lbox = await L.rect('#modal .box');
 console.log('LAND MODAL', JSON.stringify(lbox));
 ok('land bounty list modal within viewport', !!lbox && lbox.left>=0 && lbox.right<=846 && lbox.bottom<=392);
+ok('land list has accept+publish', await L.eval(`document.querySelectorAll('[data-pbaccept]').length===3&&!!document.getElementById('pbPublish')`));
 
 const known404=errors.filter(e=>/\.glb|404/.test(e));
 const real=errors.filter(e=>!/\.glb|404/.test(e));

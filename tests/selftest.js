@@ -202,6 +202,7 @@ check('ui reaudit AB neighbor empty state', html.includes("$('btnSrv').onclick=(
 check('ui reaudit AB map price toast', html.includes('.cnTile.mine::after')&&html.includes('.hcard .price{white-space:nowrap')&&html.includes('body:has(#modal'));
 check('ui reaudit AB aircon indoor deblack hd', html.includes('function makeAirconIndoor()')&&html.includes('deblack(hd,id);'));
 check('fun smash charge combo sound vibrate', ['function smashSound','comboN','comboPop','chargeStart','chargeEnd','navigator.vibrate','蓄力重锤','连砸'].every(k=>html.includes(k)));
+check('smash sound engine unlock materials loot', ['let audioCtx=null','function ensureAudio','function swingSound','function chargeSoundStart','function lootSound','smashMaterial','GLASS_IDS','METAL_IDS','SOFT_IDS','audio:audioState'].every(k=>html.includes(k))&&!html.includes('audioCtx=audioCtx||new'));
 check('fun tutorial 3 steps skip legacy', ['function tutInit','TUT_STEPS','新手剧本','跳过引导','legacy:1','启动金已到账'].every(k=>html.includes(k)));
 check('fun daily bounty double loot', ['function dailyBounty','bountyCardHTML','今日悬赏','战利品双倍','lootRainHTML'].every(k=>html.includes(k)));
 check('layout3 three-bedroom walls doors labels', ['三室一厅','LAYOUT_SEGS','layoutGroup','roomLabel','客厅','主卧','次卧','书房','门洞'].every(k=>html.includes(k)));
@@ -210,6 +211,7 @@ check('layout3 switch save template value', html.includes('function applyLayoutT
 check('layout3 furniture+fp partition collision', html.includes('layoutSegsWorld')&&html.includes('家具不得穿内墙')&&html.includes('内墙碰撞, 门洞可穿行'));
 check('room focus switch below coin capsule', ['roomFocusEl','function focusRoom','客厅','主卧','次卧','书房','全屋','__roomFocus'].every(k=>html.includes(k))&&html.includes('#roomFocus{position:absolute')); 
 check('house polish wainscot panel inlay facade', ['housePolish','__housePolish','墙裙分色','地面拼花边','砖砌基座','前院木平台'].every(k=>html.includes(k)));
+check('snapshot save restore slots', ['SNAP_FREE=3','SNAP_SLOT_PRICE','function snapSave','function snapRestore','function snapDiff','一键恢复','扩快照槽','不会往背包里复制'].every(k=>html.includes(k)));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
