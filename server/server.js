@@ -222,7 +222,7 @@ function rtBroadcast(house,evt,except){const set=rtRooms.get(house);if(!set)retu
 function houseSummary(h) {
   const u = db.users[h.userId];
   return { userId: h.userId, nick: u ? u.nick : '已注销', addr: h.addr, intro: h.intro, look: h.look,
-    area: h.area, value: h.value, deposit: h.deposit, damaged: !!h.damaged,
+    area: h.area, layoutType: h.layoutType || 'single', value: h.value, deposit: h.deposit, damaged: !!h.damaged,
     protectionUntil: h.protectionUntil || 0, updatedAt: h.updatedAt, online: rtOnline(h.userId), atHome: rtAtHome(h.userId),
     messageCount: db.messages.filter(m => m.houseUserId === h.userId && !m.deleted).length };
 }
@@ -305,21 +305,9 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Cache-Control': 'public, max-age=86400' });
       return res.end(fs.readFileSync(fp));
     }
-    if (urlPath === '/demo/realistic_furniture.glb' && method === 'GET') {
-      const fp = path.join(__dirname, '..', 'demo', 'realistic_furniture.glb');
-      if (!fs.existsSync(fp)) return send(res, 404, { error: 'glb not found' });
-      res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Cache-Control': 'no-cache' });
-      return res.end(fs.readFileSync(fp));
-    }
     if (urlPath === '/demo/showcase.html' && method === 'GET') {
       const fp = path.join(__dirname, '..', 'demo', 'showcase.html');
       if (!fs.existsSync(fp)) return send(res, 404, { error: 'showcase not found' });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
-      return res.end(fs.readFileSync(fp));
-    }
-    if (urlPath === '/demo/realistic.html' && method === 'GET') {
-      const fp = path.join(__dirname, '..', 'demo', 'realistic.html');
-      if (!fs.existsSync(fp)) return send(res, 404, { error: 'demo not found' });
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
       return res.end(fs.readFileSync(fp));
     }
@@ -554,7 +542,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       const prev = db.houses[me.id] || {};
       if (b.nick) me.nick = esc(b.nick);
       db.houses[me.id] = {
-        userId: me.id, layout: b.layout, area: +b.area || 100, floor: +b.floor || 0, wall: +b.wall || 0,
+        userId: me.id, layout: b.layout, area: +b.area || 100, layoutType: b.layoutType === 'three' ? 'three' : 'single', floor: +b.floor || 0, wall: +b.wall || 0,
         value: Math.min(200000, Math.max(0, Math.round(+b.value || 0))),
         deposit: Math.min(Math.min(200000, Math.max(0, Math.round(+b.value || 0))), Math.max(0, Math.round(+b.deposit || 0))), // 防砸金不得超过房屋等值价，防伪造数值刷金币
         addr: { prov: esc(b.addr.prov), city: esc(b.addr.city), district: esc(b.addr.district), town: esc(b.addr.town),
@@ -568,7 +556,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
     if (urlPath === '/house' && method === 'GET') {
       if (!needAuth()) return;
       const h = db.houses[me.id];
-      return send(res, 200, { house: h ? { ...houseSummary(h), layout: h.layout, floor: h.floor, wall: h.wall } : null });
+      return send(res, 200, { house: h ? { ...houseSummary(h), layout: h.layout, layoutType: h.layoutType || 'single', floor: h.floor, wall: h.wall } : null });
     }
 
     // 邻居：地区列表 / 人数统计 / 随机匹配

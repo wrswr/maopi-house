@@ -69,7 +69,7 @@ check('playtest door builder defined', html.includes('function buildDoor()')&&ht
 check('playtest real dt + enter timestamp', html.includes('fp.enterAt=performance.now()')&&html.includes('fpUpdate(dt)'));
 check('playtest gacha task ensureDay', html.includes('function ensureDay()')&&html.includes('ensureDay();S.tasks.gacha'));
 check('playtest clue from fog tiles', html.includes('if(!t.open&&CLUE[t.kind])near.push(t.kind)'));
-check('playtest perf shadow/adaptive', html.includes('renderer.shadowMap.autoUpdate=false')&&html.includes('__adapted')&&html.includes('sun.shadow.mapSize.set(1024,1024)'));
+check('playtest perf shadow/adaptive', html.includes('renderer.shadowMap.autoUpdate=false')&&html.includes('__adapted')&&html.includes('sun.shadow.mapSize.set(innerWidth<900?1024:2048'));
 check('card load ring svg percent', html.includes('class="loadring')&&html.includes('ring-bar')&&html.includes('stroke-dashoffset')&&html.includes('data-ring'));
 check('card load ring states', html.includes("status:'queued',pct:1")&&html.includes("_ls.status='loading'")&&html.includes('排队中')&&html.includes('搬运中'));
 check('card ring 1-95 then real 100', html.includes('Math.min(95,target,st.pct+')&&html.includes('Math.min(95,_ls.pct)')&&html.includes("_ls.status='finishing'")&&html.includes('per-frame rise cap')&&html.includes('dtF*.09')&&!html.includes('_ls.pct=100'));
@@ -84,7 +84,7 @@ check('load failure real error shown on page', html.includes('function showLoadE
 check('card load ring done fade rerender', html.includes('.loadring.done{opacity:.92}')&&html.includes('scheduleRingRender'));
 check('playtest mobile header/map', html.includes('.logo{display:none}')&&html.includes('#gridViewport{width:min(94vw,320px'));
 check('delete button red trash svg label', html.includes('id="delBtn"')&&html.includes('</svg>删除</button>')&&html.includes('.sbtn.danger{background:#c0392b'));
-check('delete selected persist + undo toast 8s', html.includes('function deleteSelected()')&&html.includes("persistLayout();\n $('undoMsg')")&&html.includes('id="undoToast"')&&html.includes('id="undoBtn">撤销')&&html.includes('},8000)'));
+check('delete selected persist + undo toast 12s', html.includes('function deleteSelected()')&&html.includes("persistLayout();\n $('undoMsg')")&&html.includes('id="undoToast"')&&html.includes('id="undoBtn">撤销')&&html.includes('},12000)'));
 check('undo respawn restore select', html.includes('placed.splice(Math.min(d.idx,placed.length),0,o)')&&html.includes("toast('已恢复'+d.name)"));
 check('delete keyboard shortcut', html.includes("e.code==='Delete'||e.code==='Backspace'")&&html.includes('deleteSelected();return'));
 check('stack PHYS footprint+support table', html.includes('const PHYS={')&&html.includes("sofa:{foot:[2.3,.95],sup:{y:.5,w:2.0,d:.62,flat:1,label:'座面'}}")&&html.includes("floor_lamp:{foot:[.3,.3],sup:{y:1.84,w:.48,d:.48,flat:0,label:'灯罩'}}"));
@@ -103,7 +103,7 @@ check('wall items snap to wall', html.includes('const WALL_ITEMS=')&&html.includ
 check('templates dense 40+', (html.match(/\['rug',/g)||[]).length>=6&&html.includes('件 · ')&&html.includes('免费套用'));
 check('templates v2 use new mall items', ['robot_vacuum','air_purifier','sideboard','coffee_machine','ceiling_lamp','wall_art','pendant_lamp','makeup_box','mirror_light','string_lights','exercise_bike','foam_roller','auto_feeder','litter_box','gaming_chair','monitor','keyboard','sunset_lamp'].every(id=>html.includes("['"+id+"',")));
 check('templates v2 counts 46-52', (()=>{const seg=html.slice(html.indexOf('const TEMPLATES={'),html.indexOf('Object.values(TEMPLATES)'));return ['温馨','样板间','少女','运动','猫奴','电竞'].every((n,i,a)=>{const st=seg.indexOf("'"+n+"':");const en=i<5?seg.indexOf("'"+a[i+1]+"':",st):seg.length;const c=(seg.slice(st,en).match(/\['/g)||[]).length;return c>=46&&c<=52})})());
-check('template room thumbs', html.includes('const TPL_THUMBS={"温馨": "data:image/jpeg'));
+check('template room thumbs', html.includes('const TPL_THUMBS={')&&html.includes('"温馨": "data:image/jpeg')&&html.includes('"三室一厅":"data:image/jpeg'));
 check('china tile map 34 provinces', (html.match(/\{n:'[^']+',x:\d+,y:\d+,heat:\d+,cities:/g)||[]).length===34&&['广东','新疆','西藏','海南','台湾','香港','澳门','黑龙江'].every(n=>html.includes("n:'"+n+"'")));
 check('province heat color+rank', html.includes('function heatColor')&&html.includes('单机寻宝热度榜')&&html.includes('cnTile')&&html.includes('fmtHeat'));
 check('my province select+save+home mark', html.includes('S.myProv')&&html.includes('myProvSel')&&html.includes('⌂ 我家')&&html.includes('function setMyProv'));
@@ -161,6 +161,9 @@ check('profile stats addr value furniture board', html.includes('function houseV
 check('save code export import checksum', html.includes('MAOPI1.')&&html.includes('function parseSaveCode')&&html.includes('存档码校验失败')&&html.includes('function importSaveCode'));
 check('autosave hint', html.includes('已自动保存')&&html.includes('saveHint'));
 check('signin 7day + tomorrow preview', html.includes('SIGNIN_REWARDS')&&html.includes('function claimSignin')&&html.includes('明日预告')&&html.includes('连续签到'));
+check('coin timer capsule 5min claim cap', html.includes("btn.id='coinTimer'")&&html.includes('COIN_CYCLE_MS=5*60*1000')&&html.includes('S.coinNextAt')&&html.includes('系统赠送到账')&&html.includes('ctBreath')&&html.includes('明日再来'));
+check('light slider gradient snap save', html.includes('id="lightSlider"')&&html.includes('applyLight')&&html.includes('S.lightT=cur')&&html.includes('lightTicks')&&!html.includes('☀️ 午后'));
+check('signin redesign grand today check progress fx', html.includes('第7天 · 大奖')&&html.includes('signBreath')&&html.includes('signCheck')&&html.includes('signProg')&&html.includes('signinClaimFx')&&html.includes('SIGN_ICO'));
 check('offline earnings cap modal', html.includes('function offlineInfo')&&html.includes('离线收益')&&html.includes('最多攒8小时'));
 check('taptap login placeholder guest', html.includes('TapTap 登录（正式版接入）')&&html.includes('游客模式'));
 check('auth cloud api + conflict', html.includes('function authLogin')&&html.includes('function cloudUpload')&&html.includes('showCloudConflict')&&html.includes('云存档冲突'));
@@ -192,6 +195,16 @@ check('photo relief server AI first fallback local', ['/api/photo-relief-ai','ci
 check('mall default colors 2026 trend palette', html.includes('const DEFAULT_COLORS={')&&html.includes('sofa:{cream_fabric:0x5e3418}')&&html.includes('armchair:{cream_fabric:0x55663c}')&&html.includes('fridge:{fridgebody:0x8f8268')&&html.includes('washer:{washer:0x8f8268')&&html.includes('pillow:{white:0x7a2e3c}')&&html.includes('rugborder:0x3d1620'));
 check('tv lcd thin panel default colors', html.includes('tv:{tvframe:0x35291f')&&!html.includes('function paintTV')&&html.includes("tv:{foot:[.73,.30]"));
 check('photo relief fallback standee', html.includes('深度浮雕生成失败，已降级为平面立牌')&&html.includes('function buildPhotoStandee'));
+check('ui reaudit AB mood anchors', html.includes('#app.fp-on #moodBar{top:58px')&&html.includes('#app.fp-on header{display:none')&&html.includes('#moodBar{top:8px!important;bottom:auto!important'));
+check('ui reaudit AB neighbor empty state', html.includes("$('btnSrv').onclick=()=>openServerNeighbors();")&&html.includes("openProfile('server')"));
+check('ui reaudit AB map price toast', html.includes('.cnTile.mine::after')&&html.includes('.hcard .price{white-space:nowrap')&&html.includes('body:has(#modal'));
+check('ui reaudit AB aircon indoor deblack hd', html.includes('function makeAirconIndoor()')&&html.includes('deblack(hd,id);'));
+check('fun smash charge combo sound vibrate', ['function smashSound','comboN','comboPop','chargeStart','chargeEnd','navigator.vibrate','蓄力重锤','连砸'].every(k=>html.includes(k)));
+check('fun tutorial 3 steps skip legacy', ['function tutInit','TUT_STEPS','新手剧本','跳过引导','legacy:1','启动金已到账'].every(k=>html.includes(k)));
+check('fun daily bounty double loot', ['function dailyBounty','bountyCardHTML','今日悬赏','战利品双倍','lootRainHTML'].every(k=>html.includes(k)));
+check('layout3 three-bedroom walls doors labels', ['三室一厅','LAYOUT_SEGS','layoutGroup','roomLabel','客厅','主卧','次卧','书房','门洞'].every(k=>html.includes(k)));
+check('layout3 switch save template value', html.includes('function applyLayoutType')&&html.includes("layoutType:'single'")&&html.includes("TEMPLATES['三室一厅']")&&html.includes("S.layoutType==='three'?5:2"));
+check('layout3 furniture+fp partition collision', html.includes('layoutSegsWorld')&&html.includes('家具不得穿内墙')&&html.includes('内墙碰撞, 门洞可穿行'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
