@@ -213,7 +213,11 @@ check('room focus switch below coin capsule', ['roomFocusEl','function focusRoom
 check('house polish wainscot panel inlay facade', ['housePolish','__housePolish','墙裙分色','地面拼花边','砖砌基座','前院木平台'].every(k=>html.includes(k)));
 check('snapshot tab right of welfare', ['SNAP_FREE=3','SNAP_SLOT_PRICE','function snapSave','function snapRestore','function snapDiff','一键恢复','扩快照槽','不会往背包里复制',"'福利','快照'","tab==='快照'"].every(k=>html.includes(k)) && !html.includes("tab==='模板'){renderSnapCards"));
 check('topbar no logo home-door adjacent', !html.includes('<div class="logo">') && html.indexOf('id="btnHome"')<html.indexOf('id="btnDoor"') && html.indexOf('id="btnDoor"')<html.indexOf('id="btnExplore"') && html.indexOf('id="btnExplore"')<html.indexOf('id="btnSrv"'));
+check('fp collision radius door obb slide', ['FP_RADIUS=.21','doorWidth:1.05','function collPushCircle','function collLocalBounds','function fpMove','墙面挂件/纪念册上墙不挡路','占地封顶'].every(k=>html.includes(k))&&!html.includes('const ex=.34'));
 check('currency icons not text', html.includes('class="curIco"') && html.includes('title="碎片"') && html.includes('title="金币"') && !html.includes('<div class="pill">碎片') && !html.includes('<div class="pill">金币'));
+check('grudge book revenge bounty server', ['function openGrudge','function recordGrudge','邻里恩怨簿','一键复仇串门','data-grudge-bounty','grudgeSimList','服务器动态已接入'].every(k=>html.includes(k)));
+check('room score share card canvas', ['function roomScore','function makeShareCard','function openShareCard','房间评分炫耀卡','shareCardImg','navigator.share','保存图片'].every(k=>html.includes(k)));
+check('spring festival template decor bounty', ["TEMPLATES['春节限定']",'springDecor','springTextTexture','春节限定活动房','战利品三倍','function springBountyTile','function openSpringEvent'].every(k=>html.includes(k)));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
