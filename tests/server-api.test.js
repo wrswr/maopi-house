@@ -38,6 +38,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     ok((await api('/login', { method: 'POST', body: { account: 'alice', password: 'wrong' } })).status === 401, '错密码 401');
     const addrA = { prov: '广东', city: '广州', district: '越秀区', town: '洪桥街道', community: '阳光花园', building: 3, unit: 1, room: 502 };
     const layout = [['sofa', -1.9, -2.5, 0, 0, 0, -1], ['coffee_table', -1.9, -1.15, 0, 0, 0, -1]];
+    const emptyB = await api('/house', {method:'PUT',token:a.d.token,body:{layout:[],area:115,layoutType:'planB',addr:addrA}});
+    ok(emptyB.d.house?.layoutType === 'planB' && emptyB.d.house.area === 115,'方案 B 空房户型');
     const upA = await api('/house', { method: 'PUT', token: a.d.token, body: { layout, area: 100, floor: 0, wall: 0, value: 1000, deposit: 1000, addr: addrA, intro: '温馨小家，欢迎来做客！', nick: '小爱' } });
     ok(upA.status === 200 && upA.d.house.deposit === 1000, 'A 上传房屋+防砸金');
 

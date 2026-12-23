@@ -571,7 +571,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       const prev = db.houses[me.id] || {};
       if (b.nick) me.nick = esc(b.nick);
       db.houses[me.id] = {
-        userId: me.id, layout: b.layout, area: +b.area || 100, layoutType: b.layoutType === 'three' ? 'three' : 'single', floor: +b.floor || 0, wall: +b.wall || 0,
+        userId: me.id, layout: b.layout, area: +b.area || 100, layoutType: ['three','planB'].includes(b.layoutType) ? b.layoutType : 'single', floor: +b.floor || 0, wall: +b.wall || 0,
         value: Math.min(200000, Math.max(0, Math.round(+b.value || 0))),
         deposit: Math.min(Math.min(200000, Math.max(0, Math.round(+b.value || 0))), Math.max(0, Math.round(+b.deposit || 0))), // 防砸金不得超过房屋等值价，防伪造数值刷金币
         addr: { prov: esc(b.addr.prov), city: esc(b.addr.city), district: esc(b.addr.district), town: esc(b.addr.town),
