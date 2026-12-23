@@ -94,7 +94,7 @@ check('stack rule canStack flat+fits', html.includes('function canStack(item,hos
 check('stack eval + red/orange drop ring', html.includes('function evalStack(item,x,z)')&&html.includes('showDropRing(dragEval)')&&html.includes('ev.ok?0xe8873a:(ev.inside?0xd43a2e:0xb8a888)')&&html.includes('RingGeometry'));
 check('stack settle supportY + reject toast fall', html.includes('dragObj.userData.hostRef=host;dragObj.position.y=supportY(host)')&&html.includes('已放到')&&html.includes("toast(ev.reason+'，已落回地面')"));
 check('stack host move/delete linkage', html.includes('o.userData.hostRef===dragObj')&&html.includes('lastDeleted.children.forEach(c=>{c.userData.hostRef=null;c.position.y=0})'));
-check('stack save host index + restore link', html.includes('o.userData.hostRef?placed.indexOf(o.userData.hostRef):-1')&&html.includes('o.userData.hostRef=placedByIdx[o.userData.hostIdx]'));
+check('stack save host index + restore link', html.includes("placed.indexOf(o.userData.hostRef)")&&html.includes("['rug','yoga_mat','led_strip'].includes(o.userData.id)")&&html.includes('o.userData.hostRef=placedByIdx[o.userData.hostIdx]'));
 check('catalog 136 daily items', ids.length===136&&['冰箱','洗衣机','大衣柜','鞋柜','空调','挂钟','穿衣镜','哑铃','瑜伽垫','猫窝','玩偶熊','马克杯'].every(n=>html.includes(n)));
 check('hall search cats sort', html.includes('id="hallSearch"')&&html.includes('HALL_CATS')&&html.includes('hallSort')&&['客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'].every(c=>html.includes("'"+c+"'")));
 check('hall dual currency buy', html.includes('function buyItem')&&html.includes('碎片购买')&&html.includes('金币购买')&&html.includes('已拥有')&&html.includes('未拥有'));
@@ -218,6 +218,8 @@ check('currency icons not text', html.includes('class="curIco"') && html.include
 check('grudge book revenge bounty server', ['function openGrudge','function recordGrudge','邻里恩怨簿','一键复仇串门','data-grudge-bounty','grudgeSimList','服务器动态已接入'].every(k=>html.includes(k)));
 check('room score share card canvas', ['function roomScore','function makeShareCard','function openShareCard','房间评分炫耀卡','shareCardImg','navigator.share','保存图片'].every(k=>html.includes(k)));
 check('spring festival template decor bounty', ["TEMPLATES['春节限定']",'springDecor','springTextTexture','春节限定活动房','战利品三倍','function springBountyTile','function openSpringEvent'].every(k=>html.includes(k)));
+check('pinch zoom distortion fix minr pixelratio aniso', ['function camRMin','8.2*sc','function camQuality','getMaxAnisotropy','pinching=true','innerWidth<900?1.75:2','松一指重置锚点','camera.near=camR<10'].every(k=>html.includes(k))&&!html.includes('camR=Math.max(6,Math.min(32,camR*f))'));
+check('rug flat floor never follows host single followKids', ['function isFlatFloor','function detachFlat','function followKids','clampInRoom(dragObj,false)','clampInRoom(o,false)','followKids(o,o.position.x-ox','地面铺件: 永不堆叠','点沙发不会误拖地毯'].every(k=>html.includes(k)));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
