@@ -5,13 +5,6 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 let source = fs.readFileSync(path.join(root, 'src', 'index.html'), 'utf8');
-const realisticGlb = path.join(root, 'assets', 'building', 'three_bed_two_living_realistic.glb');
-if (fs.existsSync(realisticGlb)) {
-  const embedded = fs.readFileSync(realisticGlb).toString('base64');
-  source = source.replace(/const REALISTIC_THREE_TWO_GLB='[^']*';/,
-    `const REALISTIC_THREE_TWO_GLB='${embedded}';`);
-  fs.writeFileSync(path.join(root, 'src', 'index.html'), source, 'utf8');
-}
 source = Buffer.from(source, 'utf8');
 const outDir = path.join(root, 'src', 'parts');
 let start = 0;

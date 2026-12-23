@@ -45,6 +45,7 @@ check('right wall cutaway+fp full', html.includes('rightWallLow')&&html.includes
 check('area tiers 60/100/150/200', html.includes('AREAS=')&&html.includes('area:60,w:9,d:6.7')&&html.includes('area:100,w:12.4,d:8.4')&&html.includes('area:200,w:17,d:11.8'));
 check('area parametric rebuild', html.includes('roomGroup.scale')&&html.includes('function applyArea')&&html.includes('scaleLayout'));
 check('area ui + save', html.includes('areaBadge')&&html.includes('㎡')&&html.includes('S.area=cfg.area')&&html.includes('applyArea(S.area,false)'));
+check('area dropdown at room-focus column + planB locked', ['areaDrop','areaMenu','__areaDropdown','方案 B 是固定尺寸'].every(k=>html.includes(k))&&html.includes("data-area"));
 check('reload area restore keeps layout', html.includes('if(placed.length)persistLayout()')&&html.includes('S.layout&&S.layout.length'));
 check('paintings/fireplace', ['painting(1.2','fireplace on right wall','artTexture'].every(k=>html.includes(k)));
 // map composition simulation
@@ -93,7 +94,7 @@ check('stack PHYS footprint+support table', html.includes('const PHYS={')&&html.
 check('stack rule canStack flat+fits', html.includes('function canStack(item,host)')&&html.includes('if(!sup.flat)')&&html.includes('fw<=sup.w+.03&&fd<=sup.d+.03')&&html.includes('容纳不下放不稳'));
 check('stack eval + red/orange drop ring', html.includes('function evalStack(item,x,z)')&&html.includes('showDropRing(dragEval)')&&html.includes('ev.ok?0xe8873a:(ev.inside?0xd43a2e:0xb8a888)')&&html.includes('RingGeometry'));
 check('stack settle supportY + reject toast fall', html.includes('dragObj.userData.hostRef=host;dragObj.position.y=supportY(host)')&&html.includes('已放到')&&html.includes("toast(ev.reason+'，已落回地面')"));
-check('stack host move/delete linkage', html.includes('o.userData.hostRef===dragObj')&&html.includes('lastDeleted.children.forEach(c=>{c.userData.hostRef=null;c.position.y=0})'));
+check('stack host move/delete linkage', html.includes('function stackDescendants')&&html.includes('lastDeleted.children.forEach(c=>{c.userData.hostRef=null;c.position.y=0;resetStackY(c,false)})'));
 check('stack save host index + restore link', html.includes("placed.indexOf(o.userData.hostRef)")&&html.includes("['rug','yoga_mat','led_strip'].includes(o.userData.id)")&&html.includes('o.userData.hostRef=placedByIdx[o.userData.hostIdx]'));
 check('catalog 136 daily items', ids.length===136&&['冰箱','洗衣机','大衣柜','鞋柜','空调','挂钟','穿衣镜','哑铃','瑜伽垫','猫窝','玩偶熊','马克杯'].every(n=>html.includes(n)));
 check('hall search cats sort', html.includes('id="hallSearch"')&&html.includes('HALL_CATS')&&html.includes('hallSort')&&['客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'].every(c=>html.includes("'"+c+"'")));
@@ -134,7 +135,7 @@ check('qa starter furniture not free in mall', html.includes("id:'sofa',name:'�
 check('qa ad/dig/redeem/buy reentry guards', html.includes('adBusy')&&html.includes('if(!_t||_t.open)return')&&html.includes('if(redeeming)return')&&html.includes('buyLockUntil'));
 check('qa hud cleared leaving raid', html.includes("raidTarget=null;$('hud').style.display='none';mode='home'"));
 check('qa empty community reopens form', html.includes('小区名不能为空，请填写后再保存'));
-check('qa smash host children fall', html.includes("c.userData.hostRef===o){c.userData.hostRef=null;c.position.y=0}"));
+check('qa smash host children fall', html.includes("c.userData.hostRef===o){c.userData.hostRef=null;c.position.y=0;resetStackY(c,false)}"));
 check('qa area rapid switch token', html.includes('areaAnimToken')&&html.includes('myToken!==areaAnimToken'));
 check('qa online daily caps', html.includes('S.online.frag<60')&&html.includes('S.online.coin<500'));
 check('character third person walk swing owner talk dress', ['buildChar','playerChar','ownerChar','charSmash','startSwing','updateTalkBubble','negotiate','lookHTML','fpView','fpSmash'].every(k=>html.includes(k)));
@@ -208,8 +209,11 @@ check('fun daily bounty double loot', ['function dailyBounty','bountyCardHTML','
 check('layout3 three-bedroom walls doors labels', ['三室一厅','LAYOUT_SEGS','layoutGroup','roomLabel','客厅','主卧','次卧','书房','门洞'].every(k=>html.includes(k)));
 check('wedding template three-bedroom decor', html.includes("TEMPLATES['中式婚房']")&&html.includes('weddingDecor')&&html.includes('xiTexture')&&html.includes('medallionTexture')&&html.includes("'中式婚房':{wall:0")&&html.includes('"中式婚房":"data:image/jpeg'));
 check('layout3 switch save template value', html.includes('function applyLayoutType')&&html.includes("layoutType:'single'")&&html.includes("TEMPLATES['三室一厅']")&&html.includes("S.layoutType==='three'?5:2"));
+check('three-two realistic template removed', !html.includes("TEMPLATES['三室二厅写实']")&&!html.includes('REALISTIC_THREE_TWO_GLB')&&!html.includes('syncRealisticThreeTwo')&&html.includes("S.tplStyle==='三室二厅写实')S.tplStyle='三室一厅'"));
+check('three decor no cross-talk', html.includes('refreshSpringDecor()}catch')&&html.includes('decorState:')&&html.includes("['bed_single',1.7,-.8,1.57]"));
 check('layout3 furniture+fp partition collision', html.includes('layoutSegsWorld')&&html.includes('家具不得穿内墙')&&html.includes('内墙碰撞, 门洞可穿行'));
 check('room focus switch below coin capsule', ['roomFocusEl','function focusRoom','客厅','主卧','次卧','书房','全屋','__roomFocus'].every(k=>html.includes(k))&&html.includes('#roomFocus{position:absolute')); 
+check('room zoom hides others spawn focused', ['function applyRoomZoom','function focusSpawnPos','clippingPlanes','placedHidden','其余房间已隐藏'].every(k=>html.includes(k))); 
 check('house polish wainscot panel inlay facade', ['housePolish','__housePolish','墙裙分色','地面拼花边','砖砌基座','前院木平台'].every(k=>html.includes(k)));
 check('snapshot tab right of welfare', ['SNAP_FREE=3','SNAP_SLOT_PRICE','function snapSave','function snapRestore','function snapDiff','一键恢复','扩快照槽','不会往背包里复制',"'福利','快照'","tab==='快照'"].every(k=>html.includes(k)) && !html.includes("tab==='模板'){renderSnapCards"));
 check('topbar no logo home-door adjacent', !html.includes('<div class="logo">') && html.indexOf('id="btnHome"')<html.indexOf('id="btnDoor"') && html.indexOf('id="btnDoor"')<html.indexOf('id="btnExplore"') && html.indexOf('id="btnExplore"')<html.indexOf('id="btnSrv"'));
@@ -220,6 +224,7 @@ check('room score share card canvas', ['function roomScore','function makeShareC
 check('spring festival template decor bounty', ["TEMPLATES['春节限定']",'springDecor','springTextTexture','春节限定活动房','战利品三倍','function springBountyTile','function openSpringEvent'].every(k=>html.includes(k)));
 check('pinch zoom distortion fix minr pixelratio aniso', ['function camRMin','8.2*sc','function camQuality','getMaxAnisotropy','pinching=true','innerWidth<900?1.75:2','松一指重置锚点','camera.near=camR<10'].every(k=>html.includes(k))&&!html.includes('camR=Math.max(6,Math.min(32,camR*f))'));
 check('rug flat floor never follows host single followKids', ['function isFlatFloor','function detachFlat','function followKids','clampInRoom(dragObj,false)','clampInRoom(o,false)','followKids(o,o.position.x-ox','地面铺件: 永不堆叠','点沙发不会误拖地毯'].every(k=>html.includes(k)));
+check('stack move recursive descendants orphan claim planB single follow', ['function stackDescendants','function isStackDescendant','function claimOrphanStacks','function resetStackY','planClamp(o,_clBox,moveKids)','if(moveKids!==false)followKids(o,dx,dz)','_grab','整叠并集盒钳制','落定调整(入宿主钳制/挂墙/钳制/退回)位移全后代只跟随一次'].every(k=>html.includes(k))&&!html.includes('for(const child of placed)if(child.userData.hostRef===o){child.position.x+=dx'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
