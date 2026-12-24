@@ -1102,6 +1102,18 @@ body:has(#modal[style*="flex"]) #toast{bottom:auto!important;top:16px!important}
 /* 横屏按钮:顶栏常驻,竖屏点进横屏全屏,横屏点退出锁定 */
 #btnLandscape{font-weight:900;white-space:nowrap}
 @media(max-width:760px) and (orientation:portrait){header{gap:5px;padding:6px 8px}header .pill{padding:3px 7px!important;font-size:12px}#btnProfile{max-width:92px;padding:4px 7px 4px 4px}#btnSignin{padding:6px 8px}#btnLandscape{padding:6px 8px}}
+
+/* 旋转引导:设备不让网页锁横屏时,引导手动旋转,转过去自动消失 */
+#rotateGuide{display:none;position:fixed;inset:0;z-index:90;background:rgba(50,35,20,.58);align-items:center;justify-content:center;padding:20px}
+#rotateGuide.show{display:flex}
+.rgBox{background:#fffaf2;border-radius:20px;padding:26px 24px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.rgBox h2{margin:14px 0 8px;color:#5d3d20}
+.rgBox p{margin:0 0 10px;line-height:1.6;color:#6b4f33;font-size:14px}
+.rgBox .rgTip{font-size:12.5px;color:#96754e;background:#fff6e3;border:1px dashed #e0a83c;border-radius:12px;padding:9px 11px}
+#rgClose{margin-top:6px;border:0;border-radius:999px;background:#c96f3b;color:#fff;font-weight:800;font-size:15px;padding:11px 30px;cursor:pointer}
+.rgPhone{width:52px;height:94px;margin:0 auto;border:3.5px solid #4a3826;border-radius:13px;display:flex;align-items:center;justify-content:center;animation:rgTurn 1.5s ease-in-out infinite alternate}
+.rgScreen{width:34px;height:64px;border-radius:6px;background:linear-gradient(160deg,#f6cc78,#c96f3b)}
+@keyframes rgTurn{0%,25%{transform:rotate(0)}75%,100%{transform:rotate(90deg)}}
 </style></head><body>
 <div id="loader"><div class="ld-house"><div class="ld-roof"></div><div class="ld-body"></div><div class="ld-win"></div><div class="ld-door"></div></div>
 <div class="ld-title">开局一间<span>毛坯房</span></div><div class="ld-sub">家具全靠抢 · 豪宅全靠砸</div>
@@ -1192,6 +1204,11 @@ if(window.__ld)window.__ld._el=el;})();
 <div id="toast"></div>
 <div id="undoToast"><span id="undoMsg"></span><button id="undoBtn">撤销</button></div>
 <div id="modal"><div class="box"><h2 id="mTitle"></h2><div id="mBody"></div><div id="mBtns"></div></div></div>
+<div id="rotateGuide"><div class="rgBox"><div class="rgPhone"><div class="rgScreen"></div></div>
+<h2>把手机横过来</h2>
+<p>这台手机不让网页自己转横屏（iPhone、微信/抖音里常见），手动横过来就能玩横屏版，转过去这个提示会自动消失。</p>
+<p class="rgTip">横过来没反应？检查方向锁定：iPhone 下拉控制中心关掉「方向锁定」，安卓下拉栏打开「自动旋转」。在微信/抖音里打开的，点右上角用浏览器打开再试。</p>
+<button id="rgClose">先竖屏玩</button></div></div>
 <script>
 (function(){if(window.THREE&&window.THREE.WebGLRenderer)return;
 /**
@@ -5905,18 +5922,22 @@ function applyDockCollapsed(animate){const dock=$('dock'),c=!!S.dockCollapsed,st
 $('dockToggle').onclick=()=>{S.dockCollapsed=S.dockCollapsed?0:1;save();applyDockCollapsed(true)};
 // 横屏按钮:全屏+锁定横屏(安卓/TapTap可用),不支持的设备提示手动旋转;横屏时点它退出锁定
 function refreshLandscapeBtn(){const b=$('btnLandscape');if(!b)return;const land=innerWidth>=innerHeight,desk=(innerWidth>=1024&&innerHeight>=600&&!matchMedia('(pointer:coarse)').matches);if(desk){const fs=!!document.fullscreenElement;b.textContent=fs?'退出全屏':'全屏';b.title=fs?'退出全屏':'全屏游玩';b.setAttribute('aria-pressed',String(fs));b.classList.toggle('on',fs);return}b.textContent=land?'竖屏':'横屏';b.title=land?'退出横屏锁定':'横屏全屏游玩';b.setAttribute('aria-pressed',String(land));b.classList.toggle('on',land)}
+function showRotateGuide(){if(innerWidth<innerHeight)$('rotateGuide').classList.add('show')}
+function hideRotateGuide(){$('rotateGuide').classList.remove('show')}
+$('rgClose').onclick=hideRotateGuide;
+addEventListener('resize',()=>{if(innerWidth>=innerHeight)hideRotateGuide()});
 async function toggleLandscape(){const land=innerWidth>=innerHeight;if((innerWidth>=1024&&innerHeight>=600&&!matchMedia('(pointer:coarse)').matches)){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){toast('浏览器不让全屏，放大窗口也能玩')}refreshLandscapeBtn();return}
  try{
   if(!land){
-   if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
-   if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');
-   if(innerWidth<innerHeight)toast('已请求横屏，没转过来就把手机横过来');
+   if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await Promise.race([document.documentElement.requestFullscreen(),new Promise(r=>setTimeout(r,800))]);
+   if(screen.orientation&&screen.orientation.lock)await Promise.race([screen.orientation.lock('landscape'),new Promise(r=>setTimeout(r,500))]); // 个别浏览器锁方向不回调,超时就出旋转引导
+   if(innerWidth<innerHeight)setTimeout(showRotateGuide,(screen.orientation&&screen.orientation.lock)?600:0); // 锁方向没生效(iPhone/微信等):出旋转引导,转过去自动消失;不支持锁定的立即出
   }else{
    if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
    if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen();
    if(innerWidth>=innerHeight)toast('已退出横屏锁定，把手机竖过来即可');
   }
- }catch(e){toast(land?'把手机竖过来即可退出横屏':'这台设备不让网页锁横屏，把手机横过来即可')}
+ }catch(e){if(land)toast('把手机竖过来即可退出横屏');else showRotateGuide()}
  refreshLandscapeBtn()}
 $('btnLandscape').onclick=toggleLandscape;
 addEventListener('resize',refreshLandscapeBtn);
