@@ -6,7 +6,7 @@
 //           TAPTAP_MOCK=1 时 /auth/taptap 用 code 模拟 openid（仅本地联调）
 //           AI_RELIEF=0 关闭可选 AI 抠图+深度 worker（默认开，装不上自动降级）
 //           AI_PYTHON 指定 Python 命令（默认 python3，Windows 可设 python）
-// 数据层：JSON 文件整库读写，表结构按关系库设计（users/houses/messages/raids/visits），
+// 数据层：JSON 文件整库读写，表结构按关系库设计（users/houses/raids/visits），
 //         迁 PostgreSQL 时把 loadDB/persist 换成 SQL 即可，接口层不动。
 const http = require('http');
 const fs = require('fs');
@@ -97,7 +97,6 @@ const DEFAULT_CONFIG = {
   lootCoinRate: 0.5,          // 防砸金抵扣比例下限系数（实际按破坏度）
   lootFragBase: 4, lootFragMax: 20,
   starterSmashCards: 1,       // 新账号初始打砸卡（体验突破用，非测试充值）
-  maxMessagesPerHouse: 200,
   bountyFeeRate: 0.1,         // 玩家悬赏手续费率（发布时预付，赏金+手续费）
   bountyTtlHours: 24,         // 玩家悬赏挂单时长（小时）
   bountyMinReward: 100,       // 玩家悬赏赏金下限（金币）
@@ -105,7 +104,7 @@ const DEFAULT_CONFIG = {
 };
 let db = null;
 function freshDB() {
-  return { version: 1, users: {}, tokens: {}, houses: {}, messages: [], raids: [], visits: [], bounties: [], config: { ...DEFAULT_CONFIG } };
+  return { version: 1, users: {}, tokens: {}, houses: {}, raids: [], visits: [], bounties: [], config: { ...DEFAULT_CONFIG } };
 }
 function loadDB() {
   try { db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); }
@@ -114,8 +113,10 @@ function loadDB() {
       try { fs.renameSync(DATA_FILE, q); console.log('[server] 数据文件损坏，已隔离保留: ' + q); } catch (_) {} }
     if (!process.env.DATA_FILE) importMock(); }
   for (const k of ['users', 'tokens', 'houses']) if (!db[k]) db[k] = {};
-  for (const k of ['messages', 'raids', 'visits', 'bounties']) if (!Array.isArray(db[k])) db[k] = [];
-  db.config = { ...DEFAULT_CONFIG, ...(db.config || {}) };
+  for (const k of ['raids', 'visits', 'bounties']) if (!Array.isArray(db[k])) db[k] = [];
+  delete db.messages; // 留言功能已下线:旧留言数据启动时清除,不再保存
+  for (const u of Object.values(db.users)) if (u.cloud && u.cloud.save) delete u.cloud.save.boards;
+  db.config = { ...DEFAULT_CONFIG, ...(db.config || {}) }; delete db.config.maxMessagesPerHouse;
   if (db.config.protectMinutes === 30) db.config.protectMinutes = 1440;
 }
 // 兼容旧 mock：首次启动把 mock-auth-server 的账号/云存档迁进来，不丢测试账号
@@ -154,6 +155,10 @@ loadDB(); persistNow();
 const BAD_WORDS = ['傻逼', '滚蛋', '垃圾人', '加微信', '加QQ', '赌博', '色情', 'http://', 'https://', 'www.'];
 const cleanText = s => { let o = String(s || ''); for (const w of BAD_WORDS) o = o.split(w).join('***'); return o.trim().slice(0, 200); };
 const esc = s => String(s == null ? '' : s).slice(0, 100);
+// 在线聊只发预设常用语(与游戏端 PHRASE_GROUPS 同名单),自由文本一律拒绝;只广播不落盘,退出房屋即无记录
+const RT_PHRASES = ['就这？砸得动我家吗？','锤子已就位，你家小心了！','我来了，你的沙发瑟瑟发抖','这装修，不砸一下可惜了','我在门口盯着你家呢',
+ '大哥手下留情，别砸我家！','刚装修好，求放过！','我放了防砸金，砸了也不划算','别砸沙发，那是我攒了好久的','交个朋友，今天休战好不好？',
+ '你好呀，我来串门！','你家真好看！','欢迎来我家玩'];
 function hashPw(pw, salt) { return crypto.scryptSync(String(pw), salt, 32).toString('hex'); }
 function verifyPw(pw, u) {
   // 新账号 scrypt；从 mock 迁移的旧账号是 sha256，验证通过后自动升级
@@ -227,8 +232,7 @@ function houseSummary(h) {
   const u = db.users[h.userId];
   return { userId: h.userId, nick: u ? u.nick : '已注销', addr: h.addr, intro: h.intro, look: h.look,
     area: h.area, layoutType: h.layoutType || 'single', value: h.value, deposit: h.deposit, damaged: !!h.damaged,
-    protectionUntil: h.protectionUntil || 0, updatedAt: h.updatedAt, online: rtOnline(h.userId), atHome: rtAtHome(h.userId),
-    messageCount: db.messages.filter(m => m.houseUserId === h.userId && !m.deleted).length };
+    protectionUntil: h.protectionUntil || 0, updatedAt: h.updatedAt, online: rtOnline(h.userId), atHome: rtAtHome(h.userId) };
 }
 function regionStats() {
   const prov = {}, city = {};
@@ -492,15 +496,13 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       if (!isAdmin(req)) return send(res, 401, { error: '后台未登录或已过期' });
       if (urlPath === '/admin/api/overview')
         return send(res, 200, { users: Object.keys(db.users).length, houses: Object.keys(db.houses).length,
-          messages: db.messages.filter(m => !m.deleted).length, raids: db.raids.length, visits: db.visits.length,
+          raids: db.raids.length, visits: db.visits.length,
           regions: regionStats(), config: db.config });
       if (urlPath === '/admin/api/users')
         return send(res, 200, { users: Object.values(db.users).map(u => ({ ...publicUser(u), banned: !!u.banned, lastSeenAt: u.lastSeenAt,
           hasHouse: !!db.houses[u.id], addr: db.houses[u.id] ? db.houses[u.id].addr : null })) });
       if (urlPath === '/admin/api/houses')
         return send(res, 200, { houses: Object.values(db.houses).map(h => ({ ...houseSummary(h), layoutCount: (h.layout || []).length, floor: h.floor, wall: h.wall })) });
-      if (urlPath === '/admin/api/messages')
-        return send(res, 200, { messages: db.messages.filter(m => !m.deleted).slice(-300).reverse().map(m => ({ ...m, houseNick: db.users[m.houseUserId] ? db.users[m.houseUserId].nick : '已注销' })) });
       if (urlPath === '/admin/api/raids')
         return send(res, 200, { raids: db.raids.slice(-300).reverse() });
       if (urlPath === '/admin/api/regions') return send(res, 200, regionStats());
@@ -513,18 +515,11 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
         persist();
         return send(res, 200, { ok: true, banned: u.banned });
       }
-      const delMsgM = /^\/admin\/api\/messages\/([^/]+)$/.exec(urlPath);
-      if (delMsgM && method === 'DELETE') {
-        const m = db.messages.find(x => x.id === decodeURIComponent(delMsgM[1]));
-        if (!m) return send(res, 404, { error: '留言不存在' });
-        m.deleted = true; persist();
-        return send(res, 200, { ok: true });
-      }
       if (urlPath === '/admin/api/config' && method === 'PUT') {
         const b = await readBody(req);
         if (!b) return send(res, 400, { error: '参数无效' });
         const RANGES = { smashCardRate: [0, 1], raidCooldownSec: [0, 86400], protectMinutes: [0, 10080],
-          lootCoinRate: [0, 1], lootFragBase: [0, 1000], lootFragMax: [0, 1000], starterSmashCards: [0, 99], maxMessagesPerHouse: [1, 5000],
+          lootCoinRate: [0, 1], lootFragBase: [0, 1000], lootFragMax: [0, 1000], starterSmashCards: [0, 99],
           bountyFeeRate: [0, 0.5], bountyTtlHours: [0, 168], bountyMinReward: [1, 100000], bountyMaxReward: [100, 1000000] };
         for (const k of Object.keys(DEFAULT_CONFIG)) if (b[k] !== undefined) {
           if (k === 'announcement') db.config[k] = String(b[k]).slice(0, 300);
@@ -554,6 +549,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       const cur = me.cloud, curVersion = cur ? cur.version : 0;
       if (!b.force && (b.baseVersion || 0) !== curVersion)
         return send(res, 409, { error: '云存档版本冲突', cloud: cur });
+      if (b.save && typeof b.save === 'object') delete b.save.boards;
       me.cloud = { save: b.save, version: curVersion + 1, updatedAt: new Date().toISOString() };
       me.lastSeenAt = now(); persist();
       return send(res, 200, { version: me.cloud.version, updatedAt: me.cloud.updatedAt });
@@ -571,7 +567,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       const prev = db.houses[me.id] || {};
       if (b.nick) me.nick = esc(b.nick);
       db.houses[me.id] = {
-        userId: me.id, layout: b.layout, area: +b.area || 100, layoutType: ['three','planB'].includes(b.layoutType) ? b.layoutType : 'single', floor: +b.floor || 0, wall: +b.wall || 0,
+        userId: me.id, layout: b.layout, area: +b.area || 100, layoutType: ['three','three2'].includes(b.layoutType) ? b.layoutType : 'single', floor: +b.floor || 0, wall: +b.wall || 0,
         value: Math.min(200000, Math.max(0, Math.round(+b.value || 0))),
         deposit: Math.min(Math.min(200000, Math.max(0, Math.round(+b.value || 0))), Math.max(0, Math.round(+b.deposit || 0))), // 防砸金不得超过房屋等值价，防伪造数值刷金币
         addr: { prov: esc(b.addr.prov), city: esc(b.addr.city), district: esc(b.addr.district), town: esc(b.addr.town),
@@ -657,8 +653,8 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       }
       if (b.type === 'chat') {
         if (rateLimited('rtchat:' + me.id, 30)) return send(res, 429, { error: '说话太频繁，歇一分钟' });
-        const text = cleanText(b.text).slice(0, 60);
-        if (!text) return send(res, 400, { error: '说点什么吧' });
+        const text = String(b.text || '').trim();
+        if (!RT_PHRASES.includes(text)) return send(res, 400, { error: '只能发送常用语' }); // 不落盘:只广播给同屋真人
         rtBroadcast(b.house, { type: 'chat', userId: me.id, nick: client.nick, text, at: Date.now() });
         return send(res, 200, { ok: true, text });
       }
@@ -671,8 +667,8 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       return send(res, 400, { error: '未知实时消息类型' });
     }
 
-    // 房屋详情（含布局）/ 访问记录 / 留言板
-    const houseM = /^\/houses\/([^/]+)(\/visit|\/messages)?$/.exec(urlPath);
+    // 房屋详情（含布局）/ 访问记录
+    const houseM = /^\/houses\/([^/]+)(\/visit)?$/.exec(urlPath);
     if (houseM) {
       if (!needAuth()) return;
       const targetId = decodeURIComponent(houseM[1]), sub = houseM[2] || '';
@@ -686,31 +682,6 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
         persist();
         return send(res, 200, { ok: true });
       }
-      if (sub === '/messages' && method === 'GET')
-        return send(res, 200, { messages: db.messages.filter(m => m.houseUserId === targetId && !m.deleted).slice(-100) });
-      if (sub === '/messages' && method === 'POST') {
-        if (rateLimited('msg:' + me.id, 20)) return send(res, 429, { error: '留言太频繁，歇一分钟' });
-        const b = await readBody(req);
-        const text = cleanText(b && b.text);
-        if (!text) return send(res, 400, { error: '留言不能为空' });
-        const mine = db.houses[me.id];
-        const msg = { id: uid('m_'), houseUserId: targetId, authorId: me.id, nick: me.nick,
-          addr: mine ? (mine.addr.prov + '·' + mine.addr.city) : '', text, at: now(), deleted: false };
-        db.messages.push(msg);
-        const own = db.messages.filter(m => m.houseUserId === targetId && !m.deleted);
-        if (own.length > db.config.maxMessagesPerHouse) own[0].deleted = true;
-        persist();
-        return send(res, 200, { message: msg });
-      }
-    }
-    const msgM = /^\/messages\/([^/]+)$/.exec(urlPath);
-    if (msgM && method === 'DELETE') {
-      if (!needAuth()) return;
-      const m = db.messages.find(x => x.id === decodeURIComponent(msgM[1]));
-      if (!m) return send(res, 404, { error: '留言不存在' });
-      if (m.authorId !== me.id && m.houseUserId !== me.id) return send(res, 403, { error: '只能删自己发的或自己家门口的留言' });
-      m.deleted = true; persist();
-      return send(res, 200, { ok: true });
     }
 
     // 打砸/夺取结算：服务器校验防砸金、打砸卡、冷却、保护期、防重复

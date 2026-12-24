@@ -16,13 +16,13 @@ for(const id of ids){
 check('GLTFLoader embedded', html.includes('GLTFLoader'));
 {const vm=require('vm');let ok=true;for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){try{new vm.Script(m[1])}catch(e){ok=false;console.log('syntax error',e.message)}}
 check('all script segments parse', ok);}
-check('single file <9.8MB (136 items)', html.length<9.8*1024*1024);
+check('single file <12.5MB (142 items, planB shell removed)', html.length<12.5*1024*1024&&!html.includes('const PLAN_B_GLB'));
 check('deblack global', html.includes('function deblack')&&html.includes('DEBLACK'));
 check('girl vanity+hanging', html.includes("'vanity'")&&html.includes("'hanging_chair'")&&html.includes("'clothes_rack'")&&html.includes("'cosmetics'"));
 check('no external src', !/src="https?:/.test(html));
 check('DIY drag', html.includes('dragObj')&&html.includes('intersectPlane'));
 check('rotate/tint/delete/dup', ['rotL','tintBtn','delBtn'].every(k=>html.includes(k)));
-check('templates 5', ['温馨','少女','运动','猫奴','电竞'].every(k=>html.includes("'"+k+"'")));
+check('only sample template kept', html.includes("'温馨':")&&!html.includes("'少女':[['")&&!html.includes("TEMPLATES['中式婚房']")&&!html.includes("TEMPLATES['春节限定']"));
 check('floor/wall options', html.includes('FLOORS')&&html.includes('WALLS')&&html.includes('applyRoomStyle')&&html.includes('fpWallMat')&&html.includes('applyTplStyle(S.tplStyle,true)')&&html.includes('墙面已换成'));
 check('layout save', html.includes('maopi_diy')&&html.includes('persistLayout'));
 check('fragment unlock items', html.includes('碎片解锁')&&html.includes('S.unlocked'));
@@ -36,16 +36,18 @@ check('FP door build+plate+creak', ['buildDoor','doorPivot','setPlate','creak','
 check('FP roam WASD+joystick+collision', ['KeyW','fpJoy','fpCollide','enterFP','exitFP','fpUpdate'].every(k=>html.includes(k)));
 check('FP neighbor fuzzy preview', html.includes('开门才看清')&&html.includes('enterNeighborFP')&&html.includes('doorBtn'));
 check('FP hammer smash tap', html.includes('fpTap')&&html.includes('fpHammer')&&html.includes('swing'));
-check('hero template composition', html.includes("'样板间'")&&html.includes("['sofa',-1.7,-2.62")&&html.includes("['bookshelf',1.05,-2.85")&&html.includes('layoutIsHero'));
+check('hero template composition', html.includes('客厅样板房')&&html.includes("['sofa',-1.7,-2.62")&&html.includes("['bookshelf',1.05,-2.85")&&html.includes('layoutIsHero'));
 check('shell plaster/crown/skirting', ['plasterTexture','crown molding','trim(RW'].every(k=>html.includes(k)));
 check('window sheer/drapes/sun patch/dust', ['drape(WX','lightPatch','dustBase','skyTex'].every(k=>html.includes(k)));
 check('hero dressing blanket/books/glow', ['heroDecor','cloth(','glow'].every(k=>html.includes(k)));
 check('damage cracks/debris/hole/lamp tip', ['crackTexture','updateDamageVisuals','damageDecal','holeTexture','tipping','clearDebris'].every(k=>html.includes(k)));
 check('right wall cutaway+fp full', html.includes('rightWallLow')&&html.includes('rightWallMat.opacity')&&html.includes('rpArt'));
-check('area tiers 60/100/150/200', html.includes('AREAS=')&&html.includes('area:60,w:9,d:6.7')&&html.includes('area:100,w:12.4,d:8.4')&&html.includes('area:200,w:17,d:11.8'));
+check('layout3types area tiers', html.includes('const LAYOUTS=')&&html.includes('tiers:[60,80,100]')&&html.includes('tiers:[90,110,135]')&&html.includes('tiers:[110,135,160]')&&html.includes('function migrateLayoutArea'));
 check('area parametric rebuild', html.includes('roomGroup.scale')&&html.includes('function applyArea')&&html.includes('scaleLayout'));
 check('area ui + save', html.includes('areaBadge')&&html.includes('㎡')&&html.includes('S.area=cfg.area')&&html.includes('applyArea(S.area,false)'));
-check('area dropdown at room-focus column + planB locked', ['areaDrop','areaMenu','__areaDropdown','方案 B 是固定尺寸'].every(k=>html.includes(k))&&html.includes("data-area"));
+check('explore horizontal tabs', ['exploreTabs','data-explore-tab','data-explore-panel',"tabBtn('daily'","tabBtn('spring'"].every(k=>html.includes(k)));
+check('wall page no duplicate area/layout cards (dropdown+template only)', !html.includes('点我切换，各房间同比放大')&&!html.includes('<b>房屋面积 ')&&!html.includes('点我切换（保留家具）')&&html.includes('areaBadge')&&html.includes("openLayoutTemplate('three')"));
+check('area dropdown per-layout 3 tiers', ['areaDrop','areaMenu','__areaDropdown','layoutDef(S.layoutType).tiers'].every(k=>html.includes(k))&&html.includes('data-area')&&!html.includes('方案 B 是固定尺寸'));
 check('reload area restore keeps layout', html.includes('if(placed.length)persistLayout()')&&html.includes('S.layout&&S.layout.length'));
 check('paintings/fireplace', ['painting(1.2','fireplace on right wall','artTexture'].every(k=>html.includes(k)));
 // map composition simulation
@@ -103,10 +105,10 @@ check('hall preview + place', html.includes('function hallPreview')&&html.includ
 check('small items 22 in mall', ['风铃','彩虹贴画','蚊帐','呼啦圈','钥匙扣','汽车摆件','鱼缸','抱枕娃娃','台历','香薰','多肉盆栽','耳机','手办','奖杯','跳绳','宠物碗','猫抓板','星空海报','灯带','篮球','纸巾盒','拖鞋'].every(n=>html.includes(n)));
 check('templates distinct style per tpl', html.includes('const TPL_STYLE={')&&html.includes('function applyTplStyle')&&html.includes('curtainMats')&&['樱花粉','炭灰','墨绿','活力黄'].every(n=>html.includes(n)));
 check('wall items snap to wall', html.includes('const WALL_ITEMS=')&&html.includes('function wallHeightFor')&&html.includes('已挂到后墙上')&&html.includes('已挂到左墙上')&&html.includes('已挂到右墙上'));
-check('templates dense 40+', (html.match(/\['rug',/g)||[]).length>=6&&html.includes('件 · ')&&html.includes('免费套用'));
-check('templates v2 use new mall items', ['robot_vacuum','air_purifier','sideboard','coffee_machine','ceiling_lamp','wall_art','pendant_lamp','makeup_box','mirror_light','string_lights','exercise_bike','foam_roller','auto_feeder','litter_box','gaming_chair','monitor','keyboard','sunset_lamp'].every(id=>html.includes("['"+id+"',")));
-check('templates v2 counts 46-52', (()=>{const seg=html.slice(html.indexOf('const TEMPLATES={'),html.indexOf('Object.values(TEMPLATES)'));return ['温馨','样板间','少女','运动','猫奴','电竞'].every((n,i,a)=>{const st=seg.indexOf("'"+n+"':");const en=i<5?seg.indexOf("'"+a[i+1]+"':",st):seg.length;const c=(seg.slice(st,en).match(/\['/g)||[]).length;return c>=46&&c<=52})})());
-check('template room thumbs', html.includes('const TPL_THUMBS={')&&html.includes('"温馨": "data:image/jpeg')&&html.includes('"三室一厅":"data:image/jpeg'));
+check('sample template dense 40+', html.includes("TEMPLATES['温馨'].length}件")&&html.includes('默认送 · 免费套用'));
+check('sample uses mall items', ['sideboard','ceiling_lamp'].every(id=>html.includes("['"+id+"',")));
+check('sample template count', (()=>{const seg=html.slice(html.indexOf('const TEMPLATES={'),html.indexOf('Object.values(TEMPLATES)'));const c=(seg.match(/\['/g)||[]).length;return c>=40&&c<=60})());
+check('template room thumbs', html.includes('const TPL_THUMBS={')&&html.includes('"温馨":"data:image/jpeg')&&!html.includes('"三室一厅":"data:image/jpeg'));
 check('china tile map 34 provinces', (html.match(/\{n:'[^']+',x:\d+,y:\d+,heat:\d+,cities:/g)||[]).length===34&&['广东','新疆','西藏','海南','台湾','香港','澳门','黑龙江'].every(n=>html.includes("n:'"+n+"'")));
 check('province heat color+rank', html.includes('function heatColor')&&html.includes('单机寻宝热度榜')&&html.includes('cnTile')&&html.includes('fmtHeat'));
 check('my province select+save+home mark', html.includes('S.myProv')&&html.includes('myProvSel')&&html.includes('⌂ 我家')&&html.includes('function setMyProv'));
@@ -143,7 +145,7 @@ check('qa loader error after playable not fullscreen', html.includes('有家具�
 check('qa mobile header no overflow', html.includes('overflow-x:auto;scrollbar-width:none')&&html.includes('html,body{overflow-x:hidden}'));
 check('qa save defaults migration', html.includes('const SDEF=')&&html.includes('Object.assign({},SDEF,S)'));
 check('anti-smash deposit place/withdraw', html.includes('function placeDeposit()')&&html.includes('function withdrawDeposit()')&&html.includes('deposit:0,smashCards:0'));
-check('anti-smash neighbor gated + visit only', html.includes('已放置防砸金')&&html.includes('只能参观留言')&&html.includes("mode=visit?'visit':'raid'"));
+check('anti-smash neighbor gated + visit only', html.includes('已放置防砸金')&&html.includes('只能参观')&&!html.includes('只能参观留言')&&html.includes("mode=visit?'visit':'raid'"));
 check('smash card gacha drop + breakthrough consume', html.includes('打砸卡 +1')&&html.includes('S.smashCards--'));
 check('no post-hoc redeem, default no-redeem settle', html.includes('默认不赎回')&&html.includes('防砸金抵扣')&&!html.includes('赎回倒计时'));
 check('qa reinject after loader removed', html.includes('window.__maopiBootEl&&(!bootEl||window.__maopiBootEl===bootEl)'));
@@ -151,16 +153,16 @@ check('qa reinject after loader removed', html.includes('window.__maopiBootEl&&(
 check('template charge missing calc', html.includes('function tplMissing')&&html.includes('need[a[0]]')&&html.includes('priceOf(item)'));
 check('template confirm dual pay + deal', html.includes('function openTemplate')&&html.includes('金币补齐并套用')&&html.includes('碎片补齐并套用')&&html.includes('享商城当日折扣')&&html.includes('今日7折'));
 check('template insufficient no charge guide', html.includes('function tplPayShort')&&html.includes('不扣费、模板未套用')&&html.includes('去赚钱')&&html.includes('去商城'));
-check('template auto buy into bag + free when complete', html.includes('function tplConfirmBuy')&&html.includes('S.counts[item.id]')&&html.includes('已齐全 · 免费套用')&&html.includes('补齐'+''));
+check('template auto buy into bag + free when complete', html.includes('function tplConfirmBuy')&&html.includes('S.counts[item.id]')&&html.includes('默认送 · 免费套用')&&html.includes('补齐'+''));
 check('cartoon street houses', html.includes('HOUSE_COLORS')&&html.includes('烟囱')||html.includes('卡通街区'));
 check('cartoon zone svg + fog cloud', html.includes('function zoneSVG')&&html.includes('CLOUD_SVG')&&html.includes('迷雾中'));
 check('home intro card hover tip', html.includes('function tipHTML')&&html.includes('tile:hover .tip')&&html.includes('温馨小家，欢迎来做客'));
 check('home intro editable save', html.includes('function editHomeIntro')&&html.includes('S.homeIntro=v')&&html.includes('编辑我家介绍'));
-check('door message board preset+post', html.includes('function openBoard')&&html.includes('BOARD_POOL')&&html.includes('门口留言板')&&html.includes('S.boards[key].push'));
-check('board sensitive filter + addr nick time', html.includes('BAD_WORDS')&&html.includes('function cleanText')&&html.includes("S.profile.nick")&&html.includes("addr:addrStr()"));
+check('no message board, preset phrases only', !html.includes('function openBoard')&&!html.includes('BOARD_POOL')&&!html.includes('门口留言板')&&html.includes('PHRASE_GROUPS')&&html.includes('😏 挑衅')&&html.includes('🙏 求饶')&&html.includes('delete S.boards'));
+check('online chat preset-only ephemeral', html.includes('PHRASES.includes(text)')&&!html.includes('id="rtInput"')&&html.includes('在线聊 · 退出不保存')&&html.includes('rtLogClear();if(fp.ret'));
 
 check('guest profile id nick avatar', html.includes('function ensureProfile')&&html.includes('游客模式')&&html.includes('btnProfile')&&html.includes('avatarPick'));
-check('profile stats addr value furniture board', html.includes('function houseValue')&&html.includes('房屋价值')&&html.includes('我家留言板'));
+check('profile stats addr value furniture', html.includes('function houseValue')&&html.includes('房屋价值')&&!html.includes('profBoardCard'));
 check('save code export import checksum', html.includes('MAOPI1.')&&html.includes('function parseSaveCode')&&html.includes('存档码校验失败')&&html.includes('function importSaveCode'));
 check('autosave hint', html.includes('已自动保存')&&html.includes('saveHint'));
 check('signin 7day + tomorrow preview', html.includes('SIGNIN_REWARDS')&&html.includes('function claimSignin')&&html.includes('明日预告')&&html.includes('连续签到'));
@@ -181,7 +183,7 @@ check('audit adaptive pixel ratio', html.includes('fps<20')&&html.includes('fps>
 check('multiplayer entry status badge bar', html.includes('btnSrv')&&html.includes('srvDot')&&html.includes('srvBadge')&&html.includes('srvBar'));
 check('multiplayer notifications inbox', html.includes('function srvPoll')&&html.includes('你家被砸了')&&html.includes('最近动态')&&html.includes('notifSeenAt'));
 check('multiplayer neighbor cards badges', html.includes('nbCard')&&html.includes('需打砸卡')&&html.includes('未放防砸金 · 可直接砸')&&html.includes('全服真实玩家'));
-check('multiplayer board delete reltime', html.includes('data-delmsg')&&html.includes('function relTime'));
+check('multiplayer no board reltime kept', !html.includes('data-delmsg')&&html.includes('function relTime'));
 check('modal above mobile bottom nav', html.includes('#modal{display:none;position:fixed;inset:0;background:rgba(50,35,20,.45);z-index:80'));
 check('dock collapse handle', html.includes('dockToggle')&&html.includes('applyDockCollapsed')&&html.includes('dockCollapsed')&&html.includes('#dock.collapsed'));
 check('realtime presence sse peers chat', html.includes('/rt/stream')&&html.includes('function rtJoin')&&html.includes('RT_QUICK')&&html.includes('rtChat'));
@@ -206,13 +208,13 @@ check('fun smash charge combo sound vibrate', ['function smashSound','comboN','c
 check('smash sound engine unlock materials loot', ['let audioCtx=null','function ensureAudio','function swingSound','function chargeSoundStart','function lootSound','smashMaterial','GLASS_IDS','METAL_IDS','SOFT_IDS','audio:audioState'].every(k=>html.includes(k))&&!html.includes('audioCtx=audioCtx||new'));
 check('fun tutorial 3 steps skip legacy', ['function tutInit','TUT_STEPS','新手剧本','跳过引导','legacy:1','启动金已到账'].every(k=>html.includes(k)));
 check('fun daily bounty double loot', ['function dailyBounty','bountyCardHTML','今日悬赏','战利品双倍','lootRainHTML'].every(k=>html.includes(k)));
-check('layout3 three-bedroom walls doors labels', ['三室一厅','LAYOUT_SEGS','layoutGroup','roomLabel','客厅','主卧','次卧','书房','门洞'].every(k=>html.includes(k)));
-check('wedding template three-bedroom decor', html.includes("TEMPLATES['中式婚房']")&&html.includes('weddingDecor')&&html.includes('xiTexture')&&html.includes('medallionTexture')&&html.includes("'中式婚房':{wall:0")&&html.includes('"中式婚房":"data:image/jpeg'));
-check('layout3 switch save template value', html.includes('function applyLayoutType')&&html.includes("layoutType:'single'")&&html.includes("TEMPLATES['三室一厅']")&&html.includes("S.layoutType==='three'?5:2"));
-check('three-two realistic template removed', !html.includes("TEMPLATES['三室二厅写实']")&&!html.includes('REALISTIC_THREE_TWO_GLB')&&!html.includes('syncRealisticThreeTwo')&&html.includes("S.tplStyle==='三室二厅写实')S.tplStyle='三室一厅'"));
-check('three decor no cross-talk', html.includes('refreshSpringDecor()}catch')&&html.includes('decorState:')&&html.includes("['bed_single',1.7,-.8,1.57]"));
+check('layout3types walls doors labels', ['三室一厅一厨一卫','三室两厅一厨一卫','LAYOUT_SEGS','layoutGroup','roomLabel','客厅','主卧','次卧','小卧','厨房','卫生间','function buildLayoutWalls','function openLayoutTemplate','function applyEmptyLayout'].every(k=>html.includes(k)));
+check('wedding template removed', !html.includes("TEMPLATES['中式婚房']")&&!html.includes('xiTexture'));
+check('layout3types switch save value', html.includes('function applyLayoutType')&&html.includes("layoutType:'single'")&&html.includes("S.layoutType==='single'?2:5"));
+check('planB shell removed', !html.includes('const PLAN_B_GLB')&&!html.includes("TEMPLATES['三室二厅写实']")&&html.includes('老存档迁移:方案B->三室一厅'));
+check('old decor removed no cross-talk', !html.includes('xiTexture')&&!html.includes('springTextTexture')&&html.includes('decorState:'));
 check('layout3 furniture+fp partition collision', html.includes('layoutSegsWorld')&&html.includes('家具不得穿内墙')&&html.includes('内墙碰撞, 门洞可穿行'));
-check('room focus switch below coin capsule', ['roomFocusEl','function focusRoom','客厅','主卧','次卧','书房','全屋','__roomFocus'].every(k=>html.includes(k))&&html.includes('#roomFocus{position:absolute')); 
+check('room focus switch below coin capsule', ['roomFocusEl','function focusRoom','客厅','主卧','次卧','小卧','厨房','卫生间','全屋','__roomFocus'].every(k=>html.includes(k))&&html.includes('#roomFocus{position:absolute')); 
 check('room zoom hides others spawn focused', ['function applyRoomZoom','function focusSpawnPos','clippingPlanes','placedHidden','其余房间已隐藏'].every(k=>html.includes(k))); 
 check('house polish wainscot panel inlay facade', ['housePolish','__housePolish','墙裙分色','地面拼花边','砖砌基座','前院木平台'].every(k=>html.includes(k)));
 check('snapshot tab right of welfare', ['SNAP_FREE=3','SNAP_SLOT_PRICE','function snapSave','function snapRestore','function snapDiff','一键恢复','扩快照槽','不会往背包里复制',"'福利','快照'","tab==='快照'"].every(k=>html.includes(k)) && !html.includes("tab==='模板'){renderSnapCards"));
@@ -221,10 +223,11 @@ check('fp collision radius door obb slide', ['FP_RADIUS=.21','doorWidth:1.05','f
 check('currency icons not text', html.includes('class="curIco"') && html.includes('title="碎片"') && html.includes('title="金币"') && !html.includes('<div class="pill">碎片') && !html.includes('<div class="pill">金币'));
 check('grudge book revenge bounty server', ['function openGrudge','function recordGrudge','邻里恩怨簿','一键复仇串门','data-grudge-bounty','grudgeSimList','服务器动态已接入'].every(k=>html.includes(k)));
 check('room score share card canvas', ['function roomScore','function makeShareCard','function openShareCard','房间评分炫耀卡','shareCardImg','navigator.share','保存图片'].every(k=>html.includes(k)));
-check('spring festival template decor bounty', ["TEMPLATES['春节限定']",'springDecor','springTextTexture','春节限定活动房','战利品三倍','function springBountyTile','function openSpringEvent'].every(k=>html.includes(k)));
+check('spring bounty without template', !html.includes("TEMPLATES['春节限定']")&&['战利品三倍','function springBountyTile','function openSpringEvent'].every(k=>html.includes(k)));
 check('pinch zoom distortion fix minr pixelratio aniso', ['function camRMin','8.2*sc','function camQuality','getMaxAnisotropy','pinching=true','innerWidth<900?1.75:2','松一指重置锚点','camera.near=camR<10'].every(k=>html.includes(k))&&!html.includes('camR=Math.max(6,Math.min(32,camR*f))'));
 check('rug flat floor never follows host single followKids', ['function isFlatFloor','function detachFlat','function followKids','clampInRoom(dragObj,false)','clampInRoom(o,false)','followKids(o,o.position.x-ox','地面铺件: 永不堆叠','点沙发不会误拖地毯'].every(k=>html.includes(k)));
-check('stack move recursive descendants orphan claim planB single follow', ['function stackDescendants','function isStackDescendant','function claimOrphanStacks','function resetStackY','planClamp(o,_clBox,moveKids)','if(moveKids!==false)followKids(o,dx,dz)','_grab','整叠并集盒钳制','落定调整(入宿主钳制/挂墙/钳制/退回)位移全后代只跟随一次'].every(k=>html.includes(k))&&!html.includes('for(const child of placed)if(child.userData.hostRef===o){child.position.x+=dx'));
+check('stack move recursive descendants orphan claim planB single follow', ['function stackDescendants','function isStackDescendant','function claimOrphanStacks','function resetStackY','followKids(o,','_grab','整叠并集盒钳制','落定调整(入宿主钳制/挂墙/钳制/退回)位移全后代只跟随一次'].every(k=>html.includes(k))&&!html.includes('for(const child of placed)if(child.userData.hostRef===o){child.position.x+=dx'));
+check('realistic house shell de-cartoon', ['function realMat','convertSRGBToLinear','function skyTexture','function tileTexture','function pendantLight','function flushLight','aoFloor','飘窗座','玄关柜','阳台栏杆','背景墙: 胡桃木格栅','窗帘盒','空调出风口','__realFinish','__layoutInfo'].every(k=>html.includes(k))&&!html.includes("roundRect(28,14,200,68,34)"));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)

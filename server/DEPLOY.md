@@ -14,7 +14,7 @@
                             ├─ /house         上传房屋布局清单（家具坐标小数据）
                             ├─ /neighbors     真人邻居列表 / 随机匹配
                             ├─ /regions       省/市真实玩家人数
-                            ├─ /houses/:id    互看布局 / 访问记录 / 留言板
+                            ├─ /houses/:id    互看布局 / 访问记录
                             ├─ /raids         打砸/夺取结算（服务器校验防砸金/打砸卡/冷却/保护期）
                             ├─ /config        经济参数下发（后台可改）
                             └─ /admin/api/*   后台接口（口令登录）
@@ -48,7 +48,7 @@ Mac / Linux：`node server/server.js`（环境变量同上）。
 2. 电脑查局域网 IP（Windows 命令行 `ipconfig`，找 IPv4 地址，如 192.168.1.10）
 3. 手机浏览器打开 `http://192.168.1.10:8787/game`
 4. 游戏里点档案 → 服务器模式，地址填 `http://192.168.1.10:8787`，注册登录
-5. 另一台手机/电脑注册第二个账号，点「真人邻居」就能互看、留言、打砸
+5. 另一台手机/电脑注册第二个账号，点「真人邻居」就能互看、在线碰面、打砸
 
 Windows 防火墙首次可能弹窗，选「允许访问」（专用网络）。
 
@@ -60,7 +60,7 @@ Windows 防火墙首次可能弹窗，选「允许访问」（专用网络）。
 
 ## 数据文件与备份
 
-- 数据：`server/game-data.json`（账号、房屋、留言、打砸记录、配置）
+- 数据：`server/game-data.json`（账号、房屋、打砸记录、配置）
 - 备份：复制这个文件即可；恢复：停服后把备份改回这个名字再启动
 - 重置：停服后删掉它再启动（首次启动会自动迁移旧 mock 的 `server/data.json` 账号）
 - 已加入 .gitignore，不会误提交到 GitHub
@@ -83,7 +83,7 @@ openid 建号发 token。本地联调设环境变量 `TAPTAP_MOCK=1` 后 code �
 ## 测试
 
 ```bash
-node tests/server-api.test.js   # 接口全流程 32 项（注册→邻居→留言→结算→后台）
+node tests/server-api.test.js   # 接口全流程 32 项（注册→邻居→结算→后台）
 node tests/qa-server.mjs        # 游戏端双账号真实游玩验收（需本机 Chromium）
 ```
 

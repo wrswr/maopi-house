@@ -44,7 +44,7 @@ function api(path,opts){opts=opts||{};return fetch(path,{method:opts.method||'GE
   headers:Object.assign({'Content-Type':'application/json','X-Admin-Token':token},opts.headers||{}),
   body:opts.body?JSON.stringify(opts.body):undefined}).then(function(r){return r.json().then(function(d){
   if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d})})}
-var TABS=[['overview','总览'],['users','玩家'],['houses','房屋'],['messages','留言审核'],['raids','打砸记录'],['regions','地区统计'],['config','公告与经济参数']];
+var TABS=[['overview','总览'],['users','玩家'],['houses','房屋'],['raids','打砸记录'],['regions','地区统计'],['config','公告与经济参数']];
 var cur='overview';
 function renderTabs(){$('tabs').innerHTML=TABS.map(function(t){return '<button data-k="'+t[0]+'" class="'+(cur===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');
   $('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.k;renderTabs();load()}})}
@@ -55,7 +55,7 @@ function load(){
   var fail=function(e){m.innerHTML='<div class="card err">'+esc(e.message)+'</div>'};
   if(cur==='overview')api('/admin/api/overview').then(function(d){
     m.innerHTML='<div class="stats">'
-      +[['玩家',d.users],['房屋',d.houses],['留言',d.messages],['打砸',d.raids],['访问',d.visits]].map(function(s){
+      +[['玩家',d.users],['房屋',d.houses],['打砸',d.raids],['访问',d.visits]].map(function(s){
         return '<div class="stat"><b>'+s[1]+'</b>'+s[0]+'</div>'}).join('')+'</div>'
       +'<div class="card"><b>当前公告</b><p>'+esc(d.config.announcement||'（无）')+'</p>'
       +'<p class="mut">打砸卡掉率 '+(d.config.smashCardRate*100)+'% · 同目标冷却 '+d.config.raidCooldownSec+' 秒 · 被砸保护 '+d.config.protectMinutes+' 分钟</p></div>';
@@ -74,13 +74,6 @@ function load(){
       d.houses.map(function(h){return '<tr><td>'+esc(h.nick)+'</td><td>'+addr(h.addr)+'</td><td>'+esc(h.intro)+'</td><td>'+h.area+'㎡</td>'
         +'<td>'+h.value+'</td><td>'+(h.deposit>0?h.deposit:'未放置')+'</td><td>'+h.layoutCount+'</td>'
         +'<td>'+(h.damaged?'受损':'')+(h.protectionUntil>Date.now()?' 保护期中':'')+'</td><td>'+fmtT(h.updatedAt)+'</td></tr>'}));
-  }).catch(fail);
-  else if(cur==='messages')api('/admin/api/messages').then(function(d){
-    m.innerHTML=table(['时间','留言者','留给','内容','操作'],
-      d.messages.map(function(x){return '<tr><td>'+fmtT(x.at)+'</td><td>'+esc(x.nick)+'</td><td>'+esc(x.houseNick||x.houseUserId)+'</td><td>'+esc(x.text)+'</td>'
-        +'<td><button class="act danger" data-del="'+esc(x.id)+'">删除</button></td></tr>'}));
-    m.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
-      if(confirm('删除这条留言？'))api('/admin/api/messages/'+encodeURIComponent(b.dataset.del),{method:'DELETE'}).then(load).catch(function(e){alert(e.message)})}});
   }).catch(fail);
   else if(cur==='raids')api('/admin/api/raids').then(function(d){
     m.innerHTML=table(['时间','攻击者','目标','类型','破坏度','战利品','用卡'],

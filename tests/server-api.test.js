@@ -1,4 +1,4 @@
-// 服务端全流程自动化测试：起临时服务 → 注册A上传房屋 → 注册B查邻居/留言/打砸结算 → 后台查/删/封禁
+// 服务端全流程自动化测试：起临时服务 → 注册A上传房屋 → 注册B查邻居/打砸结算 → 后台查/封禁
 // 运行：node tests/server-api.test.js
 const { spawn } = require('child_process');
 const fs = require('fs');
@@ -38,8 +38,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     ok((await api('/login', { method: 'POST', body: { account: 'alice', password: 'wrong' } })).status === 401, '错密码 401');
     const addrA = { prov: '广东', city: '广州', district: '越秀区', town: '洪桥街道', community: '阳光花园', building: 3, unit: 1, room: 502 };
     const layout = [['sofa', -1.9, -2.5, 0, 0, 0, -1], ['coffee_table', -1.9, -1.15, 0, 0, 0, -1]];
-    const emptyB = await api('/house', {method:'PUT',token:a.d.token,body:{layout:[],area:115,layoutType:'planB',addr:addrA}});
-    ok(emptyB.d.house?.layoutType === 'planB' && emptyB.d.house.area === 115,'方案 B 空房户型');
+    const emptyB = await api('/house', {method:'PUT',token:a.d.token,body:{layout:[],area:135,layoutType:'three2',addr:addrA}});
+    ok(emptyB.d.house?.layoutType === 'three2' && emptyB.d.house.area === 135,'三室两厅空户型同步');
     const upA = await api('/house', { method: 'PUT', token: a.d.token, body: { layout, area: 100, floor: 0, wall: 0, value: 1000, deposit: 1000, addr: addrA, intro: '温馨小家，欢迎来做客！', nick: '小爱' } });
     ok(upA.status === 200 && upA.d.house.deposit === 1000, 'A 上传房屋+防砸金');
 
@@ -58,14 +58,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const rnd = await api('/neighbors/random', { token: b.d.token });
     ok(rnd.d.neighbor && rnd.d.neighbor.nick === '小爱', '随机匹配邻居排除自己');
 
-    // 互看：详情含布局 + 访问记录 + 留言（敏感词过滤）
+    // 互看：详情含布局 + 访问记录；留言功能已下线，接口不存在
     const detail = await api('/houses/' + a.d.user.id, { token: b.d.token });
     ok(detail.d.house.layout.length === 2, 'B 看到 A 的布局清单');
     ok((await api('/houses/' + a.d.user.id + '/visit', { method: 'POST', token: b.d.token })).d.ok, '访问记录');
-    const msg = await api('/houses/' + a.d.user.id + '/messages', { method: 'POST', token: b.d.token, body: { text: '你家真好看，加微信聊聊' } });
-    ok(msg.d.message.text.includes('***') && !msg.d.message.text.includes('加微信'), '留言敏感词过滤');
-    const msgs = await api('/houses/' + a.d.user.id + '/messages', { token: a.d.token });
-    ok(msgs.d.messages.length === 1, 'A 看到门口留言');
+    ok((await api('/houses/' + a.d.user.id + '/messages', { method: 'POST', token: b.d.token, body: { text: '你好' } })).status === 404, '留言接口已删除 404');
+    ok((await api('/houses/' + a.d.user.id + '/messages', { token: a.d.token })).status === 404, '留言读取已删除 404');
+    ok(!('messageCount' in detail.d.house), '房屋详情无留言计数');
 
     // 打砸结算：防砸金须打砸卡，抵扣保留，防重复，保护期
     const raidBody = { targetUserId: a.d.user.id, clientRaidId: 'test-raid-1', type: 'smash', pct: 0.5 };
@@ -81,14 +80,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const tt = await api('/auth/taptap', { method: 'POST', body: { code: 'demo-code', nick: 'Tap玩家' } });
     ok(tt.status === 200 && tt.d.user.provider === 'taptap', 'TapTap 登录占位(mock)');
 
-    // 后台：登录/总览/删留言/改参数/封禁
+    // 后台：登录/总览/改参数/封禁
     ok((await api('/admin/api/login', { method: 'POST', body: { password: 'nope' } })).status === 401, '后台错口令 401');
     const adm = await api('/admin/api/login', { method: 'POST', body: { password: 'test-admin' } });
     ok(!!adm.d.token, '后台登录');
     const ov = await api('/admin/api/overview', { admin: adm.d.token });
     ok(ov.d.users === 3 && ov.d.raids === 1 && ov.d.visits === 1, '后台总览数据');
-    ok((await api('/admin/api/messages/' + msg.d.message.id, { method: 'DELETE', admin: adm.d.token })).d.ok, '后台删除留言');
-    ok((await api('/houses/' + a.d.user.id + '/messages', { token: a.d.token })).d.messages.length === 0, '留言已删');
+    ok((await api('/admin/api/messages', { admin: adm.d.token })).status === 404, '后台留言审核已删除 404');
+    ok(!('messages' in ov.d), '后台总览无留言统计');
     const cfg = await api('/admin/api/config', { method: 'PUT', admin: adm.d.token, body: { announcement: '今晚维护', smashCardRate: 0.2 } });
     ok(cfg.d.config.announcement === '今晚维护' && (await api('/config')).d.config.smashCardRate === 0.2, '后台改公告/经济参数并下发');
     ok((await api('/admin/api/users/' + b.d.user.id + '/ban', { method: 'POST', admin: adm.d.token })).d.banned, '后台封禁 B');
@@ -164,9 +163,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await api('/rt/send', { method: 'POST', token: bLogin.d.token, body: { house: aId, type: 'pos', x: 1.5, z: -2, face: 0, moving: true } });
     await sleep(250);
     ok(sa.events.some(e => e.type === 'pos' && e.x === 1.5 && e.moving), '实时: 位置同步广播');
-    const chat = await api('/rt/send', { method: 'POST', token: bLogin.d.token, body: { house: aId, type: 'chat', text: '别砸我家 加微信' } });
+    const freeChat = await api('/rt/send', { method: 'POST', token: bLogin.d.token, body: { house: aId, type: 'chat', text: '别砸我家 加微信' } });
+    ok(freeChat.status === 400, '实时: 自由文本拒绝(只发常用语)');
+    const chat = await api('/rt/send', { method: 'POST', token: bLogin.d.token, body: { house: aId, type: 'chat', text: '大哥手下留情，别砸我家！' } });
     await sleep(250);
-    ok(chat.d.text.includes('***') && sa.events.some(e => e.type === 'chat'), '实时: 气泡交涉+敏感词过滤');
+    ok(chat.d.text === '大哥手下留情，别砸我家！' && sa.events.some(e => e.type === 'chat' && e.text === chat.d.text), '实时: 常用语气泡广播不落盘');
+    const dbRaw = fs.readFileSync(dataFile, 'utf8');
+    ok(!dbRaw.includes('大哥手下留情') && !dbRaw.includes('"messages"'), '实时: 聊天不存档(数据文件无聊天/留言)');
     const nb2 = await api('/neighbors', { token: bLogin.d.token });
     ok(nb2.d.neighbors.some(n => n.userId === aId && n.online && n.atHome), '实时: 邻居卡在线/在家中');
     sb.close(); await sleep(300);
