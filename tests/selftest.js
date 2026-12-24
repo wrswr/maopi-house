@@ -228,6 +228,7 @@ check('pinch zoom distortion fix minr pixelratio aniso', ['function camRMin','8.
 check('rug flat floor never follows host single followKids', ['function isFlatFloor','function detachFlat','function followKids','clampInRoom(dragObj,false)','clampInRoom(o,false)','followKids(o,o.position.x-ox','地面铺件: 永不堆叠','点沙发不会误拖地毯'].every(k=>html.includes(k)));
 check('stack move recursive descendants orphan claim planB single follow', ['function stackDescendants','function isStackDescendant','function claimOrphanStacks','function resetStackY','followKids(o,','_grab','整叠并集盒钳制','落定调整(入宿主钳制/挂墙/钳制/退回)位移全后代只跟随一次'].every(k=>html.includes(k))&&!html.includes('for(const child of placed)if(child.userData.hostRef===o){child.position.x+=dx'));
 check('realistic house shell de-cartoon', ['function realMat','convertSRGBToLinear','function skyTexture','function tileTexture','function pendantLight','function flushLight','aoFloor','飘窗座','玄关柜','阳台栏杆','背景墙: 胡桃木格栅','窗帘盒','空调出风口','__realFinish','__layoutInfo'].every(k=>html.includes(k))&&!html.includes("roundRect(28,14,200,68,34)"));
+check('landscape side dock safe-area fitcam', ['横屏适配:家具坞改右侧竖栏','grid-template-areas:"header header" "srv srv" "stage dock"','env(safe-area-inset-left)','env(safe-area-inset-right)','function fitCamR','__lastLandscape','横屏侧栏坞:宽度收展'].every(k=>html.includes(k)));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
