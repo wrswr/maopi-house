@@ -30,6 +30,7 @@
 
 ## 文档
 
+- Blender 手动制作模型规范：`docs/blender-model-spec.md`（尺寸/原点/材质/导出/登记进游戏的完整要求）
 - 模块验收文档：`docs/acceptance/`
 - 技术方案：`docs/TECHNICAL_PLAN.md`
 - 游戏设计：`docs/GAME_DESIGN.md`

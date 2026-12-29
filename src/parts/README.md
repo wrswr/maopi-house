@@ -2,7 +2,7 @@
 
 `src/index.html` 是运行和发布用的完整单文件。TapTap H5 ZIP 根层只放 `index.html`。
 
-三户型写实壳体版：客厅样板房/三室一厅一厨一卫/三室两厅一厨一卫，各三档面积；房屋模型写实打磨（真实材质纹理/光影对比/AO/玄关飘窗阳台吊顶背景墙），去卡通去糖果色。
+衣食住行112件新模型版（商城254件：衣物28/餐食28/日用32/出行24）：客厅样板房/三室一厅一厨一卫/三室两厅一厨一卫，各三档面积；房屋模型写实打磨（真实材质纹理/光影对比/AO/玄关飘窗阳台吊顶背景墙），去卡通去糖果色。
 
 Windows 双击 `restore.bat`，Mac 或 Linux 运行 `sh src/parts/restore.sh`，即可还原 `src/index.html`。
 
@@ -10,5 +10,5 @@ Windows 双击 `restore.bat`，Mac 或 Linux 运行 `sh src/parts/restore.sh`，
 
 ## 还原校验
 
-- 字节数 12,153,838
-- SHA-256 `670e30c1e2741bd70a96f123d193358991e5b7a5dc12eba8069374117ee5346d`
+- 字节数 13,841,831
+- SHA-256 `7d63ce937d4f158cd58bbefc18acc540e2cbbc44ee8482ea51ee367a76a04a88`

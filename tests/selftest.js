@@ -16,7 +16,7 @@ for(const id of ids){
 check('GLTFLoader embedded', html.includes('GLTFLoader'));
 {const vm=require('vm');let ok=true;for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){try{new vm.Script(m[1])}catch(e){ok=false;console.log('syntax error',e.message)}}
 check('all script segments parse', ok);}
-check('single file <12.5MB (142 items, planB shell removed)', html.length<12.5*1024*1024&&!html.includes('const PLAN_B_GLB'));
+check('single file <14.5MB (254 items incl daily112, planB shell removed)', html.length<14.5*1024*1024&&!html.includes('const PLAN_B_GLB'));
 check('deblack global', html.includes('function deblack')&&html.includes('DEBLACK'));
 check('girl vanity+hanging', html.includes("'vanity'")&&html.includes("'hanging_chair'")&&html.includes("'clothes_rack'")&&html.includes("'cosmetics'"));
 check('no external src', !/src="https?:/.test(html));
@@ -61,9 +61,9 @@ for(let n=0;n<200;n++){
 check('map composition 200x', ok);
 check('loading overlay first paint', html.includes('id="loader"')&&html.indexOf('id="loader"')<html.indexOf('id="app"'));
 check('loading progress real count', html.includes('startLoading')&&html.includes('stageText')&&html.includes('__ld.set'));
-check('core-first playable loading', html.includes('coreSet')&&html.includes('checkPlayable')&&html.includes('__ld.mini()')&&html.includes('pendingPlace')&&html.includes('boostLoad'));
+check('on-demand core-only loading (non-core idle, no background full parse)', html.includes('coreSet')&&html.includes('checkPlayable')&&html.includes('pendingPlace')&&html.includes('boostLoad')&&html.includes('boostLayout')&&html.includes("status:'idle',pct:0")&&html.includes('function queueLoad')&&html.includes('loadStats')&&!html.includes('其余家具后台继续搬运')&&!html.includes('全部家具搬运完成')&&!html.includes('const sorted=CATALOG.filter'));
 check('no render behind loader', html.includes('if(!__ld.playable)return'));
-check('loading percent 10-100 big number', html.includes('id="ldPct">10%')&&html.includes('shown:10')&&html.includes('10+coreLoaded/coreTotal*60')&&html.includes('正在刷墙')&&html.includes('正在搬家具')&&html.includes('正在开门'));
+check('loading percent 10-100 big number', html.includes('id="ldPct">10%')&&html.includes('shown:10')&&html.includes('10+coreLoaded/coreTotal*90')&&html.includes('正在刷墙')&&html.includes('正在搬家具')&&html.includes('正在开门'));
 check('no meshopt decoder shipped', !html.includes('MeshoptDecoder (meshoptimizer')&&!html.includes('loader.setMeshoptDecoder'));
 check('loading failure recovery', html.includes('loadFailed')&&html.includes('ldRetry')&&html.includes('__ld.error'));
 check('safe storage sandbox', html.includes('const store=')&&html.includes('catch(e){return null}'));
@@ -76,13 +76,13 @@ check('playtest gacha task ensureDay', html.includes('function ensureDay()')&&ht
 check('playtest clue from fog tiles', html.includes('if(!t.open&&CLUE[t.kind])near.push(t.kind)'));
 check('playtest perf shadow/adaptive', html.includes('renderer.shadowMap.autoUpdate=false')&&html.includes('__adapted')&&html.includes('sun.shadow.mapSize.set(innerWidth<900?1024:2048'));
 check('card load ring svg percent', html.includes('class="loadring')&&html.includes('ring-bar')&&html.includes('stroke-dashoffset')&&html.includes('data-ring'));
-check('card load ring states', html.includes("status:'queued',pct:1")&&html.includes("_ls.status='loading'")&&html.includes('排队中')&&html.includes('搬运中'));
-check('card ring 1-95 then real 100', html.includes('Math.min(95,target,st.pct+')&&html.includes('Math.min(95,_ls.pct)')&&html.includes("_ls.status='finishing'")&&html.includes('per-frame rise cap')&&html.includes('dtF*.09')&&!html.includes('_ls.pct=100'));
+check('card load ring states (idle truthful, no fake ring)', html.includes("status:'idle',pct:0")&&html.includes("_ls.status='loading'")&&html.includes('排队中')&&html.includes('搬运中')&&html.includes('未加载·点我搬')&&html.includes('loadTagHTML'));
+check('card ring 1-95 then real 100', html.includes('Math.min(95,target,st.pct+')&&html.includes('Math.min(95,Math.max(1,_ls.pct))')&&html.includes("_ls.status='finishing'")&&html.includes('per-frame rise cap')&&html.includes('dtF*.09')&&!html.includes('_ls.pct=100'));
 check('card ring failure freeze+retry', html.includes('失败·点重试')&&html.includes('_ls.retries<1')&&html.includes('自动重试中')&&html.includes('function retryLoad'));
 check('card load ring boost highlight', html.includes('st.boosted=true')&&html.includes('.loadring.boosted'));
 {let webpAssets=0,jpegAssets=0,extReq=0,extUsed=0,plainCount=0;for(const m of html.matchAll(/"([a-z0-9_]+)":\{"glb":"([A-Za-z0-9+/=]+)"/g)){const d=Buffer.from(m[2],'base64');const ln=d.readUInt32LE(12);const js=JSON.parse(d.subarray(20,20+ln).toString());plainCount++;if((js.extensionsUsed||[]).includes('EXT_texture_webp'))webpAssets++;if((js.images||[]).some(i=>i.mimeType==='image/jpeg'))jpegAssets++;if(js.extensionsRequired&&js.extensionsRequired.length)extReq++;if(js.extensionsUsed&&js.extensionsUsed.length)extUsed++}
 check('embedded furniture no webp (preview compat)', webpAssets===0&&jpegAssets>=15);
-check('embedded furniture plain gltf no extensionsRequired', plainCount===136&&extReq===0&&extUsed===0);}
+check('embedded furniture plain gltf no extensionsRequired', plainCount===248&&extReq===0&&extUsed===0);}
 check('texture load sandbox-proof data uri', html.includes('function plainGLB')&&html.includes("im.uri='data:'")&&html.includes('buf=plainGLB(b64buf'));
 check('texture loader not imagebitmap fetch', html.includes('never ImageBitmapLoader'));
 check('load failure real error shown on page', html.includes('function showLoadError')&&html.includes('loadErr')&&html.includes('showLoadError(item.id'));
@@ -98,8 +98,8 @@ check('stack eval + red/orange drop ring', html.includes('function evalStack(ite
 check('stack settle supportY + reject toast fall', html.includes('dragObj.userData.hostRef=host;dragObj.position.y=supportY(host)')&&html.includes('已放到')&&html.includes("toast(ev.reason+'，已落回地面')"));
 check('stack host move/delete linkage', html.includes('function stackDescendants')&&html.includes('lastDeleted.children.forEach(c=>{c.userData.hostRef=null;c.position.y=0;resetStackY(c,false)})'));
 check('stack save host index + restore link', html.includes("placed.indexOf(o.userData.hostRef)")&&html.includes("['rug','yoga_mat','led_strip'].includes(o.userData.id)")&&html.includes('o.userData.hostRef=placedByIdx[o.userData.hostIdx]'));
-check('catalog 136 daily items', ids.length===136&&['冰箱','洗衣机','大衣柜','鞋柜','空调','挂钟','穿衣镜','哑铃','瑜伽垫','猫窝','玩偶熊','马克杯'].every(n=>html.includes(n)));
-check('hall search cats sort', html.includes('id="hallSearch"')&&html.includes('HALL_CATS')&&html.includes('hallSort')&&['客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'].every(c=>html.includes("'"+c+"'")));
+check('catalog 136 legacy + 112 daily-life items', ids.length===136&&(html.match(/cat:'(衣物|餐食|日用|出行)'/g)||[]).length===112&&['亚麻窗帘','遮光窗帘','羽绒被','三层鞋架','落地衣帽架','双肩包','滑板车'].every(n=>html.includes(n))&&['冰箱','洗衣机','大衣柜','鞋柜','空调','挂钟','穿衣镜','哑铃','瑜伽垫','猫窝','玩偶熊','马克杯'].every(n=>html.includes(n)));
+check('hall search cats sort', html.includes('id="hallSearch"')&&html.includes('HALL_CATS')&&html.includes('hallSort')&&['衣物','餐食','日用','出行','客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'].every(c=>html.includes("'"+c+"'")));
 check('hall dual currency buy', html.includes('function buyItem')&&html.includes('碎片购买')&&html.includes('金币购买')&&html.includes('已拥有')&&html.includes('未拥有'));
 check('hall preview + place', html.includes('function hallPreview')&&html.includes('摆进房间')&&html.includes('placeFromCatalog'));
 check('small items 22 in mall', ['风铃','彩虹贴画','蚊帐','呼啦圈','钥匙扣','汽车摆件','鱼缸','抱枕娃娃','台历','香薰','多肉盆栽','耳机','手办','奖杯','跳绳','宠物碗','猫抓板','星空海报','灯带','篮球','纸巾盒','拖鞋'].every(n=>html.includes(n)));
@@ -228,10 +228,11 @@ check('pinch zoom distortion fix minr pixelratio aniso', ['function camRMin','8.
 check('rug flat floor never follows host single followKids', ['function isFlatFloor','function detachFlat','function followKids','clampInRoom(dragObj,false)','clampInRoom(o,false)','followKids(o,o.position.x-ox','地面铺件: 永不堆叠','点沙发不会误拖地毯'].every(k=>html.includes(k)));
 check('stack move recursive descendants orphan claim planB single follow', ['function stackDescendants','function isStackDescendant','function claimOrphanStacks','function resetStackY','followKids(o,','_grab','整叠并集盒钳制','落定调整(入宿主钳制/挂墙/钳制/退回)位移全后代只跟随一次'].every(k=>html.includes(k))&&!html.includes('for(const child of placed)if(child.userData.hostRef===o){child.position.x+=dx'));
 check('realistic house shell de-cartoon', ['function realMat','convertSRGBToLinear','function skyTexture','function tileTexture','function pendantLight','function flushLight','aoFloor','飘窗座','玄关柜','阳台栏杆','背景墙: 胡桃木格栅','窗帘盒','空调出风口','__realFinish','__layoutInfo'].every(k=>html.includes(k))&&!html.includes("roundRect(28,14,200,68,34)"));
+check('mall realistic materials vertexAO contact shadow', ['function mallMatClass','MALL_ENAMEL','MALL_FABRIC','function mallVertexAO','function mallSmoothNormals','function addContactShadow','contactShadow','__mallPolish','slate|black|dark','int8/int16归一化属性','t.anisotropy=Math.min(16'].every(k=>html.includes(k))&&!html.includes('c.roughness=Math.max(c.roughness,.78)'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
 
 check('mall expand 51 new items', ['扫地机器人','空气净化器','电饭煲','空气炸锅','收纳箱','吸顶灯','小夜灯','日落氛围灯','狗窝','自动喂食器','弹力带','筋膜枪','机械键盘','电竞椅','显示器'].every(n=>html.includes(n)));
-check('mall cats each >=12', (()=>{const cats={};for(const m of html.matchAll(/cat:'([^']+)'/g))cats[m[1]]=(cats[m[1]]||0)+1;return ['客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'].every(c=>cats[c]>=12)})());
+check('mall cats each >=12', (()=>{const cats={};for(const m of html.matchAll(/cat:'([^']+)'/g))cats[m[1]]=(cats[m[1]]||0)+1;return ['衣物','餐食','日用','出行','客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'].every(c=>cats[c]>=12)})());
 check('mall expand wall lamps snap', html.includes('ceiling_lamp:2.45')&&html.includes('wall_art:1.45')&&html.includes('string_lights:2.0'));
