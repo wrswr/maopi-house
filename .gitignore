@@ -7,6 +7,10 @@ assets/skins/*/raw/
 # binary skin assets distributed via server, not git
 *.glb
 *.blend
+!assets/furniture/festival_*.glb
+!blender/festival-collection.blend
+!assets/layouts/three-room-partitions.glb
+!blender/three-room-partitions.blend
 
 server/data.json
 server/.env
