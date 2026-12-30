@@ -29,7 +29,7 @@ check('fragment unlock items', html.includes('碎片解锁')&&html.includes('S.u
 check('treasure map split', html.includes('mapPanel')&&html.includes('previewNeighbor')&&html.includes('clueFor'));
 check('raid smash redeem', html.includes('startRaid')&&html.includes('smash')&&html.includes('redeem'));
 check('player bounty ui+escrow', ['openPlayerBounty','pbSimBounties','pbCheckExpiry','pbountyBtn','自己发的 · 不可接单','预付发布（挂24小时）'].every(k=>html.includes(k)));
-check('player bounty settle payout', html.includes('玩家悬赏完成，赏金')&&html.includes("/claim'")&&html.includes('pbMarkSimDone'));
+check('player bounty settle payout', html.includes("settleRow('🎯','玩家悬赏'")&&html.includes("/claim'")&&html.includes('pbMarkSimDone'));
 check('permanent id track ui+events', ['pbSearchQ','pbTrackList','myPublicId','复制永久ID','锁定追踪','connectTrackEvents','/events/stream','/players/search','锁定目标'].every(k=>html.includes(k)));
 check('gacha pity/tasks/ads/online', html.includes('S.pity')&&html.includes('watchAd')&&html.includes('setInterval'));
 check('FP door entry button', html.includes('btnDoor')&&html.includes('开门进屋'));
@@ -230,6 +230,19 @@ check('rug flat floor never follows host single followKids', ['function isFlatFl
 check('stack move recursive descendants orphan claim planB single follow', ['function stackDescendants','function isStackDescendant','function claimOrphanStacks','function resetStackY','followKids(o,','_grab','整叠并集盒钳制','落定调整(入宿主钳制/挂墙/钳制/退回)位移全后代只跟随一次'].every(k=>html.includes(k))&&!html.includes('for(const child of placed)if(child.userData.hostRef===o){child.position.x+=dx'));
 check('realistic house shell de-cartoon', ['function realMat','convertSRGBToLinear','function skyTexture','function tileTexture','function pendantLight','function flushLight','aoFloor','飘窗座','玄关柜','阳台栏杆','背景墙: 胡桃木格栅','窗帘盒','空调出风口','__realFinish','__layoutInfo'].every(k=>html.includes(k))&&!html.includes("roundRect(28,14,200,68,34)"));
 check('mall realistic materials vertexAO contact shadow', ['function mallMatClass','MALL_ENAMEL','MALL_FABRIC','function mallVertexAO','function mallSmoothNormals','function addContactShadow','contactShadow','__mallPolish','slate|black|dark','int8/int16归一化属性','t.anisotropy=Math.min(16'].every(k=>html.includes(k))&&!html.includes('c.roughness=Math.max(c.roughness,.78)'));
+check('fun3 owner counterattack chase caught comp', ['function triggerOwnerChase','function ownerCaught','房主抄扫帚来了','结算逃跑','被房主抓住了','甩掉房主','ensureBroom'].every(k=>html.includes(k)));
+check('fun3 hidden eggs tv fridge random', ['EGG_DEFS','电视后面藏的私房钱','冰箱里的冰镇西瓜','枕头底下的红包','function maybeEgg','function eggShort','eggStats'].every(k=>html.includes(k)));
+check('fun3 feud leaderboard bounty lock', ['function feudRows','江湖恩怨榜','data-feud-revenge','data-feud-bounty','data-feud-lock','恩怨+1','世仇'].every(k=>html.includes(k)));
+check('apt scene day night rain toggle', ['aptSceneMode','aptModeBtn','换天气','__aptScene','夜幕降临'].every(k=>html.includes(k)));
+check('apt scene compound shops street laundry', ['小卖部','快递驿站','早餐店','理发店','快递柜','movingCar','laundryMeshes','rainPts','aptLitWin'].every(k=>html.includes(k)));
+check('lobby corridor decor doors life', ['__lobbyDecor','物业通知','文明养犬','安全出口 EXIT','floorSignMesh','轿厢内暖光'].every(k=>html.includes(k)));
+check('loader resizeobserver benign not fatal', html.includes('/ResizeObserver loop/.test(m)')&&html.includes('if(this.done)return;if(this.playable'));
+check('apt rain glow dimmed pets scaled poster unmirrored', html.includes('shopEi=isNight?.75:isRain?.38')&&html.includes('pet.g.scale.setScalar(1.85)')&&!html.includes('tx.repeat.x=-1')&&html.includes("addLobbyPet('cat',0x5a5a64,0xd8dce2,0,'sleep',7.45,1.42"));
+check('apt pets cats dogs animated', ['function buildPet','function animatePet','aptPets','lobbyPets','遛狗主人','胡须','项圈'].every(k=>html.includes(k)));
+check('move into vacant unit own door enter server visible', ['function moveIntoUnit','function enterOwnHomeFromLobby','__srvUnits','其他人搬进来/搬走','每次点门按最新住户状态判断','S.addr.room===unitNo'].every(k=>html.includes(k))&&!html.includes('S.homeAddr=fillAddrAdmin'));
+check('char walk stride arm swing corridor home', ['function procWalkAnim','c.legL.rotation.x=s*.78','c.armL.rotation.x=-s*.62','setAnim(myAvatar,moving,dt)','charAnim(dogOwner,dt,true)','GLB缺walk动作'].every(k=>html.includes(k)));
+check('explore drilldown direct 1F corridor exterior optional', html.includes('直接进1F走廊')&&html.includes("aptView='lobby'")&&html.includes("if(aptView==='exterior')renderProv()")&&html.includes('看楼外观'));
+check('settle card short rows no long doc', ['function settleHTML','function settleRow','function settleModal','settleHero','settleLoot','不赎回 · 他家受损降级'].every(k=>html.includes(k))&&!html.includes('他没提前放置防砸金=默认不赎回，没有事后补救'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)
