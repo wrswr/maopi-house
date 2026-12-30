@@ -141,6 +141,60 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     ok(refund.status === 200 && refund.d.refund === 300 && refund.d.feeKept === 30, '悬赏: 到期退赏金300 手续费30不退');
     ok((await api('/bounties/' + bid2 + '/refund', { method: 'POST', token: carol.d.token, body: {} })).status === 409, '悬赏: 退款防重复');
     await api('/admin/api/config', { method: 'PUT', admin: adm.d.token, body: { bountyTtlHours: 24 } });
+    // 永久ID / 搜索锁定 / 搬家改名通知
+    const meCarol = await api('/me', { token: carol.d.token });
+    ok(/^MH\d{8}$/.test(meCarol.d.user.publicId), '永久ID: 服务端发放 MH+8位 ' + meCarol.d.user.publicId);
+    const davePid = (await api('/players/search?q=' + encodeURIComponent('老周'), { token: carol.d.token })).d.players[0]?.publicId;
+    ok(/^MH\d{8}$/.test(davePid || '') && davePid !== meCarol.d.user.publicId, '永久ID: 按昵称搜到目标及ID ' + davePid);
+    const byId = await api('/players/search?q=' + encodeURIComponent(davePid.toLowerCase()), { token: carol.d.token });
+    ok(byId.d.players[0]?.userId === dave.d.user.id && byId.d.players[0]?.addr?.community === '临江苑', '搜索: 小写永久ID精确命中+当前地址');
+    ok((await api('/players/search?q=' + encodeURIComponent(davePid.slice(2)), { token: carol.d.token })).d.players[0]?.publicId === davePid, '搜索: 纯数字也能查永久ID');
+    ok((await api('/tracks', { method: 'POST', token: carol.d.token, body: { publicId: meCarol.d.user.publicId } })).status === 400, '锁定: 不能锁定自己');
+    const trk = await api('/tracks', { method: 'POST', token: carol.d.token, body: { publicId: davePid } });
+    ok(trk.d.ok && trk.d.player.tracked && trk.d.player.publicId === davePid, '锁定: 按永久ID锁定成功');
+    ok((await api('/tracks', { method: 'POST', token: carol.d.token, body: { publicId: davePid } })).d.already === true, '锁定: 重复锁定幂等');
+    const evtStream = async token => {
+      const ctrl = new AbortController();
+      const r = await fetch(BASE + '/events/stream?token=' + token, { signal: ctrl.signal });
+      const events = []; let buf = '';
+      const reader = r.body.getReader(); const dec = new TextDecoder();
+      (async () => { try { for (;;) { const { done, value } = await reader.read(); if (done) break;
+        buf += dec.decode(value); let i; while ((i = buf.indexOf('\n\n')) >= 0) {
+          const line = buf.slice(0, i); buf = buf.slice(i + 2);
+          if (line.startsWith('data: ')) events.push(JSON.parse(line.slice(6))); } } } catch (e) {} })();
+      return { events, close: () => ctrl.abort() };
+    };
+    const es1 = await evtStream(carol.d.token); await sleep(250);
+    ok(es1.events.some(e => e.type === 'hello' && e.publicId === meCarol.d.user.publicId), '通知: 个人事件通道连通带自己永久ID');
+    const daveAddr2 = { prov: '广东', city: '佛山', district: '禅城区', town: '祖庙街道', community: '新居苑', building: 5, unit: 1, room: 602 };
+    await api('/house', { method: 'PUT', token: dave.d.token, body: { layout, area: 100, value: 800, deposit: 0, addr: daveAddr2, intro: '搬新家', nick: '周师傅' } });
+    await sleep(350);
+    const ev1 = es1.events.find(e => e.type === 'track');
+    ok(ev1 && ev1.notification.kind === 'rename_move' && ev1.notification.oldNick === '老周'
+      && ev1.notification.newNick === '周师傅' && ev1.notification.newAddr.community === '新居苑'
+      && ev1.notification.targetPublicId === davePid, '通知: 搬家+改名实时推送,永久ID不变');
+    const trkList = await api('/tracks', { token: carol.d.token });
+    ok(trkList.d.tracks[0]?.nick === '周师傅' && trkList.d.tracks[0]?.addr?.city === '佛山'
+      && trkList.d.tracks[0]?.publicId === davePid, '锁定列表: 跟住新昵称新地址');
+    ok((await api('/players/search?q=' + encodeURIComponent(davePid), { token: carol.d.token })).d.players[0]?.nick === '周师傅', '搜索: 改名后按永久ID仍命中');
+    await api('/notifications/ack', { method: 'POST', token: carol.d.token, body: { ids: [ev1.notification.id] } });
+    es1.close(); await sleep(250);
+    // 离线期间搬家: 下次连上补发未读
+    await api('/house', { method: 'PUT', token: dave.d.token, body: { layout, area: 100, value: 800, deposit: 0,
+      addr: { ...daveAddr2, community: '又搬苑', room: 701 }, intro: '又搬', nick: '周师傅' } });
+    const es2 = await evtStream(carol.d.token); await sleep(300);
+    const hello2 = es2.events.find(e => e.type === 'hello');
+    ok(hello2 && hello2.notifications.length === 1 && hello2.notifications[0].kind === 'move'
+      && hello2.notifications[0].newAddr.community === '又搬苑', '通知: 离线搬家下次登录补发未读');
+    await api('/notifications/ack', { method: 'POST', token: carol.d.token, body: {} });
+    es2.close(); await sleep(200);
+    ok((await api('/tracks/' + davePid, { method: 'DELETE', token: carol.d.token })).d.removed === true, '锁定: 取消锁定');
+    await api('/house', { method: 'PUT', token: dave.d.token, body: { layout, area: 100, value: 800, deposit: 0,
+      addr: { ...daveAddr2, community: '没人管苑' }, intro: 'x', nick: '周师傅' } });
+    const es3 = await evtStream(carol.d.token); await sleep(300);
+    ok(es3.events.find(e => e.type === 'hello')?.notifications.length === 0, '通知: 取消锁定后搬家不再通知');
+    es3.close();
+
     // 实时碰面：SSE 房间频道 pos/chat 广播 + 在线状态
     const aTok = relogin.d.token;
     const bLogin = await api('/login', { method: 'POST', body: { account: 'bob', password: '123456' } });

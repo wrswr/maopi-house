@@ -30,6 +30,7 @@ check('treasure map split', html.includes('mapPanel')&&html.includes('previewNei
 check('raid smash redeem', html.includes('startRaid')&&html.includes('smash')&&html.includes('redeem'));
 check('player bounty ui+escrow', ['openPlayerBounty','pbSimBounties','pbCheckExpiry','pbountyBtn','自己发的 · 不可接单','预付发布（挂24小时）'].every(k=>html.includes(k)));
 check('player bounty settle payout', html.includes('玩家悬赏完成，赏金')&&html.includes("/claim'")&&html.includes('pbMarkSimDone'));
+check('permanent id track ui+events', ['pbSearchQ','pbTrackList','myPublicId','复制永久ID','锁定追踪','connectTrackEvents','/events/stream','/players/search','锁定目标'].every(k=>html.includes(k)));
 check('gacha pity/tasks/ads/online', html.includes('S.pity')&&html.includes('watchAd')&&html.includes('setInterval'));
 check('FP door entry button', html.includes('btnDoor')&&html.includes('开门进屋'));
 check('FP door build+plate+creak', ['buildDoor','doorPivot','setPlate','creak','fpGlow'].every(k=>html.includes(k)));
