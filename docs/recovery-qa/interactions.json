@@ -1,0 +1,365 @@
+{
+  "checks": "passed",
+  "failures": [],
+  "kitchenDrop": {
+    "host": true,
+    "pos": [
+      4.944999952463193,
+      0.93,
+      3.400000351404489
+    ],
+    "expectedY": 0.93,
+    "fit": {
+      "fits": true,
+      "stable": true,
+      "fw": 0.38,
+      "fd": 0.22,
+      "inside": true,
+      "x": 0.7449999524631927,
+      "z": 3.514044890629009e-7
+    },
+    "stateSaved": true
+  },
+  "occupied": {
+    "toast": "这个位置已有物品，已退回原位",
+    "placed": [
+      {
+        "pos": [
+          4.2,
+          0.02,
+          3.4
+        ]
+      },
+      {
+        "pos": [
+          4.945,
+          0.93,
+          3.4
+        ],
+        "host": "b_counter"
+      },
+      {
+        "pos": [
+          4.2,
+          0.02,
+          4.2
+        ]
+      }
+    ]
+  },
+  "group": {
+    "rotated": {
+      "angle": 1.5707963267948966,
+      "childAngle": 1.5707963267948966,
+      "hostRef": true,
+      "rel": [
+        0,
+        0
+      ]
+    },
+    "moved": {
+      "delta": [
+        0,
+        0
+      ],
+      "hostRef": true
+    },
+    "scaled": {
+      "hostScale": 1.14,
+      "childHost": true,
+      "rel": [
+        0,
+        0
+      ]
+    }
+  },
+  "wallItems": [
+    {
+      "id": "festival_fu_pendant_diamond",
+      "ok": true,
+      "side": "left",
+      "pos": [
+        -5.311115470329841,
+        1.643645362854004,
+        -4
+      ],
+      "rot": 1.5707963267948966,
+      "mounted": "left",
+      "bounds": [
+        [
+          -5.375193548003753,
+          1.643645362854004,
+          -4.5299999713897705
+        ],
+        [
+          -5.247037392655929,
+          3.33,
+          -3.4700000286102295
+        ]
+      ]
+    },
+    {
+      "id": "festival_fu_pendant_moon",
+      "ok": true,
+      "side": "left",
+      "pos": [
+        -5.311121788422187,
+        1.75,
+        -2.5
+      ],
+      "rot": 1.5707963267948966,
+      "mounted": "left",
+      "bounds": [
+        [
+          -5.375193548003753,
+          1.75,
+          -2.939999997615814
+        ],
+        [
+          -5.247050028840621,
+          3.1483861207962036,
+          -2.060000002384186
+        ]
+      ]
+    },
+    {
+      "id": "festival_fu_pendant_octagon",
+      "ok": true,
+      "side": "left",
+      "pos": [
+        -5.311114151577075,
+        1.75,
+        0.3
+      ],
+      "rot": 1.5707963267948966,
+      "mounted": "left",
+      "bounds": [
+        [
+          -5.375193548003753,
+          1.75,
+          -0.14346216320991517
+        ],
+        [
+          -5.2470347551503975,
+          3.2832510471343994,
+          0.7434621632099152
+        ]
+      ]
+    },
+    {
+      "id": "festival_fu_pendant_scroll",
+      "ok": true,
+      "side": "left",
+      "pos": [
+        -5.311127406159957,
+        1.75,
+        3.2
+      ],
+      "rot": 1.5707963267948966,
+      "mounted": "left",
+      "bounds": [
+        [
+          -5.375193548003753,
+          1.75,
+          2.7047839879989626
+        ],
+        [
+          -5.247061264316161,
+          3.120935559272766,
+          3.6952160120010378
+        ]
+      ]
+    },
+    {
+      "id": "festival_fu_pendant_scroll",
+      "ok": false,
+      "side": "left",
+      "pos": [
+        0,
+        0,
+        -2.5
+      ],
+      "rot": 0,
+      "mounted": null,
+      "bounds": [
+        [
+          -0.4952160120010376,
+          0,
+          -2.5640661418437958
+        ],
+        [
+          0.4952160120010376,
+          1.3709355592727661,
+          -2.4359338581562042
+        ]
+      ]
+    }
+  ],
+  "ui": {
+    "landscape": {
+      "size": [
+        844,
+        390
+      ],
+      "canvas": [
+        0,
+        42,
+        844,
+        340
+      ],
+      "nav": [
+        {
+          "name": "全屋",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "客厅",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "餐区",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "主卧",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "次卧",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "小卧",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "厨房",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "卫生间",
+          "h": 32,
+          "inside": true
+        }
+      ],
+      "overflow": false
+    },
+    "portrait": {
+      "size": [
+        390,
+        844
+      ],
+      "canvas": [
+        0,
+        50,
+        390,
+        717
+      ],
+      "nav": [
+        {
+          "name": "全屋",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "客厅",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "餐区",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "主卧",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "次卧",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "小卧",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "厨房",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "卫生间",
+          "h": 32,
+          "inside": true
+        }
+      ],
+      "overflow": false
+    },
+    "small-portrait": {
+      "size": [
+        320,
+        568
+      ],
+      "canvas": [
+        0,
+        50,
+        320,
+        441
+      ],
+      "nav": [
+        {
+          "name": "全屋",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "客厅",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "餐区",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "主卧",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "次卧",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "小卧",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "厨房",
+          "h": 32,
+          "inside": true
+        },
+        {
+          "name": "卫生间",
+          "h": 32,
+          "inside": true
+        }
+      ],
+      "overflow": false
+    }
+  }
+}

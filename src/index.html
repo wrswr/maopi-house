@@ -1058,17 +1058,17 @@ body:has(#modal[style*="flex"]) #toast{bottom:auto!important;top:16px!important}
 #app:has(#stage.explore) #roomFocus,#app.fp-on #roomFocus{display:none!important}
 @media(max-width:760px) and (orientation:portrait){
  #roomFocus{left:10px;--room-top:100px;gap:5px}
- #roomFocus button{font-size:11.5px;padding:5px 11px}
+ #roomFocus button{font-size:11.5px;min-height:32px;padding:5px 11px}
 }
 @media(max-width:360px) and (orientation:portrait){
  #areaDrop{left:8px;top:52px}#areaBadge{font-size:11px;padding:5px 9px}
  #roomFocus{left:8px;--room-top:92px;gap:2px}
- #roomFocus button{font-size:10px;line-height:12px;padding:2px 7px;border-width:1px}
+ #roomFocus button{font-size:11px;line-height:16px;min-height:32px;padding:5px 8px;border-width:1px}
 }
 @media(orientation:landscape) and (max-height:520px){
  #areaDrop{left:10px;top:50px}#areaBadge{font-size:11.5px;padding:5px 10px}
  #roomFocus{left:10px;--room-top:90px;gap:4px;flex-wrap:wrap;width:max-content;align-content:flex-start}
- #roomFocus button{font-size:11px;padding:4px 10px}
+ #roomFocus button{font-size:11px;min-height:32px;padding:4px 10px}
 }
 
 /* ===== 打砸结算卡片 2026-12-30: 大数字+短行, 不再长文档 ===== */
@@ -10441,14 +10441,12 @@ renderer.domElement.addEventListener('pointerdown',e=>{if(pinching)return;downAt
  const o=pickFurniture(e);
  if(mode==='home'&&o){select(o);if(o.userData.locked){orbiting=true}else{claimOrphanStacks(o);dragObj=o;
   // 抓取偏移: 抓边缘拖动不跳到中心, 整叠相对位置不漂移
-  setPtr(e);ray.setFromCamera(ptr,camera);const gh=ray.intersectObject(o,true)[0];
-  dragEdit=beginFurnitureEdit(o);
-  dragObj.userData._grab=gh?{x:gh.point.x-o.position.x,z:gh.point.z-o.position.z}:{x:0,z:0};
-  // For a loaded table keep the original grab offset on the same plane used by pointermove.
-  if(dragEdit?.length>1){
+   setPtr(e);ray.setFromCamera(ptr,camera);
+   dragEdit=beginFurnitureEdit(o);
+   // Keep the finger-to-object offset on one world plane. Using a tabletop ray
+   // hit here shifts the item toward a table edge after it rises to a surface.
    const p=ray.ray.intersectPlane(floorPlane,new THREE.Vector3());
-   if(p)dragObj.userData._grab={x:p.x-o.position.x,z:p.z-o.position.z}
-  }
+   dragObj.userData._grab=p?{x:p.x-o.position.x,z:p.z-o.position.z}:{x:0,z:0};
   dragObj.userData._dragStart={x:o.position.x,y:o.position.y,z:o.position.z,rot:o.rotation.y,hostRef:o.userData.hostRef}}}
  else orbiting=true});
 renderer.domElement.addEventListener('pointermove',e=>{if(pinching){lastX=e.clientX;lastY=e.clientY;return} // 双指时单指轨道不抢避免边放大边倾斜失真
@@ -10465,11 +10463,9 @@ renderer.domElement.addEventListener('pointermove',e=>{if(pinching){lastX=e.clie
    }
    return
   }
-  let onTop=false;
-  const hits=ray.intersectObjects(placed.filter(o=>o.visible&&o!==dragObj&&!isStackDescendant(o,dragObj)&&PHYS[o.userData.id]&&PHYS[o.userData.id].sup),true);
-  if(hits.length){let h=hits[0].object;while(h&&!placed.includes(h))h=h.parent;
-   if(h){hitP.copy(hits[0].point);onTop=true}}
-  if(onTop||ray.ray.intersectPlane(floorPlane,hitP)){
+   // Track horizontal world position on the same floor plane used when the
+   // user grabbed the model. evalStack identifies the elevated support below.
+   if(ray.ray.intersectPlane(floorPlane,hitP)){
    const px=dragObj.position.x,pz=dragObj.position.z,grab=dragObj.userData._grab||{x:0,z:0};
    dragObj.position.x=Math.max(-RW/2+.15,Math.min(RW/2-.15,hitP.x-grab.x));
    dragObj.position.z=Math.max(-RD/2+.15,Math.min(RD/2-.15,hitP.z-grab.z));
