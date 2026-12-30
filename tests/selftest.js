@@ -8,15 +8,18 @@ check('catalog >=12 items', ids.length>=12);
 for(const id of ids){
   check('catalog '+id, html.includes("id:'"+id+"'"));
   check('embedded glb '+id, html.includes('"'+id+'":{"glb":"'));
+  // The published single file contains the required model. Server GLBs are optional.
+  const match=html.match(new RegExp('"'+id+'":\\{"glb":"([^"]+)"'));
+  const embedded=match?Buffer.from(match[1],'base64'):Buffer.alloc(0);
+  check('embedded glb size '+id, embedded.length>100);
+  check('embedded glb magic '+id, embedded.subarray(0,4).toString()==='glTF'&&embedded.readUInt32LE(4)===2);
   const p='assets/furniture/'+id+'.glb';
-  check('glb file '+id, fs.existsSync(p)&&fs.statSync(p).size>5000);
-  const head=fs.readFileSync(p).subarray(0,4).toString();
-  check('glb magic '+id, head==='glTF');
+  if(fs.existsSync(p))check('optional server glb '+id,fs.readFileSync(p).subarray(0,4).toString()==='glTF');
 }
 check('GLTFLoader embedded', html.includes('GLTFLoader'));
 {const vm=require('vm');let ok=true;for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){try{new vm.Script(m[1])}catch(e){ok=false;console.log('syntax error',e.message)}}
 check('all script segments parse', ok);}
-check('single file <14.5MB (254 items incl daily112, planB shell removed)', html.length<14.5*1024*1024&&!html.includes('const PLAN_B_GLB'));
+check('single file <19MB (includes festival and room partitions)', Buffer.byteLength(html,'utf8')<19*1024*1024&&!html.includes('const PLAN_B_GLB'));
 check('deblack global', html.includes('function deblack')&&html.includes('DEBLACK'));
 check('girl vanity+hanging', html.includes("'vanity'")&&html.includes("'hanging_chair'")&&html.includes("'clothes_rack'")&&html.includes("'cosmetics'"));
 check('no external src', !/src="https?:/.test(html));
@@ -83,7 +86,8 @@ check('card ring failure freeze+retry', html.includes('失败·点重试')&&html
 check('card load ring boost highlight', html.includes('st.boosted=true')&&html.includes('.loadring.boosted'));
 {let webpAssets=0,jpegAssets=0,extReq=0,extUsed=0,plainCount=0;for(const m of html.matchAll(/"([a-z0-9_]+)":\{"glb":"([A-Za-z0-9+/=]+)"/g)){const d=Buffer.from(m[2],'base64');const ln=d.readUInt32LE(12);const js=JSON.parse(d.subarray(20,20+ln).toString());plainCount++;if((js.extensionsUsed||[]).includes('EXT_texture_webp'))webpAssets++;if((js.images||[]).some(i=>i.mimeType==='image/jpeg'))jpegAssets++;if(js.extensionsRequired&&js.extensionsRequired.length)extReq++;if(js.extensionsUsed&&js.extensionsUsed.length)extUsed++}
 check('embedded furniture no webp (preview compat)', webpAssets===0&&jpegAssets>=15);
-check('embedded furniture plain gltf no extensionsRequired', plainCount===248&&extReq===0&&extUsed===0);}
+ const festivalCount=(html.match(/"festival_[a-z0-9_]+":\{"glb":/g)||[]).length;
+ check('embedded furniture plain gltf no extensionsRequired', plainCount===248+festivalCount&&extReq===0&&extUsed===0);}
 check('texture load sandbox-proof data uri', html.includes('function plainGLB')&&html.includes("im.uri='data:'")&&html.includes('buf=plainGLB(b64buf'));
 check('texture loader not imagebitmap fetch', html.includes('never ImageBitmapLoader'));
 check('load failure real error shown on page', html.includes('function showLoadError')&&html.includes('loadErr')&&html.includes('showLoadError(item.id'));
