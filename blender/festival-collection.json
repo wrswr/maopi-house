@@ -1,0 +1,362 @@
+[
+  {
+    "id": "festival_banner_auspicious",
+    "triangles": 496,
+    "bytes": 23660,
+    "objects": 3
+  },
+  {
+    "id": "festival_banner_reunion",
+    "triangles": 477,
+    "bytes": 22892,
+    "objects": 3
+  },
+  {
+    "id": "festival_bowl_citrus",
+    "triangles": 1764,
+    "bytes": 62252,
+    "objects": 4
+  },
+  {
+    "id": "festival_bowl_tangyuan",
+    "triangles": 1574,
+    "bytes": 58004,
+    "objects": 4
+  },
+  {
+    "id": "festival_candy_box",
+    "triangles": 540,
+    "bytes": 23928,
+    "objects": 2
+  },
+  {
+    "id": "festival_couplet_home",
+    "triangles": 1111,
+    "bytes": 46484,
+    "objects": 2
+  },
+  {
+    "id": "festival_couplet_spring",
+    "triangles": 825,
+    "bytes": 35400,
+    "objects": 2
+  },
+  {
+    "id": "festival_cut_blessing",
+    "triangles": 819,
+    "bytes": 31096,
+    "objects": 2
+  },
+  {
+    "id": "festival_cut_fish",
+    "triangles": 892,
+    "bytes": 35988,
+    "objects": 2
+  },
+  {
+    "id": "festival_cut_goldfish",
+    "triangles": 866,
+    "bytes": 35084,
+    "objects": 2
+  },
+  {
+    "id": "festival_cut_lotus",
+    "triangles": 2678,
+    "bytes": 135000,
+    "objects": 2
+  },
+  {
+    "id": "festival_cut_plum",
+    "triangles": 2090,
+    "bytes": 102604,
+    "objects": 2
+  },
+  {
+    "id": "festival_cut_spring",
+    "triangles": 820,
+    "bytes": 31004,
+    "objects": 2
+  },
+  {
+    "id": "festival_door_pair",
+    "triangles": 604,
+    "bytes": 27468,
+    "objects": 2
+  },
+  {
+    "id": "festival_floor_citrus",
+    "triangles": 3740,
+    "bytes": 141336,
+    "objects": 5
+  },
+  {
+    "id": "festival_floor_drum",
+    "triangles": 1668,
+    "bytes": 66400,
+    "objects": 4
+  },
+  {
+    "id": "festival_floor_lion",
+    "triangles": 1300,
+    "bytes": 50620,
+    "objects": 5
+  },
+  {
+    "id": "festival_floor_narcissus",
+    "triangles": 4684,
+    "bytes": 181432,
+    "objects": 6
+  },
+  {
+    "id": "festival_floor_peach",
+    "triangles": 3636,
+    "bytes": 144672,
+    "objects": 4
+  },
+  {
+    "id": "festival_floor_plum",
+    "triangles": 3880,
+    "bytes": 151004,
+    "objects": 4
+  },
+  {
+    "id": "festival_floor_skewers",
+    "triangles": 2812,
+    "bytes": 104964,
+    "objects": 3
+  },
+  {
+    "id": "festival_fu_brocade",
+    "triangles": 1495,
+    "bytes": 77272,
+    "objects": 2
+  },
+  {
+    "id": "festival_fu_diamond",
+    "triangles": 399,
+    "bytes": 17056,
+    "objects": 2
+  },
+  {
+    "id": "festival_fu_pendant_diamond",
+    "triangles": 2357,
+    "bytes": 122992,
+    "objects": 4
+  },
+  {
+    "id": "festival_fu_pendant_moon",
+    "triangles": 3011,
+    "bytes": 151476,
+    "objects": 4
+  },
+  {
+    "id": "festival_fu_pendant_octagon",
+    "triangles": 3081,
+    "bytes": 149432,
+    "objects": 4
+  },
+  {
+    "id": "festival_fu_pendant_scroll",
+    "triangles": 2435,
+    "bytes": 116644,
+    "objects": 4
+  },
+  {
+    "id": "festival_ingots",
+    "triangles": 770,
+    "bytes": 28880,
+    "objects": 2
+  },
+  {
+    "id": "festival_knot_table",
+    "triangles": 1464,
+    "bytes": 59692,
+    "objects": 4
+  },
+  {
+    "id": "festival_lantern_fish",
+    "triangles": 1334,
+    "bytes": 50608,
+    "objects": 4
+  },
+  {
+    "id": "festival_lantern_fish_pair",
+    "triangles": 1334,
+    "bytes": 50668,
+    "objects": 4
+  },
+  {
+    "id": "festival_lantern_gold",
+    "triangles": 1296,
+    "bytes": 56944,
+    "objects": 3
+  },
+  {
+    "id": "festival_lantern_hall",
+    "triangles": 1040,
+    "bytes": 40940,
+    "objects": 3
+  },
+  {
+    "id": "festival_lantern_ice",
+    "triangles": 1056,
+    "bytes": 45064,
+    "objects": 4
+  },
+  {
+    "id": "festival_lantern_ice_tower",
+    "triangles": 1056,
+    "bytes": 44284,
+    "objects": 4
+  },
+  {
+    "id": "festival_lantern_jade",
+    "triangles": 1296,
+    "bytes": 56692,
+    "objects": 3
+  },
+  {
+    "id": "festival_lantern_lotus",
+    "triangles": 2116,
+    "bytes": 79068,
+    "objects": 4
+  },
+  {
+    "id": "festival_lantern_lotus_gold",
+    "triangles": 2116,
+    "bytes": 78576,
+    "objects": 4
+  },
+  {
+    "id": "festival_lantern_pink",
+    "triangles": 4266,
+    "bytes": 181120,
+    "objects": 3
+  },
+  {
+    "id": "festival_lantern_quanzhou",
+    "triangles": 1432,
+    "bytes": 63148,
+    "objects": 3
+  },
+  {
+    "id": "festival_lantern_rabbit",
+    "triangles": 1696,
+    "bytes": 63680,
+    "objects": 5
+  },
+  {
+    "id": "festival_lantern_round",
+    "triangles": 4266,
+    "bytes": 181648,
+    "objects": 3
+  },
+  {
+    "id": "festival_lantern_tower",
+    "triangles": 1040,
+    "bytes": 40112,
+    "objects": 3
+  },
+  {
+    "id": "festival_lion_head",
+    "triangles": 824,
+    "bytes": 34700,
+    "objects": 5
+  },
+  {
+    "id": "festival_nianhua",
+    "triangles": 606,
+    "bytes": 32424,
+    "objects": 3
+  },
+  {
+    "id": "festival_plate_buns",
+    "triangles": 2326,
+    "bytes": 91136,
+    "objects": 4
+  },
+  {
+    "id": "festival_red_drum",
+    "triangles": 1192,
+    "bytes": 49480,
+    "objects": 3
+  },
+  {
+    "id": "festival_skewer_haw",
+    "triangles": 2336,
+    "bytes": 89056,
+    "objects": 3
+  },
+  {
+    "id": "festival_stand_fish",
+    "triangles": 1662,
+    "bytes": 66940,
+    "objects": 5
+  },
+  {
+    "id": "festival_stand_hex",
+    "triangles": 1624,
+    "bytes": 72592,
+    "objects": 4
+  },
+  {
+    "id": "festival_stand_ice",
+    "triangles": 1384,
+    "bytes": 60160,
+    "objects": 5
+  },
+  {
+    "id": "festival_stand_lotus",
+    "triangles": 2444,
+    "bytes": 94200,
+    "objects": 5
+  },
+  {
+    "id": "festival_stand_rabbit",
+    "triangles": 2024,
+    "bytes": 79580,
+    "objects": 6
+  },
+  {
+    "id": "festival_stand_round",
+    "triangles": 4594,
+    "bytes": 197216,
+    "objects": 4
+  },
+  {
+    "id": "festival_stand_tower",
+    "triangles": 1368,
+    "bytes": 56408,
+    "objects": 4
+  },
+  {
+    "id": "festival_tray_cakes",
+    "triangles": 740,
+    "bytes": 30408,
+    "objects": 4
+  },
+  {
+    "id": "festival_vase_citrus",
+    "triangles": 2352,
+    "bytes": 88452,
+    "objects": 5
+  },
+  {
+    "id": "festival_vase_narcissus",
+    "triangles": 3296,
+    "bytes": 134192,
+    "objects": 5
+  },
+  {
+    "id": "festival_vase_peach",
+    "triangles": 2248,
+    "bytes": 96652,
+    "objects": 4
+  },
+  {
+    "id": "festival_vase_plum",
+    "triangles": 2492,
+    "bytes": 105284,
+    "objects": 4
+  }
+]
