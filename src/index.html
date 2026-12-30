@@ -219,7 +219,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .addrForm select,.addrForm input{width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #e3c9a4;background:#fff;font-size:14px;color:#4a3826}
 .addrForm .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 #afPreview{grid-column:1/-1;background:#fff;border:1.5px dashed #e0a83c;border-radius:10px;padding:8px 10px;text-align:center;color:#8a4b1f}
-#hud{position:absolute;left:12px;top:12px;background:rgba(255,250,242,.9);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;z-index:4;display:none}
+#hud{position:absolute;left:12px;top:12px;max-width:min(92%,680px);box-sizing:border-box;background:rgba(255,250,242,.92);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;line-height:1.5;z-index:4;display:none}
 #app.fp-on #dock,#app.fp-on #camZoom{display:none}
 #app.fp-on #hud{top:52px;left:12px}
 #fpUI{position:absolute;inset:0;z-index:6;display:none;pointer-events:none}
@@ -283,6 +283,33 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #chargeWrap{position:absolute;right:22px;bottom:132px;width:96px;z-index:9;pointer-events:none;display:none;text-align:center;color:#fff;font-size:11px;font-weight:800;text-shadow:0 1px 4px rgba(60,30,5,.7)}
 #chargeBar{height:12px;border-radius:999px;background:rgba(60,42,26,.55);border:2px solid rgba(255,250,242,.85);overflow:hidden;margin-top:3px}
 #chargeFill{height:100%;width:0%;background:linear-gradient(90deg,#e0a83c,#c96f3b,#a8321e);border-radius:999px}
+/* 武打打砸技能: 轻击/旋转重击/天降大锤 (PS式技能钮+冷却+大招气槽) */
+#skillBar{position:absolute;right:16px;bottom:16px;z-index:10;display:none;align-items:flex-end;gap:10px;pointer-events:none}
+#skillBar.show{display:flex}
+#view.raid #fpHammer,#view.raid #camZoom{display:none}
+#skillBar .skillBtn{color:#fff;text-shadow:0 1px 3px rgba(60,30,5,.55)}
+.skillBtn{--cd:0%;position:relative;pointer-events:auto;border:3px solid rgba(255,250,242,.95);border-radius:50%;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(90,40,10,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:0;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.skillBtn:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(40,24,12,.62) var(--cd),transparent 0)}
+.skillBtn>*{position:relative;z-index:1}
+.skillBtn .skIco{font-size:22px}
+.skillBtn .skName{font-size:12px;letter-spacing:1px}
+.skillBtn .skKey{font-size:9px;opacity:.85;font-weight:700}
+.skillBtn .skCd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:20px;z-index:2;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.skillBtn.cd .skCd{display:flex}
+.skillBtn:active{transform:scale(.93)}
+#skLight{width:68px;height:68px;background:radial-gradient(circle at 35% 30%,#f0b26a,#c96f3b 70%)}
+#skHeavy{width:78px;height:78px;margin-bottom:34px;background:radial-gradient(circle at 35% 30%,#e88a5a,#a8321e 72%)}
+#skUlt{width:92px;height:92px;background:radial-gradient(circle at 35% 30%,#f7d774,#d4881e 55%,#8a4b1f);opacity:.72;filter:saturate(.55)}
+#skUlt.ready{opacity:1;filter:none;animation:ultPulse .9s ease-in-out infinite alternate}
+@keyframes ultPulse{from{box-shadow:0 6px 18px rgba(90,40,10,.4),0 0 0 0 rgba(247,215,116,.75)}to{box-shadow:0 6px 22px rgba(90,40,10,.5),0 0 0 14px rgba(247,215,116,0)}}
+#ultWrap{position:absolute;right:18px;bottom:118px;width:150px;z-index:10;display:none;pointer-events:none;text-align:right;color:#fff;font-size:11px;font-weight:900;text-shadow:0 1px 4px rgba(60,30,5,.8)}
+#ultWrap.show{display:block}
+#ultBar{height:11px;border-radius:999px;background:rgba(60,42,26,.55);border:2px solid rgba(255,250,242,.9);overflow:hidden;margin-top:3px}
+#ultFill{height:100%;width:0%;background:linear-gradient(90deg,#e0a83c,#f7d774,#fff3c4);border-radius:999px;transition:width .18s}
+#skillBanner{position:absolute;left:50%;top:24%;transform:translate(-50%,0) scale(.8);z-index:11;pointer-events:none;font-weight:900;font-size:38px;letter-spacing:4px;color:#fff;text-shadow:0 3px 0 #a8321e,0 8px 24px rgba(90,40,10,.65);opacity:0;white-space:nowrap}
+#skillBanner.show{animation:skBanner .85s ease-out forwards}
+@keyframes skBanner{0%{opacity:0;transform:translate(-50%,14px) scale(.75) rotate(-2deg)}22%{opacity:1;transform:translate(-50%,0) scale(1.08) rotate(0)}38%{transform:translate(-50%,0) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px) scale(1)}}
+@media(max-width:760px){#skillBar{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));gap:8px}#skLight{width:60px;height:60px}#skHeavy{width:70px;height:70px;margin-bottom:30px}#skUlt{width:82px;height:82px}#ultWrap{right:12px;bottom:104px;width:132px}#skillBanner{font-size:30px}}
 #tutCard{position:fixed;left:50%;bottom:calc(196px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;width:min(430px,94vw);background:rgba(255,250,242,.97);border:2px solid #e0a83c;border-radius:18px;box-shadow:0 12px 34px rgba(90,60,30,.32);padding:12px 14px;display:none}
 #tutCard.show{display:block}
 #tutCard .tutTop{display:flex;align-items:center;gap:8px}
@@ -317,6 +344,13 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .grudgeItem small{display:block;color:#96754e;font-size:11.5px;line-height:1.5;margin-top:2px}
 .grudgeItem button{border:0;background:#c96f3b;color:#fff;font-weight:900;border-radius:999px;padding:8px 13px;cursor:pointer;margin:7px 6px 0 0}
 .grudgeItem button.alt{background:#7d5ba6}
+.feudItem{background:linear-gradient(135deg,#fff3d6,#ffe3d6);border:2px solid #c96f3b;border-radius:14px;padding:10px 12px;margin-bottom:8px;text-align:left}
+.feudItem small{display:block;color:#96754e;font-size:11.5px;line-height:1.55;margin-top:2px}
+.feudItem button{border:0;background:#c96f3b;color:#fff;font-weight:900;border-radius:999px;padding:8px 12px;cursor:pointer;margin:7px 6px 0 0}
+.feudItem button.alt{background:#7d5ba6}.feudItem button.lock{background:#5d7a4a}
+.feudRank{display:inline-block;background:#a8321e;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;margin-right:6px}
+#funHud{color:#ffe1a8;font-weight:900}
+.eggPop{position:absolute;left:50%;top:30%;transform:translate(-50%,0);z-index:12;pointer-events:none;font-weight:900;font-size:24px;color:#fff;text-shadow:0 2px 0 #8a4b1f,0 6px 18px rgba(90,40,10,.65);animation:dmgUp 1.4s ease-out forwards;white-space:nowrap}
 .shareCardImg{width:100%;max-width:360px;border-radius:16px;border:2px solid #e0a83c;display:block;margin:0 auto}
 .scoreBig{font-size:42px;font-weight:900;color:#b3541e;line-height:1}
 .pbNote{font-size:12px;color:#96754e;text-align:left;line-height:1.55;background:#fff8ea;border:1px solid #ead9bd;border-radius:10px;padding:8px 10px;margin-bottom:10px}
@@ -326,6 +360,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .pbItem .pbReward{color:#b3541e;font-weight:900}
 .pbItem button{border:0;background:#7d5ba6;color:#fff;font-weight:900;border-radius:999px;padding:8px 14px;cursor:pointer;margin-top:7px}
 .pbItem button[disabled]{background:#c9b8a3;cursor:default}
+.trackBtns{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.trackBtns button{margin-top:0;flex:1;min-width:92px;padding:9px 8px}.nbBtns{flex-wrap:wrap}.nbBtns button{min-width:62px}
 .pbForm{text-align:left;background:#fff;border:1.5px solid #e8d9c4;border-radius:14px;padding:10px 12px}
 .pbForm select,.pbForm input{width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #e3c9a4;border-radius:10px;font-size:13.5px;background:#fffaf2;margin:4px 0 8px}
 .pbChips{display:flex;gap:6px;margin:2px 0 8px}
@@ -1035,6 +1070,52 @@ body:has(#modal[style*="flex"]) #toast{bottom:auto!important;top:16px!important}
  #roomFocus{left:10px;--room-top:90px;gap:4px;flex-wrap:wrap;width:max-content;align-content:flex-start}
  #roomFocus button{font-size:11px;padding:4px 10px}
 }
+
+/* ===== 打砸结算卡片 2026-12-30: 大数字+短行, 不再长文档 ===== */
+#modal .box.settleBox{max-width:400px;padding:14px 16px 12px!important;display:flex;flex-direction:column}
+#modal .box.settleBox #mBody{overflow-y:auto;min-height:0}
+#modal .box.settleBox #mBtns{flex:none}
+#modal .box.settleBox h2{font-size:22px;margin:0 0 2px;letter-spacing:1px}
+#modal .box.settleBox #mBtns{display:flex;gap:10px}
+#modal .box.settleBox #mBtns .bigbtn{flex:1;margin-top:10px;min-height:46px}
+.settle{text-align:left;color:#5a4028}
+.settleTarget{text-align:center;font-size:12.5px;color:#9a7d5c;font-weight:700;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.settleHero{display:flex;align-items:flex-end;justify-content:center;gap:12px;background:linear-gradient(135deg,#fff6e6,#fdeeda);border:1px solid rgba(205,155,95,.35);border-radius:16px;padding:7px 14px 8px}
+.settleHero small{font-size:12px;font-weight:800;color:#a07a52;padding-bottom:9px;letter-spacing:2px}
+.settleHero strong{font-size:38px;line-height:1;font-weight:950;color:#b3541e;letter-spacing:-1px}
+.settleHero .combo{padding-bottom:7px;font-size:12.5px;font-weight:900;color:#c2693f;background:#fff;border:1px solid rgba(205,155,95,.35);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.settleBar{height:6px;background:#eadbc4;border-radius:99px;overflow:hidden;margin:7px 2px 9px}
+.settleBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e0a458,#c2693f)}
+.settleLoot{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:8px}
+.settleLoot.one{grid-template-columns:1fr}
+.settleLoot .lootCard{background:#fffdf8;border:1px solid rgba(205,155,95,.38);border-radius:15px;padding:6px 8px 5px;text-align:center;box-shadow:0 3px 10px rgba(120,80,35,.07)}
+.settleLoot .lootCard .ico{font-size:21px;line-height:1}
+.settleLoot .lootCard b{display:block;font-size:22px;line-height:1.15;color:#8a4b1f;font-weight:950}
+.settleLoot .lootCard span{font-size:11.5px;color:#9a7d5c;font-weight:800;letter-spacing:1px}
+.settleRows{display:flex;flex-direction:column;gap:5px}
+.settleRow{display:flex;align-items:center;gap:9px;background:rgba(255,253,248,.78);border:1px solid rgba(205,155,95,.24);border-radius:12px;padding:5px 10px;font-size:13px;line-height:1.35}
+.settleRow .ico{font-size:17px;flex:none;width:22px;text-align:center}
+.settleRow .main{flex:1;min-width:0;font-weight:800;color:#5a4028;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.settleRow .main small{display:block;font-size:11px;color:#9a7d5c;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.settleRow .val{flex:none;font-weight:950;color:#b3541e;white-space:nowrap}
+.settleRow.bad{background:#fdf0e9;border-color:rgba(190,90,55,.3)}
+.settleRow.bad .val{color:#b03a22}
+.settleRow.good .val{color:#5a7d4f}
+.settleNote{text-align:center;font-size:11.5px;color:#9a7d5c;margin-top:7px;font-weight:700}
+@media(max-width:420px){
+ #modal .box.settleBox{padding:15px 14px 13px!important}
+ #modal .box.settleBox h2{font-size:20px}
+ .settleHero strong{font-size:40px}
+ .settleLoot .lootCard b{font-size:22px}
+ .settleRow{font-size:12.5px;padding:6px 9px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .settleHero{padding:6px 12px 8px}.settleHero strong{font-size:34px}
+ .settleBar{margin:6px 2px 8px}.settleLoot{margin-bottom:7px}
+ .settleLoot .lootCard{padding:6px}.settleLoot .lootCard b{font-size:20px}
+ .settleRows{gap:4px}.settleRow{padding:5px 9px}
+ #modal .box.settleBox #mBtns .bigbtn{margin-top:9px;min-height:42px}
+}
 #selBar.fest.show{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:212px;height:auto;padding:7px;background:#fff9ef;border:1px solid #e3cda6;border-radius:16px;box-shadow:0 4px 18px #54300d35;pointer-events:auto}
 #selBar.fest::before,#selBar.fest.mounted #rotMenuBtn,#selBar.fest #delBtn svg{display:none}
 #selBar.fest.dragging{visibility:hidden}
@@ -1090,14 +1171,18 @@ window.__ld={done:false,playable:false,shown:10,target:10,
   if(b)b.style.width=Math.round(this.shown)+'%';if(n)n.textContent=Math.round(this.shown)+'%';if(t&&text)t.textContent=text;
   var l=document.getElementById('loader');if(!l)return;
   setTimeout(function(){l.classList.add('done');setTimeout(function(){l.remove()},500)},1700)},
- error:function(msg){if(this.playable&&!this.done){var t0=document.getElementById('ldText');if(t0)t0.textContent='有家具没搬进来，其余可正常玩';return}var e=document.getElementById('ldErr'),r=document.getElementById('ldRetry'),
+ error:function(msg){if(this.done)return;if(this.playable&&!this.done){var t0=document.getElementById('ldText');if(t0)t0.textContent='有家具没搬进来，其余可正常玩';return}var e=document.getElementById('ldErr'),r=document.getElementById('ldRetry'),
   l=document.getElementById('loader'),t=document.getElementById('ldText');
   if(l){l.classList.remove('mini','done')}
   if(t)t.textContent='加载遇到问题';
   if(e){e.style.display='block';e.textContent=msg}
   if(r){r.style.display='block';r.onclick=function(){location.reload()}}}};
-window.addEventListener('error',function(ev){if(!window.__ld.done)
- window.__ld.error('出错了：'+(ev.message||'未知错误')+'。点重新加载试试；若反复出现，换个浏览器或关掉省电模式。')});
+window.addEventListener('error',function(ev){
+ var m=ev.message||'';
+ // ResizeObserver loop 是浏览器良性警告(预览iframe布局抖动时以error事件送达), 不是加载失败, 绝不能弹全屏错误/闪屏
+ if(/ResizeObserver loop/.test(m)){if(ev.preventDefault)ev.preventDefault();return}
+ if(!window.__ld.done)
+  window.__ld.error('出错了：'+(m||'未知错误')+'。点重新加载试试；若反复出现，换个浏览器或关掉省电模式。')});
 setTimeout(function(){if(!window.__ld.done){var t=document.getElementById('ldText');
  if(t&&/引擎/.test(t.textContent))t.textContent='还在加载，文件较大请稍等…'}},12000);
 
@@ -1115,7 +1200,7 @@ if(window.__ld)window.__ld._el=el;})();
 <div id="srvBar"><span class="grow" id="srvBarTxt"></span><button id="srvBarBtn" style="display:none"></button><button id="srvBarX">知道了</button></div>
 <div id="stage">
 <aside id="mapPanel"><div id="mapHead"></div><div id="cnWrap"></div><div id="provWrap" style="display:none"><div id="crumbs"></div><div id="cityChips" style="display:none"></div><div id="regionWrap"></div><div id="gridViewport"><div id="grid"></div></div><div id="mapCtrlBar"><div id="mapHint">拖拽平移 · 滚轮/双指缩放</div><div id="zoomCtrl"><button id="zoomIn" title="放大">+</button><button id="zoomOut" title="缩小">−</button><button id="zoomReset" title="复位">复位</button></div></div></div><div id="previewCard">点一个省份，进省里寻宝。颜色越深，那里玩的人越多。</div></aside>
-<div id="view"><div id="hud"></div><div id="camZoom"><button id="camZoomIn" title="放大模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="camZoomOut" title="缩小模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg></button><button id="camReset" title="复位视角" style="font-size:12px">复位</button></div>
+<div id="view"><div id="hud"></div><div id="skillBanner"></div><div id="ultWrap">大招气槽 <span id="ultPct">0%</span><div id="ultBar"><div id="ultFill"></div></div></div><div id="skillBar"><button class="skillBtn" id="skLight" title="轻击：连环锤，一锤一锤（J）"><span class="skIco">🔨</span><span class="skName">轻击</span><span class="skKey">J 连环锤</span><span class="skCd"></span></button><button class="skillBtn" id="skHeavy" title="重击：旋风锤，旋转横扫周围家具（K，冷却6秒）"><span class="skIco">🌀</span><span class="skName">重击</span><span class="skKey">K 旋风锤</span><span class="skCd"></span></button><button class="skillBtn" id="skUlt" title="大招：天降神锤，气槽满了从天而降砸全屋（L）"><span class="skIco">☄️</span><span class="skName">大招</span><span class="skKey">L 天降神锤</span><span class="skCd"></span></button></div><div id="camZoom"><button id="camZoomIn" title="放大模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="camZoomOut" title="缩小模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg></button><button id="camReset" title="复位视角" style="font-size:12px">复位</button></div>
 <div id="fpUI"><div id="fpGlow"></div><div id="fpFade"></div>
 <div id="fpTop"><div id="fpTitle">开门进屋</div><button id="fpExit">退出进屋</button></div>
 <div id="fpBtns"><button class="fpBtn" id="fpView">第三人称</button><button class="fpBtn" id="fpSmash" style="display:none">挥锤砸</button><div id="rtLog"><div id="rtLogHead"><span>在线聊 · 退出不保存</span><button id="rtLogToggle" type="button">收起</button></div><div id="rtLogList"></div><div id="rtChat"><div id="rtWho"></div><div id="rtQuick"></div></div></div></div>
@@ -4859,7 +4944,7 @@ const TINTS=[null,0xf2c9c4,0xbcd3e8,0xcfe3c0,0xf5dfae,0xd9c8ec,0x9a9a9a];
 const store={get(){try{return localStorage.getItem('maopi_diy')}catch(e){return null}},
  set(v){try{localStorage.setItem('maopi_diy',v)}catch(e){}}};
 const __hadSave=!!store.get();let S=null;try{S=JSON.parse(store.get()||'null')}catch(e){S=null}
-const SDEF={frag:0,coin:0,unlocked:['sofa','coffee_table'],counts:{},layout:null,floor:0,wall:0,points:6,area:100,map:null,day:'',tasks:{},pity:0,heat:{},myProv:'广东',homeIntro:'温馨小家，欢迎来做客！',profile:null,signin:null,lastSeen:0,auth:{},testTimeOffset:0,deposit:0,smashCards:0,dockCollapsed:0,look:null,lightT:0,customItems:[],layoutType:'single'};
+const SDEF={frag:0,coin:0,unlocked:['sofa','coffee_table'],counts:{},layout:null,floor:0,wall:0,points:6,area:100,map:null,day:'',tasks:{},pity:0,heat:{},myProv:'广东',homeIntro:'温馨小家，欢迎来做客！',profile:null,signin:null,lastSeen:0,auth:{},testTimeOffset:0,deposit:0,smashCards:0,ultEnergy:100,dockCollapsed:0,look:null,lightT:0,customItems:[],layoutType:'single'};
 S=(S&&typeof S==='object'&&!Array.isArray(S))?Object.assign({},SDEF,S):Object.assign({},SDEF);
 if(!Array.isArray(S.unlocked))S.unlocked=['sofa','coffee_table'];
 if(!S.counts||typeof S.counts!=='object')S.counts={};
@@ -4880,7 +4965,7 @@ let __saveHintT=0;function save(){delete S.boards;store.set(JSON.stringify(S));c
 const $=id=>document.getElementById(id);
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2400)}
 let __modalSeq=0;
-function modal(title,body,btns){const seq=++__modalSeq;document.querySelector('#modal .box').classList.remove('profBox');$('mTitle').textContent=title;$('mBody').innerHTML=body;const b=$('mBtns');b.innerHTML='';
+function modal(title,body,btns){const seq=++__modalSeq;document.querySelector('#modal .box').classList.remove('profBox','settleBox');$('mTitle').textContent=title;$('mBody').innerHTML=body;const b=$('mBtns');b.innerHTML='';
  btns.forEach(([label,fn,alt])=>{const btn=document.createElement('button');btn.className='bigbtn'+(alt?' alt':'');btn.textContent=label;btn.onclick=()=>{const r=fn&&fn();if(r===false)return;if(r&&typeof r.then==='function'){r.then(v=>{if(v!==false&&__modalSeq===seq)$('modal').style.display='none'}).catch(()=>{});return}if(__modalSeq===seq)$('modal').style.display='none'};b.appendChild(btn)});
  $('modal').style.display='flex'}
 // ---------- three ----------
@@ -8218,7 +8303,7 @@ if(!S.heat)S.heat={};
 function provHeat(n){return PROV[n].heat+(S.heat[n]||0)}
 function fmtHeat(v){return v>=10000?(v/10000).toFixed(1)+'万':''+v}
 function heatColor(v){const r=Math.min(1,Math.sqrt(v/12800));return `hsl(${38-14*r} ${55+35*r}% ${88-38*r}%)`}
-let mapView='china',curProv=S.mapProv&&PROV[S.mapProv]?S.mapProv:S.myProv;
+let mapView='china',aptView='exterior',curProv=S.mapProv&&PROV[S.mapProv]?S.mapProv:S.myProv;
 let curCity=S.addr.city,curDistrict=S.addr.district,curTown=S.addr.town;
 const NICKS=['小满','阿哲','朵朵','大壮','猫姐','老周','小鹿','阿凯','糖糖','老陈','小鱼','阿May'];
 const TPLS=['温馨'];
@@ -8325,7 +8410,7 @@ async function randomVisitNeighbor(){
    building:1+Math.floor(Math.random()*12),unit:1+Math.floor(Math.random()*3),room:(1+Math.floor(Math.random()*9))*100+1+Math.floor(Math.random()*4)})};
  showRandomVisit(t);
 }
-function renderRegion(){const head=$('mapHead');if(!head)return;
+function renderRegion(){const head=$('mapHead');if(!head)return;disposeBldg3D();bindMapZoom();const __zc=$('zoomCtrl');if(__zc)__zc.style.display='';
  $('cnWrap').style.display='none';$('provWrap').style.display='block';
  $('gridViewport').style.display='none';const rw=$('regionWrap');rw.style.display='block';
  $('crumbs').innerHTML=crumbsHTML();bindCrumbs();
@@ -8361,8 +8446,9 @@ function enterTown(t){curTown=t;mapView='prov';resetMapZoom();
  const loc={city:curCity,district:curDistrict,town:curTown};
  const same=S.mapLoc&&S.mapProv===curProv&&S.mapLoc.city===curCity&&S.mapLoc.district===curDistrict&&S.mapLoc.town===curTown;
  if(!same||!S.map||S.map.day!==today()){newMap(curProv,loc);selTile=null}
- renderMap();
- preview(`<b>${curProv}·${curCity}·${curDistrict}·${curTown}</b> 街区寻宝图<br>迷雾楼栋下藏着玩家房子，公园市场里有宝箱和看门狗。点一栋楼看线索，探索耗1探索点（现有 ${S.points}）。地图可拖拽平移、滚轮或双指缩放。`)}
+ // 入口流程(用户2026-12-30): 点镇/街道不看大楼外部, 直接进1F走廊; 外景在走廊点「看楼外观」可选进入
+ enterAptLobby(1,0);
+ preview(`<b>${curProv}·${curCity}·${curDistrict}·${curTown}</b> 已进楼 1F 走廊<br>点防盗门敲门进屋，坐电梯上楼；想看大楼外观点走廊左上「看楼外观」。探索点 ${S.points}。`)}
 // ---- 街区地图视口: 拖拽平移 + 滚轮/双指缩放, 固定容器不溢出 ----
 const mapZoom={s:1,x:0,y:0};let mapVpInit=false,suppressTileClick=false;
 function applyMapTransform(){const vp=$('gridViewport'),g=$('grid');if(!vp||!g)return;
@@ -8397,16 +8483,18 @@ function initMapViewport(){if(mapVpInit)return;mapVpInit=true;const vp=$('gridVi
  vp.addEventListener('pointerup',endPtr);vp.addEventListener('pointercancel',endPtr);
  vp.addEventListener('wheel',e=>{e.preventDefault();zoomMapAt(e.clientX,e.clientY,e.deltaY<0?1.14:0.88)},{passive:false});
  vp.addEventListener('click',e=>{if(suppressTileClick&&!e.target.closest('#zoomCtrl')){e.stopPropagation();e.preventDefault();suppressTileClick=false}},true);
+ bindMapZoom()}
+function bindMapZoom(){const vp=$('gridViewport');if(!vp)return;
  $('zoomIn').onclick=()=>{const r=vp.getBoundingClientRect();zoomMapAt(r.left+r.width/2,r.top+r.height/2,1.3)};
  $('zoomOut').onclick=()=>{const r=vp.getBoundingClientRect();zoomMapAt(r.left+r.width/2,r.top+r.height/2,0.77)};
- $('zoomReset').onclick=resetMapZoom}
+ const zr=$('zoomReset');zr.textContent='复位';zr.onclick=resetMapZoom}
 let __realRegions=null,__realRegionsAt=0;
 function srvLoadRegions(){
  if(!srvOn()||Date.now()-__realRegionsAt<5000)return;
  __realRegionsAt=Date.now();
  api('/regions').then(d=>{if(d&&d.prov){__realRegions=d;if(mapView==='china')renderChina()}}).catch(()=>{});
 }
-function renderChina(){disposeBldg3D();const head=$('mapHead'),wrap=$('cnWrap');if(!wrap)return;
+function renderChina(){disposeBldg3D();bindMapZoom();const __zc=$('zoomCtrl');if(__zc)__zc.style.display='';const head=$('mapHead'),wrap=$('cnWrap');if(!wrap)return;
  $('provWrap').style.display='none';wrap.style.display='block';
  const useReal=srvOn();if(useReal)srvLoadRegions();
  const rp=(useReal&&__realRegions&&__realRegions.prov)||{};
@@ -8625,15 +8713,24 @@ function tileInner(t,i){const z=ZONES[i];
   +`<span class="tsub">${esc(t.addr.community)}</span>`}
  const lab={chest:['▣','宝箱'],mine:['◆','材料堆'],dog:['!','看门狗'],event:['?','神秘事件'],empty:['·','空地']}[t.kind];
  return `<span class="zoneTag">${ZONE_LABEL[z]}</span><span class="ticon">${zoneSVG(z,false)}</span><span class="tlabel">${lab[1]}</span><span class="tsub">${placeName(i,t)}</span>`}
-let __mapSrvKey='',__mapSrvAt=0;
+let __mapSrvKey='',__mapSrvAt=0;let __srvUnits={}; // 服务器住户门牌表: 省|市|区|镇|小区|房号 -> neighbor tile, 其他人搬进101这里能看到
 async function srvInjectMapNeighbors(){
  if(!srvOn()||!authState().token||!S.map||!S.map.tiles)return;
  const key=curProv+'|'+curCity+'|'+curDistrict+'|'+curTown,now=Date.now();
  if(key===__mapSrvKey&&now-__mapSrvAt<5000)return;
  __mapSrvKey=key;__mapSrvAt=now;
  try{
-  const d=await api('/neighbors?prov='+encodeURIComponent(curProv)+'&limit=30');
+  const d=await api('/neighbors?prov='+encodeURIComponent(curProv)+'&limit=50');
   const all=(d.neighbors||[]).filter(n=>n.addr&&n.addr.prov===curProv);
+  const units={};
+  all.forEach(n=>{const a=n.addr;if(!a.room)return;
+   units[[a.prov,a.city,a.district,a.town,a.community,a.room].join('|')]={kind:'neighbor',open:true,city:a.city,name:n.nick+'家',tpl:'温馨',
+    addr:a,intro:n.intro,look:n.look,deposit:n.deposit,_value:n.value,serverUserId:n.userId,publicId:n.publicId,
+    protectionUntil:n.protectionUntil,damaged:n.damaged,online:n.online,atHome:n.atHome}});
+  const unitsChanged=JSON.stringify(Object.keys(units).sort())!==JSON.stringify(Object.keys(__srvUnits).sort())
+   ||Object.keys(units).some(k=>__srvUnits[k]&&(__srvUnits[k].name!==units[k].name||__srvUnits[k].online!==units[k].online));
+  __srvUnits=units;
+  if(unitsChanged&&mapView==='prov'){if(aptView==='lobby'&&window.__refreshLobbyDoors)window.__refreshLobbyDoors();else if(aptView==='exterior')renderProv()}
   if(!all.length)return;
   const score=n=>(n.addr.town===curTown?4:0)+(n.addr.district===curDistrict?2:0)+(n.addr.city===curCity?1:0);
   all.sort((a,b)=>score(b)-score(a));
@@ -8648,10 +8745,104 @@ async function srvInjectMapNeighbors(){
      protectionUntil:n.protectionUntil,damaged:n.damaged,
      online:n.online,atHome:n.atHome};
     changed=true}});
-  if(changed&&mapView==='prov'){save();renderProv()}
+  if(changed&&mapView==='prov'){save();if(aptView==='exterior')renderProv()}
  }catch(e){}
 }
 let __b3d=null;
+let aptSceneMode='day';
+// ===== 小猫小狗 (程序化低模尽量逼真: 椭圆躯干/口鼻/耳朵/胡须/条纹斑块/项圈/分段尾巴, 无外部素材) =====
+function buildPet(kind,coat,belly,patch,pose='walk'){
+ const isCat=kind==='cat',g=new THREE.Group();
+ const M=(c,r=.92)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+ const sph=(r,c,x,y,z,sx=1,sy=1,sz=1,mat)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),mat||M(c));
+  m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;g.add(m);return m};
+ const L=isCat?.54:.76,H=isCat?.31:.44; // 体长/背高 (米, 楼道真人比例; 外景再整体缩放)
+ const body=sph(.5,coat,0,H-.04,0,L*.52,L*.34,L*.30);
+ sph(.5,belly,.02,H-.13,0,L*.44,L*.26,L*.25); // 胸腹浅色
+ sph(.5,coat,L*.30,H+.01,0,L*.30,L*.32,L*.29); // 肩颈
+ if(patch){sph(.5,patch,-L*.18,H+.07,L*.10,L*.26,L*.20,L*.20);sph(.5,patch,L*.22,H+.10,-L*.11,L*.20,L*.16,L*.17)}
+ if(isCat){ // 虎斑条纹: 躯干三道深色环 + 额头纹
+  const stripe=new THREE.Color(coat).multiplyScalar(.62).getHex();
+  [-.16,-.02,.12].forEach((ox,i)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(L*.155,L*.016,8,24),M(stripe));
+   t.rotation.y=Math.PI/2;t.scale.set(1,1.12,1);t.position.set(ox*L,H-.02,0);g.add(t)});
+ }
+ // 头: 圆颅 + 口鼻 + 鼻头 + 眼睛(高光) + 耳朵
+ const head=new THREE.Group();head.position.set(L*.46,H+.10,0);g.add(head);
+ const hs=(r,c,x,y,z,sx=1,sy=1,sz=1,mat)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),mat||M(c));
+  m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;head.add(m);return m};
+ const hr=isCat?.115:.135;
+ hs(hr,coat,0,0,0,1,.92,.94);
+ hs(hr*.62,belly,hr*.62,-hr*.34,0,isCat?.8:1.25,.62,.78); // 口鼻
+ hs(hr*.20,isCat?0xd97a8a:0x2b2320,hr*(isCat?1.02:1.42),-hr*.22,0,1,.8,.9,M(isCat?0xd97a8a:0x2b2320,.35)); // 鼻头
+ if(!isCat)hs(hr*.30,0x8a5a4a,hr*1.05,-hr*.62,0,1.1,.35,.55); // 狗舌头微吐
+ const eyeM=new THREE.MeshStandardMaterial({color:isCat?0x3a5a2e:0x2b1d12,roughness:.15,emissive:isCat?0x2e5a1e:0x000000,emissiveIntensity:.35});
+ [-1,1].forEach(sd=>{
+  hs(hr*.17,0,hr*.78,hr*.22,sd*hr*.48,1,1.15,1,eyeM);
+  hs(hr*.055,0xffffff,hr*.90,hr*.34,sd*hr*.55,1,1,1,new THREE.MeshBasicMaterial({color:0xffffff}));
+ });
+ const ears=[];
+ [-1,1].forEach(sd=>{
+  let ear;
+  if(isCat){ear=new THREE.Mesh(new THREE.ConeGeometry(hr*.42,hr*.85,4),M(coat));
+   ear.position.set(-hr*.25,hr*.92,sd*hr*.52);ear.rotation.set(sd*.28,Math.PI/4,-.12);
+   const inner=new THREE.Mesh(new THREE.ConeGeometry(hr*.22,hr*.5,4),M(0xe8a8b4));
+   inner.position.set(hr*.10,hr*.86,sd*hr*.52);inner.rotation.copy(ear.rotation);head.add(inner);
+  }else{ear=hs(hr*.55,coat,-hr*.35,hr*.45,sd*hr*.82,.55,1.25,.32);ear.rotation.x=sd*.35;ear.rotation.z=.25}
+  ear.castShadow=true;head.add(ear);ears.push(ear);
+ });
+ if(isCat){ // 胡须
+  const wM=new THREE.MeshBasicMaterial({color:0xf6f0e6});
+  [-1,1].forEach(sd=>{for(let i=0;i<3;i++){const w=new THREE.Mesh(new THREE.CylinderGeometry(.0016,.0016,.17,4),wM);
+   w.position.set(hr*1.05,-hr*.3+(i-1)*.012,sd*hr*.75);w.rotation.set(sd*(1.15+(i-1)*.18),0,1.35);head.add(w)}});
+ }else{ // 项圈 + 吊牌
+  const col=new THREE.Mesh(new THREE.TorusGeometry(hr*1.02,hr*.16,10,24),M(0xc23a2a,.6));
+  col.rotation.y=Math.PI/2;col.position.set(-hr*.95,-hr*.25,0);head.add(col);
+  const tag=new THREE.Mesh(new THREE.CylinderGeometry(hr*.22,hr*.22,.008,14),new THREE.MeshStandardMaterial({color:0xe8c468,metalness:.75,roughness:.3}));
+  tag.rotation.x=Math.PI/2;tag.position.set(-hr*.8,-hr*1.25,0);head.add(tag);
+ }
+ // 四肢: 大腿+小腿+爪子, 髋部枢轴供迈步摆动
+ const legs=[];
+ [[L*.30,1],[L*.30,-1],[-L*.32,1],[-L*.32,-1]].forEach(([lx,sd],i)=>{
+  const hip=new THREE.Group();hip.position.set(lx,H-.10,sd*L*.13);g.add(hip);
+  const upper=new THREE.Mesh(new THREE.CylinderGeometry(isCat?.030:.042,isCat?.024:.034,H*.52,10),M(coat));
+  upper.position.y=-H*.26;upper.castShadow=true;hip.add(upper);
+  if(i>=2){const thigh=new THREE.Mesh(new THREE.SphereGeometry(.5,14,11),M(coat));
+   thigh.scale.set(L*.20,L*.26,L*.13);thigh.position.set(-L*.03,-H*.22,sd*L*.03);thigh.castShadow=true;hip.add(thigh)}
+  const paw=new THREE.Mesh(new THREE.SphereGeometry(.5,12,9),M(belly));
+  paw.scale.set(isCat?.075:.095,.038,isCat?.055:.065);paw.position.set(.025,-H+.10,0);paw.castShadow=true;hip.add(paw);
+  legs.push(hip);
+ });
+ // 分段尾巴 (猫竖尾弯钩 / 狗摇尾)
+ const tail=new THREE.Group();tail.position.set(-L*.48,H+.02,0);g.add(tail);
+ const tailSegs=[];let tx=0,ty=0;
+ for(let i=0;i<5;i++){
+  const seg=new THREE.Mesh(new THREE.SphereGeometry((isCat?.030:.038)*(1-i*.11),10,8),M(i===4&&isCat?belly:coat));
+  tx-=L*.085;ty+=isCat?L*.11:(i<2?L*.07:-L*.015);
+  seg.position.set(tx,ty,0);seg.scale.set(1.5,1,1);seg.castShadow=true;tail.add(seg);tailSegs.push(seg);
+ }
+ body.userData.sy=body.scale.y;const pet={g,head,legs,tail,ears,kind,pose,body,H,L};
+ if(pose==='sit'){body.position.y=H*.62;body.rotation.z=.5;head.position.set(L*.30,H*1.02,0);
+  legs[0].rotation.z=.15;legs[1].rotation.z=.15;legs[2].rotation.z=-1.25;legs[3].rotation.z=-1.25;
+  legs[2].position.y=H*.30;legs[3].position.y=H*.30;tail.rotation.z=-.9}
+ if(pose==='sleep'){body.position.y=H*.42;body.scale.y*=.78;body.userData.sy=body.scale.y;head.position.set(L*.34,H*.38,L*.10);head.rotation.z=-.35;
+  legs.forEach((l,i)=>{l.rotation.z=i<2?1.35:-1.35;l.position.y=H*.34});tail.rotation.z=-1.15;tail.rotation.y=.7}
+ if(pose==='lie'){body.position.y=H*.48;head.position.set(L*.46,H*.72,0);
+  legs.forEach((l,i)=>{l.rotation.z=i<2?1.45:-1.2;l.position.y=H*.36});tail.rotation.z=-.7}
+ return pet;
+}
+function animatePet(pet,t,moving){
+ const ph=pet.phase||0;
+ if(moving){pet.legs.forEach((l,i)=>{l.rotation.z=Math.sin(t*7+ph+(i===0||i===3?0:Math.PI))*.55});
+  pet.g.position.y=Math.abs(Math.sin(t*7+ph))*.018;pet.head.rotation.z=Math.sin(t*7+ph)*.06;
+  pet.tail.rotation.y=Math.sin(t*(pet.kind==='dog'?9:3.2)+ph)*(pet.kind==='dog'?.55:.28);
+ }else{
+  pet.tail.rotation.y=Math.sin(t*1.6+ph)*.35; // 尾巴尖轻摆
+  pet.head.rotation.y=Math.sin(t*.45+ph)*.38; // 东张西望
+  pet.ears.forEach((e,i)=>{e.rotation.z=(pet.kind==='cat'?-.12:.25)+(Math.sin(t*2.3+ph+i*2.1)>.93?.3:0)}); // 耳朵偶尔抖
+  if(pet.pose==='sleep'||pet.pose==='lie')pet.body.scale.y=pet.body.userData.sy*(1+Math.sin(t*1.8+ph)*.045); // 呼吸
+ }
+}
+ // 公寓区块昼夜天气: day白天/night夜晚亮灯/rain雨天 (试版, 点按钮切换)
 function disposeBldg3D(){
  if(!__b3d)return;
  cancelAnimationFrame(__b3d.raf);
@@ -8661,27 +8852,56 @@ function disposeBldg3D(){
 }
 function getAptUnit(fl,u){
  const idx=(20-fl)*5+(u-1),tileIdx=idx<25?idx:-1,unitNo=fl*100+u;
- if(tileIdx>=0&&S.map&&S.map.tiles[tileIdx])return{t:S.map.tiles[tileIdx],wi:idx,ti:tileIdx,unitNo,fl,u};
- const vacant={kind:'vacant',open:true,city:curCity,name:'待入住',intro:'招租中 · 欢迎搬来这里安家',
-  addr:fillAddrAdmin({prov:curProv,city:curCity,district:curDistrict,town:curTown,community:curTown+'公寓'})};
+ const comm=curTown+'公寓';
+ const baseAddr={prov:curProv,city:curCity,district:curDistrict,town:curTown,community:comm,building:1,unit:u,room:unitNo};
+ // 1) 自己家: 地址门牌对上就是我家(搬来101后重复点进门, 不再招租)
+ if(S.addr&&S.addr.prov===curProv&&S.addr.city===curCity&&S.addr.district===curDistrict&&S.addr.town===curTown
+   &&S.addr.community===comm&&+S.addr.room===unitNo)
+  return{t:{kind:'home',open:true,city:curCity,name:'我家',addr:Object.assign({},S.addr)},wi:idx,ti:tileIdx,unitNo,fl,u};
+ // 2) 服务器真人住户: 其他人搬进这间, 门牌显示他家
+ const srv=__srvUnits[[curProv,curCity,curDistrict,curTown,comm,unitNo].join('|')];
+ if(srv&&srv.serverUserId!==(authState()&&authState().userId))
+  return{t:srv,wi:idx,ti:tileIdx,unitNo,fl,u};
+ // 3) 单机地图格(我家格只认上面门牌判断, 不再把1803误标我家)
+ if(tileIdx>=0&&S.map&&S.map.tiles[tileIdx]&&S.map.tiles[tileIdx].kind!=='home')
+  return{t:S.map.tiles[tileIdx],wi:idx,ti:tileIdx,unitNo,fl,u};
+ const vacant={kind:'vacant',open:true,city:curCity,name:'待入住',intro:'招租中 · 欢迎搬来这里安家',addr:baseAddr};
  return{t:vacant,wi:idx,ti:-1,unitNo,fl,u};
 }
+function enterOwnHomeFromLobby(){disposeBldg3D();goHome();enterHomeFP()}
+async function moveIntoUnit(unitNo){
+ const u=unitNo%100,fl=Math.floor(unitNo/100);
+ const prev=Object.assign({},S.addr);
+ S.addr={prov:curProv,city:curCity,district:curDistrict,town:curTown,community:curTown+'公寓',building:1,unit:u,room:unitNo};
+ delete S.homeAddr;S.myProv=curProv;
+ S.addrHistory=S.addrHistory||[];
+ [S.addr,prev].forEach(ad=>{if(ad&&ad.prov){const k=addrStr(ad)+(ad.room||'');
+  S.addrHistory=[Object.assign({},ad),...S.addrHistory.filter(h=>addrStr(h)+(h.room||'')!==k)]}});
+ S.addrHistory=S.addrHistory.slice(0,5);S.lastMoveAt=Date.now();S.moveCount=(S.moveCount||0)+1;
+ if(S.map&&S.map.tiles&&S.map.tiles[12]&&S.map.tiles[12].kind==='home')S.map.tiles[12].addr=Object.assign({},S.addr);
+ save();refreshRes();
+ // 立即刷新门牌: 招租 -> 我家, 不用刷新页面
+ if(window.__refreshLobbyDoors)window.__refreshLobbyDoors();
+ else if(aptView==='exterior')renderProv();
+ let synced=false;
+ if(srvOn()&&authState().token){try{await srvSyncHouse();synced=true}catch(e){srvSyncHouseSoon()}}
+ toast('已搬进 '+unitNo+'室！'+(synced?'其他人也能看到你家了':''));
+ modal('⌂ 已搬进 '+unitNo+'室',esc(addrStr())+' '+unitNo+'室<br>门牌已更新，再点这扇门就是进自己家。',
+  [['🚪 进门回家',()=>enterOwnHomeFromLobby()],['留在走廊',null,true]]);
+}
 function openAptUnitAction(t,unitNo){
+ if(unitNo){const fresh=getAptUnit(Math.floor(unitNo/100),unitNo%100);if(fresh&&fresh.t)t=fresh.t} // 每次点门按最新住户状态判断, 不吃旧招租状态
  if(!t)return;
  if(t.kind==='vacant'){
-  modal(`🏢 ${unitNo}室 · 招租中`,`当前房间暂无住户，欢迎搬来 <b>${esc(curTown)}</b> 安家落户！`,[
-   ['🚚 搬来这里安家',()=>{
-    S.homeAddr=fillAddrAdmin({prov:curProv,city:curCity,district:curDistrict,town:curTown,community:curTown+'公寓'});
-    save();if(srvOn()&&authState().token)srvSyncHouse().catch(()=>{});
-    toast(`已搬家到 ${curProv}·${curCity}·${curTown}！`);
-   }],
+  modal(`🏢 ${unitNo}室 · 招租中`,`这间还没人住。搬来后门牌立刻变你家，其他人也能看到。`,[
+   ['🚚 搬来 '+unitNo+'室',()=>moveIntoUnit(unitNo)],
    ['关闭',null,true]
   ]);return;
  }
  if(t.kind==='home'){
-  pickTile(selTile,true);
-  modal('⌂ 我家 · '+unitNo+'室',`${esc(addrStr(t.addr))}<br>“${esc(S.homeIntro)}”`,[
-   ['编辑我家介绍',()=>editHomeIntro()],
+  modal('⌂ 我家 · '+unitNo+'室',`${esc(addrStr(t.addr))} ${unitNo}室<br>“${esc(S.homeIntro||'欢迎来做客')}”`,[
+   ['🚪 进门回家',()=>enterOwnHomeFromLobby()],
+   ['编辑我家介绍',()=>editHomeIntro(),true],
    ['关闭',null,true]
   ]);return;
  }
@@ -8722,33 +8942,40 @@ function openAptUnitAction(t,unitNo){
  }
  pickTile(selTile,true);
 }
-function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');if(!g||!vp)return;srvInjectMapNeighbors();
+function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');if(!g||!vp)return;aptView='exterior';const __zc=$('zoomCtrl');if(__zc)__zc.style.display='';srvInjectMapNeighbors();
  backfillMap();
  $('cnWrap').style.display='none';$('provWrap').style.display='block';
  $('regionWrap').style.display='none';vp.style.display='block';
  if($('previewCard'))$('previewCard').style.display='none';
  $('crumbs').innerHTML=crumbsHTML();bindCrumbs();
  head.innerHTML=`<div class="mapBar"><button class="sbtn" id="backChina">← 中国地图</button>
- <h3 style="margin:0">${esc(curTown)} · 3D 20层公寓</h3><button class="sbtn" id="enterLobbyBtn" style="background:#d46b34;color:#fff;border-color:#c25a24">🚪 进楼坐电梯</button><button class="sbtn" id="addrBtn2">搬家/自建地址</button></div>
+ <h3 style="margin:0">${esc(curTown)} · 3D 20层公寓</h3><button class="sbtn" id="aptModeBtn">${aptSceneMode==='night'?'🌙 夜晚':aptSceneMode==='rain'?'🌧️ 雨天':'☀️ 白天'} · 换天气</button><button class="sbtn" id="enterLobbyBtn" style="background:#d46b34;color:#fff;border-color:#c25a24">🚪 进楼坐电梯</button><button class="sbtn" id="addrBtn2">搬家/自建地址</button></div>
  <p>${curProv}·${curCity}·${curDistrict}·${curTown}（20 层 × 5 户 = 100 户）· <b>滚轮放大看窗户昵称，点窗户/红框进屋，或进楼坐电梯逛走廊</b> · 探索点 ${S.points}</p>`;
  $('backChina').onclick=()=>{disposeBldg3D();if($('previewCard'))$('previewCard').style.display='';mapView='china';renderMap();preview('点一个省份，进省里寻宝。')};
+ $('aptModeBtn').onclick=()=>{aptSceneMode=aptSceneMode==='day'?'night':aptSceneMode==='night'?'rain':'day';toast(aptSceneMode==='night'?'🌙 夜幕降临，亮灯的窗户就是有人在家':aptSceneMode==='rain'?'🌧️ 下雨了，路灯和商铺灯都亮起来':'☀️ 天晴了，阳台晾的衣服都出来了');renderProv()};
  $('enterLobbyBtn').onclick=()=>enterAptLobby(1,0);
  $('addrBtn2').onclick=openAddrForm;
  disposeBldg3D();
  g.style.transform='';g.innerHTML='';
  const w=vp.clientWidth||360,h=vp.clientHeight||360;
- const sc=new THREE.Scene();sc.background=new THREE.Color(0xf2e8d8);sc.fog=new THREE.Fog(0xf2e8d8,24,52);
+ const isNight=aptSceneMode==='night',isRain=aptSceneMode==='rain';
+ const sc=new THREE.Scene();sc.background=new THREE.Color(isNight?0x141c33:isRain?0x8fa3b0:0xbfe0f2);sc.fog=new THREE.Fog(isNight?0x141c33:isRain?0x8fa3b0:0xcfe6f2,26,58);
  const cam=new THREE.PerspectiveCamera(40,w/h,.1,80);
- const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(w,h);ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(w,h);ren.setPixelRatio(Math.min(devicePixelRatio,1.5));
  ren.domElement.style.cssText='width:100%;height:100%;display:block;border-radius:16px';
  g.appendChild(ren.domElement);
- sc.add(new THREE.HemisphereLight(0xfff6e5,0x8ea8b8,.95));
- const dl=new THREE.DirectionalLight(0xffe7c2,1.1);dl.position.set(8,18,12);sc.add(dl);
+ sc.add(new THREE.HemisphereLight(isNight?0x8fb0e8:0xfff6e5,isNight?0x2a3350:0x8ea8b8,isNight?.55:isRain?.72:.95));
+ const dl=new THREE.DirectionalLight(isNight?0xaec6ff:0xffe7c2,isNight?.45:isRain?.55:1.15);dl.position.set(8,18,12);sc.add(dl);
+ ren.shadowMap.enabled=false; // 外景试版关阴影保帧率(低模靠明暗面), 真机手感优先
+ dl.castShadow=false;
+ dl.shadow.camera.left=-14;dl.shadow.camera.right=14;dl.shadow.camera.top=18;dl.shadow.camera.bottom=-4;dl.shadow.camera.far=45;
  // 地面 + 绿化草坪 + 1楼大厅
- const gnd=new THREE.Mesh(new THREE.PlaneGeometry(36,36),new THREE.MeshStandardMaterial({color:0xdde6c8,roughness:.95}));
- gnd.rotation.x=-Math.PI/2;sc.add(gnd);
- const road=new THREE.Mesh(new THREE.PlaneGeometry(36,4.2),new THREE.MeshStandardMaterial({color:0xc9c2b2,roughness:.95}));
- road.rotation.x=-Math.PI/2;road.position.set(0,.01,4.8);sc.add(road);
+ const gnd=new THREE.Mesh(new THREE.PlaneGeometry(44,40),new THREE.MeshStandardMaterial({color:isNight?0x35452f:isRain?0x71855f:0x8fb573,roughness:.95}));
+ gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;sc.add(gnd);
+ const plaza=new THREE.Mesh(new THREE.PlaneGeometry(15,4.6),new THREE.MeshStandardMaterial({color:isNight?0x6b6257:isRain?0x9a958c:0xd8cbb2,roughness:isRain?.6:.9}));
+ plaza.rotation.x=-Math.PI/2;plaza.position.set(0,.015,3.4);plaza.receiveShadow=true;sc.add(plaza);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(44,3.6),new THREE.MeshStandardMaterial({color:isNight?0x2e3238:isRain?0x4a5158:0x5a6068,roughness:isRain?.5:.92}));
+ road.rotation.x=-Math.PI/2;road.position.set(0,.02,7.4);road.receiveShadow=true;sc.add(road);
  // 20层主楼体 (高 14.8m, 宽 5.4m, 深 3.0m)
  const FLOORS_N=20,FL_H=.7,BLDG_H=FLOORS_N*FL_H+.8,BLDG_W=5.4,BLDG_D=3.0;
  const wallM=new THREE.MeshStandardMaterial({color:0xf5ead4,roughness:.85});
@@ -8756,7 +8983,7 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
  const roofM=new THREE.MeshStandardMaterial({color:0xb8633b,roughness:.75});
  const railM=new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:.7});
  const body=new THREE.Mesh(new THREE.BoxGeometry(BLDG_W,BLDG_H,BLDG_D),wallM);
- body.position.y=BLDG_H/2;sc.add(body);
+ body.position.y=BLDG_H/2;body.castShadow=true;body.receiveShadow=true;sc.add(body);
  // 加载 Blender 5.3 高精 20 层暖奶油公寓模型（带阳台、金属护栏、绿植、空调外机与陶土腰线）
  if(location.protocol==='http:'||location.protocol==='https:'){
   new THREE.GLTFLoader().load('/assets/building/apt20.glb',gltf=>{
@@ -8779,10 +9006,133 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
   const lf=new THREE.Mesh(new THREE.SphereGeometry(.48,12,10),new THREE.MeshStandardMaterial({color:0x7aa864,roughness:.85}));
   lf.position.set(tx,1.0,2.4);sc.add(lf);
  });
+
+ // ===== 小区实景试版: 邻楼/商铺/街道/路灯/车/晾衣/昼夜天气 (程序化低模, 只借生活场景概念) =====
+ const aptHash=(a,b)=>{let x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)};
+ const aptBox=(w,h,d,color,x,y,z,opt={})=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),opt.mat||new THREE.MeshStandardMaterial({color,roughness:opt.rough??.85,metalness:opt.metal??0,emissive:opt.emissive||0x000000,emissiveIntensity:opt.ei||0}));
+  m.position.set(x,y,z);if(opt.ry)m.rotation.y=opt.ry;if(opt.rz)m.rotation.z=opt.rz;if(opt.rx)m.rotation.x=opt.rx;
+  m.castShadow=!!opt.shadow;m.receiveShadow=true;sc.add(m);return m};
+ const aptSign=(txt,w,h,bg,fg,x,y,z,ry=0)=>{const cv=document.createElement('canvas');cv.width=512;cv.height=Math.max(64,Math.round(512*h/w));
+  const c=cv.getContext('2d');c.fillStyle=bg;c.fillRect(0,0,cv.width,cv.height);
+  c.fillStyle=fg;c.font='900 '+Math.min(120,cv.height*.62)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,256,cv.height/2+2);
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx}));m.position.set(x,y,z);m.rotation.y=ry;sc.add(m);return m};
+ const laundryMeshes=[],lampGlows=[];let aptLitWin=0,aptLaundry=0;
+ // 邻楼两栋 (衬托主楼, 窗户明暗)
+ [[-8.6,-3.5,11.5,0xe8dcc4],[8.8,-4.2,13,0xdccdb2],[-13,-7,15,0xd8c8ae],[13.5,-8,16,0xe2d4ba]].forEach(([bx,bz,bh,bc],bi)=>{
+  aptBox(4.6,bh,3,bc,bx,bh/2,bz,{shadow:true});
+  aptBox(4.8,.35,3.2,0xb8633b,bx,bh+.17,bz);
+  for(let f=0;f<Math.floor(bh/.78);f++)for(let u=0;u<4;u++){
+   const lit=aptHash(bi*31+f,u*7)<(isNight?.5:isRain?.32:.14);
+   aptBox(.62,.42,.06,lit?0xffd98a:0x51687c,bx-1.55+u*1.03,.75+f*.78,bz+1.53,{emissive:lit?0xffb84f:0x000000,ei:lit?(isRain?.45:.8):0,rough:.35});
+  }
+ });
+ // 楼下商铺一排: 小卖部/快递驿站/早餐店/理发店
+ const shopEi=isNight?.75:isRain?.38:.12,lampI=isNight?3.2:isRain?1.3:0; // 雨天降商铺/路灯辉光防过曝发白, 夜晚保持
+ const SHOPS=[['小卖部','#c84b31','#fff3d6',-5.9],['快递驿站','#2e7d5b','#eafff2',-3.55],['早餐店','#e08a2e','#fff8e6',3.55],['理发店','#5b6fb8','#eef2ff',5.9]];
+ SHOPS.forEach(([name,bg,fg,sx])=>{
+  aptBox(2.15,1.55,1.5,0xf3e8d2,sx,.78,2.15,{shadow:true});
+  aptBox(1.9,.95,.06,isNight||isRain?0xf2d492:0x9fc4d8,sx,.62,2.93,{emissive:isNight||isRain?0xffb84f:0x224455,ei:shopEi,rough:.25});
+  aptBox(2.3,.1,1.75,0xb8633b,sx,1.62,2.2,{rx:.1});
+  aptSign(name,2.05,.42,bg,fg,sx,1.38,2.94);
+  aptBox(.5,.34,.4,0xc9a86a,sx-.7,.17,3.25);aptBox(.42,.28,.36,0xa8b89a,sx+.72,.14,3.3);
+ });
+ // 快递柜 + 长椅 + 垃圾桶 + 花坛
+ aptBox(1.5,1.05,.45,0x3f8a63,-7.6,.53,3.6,{shadow:true});aptSign('快递柜',1.3,.3,'#2e7d5b','#ffffff',-7.6,.92,3.84);
+ [[-4.8,4.6],[4.8,4.6]].forEach(([bx,bz])=>{aptBox(1.5,.09,.42,0xa8763e,bx,.42,bz);aptBox(1.5,.4,.08,0xa8763e,bx,.68,bz-.2);aptBox(.09,.42,.4,0x6e5638,bx-.65,.21,bz);aptBox(.09,.42,.4,0x6e5638,bx+.65,.21,bz)});
+ [[-6.6,4.9],[6.6,4.9]].forEach(([bx,bz])=>{const bin=new THREE.Mesh(new THREE.CylinderGeometry(.22,.19,.55,12),new THREE.MeshStandardMaterial({color:0x4e7d5a,roughness:.7}));bin.position.set(bx,.28,bz);sc.add(bin)});
+ [[-3.4,5.15],[3.4,5.15]].forEach(([bx,bz])=>{aptBox(2.2,.28,.6,0xb08968,bx,.14,bz);
+  for(let i=0;i<9;i++){const fl=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshStandardMaterial({color:[0xe86a7a,0xf2c14e,0xf6f0e0,0xd97ab8][i%4],roughness:.8}));
+   fl.position.set(bx-.95+i*.24,.36,bz+(i%2?.13:-.13));sc.add(fl)}});
+ // 街道: 路缘/虚线/斑马线/路灯
+ aptBox(30,.12,.35,0xcfc4ae,0,.06,5.65);aptBox(30,.12,.35,0xcfc4ae,0,.06,9.15);
+ for(let i=-7;i<=7;i++)aptBox(1.1,.015,.14,0xf6e8b0,i*2,.035,7.4);
+ for(let i=0;i<5;i++)aptBox(.5,.015,2.9,0xf2f0e8,-1.6+i*.8,.035,7.4);
+ [-7.5,-2.5,2.5,7.5].forEach((lx,i)=>{
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,2.6,8),new THREE.MeshStandardMaterial({color:0x5a646e,roughness:.5,metalness:.5}));
+  pole.position.set(lx,1.3,5.85);sc.add(pole);
+  aptBox(.7,.07,.07,0x5a646e,lx+(lx<0?.3:-.3),2.58,5.85);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.13,12,10),new THREE.MeshStandardMaterial({color:isNight||isRain?0xffe2a0:0xe8e2d2,emissive:0xffc46b,emissiveIntensity:isNight?1.6:isRain?.9:.05}));
+  bulb.position.set(lx+(lx<0?.62:-.62),2.5,5.85);sc.add(bulb);lampGlows.push(bulb);
+  if(isNight||isRain){const pl=new THREE.PointLight(0xffc98a,lampI,7.5,1.8);pl.position.copy(bulb.position);sc.add(pl)}
+ });
+ // 停着的车 + 一辆会动的车
+ const aptCar=(color,x,z,ry=0)=>{const g=new THREE.Group();
+  const bd=new THREE.Mesh(new THREE.BoxGeometry(1.9,.42,.85),new THREE.MeshStandardMaterial({color,roughness:.32,metalness:.35}));bd.position.y=.36;bd.castShadow=true;g.add(bd);
+  const cab=new THREE.Mesh(new THREE.BoxGeometry(1.0,.38,.78),new THREE.MeshStandardMaterial({color:0x33475c,roughness:.2,metalness:.3}));cab.position.set(-.08,.74,0);g.add(cab);
+  [[-.62,.4],[.62,.4],[-.62,-.4],[.62,-.4]].forEach(([wx,wz])=>{const wh=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.12,14),new THREE.MeshStandardMaterial({color:0x2c2c30,roughness:.8}));
+   wh.rotation.x=Math.PI/2;wh.position.set(wx,.19,wz);g.add(wh)});
+  [-.26,.26].forEach(hz=>{const hl=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),new THREE.MeshStandardMaterial({color:0xfff2c0,emissive:0xffd98a,emissiveIntensity:isNight||isRain?1.8:.1}));
+   hl.position.set(.97,.4,hz);g.add(hl)});
+  g.position.set(x,0,z);g.rotation.y=ry;sc.add(g);return g};
+ aptCar(0xc84b31,-5.6,6.35);aptCar(0xe8e4da,5.9,6.35);aptCar(0x5b7fa6,8.6,8.45,Math.PI);
+ const movingCar=aptCar(0xf2b544,-13,8.45,Math.PI);
+ // 树木灌木 (多层树冠, 不再一颗棒棒糖)
+ [[-4.4,1.6],[4.4,1.6],[-7,5],[-9.5,2],[9.5,2],[7,5],[-11,6],[11,6]].forEach(([tx,tz],ti)=>{
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,1.1,8),railM);tr.position.set(tx,.55,tz);tr.castShadow=true;sc.add(tr);
+  [[0,1.55,0,.72],[.42,1.25,.15,.5],[-.4,1.3,-.1,.55]].forEach(([ox,oy,oz,r])=>{
+   const lf=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),new THREE.MeshStandardMaterial({color:isNight?0x3f6b3a:ti%2?0x6fa356:0x7fb069,roughness:.9}));
+   lf.position.set(tx+ox,oy,tz+oz);lf.castShadow=true;sc.add(lf)});
+ });
+ // 天空: 云/月亮星星/雨
+ const cloudMat=new THREE.MeshStandardMaterial({color:isNight?0x2c3854:isRain?0x9aa8b4:0xffffff,roughness:1,transparent:true,opacity:isNight?.85:.95});
+ const clouds=[];
+ [[-9,17.5,-9],[6,18.5,-11],[0,19,-14]].forEach(([cx,cy,cz])=>{const g=new THREE.Group();
+  [[0,0,0,1.6],[1.5,-.15,.2,1.15],[-1.5,-.1,-.1,1.2]].forEach(([ox,oy,oz,r])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,12,9),cloudMat);m.scale.y=.45;m.position.set(ox,oy,oz);g.add(m)});
+  g.position.set(cx,cy,cz);sc.add(g);clouds.push(g)});
+ if(isNight){
+  const moon=new THREE.Mesh(new THREE.SphereGeometry(.85,20,16),new THREE.MeshBasicMaterial({color:0xf6ecd2}));moon.position.set(10.5,17,-13);sc.add(moon);
+  const starGeo=new THREE.BufferGeometry(),sp=[];
+  for(let i=0;i<260;i++)sp.push((aptHash(i,3)-.5)*56,9+aptHash(i,7)*15,-14-aptHash(i,11)*8);
+  starGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  sc.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xdfe8ff,size:.09})));
+ }
+ let rainPts=null,rainVel=null;
+ if(isRain){
+  const N=900,pos=new Float32Array(N*3);rainVel=new Float32Array(N);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=Math.random()*17;pos[i*3+2]=-4+Math.random()*15;rainVel[i]=7+Math.random()*5}
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  rainPts=new THREE.Points(rg,new THREE.PointsMaterial({color:0xcfe4f2,size:.1,transparent:true,opacity:.9}));sc.add(rainPts);
+  [[-3,6.4],[2.6,8.3],[5.2,4.4],[-5.4,4.2],[.4,7]].forEach(([px,pz])=>{
+   const pud=new THREE.Mesh(new THREE.CircleGeometry(.75,20),new THREE.MeshStandardMaterial({color:0xa9c8dc,roughness:.08,metalness:.25,transparent:true,opacity:.8}));
+   pud.rotation.x=-Math.PI/2;pud.scale.y=.55;pud.position.set(px,.045,pz);sc.add(pud)});
+ }
+
+ // 小区猫狗: 橘猫巡逻/灰猫蹲长椅/三花睡花坛/金毛遛弯(主人牵绳)/小白狗守早餐店/黑猫蹲雨棚
+ const aptPets=[];
+ const addAptPet=(kind,coat,belly,patch,pose,x,y,z,ry,walk)=>{
+  const pet=buildPet(kind,coat,belly,patch,pose);pet.phase=aptPets.length*1.7;
+  pet.g.scale.setScalar(1.85);pet.g.position.set(x,y,z);pet.g.rotation.y=ry;sc.add(pet.g); // 外景距离远, 放大到看得清(风格化比例)
+  const blob=new THREE.Mesh(new THREE.CircleGeometry(kind==='cat'?.30:.38,18),new THREE.MeshBasicMaterial({color:0x2e3a2a,transparent:true,opacity:.28}));
+  blob.rotation.x=-Math.PI/2;blob.scale.y=.55;blob.position.y=.012;pet.g.add(blob); // 脚下影子, 不飘
+  aptPets.push({pet,walk,x,z,dir:1});return pet;
+ };
+ addAptPet('cat',0xe08a3e,0xf6e3c8,0,isRain?'sit':'walk',isRain?-.85:-2.6,0,isRain?2.45:5.0,0,isRain?null:{min:-3.4,max:3.4,spd:.34});
+ addAptPet('cat',0x8a929c,0xe8ecf0,0,'sit',-4.95,.47,4.6,-.6,null);
+ addAptPet('cat',0xf0e6da,0xffffff,0xe08a3e,'sleep',3.35,.30,5.15,.4,null);
+ addAptPet('dog',0xd9a85c,0xf6e8d0,0,'walk',4.6,0,5.6,Math.PI,{min:-6.2,max:6.2,spd:.52});
+ addAptPet('dog',0xf0ece2,0xffffff,0xb08968,'sit',2.55,0,4.15,-.4,null);
+ addAptPet('cat',0x3a3a40,0xf0ece2,0,'sit',-5.9,1.70,2.15,.5,null);
+ // 遛狗主人 + 牵引绳
+ const dogOwner=buildChar({style:LOOK_STYLES[1][0],hair:LOOK_COLORS.hair[0],top:0x5b7fa6,pants:0x4a4a52,shoes:LOOK_COLORS.shoes[0]},false);
+ dogOwner.g.scale.setScalar(1.0);sc.add(dogOwner.g);
+ const leashGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
+ const leash=new THREE.Line(leashGeo,new THREE.LineBasicMaterial({color:0xc23a2a}));sc.add(leash);
+ // 楼顶招牌 + 太阳能板 + 天线
+ aptSign(curTown+'公寓',3.4,.62,isNight?'#3a2a4a':'#fff6e6',isNight?'#ffd98a':'#c84b31',0,BLDG_H+.78,BLDG_D/2+.12);
+ aptBox(1.7,.07,1.0,0x2e4a6b,1.7,BLDG_H+.62,-.4,{rx:-.42,rough:.25,metal:.4});
+ const ant=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.7,6),new THREE.MeshStandardMaterial({color:0x8a929c,metalness:.6,roughness:.4}));
+ ant.position.set(2.35,BLDG_H+1.15,-.8);sc.add(ant);
+ // 门头 + 红灯笼 + 台阶
+ aptSign('🏠 '+curTown+'公寓 · 欢迎回家',2.5,.4,'#8c4a2b','#ffe9c9',0,1.18,BLDG_D/2+.56);
+ [-.95,.95].forEach(lx=>{const lan=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),new THREE.MeshStandardMaterial({color:0xd64533,emissive:0xa02818,emissiveIntensity:isNight?.9:isRain?.55:.25,roughness:.6}));
+  lan.scale.y=.82;lan.position.set(lx,.82,BLDG_D/2+.62);sc.add(lan)});
+ aptBox(2.0,.1,.8,0xcbb894,0,.05,BLDG_D/2+.75);aptBox(1.7,.1,.55,0xd8c8a6,0,.14,BLDG_D/2+.55);
  // 20层 × 5扇 3D 窗户 + 阳台 + 悬浮 ! 标牌
  const winMeshes=[doorM],descMeshes=[];
- const darkGlass=new THREE.MeshStandardMaterial({color:0x4e677a,roughness:.35});
- const litGlass=new THREE.MeshStandardMaterial({color:0xffe49e,emissive:0xffbe4f,emissiveIntensity:.55,roughness:.25});
+ const darkGlass=new THREE.MeshStandardMaterial({color:isNight?0x27354d:isRain?0x5d7484:0x7fb2cc,roughness:.22,metalness:.25});
+ const litGlass=new THREE.MeshStandardMaterial({color:0xffe49e,emissive:0xffbe4f,emissiveIntensity:isNight?1.05:isRain?.38:.55,roughness:.25});
+ const litGlass2=new THREE.MeshStandardMaterial({color:0xd8ecff,emissive:0x9fc8ff,emissiveIntensity:isNight?.8:isRain?.3:.4,roughness:.25});
  const homeGlass=new THREE.MeshStandardMaterial({color:0xb8e6a3,emissive:0x6db852,emissiveIntensity:.55,roughness:.25});
  const legGlass=new THREE.MeshStandardMaterial({color:0xffdf78,emissive:0xf0a824,emissiveIntensity:.75,roughness:.2});
  const frameGeo=new THREE.BoxGeometry(.76,.46,.08),glassGeo=new THREE.BoxGeometry(.64,.36,.1),sillGeo=new THREE.BoxGeometry(.84,.06,.24),cardGeo=new THREE.PlaneGeometry(.66,.38);
@@ -8807,15 +9157,29 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
   for(let u=1;u<=5;u++){
    const wx=-2.0+(u-1)*1.0,idx=(20-fl)*5+(u-1),tileIdx=idx<25?idx:-1,t=tileIdx>=0?S.map.tiles[tileIdx]:null;
    const unitNo=fl*100+u,isHome=t&&t.kind==='home',isLeg=t&&t.kind==='legend';
-   const isLit=!!(t&&(t.open||isHome||t.serverUserId));
+   const isLit=!!(t&&(t.open||isHome||t.serverUserId))||aptHash(fl*3,u*13)<(isNight?.42:isRain?.26:.1); if(isLit)aptLitWin++;
    const isOnline=!!(t&&(t.atHome||t.online));
    const fr=new THREE.Mesh(frameGeo,railM);fr.position.set(wx,fy,BLDG_D/2+.02);
    fr.userData={wi:idx,ti:tileIdx,unitNo,fl};sc.add(fr);winMeshes.push(fr);
    const sill=new THREE.Mesh(sillGeo,trimM);sill.position.set(wx,fy-.24,BLDG_D/2+.1);sc.add(sill);
-   const gl=new THREE.Mesh(glassGeo,isHome?homeGlass:isLeg&&t.open?legGlass:isLit?litGlass:darkGlass);
+   const gl=new THREE.Mesh(glassGeo,isHome?homeGlass:isLeg&&t.open?legGlass:isLit?(aptHash(fl,u*5)<.22?litGlass2:litGlass):darkGlass);
    gl.position.set(wx,fy,BLDG_D/2+.05);
    gl.userData={wi:idx,ti:tileIdx,unitNo,fl};
    sc.add(gl);winMeshes.push(gl);
+   // 生活气: 空调外机/阳台晾衣/窗帘/绿植 (确定性随机, 每户不一样)
+   const hsh=aptHash(fl*7,u*17);
+   if(hsh<.62)aptBox(.34,.26,.2,0xd8dde2,wx+.52,fy-.08,BLDG_D/2+.16,{rough:.55,metal:.25});
+   if(hsh>.40&&hsh<.74){aptLaundry++;
+    aptBox(.72,.025,.025,0x9aa4ad,wx,fy-.34,BLDG_D/2+.34,{metal:.5,rough:.4});
+    const clothCols=[0xd98a94,0x93b4c6,0xf0e8da,0xe4c98a,0xa9bc9a,0xc9a3b8];
+    for(let ci=0;ci<3;ci++){const cl=new THREE.Mesh(new THREE.PlaneGeometry(.16,.22),new THREE.MeshStandardMaterial({color:clothCols[Math.floor(aptHash(fl+ci,u)*6)],side:THREE.DoubleSide,roughness:.95}));
+     cl.position.set(wx-.24+ci*.24,fy-.49,BLDG_D/2+.34);cl.userData.ph=aptHash(fl,u+ci)*6.28;sc.add(cl);laundryMeshes.push(cl)}
+   }
+   if(hsh>=.82){const pot=new THREE.Mesh(new THREE.CylinderGeometry(.09,.07,.13,9),new THREE.MeshStandardMaterial({color:0xb8633b,roughness:.85}));
+    pot.position.set(wx-.3,fy-.2,BLDG_D/2+.18);sc.add(pot);
+    const leaf=new THREE.Mesh(new THREE.SphereGeometry(.14,9,8),new THREE.MeshStandardMaterial({color:0x6fa356,roughness:.9}));
+    leaf.position.set(wx-.3,fy-.05,BLDG_D/2+.18);sc.add(leaf)}
+   if(isLit&&aptHash(fl*11,u)<.5)aptBox(.3,.36,.02,0xf6ead2,wx-.17,fy,BLDG_D/2+.115,{rough:.95});
    // 放大后在窗户上展示昵称与房屋描述
    let wTitle='',wDesc='',wAcc='#c87d4b',wOpen=true;
    if(t){
@@ -8841,7 +9205,7 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
  const selRing=new THREE.Mesh(new THREE.BoxGeometry(.9,.58,.14),new THREE.MeshBasicMaterial({color:0xff5a36,wireframe:true}));
  selRing.visible=false;sc.add(selRing);
  // 3D 交互：拖动旋转/上下浏览楼层，滚轮缩放，放大看窗户昵称与描述，点击窗户或红框弹出参观/打砸
- const st={yaw:.22,y:7.4,dist:24.5,dragging:false,lx:0,ly:0,moved:0,selMesh:null};
+ const st={yaw:.22,y:6.6,dist:26.5,dragging:false,lx:0,ly:0,moved:0,selMesh:null};
  const updCam=()=>{
   st.dist=Math.max(4.5,Math.min(32,st.dist));st.y=Math.max(1.5,Math.min(BLDG_H,st.y));
   st.yaw=Math.max(-.95,Math.min(.95,st.yaw));
@@ -8872,12 +9236,38 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
  ren.domElement.addEventListener('wheel',e=>{e.preventDefault();st.dist+=e.deltaY*.01;updCam()},{passive:false});
  $('zoomIn').onclick=()=>{st.dist-=2;updCam()};
  $('zoomOut').onclick=()=>{st.dist+=2;updCam()};
- $('zoomReset').onclick=()=>{st.yaw=.22;st.y=7.4;st.dist=24.5;updCam()};
- const tick=()=>{__b3d.raf=requestAnimationFrame(tick);ren.render(sc,cam)};
+ $('zoomReset').onclick=()=>{st.yaw=.22;st.y=6.6;st.dist=26.5;updCam()};
+ window.__aptScene=()=>({mode:aptSceneMode,litWindows:aptLitWin,laundry:aptLaundry,shops:SHOPS.length,shopEi,lampI,petScale:aptPets[0]?+aptPets[0].pet.g.scale.x.toFixed(2):0,meshes:sc.children.length,pets:aptPets.length,cats:aptPets.filter(a=>a.pet.kind==='cat').length,dogs:aptPets.filter(a=>a.pet.kind==='dog').length,petX:aptPets.map(a=>+a.pet.g.position.x.toFixed(2))});
+ let aptT0=performance.now();
+ const tick=()=>{__b3d.raf=requestAnimationFrame(tick);
+  const now=performance.now(),dt=Math.min(.05,(now-aptT0)/1000);aptT0=now;const tt=now/1000;
+  movingCar.position.x-=dt*2.6;if(movingCar.position.x<-15)movingCar.position.x=15;
+  aptPets.forEach(a=>{
+   if(a.walk){a.x+=a.dir*a.walk.spd*dt;
+    if(a.x>a.walk.max){a.x=a.walk.max;a.dir=-1}if(a.x<a.walk.min){a.x=a.walk.min;a.dir=1}
+    a.pet.g.position.x=a.x;a.pet.g.rotation.y=a.dir>0?0:Math.PI;
+    animatePet(a.pet,tt,true);
+   }else animatePet(a.pet,tt,false);
+  });
+  {const dog=aptPets[3],dx=dog.x-dog.dir*.85;
+   dogOwner.g.position.set(dx,0,5.6);dogOwner.g.rotation.y=dog.dir>0?Math.PI/2:-Math.PI/2;
+   charAnim(dogOwner,dt,true); // 遛狗主人迈步摆臂
+   const lp=leashGeo.attributes.position;
+   lp.setXYZ(0,dx,.9,5.6);lp.setXYZ(1,dog.x-dog.dir*.5,.78,5.6);lp.needsUpdate=true;}
+  clouds.forEach((c,i)=>{c.position.x+=dt*(.12+i*.05);if(c.position.x>17)c.position.x=-17});
+  laundryMeshes.forEach(cl=>{cl.rotation.x=Math.sin(tt*1.7+cl.userData.ph)*(isRain?.28:.14)});
+  if(rainPts){const pa=rainPts.geometry.attributes.position;
+   for(let i=0;i<rainVel.length;i++){let y=pa.getY(i)-rainVel[i]*dt;if(y<0)y=16+Math.random();pa.setY(i,y)}
+   pa.needsUpdate=true}
+  ren.render(sc,cam)};
  __b3d={renderer:ren,raf:0};tick();}
 // 3D 公寓内部走廊 + 电梯选层传送 + 门牌直达
 function enterAptLobby(startFloor=1,focusUnit=0){
  const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');if(!g||!vp)return;
+ aptView='lobby';const __zc=$('zoomCtrl');if(__zc)__zc.style.display='none';srvInjectMapNeighbors();backfillMap();
+ $('cnWrap').style.display='none';$('provWrap').style.display='block';
+ $('regionWrap').style.display='none';vp.style.display='block';
+ $('crumbs').innerHTML=crumbsHTML();bindCrumbs();
  if($('previewCard'))$('previewCard').style.display='none';
  disposeBldg3D();
  let curFl=Math.max(1,Math.min(20,startFloor||1)),lobbyViewTP=true,lobbyOnlineCnt=1;
@@ -8917,7 +9307,7 @@ function enterAptLobby(startFloor=1,focusUnit=0){
  const w=vp.clientWidth||360,h=vp.clientHeight||360;
  const sc=new THREE.Scene();sc.background=new THREE.Color(0xefe6d8);
  const cam=new THREE.PerspectiveCamera(58,w/h,.1,45);
- const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(w,h);ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(w,h);ren.setPixelRatio(Math.min(devicePixelRatio,1.5));
  ren.domElement.style.cssText='width:100%;height:100%;display:block;border-radius:16px';
  g.appendChild(ren.domElement);
  sc.add(new THREE.HemisphereLight(0xfff9ee,0xb8a48c,1.1));
@@ -8937,6 +9327,70 @@ function enterAptLobby(startFloor=1,focusUnit=0){
   const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.1,.06,.35),new THREE.MeshBasicMaterial({color:0xfff6dd}));
   lamp.position.set(lx,3.16,0);sc.add(lamp);
  }
+
+ // ===== 走廊生活气试版: 地毯/墙裙/公告栏/灭火器/楼层牌/端窗/电梯内暖光 =====
+ const lobbyHash=(a,b)=>{let x=Math.sin(a*149.3+b*271.9)*24634.63;return x-Math.floor(x)};
+ const lobBox=(w,h,d,color,x,y,z,opt={})=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),opt.mat||new THREE.MeshStandardMaterial({color,roughness:opt.rough??.85,metalness:opt.metal??0,emissive:opt.emissive||0x000000,emissiveIntensity:opt.ei||0}));
+  m.position.set(x,y,z);if(opt.ry)m.rotation.y=opt.ry;sc.add(m);return m};
+ const lobSign=(txt,w,h,bg,fg,x,y,z,ry=0,fs=0)=>{const cv=document.createElement('canvas');cv.width=512;cv.height=Math.max(80,Math.round(512*h/w));
+  const c=cv.getContext('2d');c.fillStyle=bg;c.fillRect(0,0,cv.width,cv.height);
+  c.strokeStyle='rgba(120,85,45,.35)';c.lineWidth=6;c.strokeRect(4,4,cv.width-8,cv.height-8);
+  c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';
+  const lines=txt.split('\n');c.font='900 '+(fs||Math.min(96,cv.height/(lines.length+.55)))+'px sans-serif';
+  lines.forEach((ln,i)=>c.fillText(ln,256,cv.height*(i+.5)/lines.length));
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx}));m.position.set(x,y,z);m.rotation.y=ry;sc.add(m);return m};
+ // 地面拼砖感: 中央地毯 + 两侧踢脚线 + 墙裙分色
+ lobBox(17.6,.015,1.35,0x9a4a3a,0,.012,0,{rough:.98});
+ lobBox(17.6,.017,.09,0xd8b878,0,.013,.68);lobBox(17.6,.017,.09,0xd8b878,0,.013,-.68);
+ lobBox(18,.85,.05,0xe4d3b4,0,.43,-2.0);lobBox(18,.85,.05,0xe4d3b4,0,.43,2.0);
+ lobBox(18,.07,.06,0xb08968,0,.89,-2.0);lobBox(18,.07,.06,0xb08968,0,.89,2.0);
+ lobBox(18,.14,.06,0x8c6a4a,0,.07,-2.0);lobBox(18,.14,.06,0x8c6a4a,0,.07,2.0);
+ // 对面墙公告栏/海报/时钟 (转身能看见)
+ lobSign('📋 物业通知\n电梯年检 · 停水预告\n快递请放驿站',1.7,1.15,'#fffaf0','#5a4028',-3.4,1.85,2.0,Math.PI);
+ lobSign('🐶 文明养犬\n牵绳 · 清理粪便',1.25,.85,'#eef6e8','#3d6b2e',-.6,1.8,2.0,Math.PI);
+ lobSign('🔍 失物招领\n谁的雨伞落在电梯口',1.25,.85,'#fdf0e2','#8c5636',1.9,1.8,2.0,Math.PI);
+ lobSign('🏮 邻里互助\n借梯子敲 03 室',1.25,.85,'#fdecec','#a03a30',4.4,1.8,2.0,Math.PI);
+ const clockFace=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.06,24),new THREE.MeshStandardMaterial({color:0xfffaf0,roughness:.5}));
+ clockFace.rotation.x=Math.PI/2;clockFace.position.set(6.6,2.35,1.98);sc.add(clockFace);
+ lobBox(.035,.2,.02,0x4a3423,6.6,2.43,1.94);lobBox(.15,.03,.02,0x4a3423,6.67,2.35,1.94);
+ // 楼层大牌 + 安全出口 + 灭火器 + 绿植
+ const floorSignMesh=lobSign(curFl+'F',.95,.62,'#8c4a2b','#ffe9c9',-7.35,2.45,-2.0);
+ lobSign('← 电梯   101~105 →',2.0,.36,'#fffaf0','#6b5139',-5.9,2.5,-2.0);
+ lobSign('安全出口 EXIT',1.15,.3,'#2e7d4f','#ffffff',8.55,2.62,0,-Math.PI/2);
+ [[-7.9,1.72],[8.2,1.72]].forEach(([fx,fz])=>{
+  const ext=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.48,14),new THREE.MeshStandardMaterial({color:0xc23a2a,roughness:.45}));
+  ext.position.set(fx,.3,fz);sc.add(ext);lobBox(.05,.14,.05,0x333333,fx,.6,fz);
+  lobBox(.52,.62,.4,0x9aa4ad,fx,.31,fz+.0,{rough:.6,metal:.3});ext.position.z=fz-.28;
+ });
+ [[-8.3,-1.65],[8.35,-1.65],[8.35,1.6]].forEach(([px,pz])=>{
+  const pot=new THREE.Mesh(new THREE.CylinderGeometry(.24,.19,.4,12),new THREE.MeshStandardMaterial({color:0xb8633b,roughness:.85}));
+  pot.position.set(px,.2,pz);sc.add(pot);
+  [[0,.78,0,.42],[.25,.62,.1,.3],[-.24,.66,-.08,.32]].forEach(([ox,oy,oz,r])=>{
+   const lf=new THREE.Mesh(new THREE.SphereGeometry(r,11,9),new THREE.MeshStandardMaterial({color:0x5f9450,roughness:.9}));
+   lf.position.set(px+ox,oy,pz+oz);sc.add(lf)});
+ });
+ // 走廊尽头窗: 昼夜天气透进来, 蹲点氛围
+ const endWinCol=aptSceneMode==='night'?0x2c3d63:aptSceneMode==='rain'?0x9db8c6:0xcfeaf7;
+ lobBox(.06,1.7,1.7,endWinCol,8.9,1.85,0,{emissive:endWinCol,ei:aptSceneMode==='night'?.35:.55,rough:.2});
+ lobBox(.08,1.78,.07,0x8c6a4a,8.88,1.85,0);lobBox(.08,.07,1.78,0x8c6a4a,8.88,1.85,0);
+ lobBox(.1,1.9,.1,0x8c6a4a,8.88,1.85,.88);lobBox(.1,1.9,.1,0x8c6a4a,8.88,1.85,-.88);
+ if(aptSceneMode==='night')for(let i=0;i<14;i++)lobBox(.03,.05,.05,0xffd98a,8.85,1.25+lobbyHash(i,curFl)*1.25,-.7+lobbyHash(i,9)*1.4,{emissive:0xffb84f,ei:1});
+ // 电梯轿厢内暖光 (开门时透出来)
+ lobBox(.05,2.3,1.55,0xffe2b0,-8.97,1.15,0,{emissive:0xffc46b,ei:.85,rough:.4});
+ lobSign('🛗',.5,.5,'#ffe2b0','#8c5636',-8.93,1.75,0,Math.PI/2);
+
+ // 楼道猫狗: 门口蹲守猫 / 走廊遛弯狗 / 电梯口睡觉猫
+ const lobbyPets=[];
+ const addLobbyPet=(kind,coat,belly,patch,pose,x,z,ry,walk)=>{
+  const pet=buildPet(kind,coat,belly,patch,pose);pet.phase=lobbyPets.length*2.3;
+  pet.g.position.set(x,0,z);pet.g.rotation.y=ry;sc.add(pet.g);
+  lobbyPets.push({pet,walk,x,z,dir:-1});return pet;
+ };
+ addLobbyPet('cat',0xe08a3e,0xf6e3c8,0,'sit',.62,-1.32,Math.PI/2+.4,null);
+ addLobbyPet('dog',0xf0ece2,0xffffff,0x8a5a3a,'walk',3.4,1.02,Math.PI,{min:-6.4,max:6.4,spd:.55});
+ addLobbyPet('cat',0x5a5a64,0xd8dce2,0,'sleep',7.45,1.42,.8,null); // 睡在尽头窗边, 不挡出生点相机
+ window.__lobbyDecor=()=>({floor:curFl,mode:aptSceneMode,posters:4,doors:5,camX:+cam.position.x.toFixed(2),playerX:+(typeof st!=='undefined'?st.x:0).toFixed(2),petPos:lobbyPets.map(a=>[+a.pet.g.position.x.toFixed(2),+a.pet.g.position.z.toFixed(2)]),pets:lobbyPets.length,cats:lobbyPets.filter(a=>a.pet.kind==='cat').length,dogs:lobbyPets.filter(a=>a.pet.kind==='dog').length,petX:lobbyPets.map(a=>+a.pet.g.position.x.toFixed(2)),legL:+myAvatar.legL.rotation.x.toFixed(3),legR:+myAvatar.legR.rotation.x.toFixed(3),armL:+myAvatar.armL.rotation.x.toFixed(3),armR:+myAvatar.armR.rotation.x.toFixed(3),walkT:+myAvatar.walkT.toFixed(2),decor:'carpet-wainscot-notice-extinguisher-endwindow-pets'});
  // 左侧 3D 电梯间 (x = -8.85)
  const elevMetal=new THREE.MeshStandardMaterial({color:0x9aa4ad,metalness:.55,roughness:.35});
  const elevFrame=new THREE.Mesh(new THREE.BoxGeometry(.2,2.45,1.8),new THREE.MeshStandardMaterial({color:0x59626a,roughness:.5}));
@@ -9069,8 +9523,24 @@ function enterAptLobby(startFloor=1,focusUnit=0){
    dp.position.set(dx,1.1,-1.96);dp.userData=info;doorGroup.add(dp);clickables.push(dp);
    const knob=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),new THREE.MeshStandardMaterial({color:0xe8c468,metalness:.7,roughness:.25}));
    knob.position.set(dx+.42,1.02,-1.87);doorGroup.add(knob);
-   const mat=new THREE.Mesh(new THREE.BoxGeometry(1.0,.02,.52),new THREE.MeshStandardMaterial({color:0xb5895a,roughness:.95}));
+   const mat=new THREE.Mesh(new THREE.BoxGeometry(1.0,.02,.52),new THREE.MeshStandardMaterial({color:[0xb5895a,0x9a4a3a,0x5f7d6b,0x7a6ba8,0xc08a3e][u-1],roughness:.95}));
    mat.position.set(dx,.01,-1.58);doorGroup.add(mat);
+   // 门口生活气: 春联/福字/猫眼门铃/鞋柜鞋子/快递包裹/雨伞 (确定性, 每户不同)
+   const dh=lobbyHash(curFl*5+u,u*3);
+   const dBox=(w,h,d2,color,x,y,z,rz=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d2),new THREE.MeshStandardMaterial({color,roughness:.85}));
+    m.position.set(x,y,z);if(rz)m.rotation.z=rz;doorGroup.add(m);return m};
+   if(dh<.75){dBox(.17,1.25,.03,0xc23a2a,dx-.78,1.35,-1.95);dBox(.17,1.25,.03,0xc23a2a,dx+.78,1.35,-1.95);
+    const fu=dBox(.34,.34,.03,0xd64533,dx,1.02,-1.88,Math.PI/4)}
+   const peep=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,.04,10),new THREE.MeshStandardMaterial({color:0xe8c468,metalness:.7,roughness:.3}));
+   peep.rotation.x=Math.PI/2;peep.position.set(dx,1.48,-1.88);doorGroup.add(peep);
+   dBox(.09,.16,.05,0xf0e6d2,dx+.68,1.28,-1.93);
+   if(dh>.22){dBox(.72,.52,.34,0xa8763e,dx-.95,.26,-1.72);
+    [[-.14,0xc84b31],[.12,0xe8e4da]].forEach(([ox,sc2])=>{dBox(.11,.09,.3,sc2,dx-.95+ox,.57,-1.7);dBox(.11,.09,.3,sc2,dx-.8+ox,.57,-1.7)})}
+   if(dh>.45&&dh<.9){dBox(.42,.3,.34,0xc9a86a,dx+.92,.15,-1.7);dBox(.44,.04,.36,0xb08968,dx+.92,.32,-1.7)}
+   if(dh>=.9){const um=new THREE.Mesh(new THREE.CylinderGeometry(.16,.03,.62,10),new THREE.MeshStandardMaterial({color:0x5b7fa6,roughness:.8}));
+    um.position.set(dx+.9,.42,-1.72);um.rotation.z=.18;doorGroup.add(um);
+    const stand=new THREE.Mesh(new THREE.CylinderGeometry(.17,.15,.42,12),new THREE.MeshStandardMaterial({color:0x8c6a4a,roughness:.8}));
+    stand.position.set(dx+.9,.21,-1.72);doorGroup.add(stand)}
    const title=isHome?'⌂ 我家':isVacant?'待入住':!t.open?'神秘住户':(isLeg?'★':'')+t.name;
    const desc=isHome?(S.homeIntro||'欢迎来做客'):isVacant?'招租中 · 点门搬来安家':!t.open?'点击防盗门探索屋内':(tileIntro(t)||TPL_SAY[t.tpl]||'欢迎来做客');
    const tag=isHome?'我家':isVacant?'招租中':isOnline?'在线':!t.open?'未探索':'可拜访';
@@ -9149,10 +9619,10 @@ function enterAptLobby(startFloor=1,focusUnit=0){
   }catch(e){}
  };
  // 玩家位置与视角控制
- const st={x:-7.2,z:.4,yaw:-Math.PI/2,charYaw:Math.PI/2,dragging:false,lx:0,ly:0,moved:0,keys:{},elevAnim:0};
+ const st={x:-5.5,z:.4,yaw:-Math.PI/2,charYaw:Math.PI/2,dragging:false,lx:0,ly:0,moved:0,keys:{},elevAnim:0}; // 出生点离相机2.1m, 自己脑袋不再糊满前景
  const focusDoor=(uIdx)=>{
   const tx=doorX[Math.max(0,Math.min(4,uIdx-1))];
-  st.x=tx;st.z=.85;st.yaw=0;st.charYaw=Math.PI;
+  st.x=tx;st.z=.15;st.yaw=0;st.charYaw=Math.PI;
   selDoorRing.position.set(tx,1.14,-1.95);selDoorRing.visible=true;
  };
  if(focusUnit>0){const fu=focusUnit%100;if(fu>=1&&fu<=5)focusDoor(fu)}
@@ -9163,11 +9633,12 @@ function enterAptLobby(startFloor=1,focusUnit=0){
   elevLater(()=>closeElevator(),1800);
   renderHead();
   ledMat.map=makeLedTex(curFl);ledMat.needsUpdate=true;
+  floorSignMesh.material.map=(()=>{const cv=document.createElement('canvas');cv.width=512;cv.height=334;const c=cv.getContext('2d');c.fillStyle='#8c4a2b';c.fillRect(0,0,512,334);c.fillStyle='#ffe9c9';c.font='900 190px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(curFl+'F',256,172);const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;return tx})();floorSignMesh.material.needsUpdate=true;
   buildFloorDoors();
   spawnNpcWalkers();
   selDoorRing.visible=false;
   if(targetU>=1&&targetU<=5)focusDoor(targetU);
-  else{st.x=-7.2;st.z=.4;st.yaw=-Math.PI/2}
+  else{st.x=-5.5;st.z=.4;st.yaw=-Math.PI/2}
   joinLobbyRoom(curFl);
  };
  const openElevatorModal=()=>{
@@ -9211,14 +9682,7 @@ function enterAptLobby(startFloor=1,focusUnit=0){
  $('zoomOut').onclick=()=>{st.x=Math.max(-7.8,st.x-1.6)};
  $('zoomReset').onclick=()=>pressElevator('up');updateElevUI();
  let prevT=performance.now();
- const setAnim=(ch,moving)=>{
-  if(!ch||!ch.actions)return;
-  const want=moving&&ch.actions.walk?'walk':'idle';
-  if(ch.curAct!==want&&ch.actions[want]){
-   if(ch.curAct&&ch.actions[ch.curAct])ch.actions[ch.curAct].fadeOut(.15);
-   ch.actions[want].reset().fadeIn(.15).play();ch.curAct=want;
-  }
- };
+ const setAnim=(ch,moving,dt)=>{if(ch)charAnim(ch,dt,moving)}; // 走廊迈步摆臂(程序化兜底)
  const tick=()=>{
   __b3d.raf=requestAnimationFrame(tick);
   const now=performance.now(),dt=Math.min(.05,(now-prevT)/1000);prevT=now;
@@ -9242,15 +9706,13 @@ function enterAptLobby(startFloor=1,focusUnit=0){
   // 更新自己的小人位置与动画（按移动方向自然转身）
   myAvatar.g.position.set(st.x,0,st.z);
   myAvatar.g.rotation.y=st.charYaw;
-  setAnim(myAvatar,moving);
-  if(myAvatar.mixer)myAvatar.mixer.update(dt);
+  setAnim(myAvatar,moving,dt);
   // 更新其他真实玩家小人（平滑插值）
   remoteMap.forEach(r=>{
    const dx=r.tx-r.ch.g.position.x,dz=r.tz-r.ch.g.position.z,dist=Math.hypot(dx,dz);
    r.ch.g.position.x+=dx*.16;r.ch.g.position.z+=dz*.16;
    r.ch.g.rotation.y=r.tyaw;
-   setAnim(r.ch,dist>.03);
-   if(r.ch.mixer)r.ch.mixer.update(dt);
+   setAnim(r.ch,dist>.03,dt);
   });
   // 更新空闲漫步 NPC 小人
   npcList.forEach(n=>{
@@ -9259,9 +9721,16 @@ function enterAptLobby(startFloor=1,focusUnit=0){
    if(n.x>6.8||n.x<-6.8)n.dir*=-1;
    n.ch.g.position.set(n.x,0,n.z);
    n.ch.g.rotation.y=n.dir>0?Math.PI/2:-Math.PI/2;
-   setAnim(n.ch,true);
-   if(n.ch.mixer)n.ch.mixer.update(dt);
+   setAnim(n.ch,true,dt);
   });
+  lobbyPets.forEach(a=>{
+   if(a.walk){a.x+=a.dir*a.walk.spd*dt;
+    if(a.x>a.walk.max){a.x=a.walk.max;a.dir=-1}if(a.x<a.walk.min){a.x=a.walk.min;a.dir=1}
+    a.pet.g.position.x=a.x;a.pet.g.rotation.y=a.dir>0?0:Math.PI;
+    animatePet(a.pet,now/1000,true);
+   }else animatePet(a.pet,now/1000,false);
+  });
+  if(now-__mapSrvAt>8000)srvInjectMapNeighbors(); // 其他人搬进来/搬走, 门牌自动刷新
   const elevTarget=elevState==='open'?1:0;
   elevOpenAmt+=(elevTarget-elevOpenAmt)*Math.min(1,dt*4.5);
   if(Math.abs(elevTarget-elevOpenAmt)<.01)elevOpenAmt=elevTarget;
@@ -9273,10 +9742,11 @@ function enterAptLobby(startFloor=1,focusUnit=0){
    if(elevState==='calling'&&dir===elevDir)b.glowMat.opacity=.38+.22*Math.sin(now*.012);
   });
   if(lobbyViewTP){
-   const cx=Math.max(-8.4,Math.min(8.4,st.x+Math.sin(st.yaw)*2.1));
-   const cz=Math.max(-1.6,Math.min(1.85,st.z+Math.cos(st.yaw)*2.1));
-   cam.position.set(cx,1.85,cz);
-   cam.lookAt(st.x-Math.sin(st.yaw)*2.2,1.15,st.z-Math.cos(st.yaw)*2.2);
+   const cx=Math.max(-8.55,Math.min(8.4,st.x+Math.sin(st.yaw)*2.9));
+   const cz=Math.max(-1.6,Math.min(1.85,st.z+Math.cos(st.yaw)*2.9));
+   cam.position.set(cx,1.95,cz);
+   cam.lookAt(st.x-Math.sin(st.yaw)*2.6,1.0,st.z-Math.cos(st.yaw)*2.6);
+   myAvatar.g.visible=Math.hypot(cx-st.x,cz-st.z)>.9; // 相机被墙钳住贴脸时藏自己, 不糊满前景
   }else{
    cam.position.set(st.x,1.55,st.z);
    cam.lookAt(st.x-Math.sin(st.yaw)*4,1.45,st.z-Math.cos(st.yaw)*4);
@@ -9351,20 +9821,158 @@ function previewNeighbor(t){if(mode==='home')homeLayoutCache=layoutData();
   loadNeighborLayout(t);startRaid(t,value)};
  $('seizeBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}
   loadNeighborLayout(t);startRaid(t,value,true)}}
+
+// ---------- 可玩性三件: 房主反击 / 藏宝彩蛋 / 邻里恩怨剧情 ----------
+let __lastFun=null;
+function newRaidFun(total){const need=Math.max(8,Math.min(30,Math.round((total||100)*(.14+Math.random()*.08))));
+ return {alert:0,need,chasing:false,chaseLeftMs:0,caught:false,comp:0,compDue:0,escaped:false,escapeBonus:0,eggs:[],eggCoin:0,eggMiss:0,startedAt:Date.now()}}
+function raidFun(){return raidTarget&&raidTarget.fun?raidTarget.fun:null}
+function funState(){const f=raidFun()||__lastFun;if(!f)return null;
+ return {alert:f.alert,need:f.need,chasing:f.chasing,caught:f.caught,escaped:f.escaped,comp:f.comp,compDue:f.compDue,
+  chaseLeftMs:f.chasing?Math.max(0,f.chaseLeftMs):0,eggs:f.eggs.slice(),eggCoin:f.eggCoin,
+  ownerVisible:!!(typeof ownerChar!=='undefined'&&ownerChar&&ownerChar.g.visible)}}
+function funHudText(){const f=raidFun();if(!f)return'';
+ if(f.caught)return' · 🧹被房主抓住了！赔了 '+f.comp+' 金币';
+ if(f.chasing)return' · 🧹房主抄扫帚追来了！'+Math.ceil(Math.max(0,f.chaseLeftMs)/1000)+'秒内点结算逃跑，被抓赔钱';
+ return' · 👀房主警觉 '+Math.min(100,Math.round(f.alert/Math.max(1,f.need)*100))+'%'+(f.eggs.length?' · 🎁彩蛋×'+f.eggs.length:'')}
+function ensureBroom(){if(!ownerChar||ownerChar._broom)return;const g=new THREE.Group();
+ const stick=new THREE.Mesh(new THREE.CylinderGeometry(.022,.026,.95,10),new THREE.MeshStandardMaterial({color:0xa9743f,roughness:.7}));
+ stick.position.y=-.42;g.add(stick);
+ const head=new THREE.Mesh(new THREE.ConeGeometry(.17,.42,12),new THREE.MeshStandardMaterial({color:0xd9b36a,roughness:.95}));
+ head.position.y=-1.02;head.rotation.x=Math.PI;g.add(head);
+ g.position.set(0,-.3,.05);g.rotation.x=-.5;g.visible=false;ownerChar.armR.add(g);ownerChar._broom=g}
+function triggerOwnerChase(){const f=raidFun();if(!f||f.chasing||f.caught||mode!=='raid')return;
+ f.chasing=true;f.chaseLeftMs=15000;f.chaseTickAt=Date.now(); // 倒计时按tick真实间隔累计(单tick封顶400ms), 慢设备不被墙钟偷光时间
+ ensureChars();if(raidTarget&&raidTarget.t)placeOwner(raidTarget.t);ensureBroom();
+ if(ownerChar&&ownerChar._broom)ownerChar._broom.visible=true;
+ skillBanner('🧹 房主抄扫帚来了！');shake=Math.max(shake,.5);
+ toast('房主回家反击了！15秒内点「结算逃跑」，跑慢被抓要赔钱；继续砸也行，胆子够大就贪');
+ try{if(navigator.vibrate)navigator.vibrate([80,40,80])}catch(e){}
+ updateHud()}
+function ownerCaught(){const f=raidFun();if(!f||f.caught||mode!=='raid'||!raidTarget)return;
+ f.caught=true;f.chasing=false;
+ const pct=raidTotal?Math.min(1,raidDamage/Math.max(1,raidTotal)):0;
+ f.compDue=60+Math.round(pct*180)+Math.min(40,comboMax*2);
+ f.comp=Math.min(Math.max(0,S.coin||0),f.compDue);S.coin-=f.comp;save();refreshRes();
+ skillBanner('🧹 被房主抓住了！');shake=Math.max(shake,.7);
+ toast('被房主堵个正着！赔了 '+f.comp+' 金币'+(f.comp<f.compDue?'（应赔 '+f.compDue+'，金币不够先赔这些）':'')+'，强制结算');
+ try{if(navigator.vibrate)navigator.vibrate([120,50,160])}catch(e){}
+ const t=raidTarget.t,value=raidTarget.value;
+ redeem(t,value,Math.round(value*pct*.5),Math.round(4+pct*16))}
+function funTick(){const f=raidFun();if(!f||mode!=='raid')return;
+ const el=document.getElementById('funHud');if(el)el.textContent=funHudText();
+ if(!f.chasing||f.caught)return;
+ const nowT=Date.now();f.chaseLeftMs-=Math.min(400,Math.max(0,nowT-(f.chaseTickAt||nowT)));f.chaseTickAt=nowT;if(f.chaseLeftMs<=0){ownerCaught();return}
+ if(ownerChar&&ownerChar.g.visible){ // 房主追打: 进屋追角色, 俯视追上次命中家具
+  const tx=fp.active?fp.pos.x:(skillLastTarget?skillLastTarget.position.x:0);
+  const tz=fp.active?fp.pos.z:(skillLastTarget?skillLastTarget.position.z:0);
+  const dx=tx-ownerChar.g.position.x,dz=tz-ownerChar.g.position.z,d=Math.hypot(dx,dz);
+  if(fp.active&&d<.78){ownerCaught();return}
+  if(d>.55){const sp=Math.min(d,(fp.active?1.92:1.45)*.12);
+   const np={x:ownerChar.g.position.x+dx/d*sp,z:ownerChar.g.position.z+dz/d*sp};
+   try{fpCollide(np)}catch(e){}
+   ownerChar.g.position.x=np.x;ownerChar.g.position.z=np.z;
+   ownerChar.face=Math.atan2(dx,dz);ownerChar.g.rotation.y=ownerChar.face;
+   if(!fp.active)charAnim(ownerChar,.12,true,Math.abs(Math.sin(Date.now()*.012)))}}
+}
+function funOnSmash(o,dmg,broke){const f=raidFun();if(!f||mode!=='raid')return;
+ f.alert+=dmg+(broke?1:0);maybeEgg(o,broke);
+ if(!f.chasing&&!f.caught&&f.alert>=f.need)triggerOwnerChase();
+ const el=document.getElementById('funHud');if(el)el.textContent=funHudText()}
+const EGG_DEFS={
+ tv:{chance:.7,icon:'💸',name:'电视后面藏的私房钱',coin:[60,260]},
+ monitor:{chance:.5,icon:'💸',name:'显示器后面压的私房钱',coin:[40,160]},
+ fridge:{chance:.7,icon:'🍉',name:'冰箱里的冰镇西瓜',ult:40,coin:[10,40]},
+ fridge_single:{chance:.65,icon:'🍉',name:'冰箱里的冰镇西瓜',ult:40,coin:[10,40]},
+ fridge_double:{chance:.7,icon:'🍉',name:'双开门冰箱里的冰镇西瓜',ult:45,coin:[15,50]},
+ sofa:{chance:.45,icon:'🪙',name:'沙发缝里掉的硬币',coin:[20,90]},
+ sofa_l:{chance:.45,icon:'🪙',name:'沙发缝里掉的硬币',coin:[20,100]},
+ sofa2:{chance:.45,icon:'🪙',name:'沙发缝里掉的硬币',coin:[20,90]},
+ armchair:{chance:.4,icon:'🪙',name:'扶手椅垫子下的硬币',coin:[15,70]},
+ bed:{chance:.45,icon:'🧧',name:'枕头底下的红包',coin:[40,160]},
+ bed_single:{chance:.4,icon:'🧧',name:'枕头底下的红包',coin:[30,120]},
+ bunk_bed:{chance:.4,icon:'🧧',name:'床垫底下的红包',coin:[30,140]},
+ wardrobe:{chance:.35,icon:'🍫',name:'衣柜深处藏的零食钱',coin:[25,100]},
+ wardrobe2:{chance:.35,icon:'🍫',name:'衣柜深处藏的零食钱',coin:[25,100]},
+ drawer:{chance:.35,icon:'🪙',name:'抽屉夹层里的零钱',coin:[20,90]},
+ nightstand:{chance:.35,icon:'🧧',name:'床头柜里的小红包',coin:[25,100]},
+ bookshelf:{chance:.3,icon:'📖',name:'书里夹的私房钱',coin:[30,120]},
+ washer:{chance:.35,icon:'🪙',name:'洗衣机里忘掏的硬币',coin:[15,70]},
+ washer_top:{chance:.35,icon:'🪙',name:'洗衣机里忘掏的硬币',coin:[15,70]}};
+function eggProp(o,def){try{const g=new THREE.Group();
+ const isMelon=def.icon==='🍉';
+ const body=new THREE.Mesh(isMelon?new THREE.SphereGeometry(.24,18,14):new THREE.BoxGeometry(.34,.16,.24),
+  new THREE.MeshStandardMaterial({color:isMelon?0x4a8a4a:0xd4881e,roughness:.45}));
+ if(isMelon)body.scale.set(1.25,.85,.9);body.castShadow=true;g.add(body);
+ if(!isMelon){const band=new THREE.Mesh(new THREE.BoxGeometry(.36,.05,.26),
+  new THREE.MeshStandardMaterial({color:0xa8321e,roughness:.6}));g.add(band)}
+ g.position.set(o.position.x,.45,o.position.z);scene.add(g);
+ const t0=performance.now();(function step(){const k=(performance.now()-t0)/1300;
+  if(k>=1){scene.remove(g);return}
+  g.position.y=.45+Math.sin(Math.min(1,k)*Math.PI)*.85;g.rotation.y=k*7;requestAnimationFrame(step)})()}catch(e){}}
+function maybeEgg(o,broke){const f=raidFun();if(!f||o.userData._eggDone)return;
+ const def=EGG_DEFS[o.userData.id];if(!def||f.eggs.length>=3)return;
+ // 砸碎必判定一次高概率; 没砸碎时每锤也有机会翻出来(电视后/冰箱里藏不住); 连翻4次没有必出一个
+ if(f.eggMiss<4&&Math.random()>def.chance*(broke?1:.55)){f.eggMiss++;return}
+ f.eggMiss=0;
+ o.userData._eggDone=true;
+ const coin=def.coin?Math.round(def.coin[0]+Math.random()*(def.coin[1]-def.coin[0])):0;
+ if(coin)gain(0,coin);if(def.ult)addUltEnergy(def.ult);
+ f.eggs.push(def.icon+def.name+(coin?' +'+coin+'金币':'')+(def.ult?' 气槽+'+def.ult:''));
+ f.eggCoin+=coin;
+ if(!S.eggStats||typeof S.eggStats!=='object')S.eggStats={n:0,coin:0};
+ S.eggStats.n++;S.eggStats.coin+=coin;save();
+ const el=document.createElement('div');el.className='eggPop';
+ el.textContent='🎁 彩蛋！'+def.icon+' '+def.name+(coin?' +'+coin+'金币':'')+(def.ult?' 气槽+'+def.ult:'');
+ view.appendChild(el);setTimeout(()=>el.remove(),1450);
+ eggProp(o,def);lootSound(true);shake=Math.max(shake,.35);
+ toast('🎁 砸出彩蛋：'+def.name+(coin?'，金币+'+coin:'')+(def.ult?'，吃瓜回气+'+def.ult:'')+'！房主回来发现要气死了')}
+function settleRow(ico,main,val,cls,small){return '<div class="settleRow '+(cls||'')+'"><span class="ico">'+ico+'</span><span class="main">'+main+(small?'<small>'+small+'</small>':'')+'</span>'+(val?'<span class="val">'+val+'</span>':'')+'</div>'}
+function eggShort(e){ // 彩蛋长名 -> 短名+金额, 一行一个
+ const m=String(e).match(/^(.*?)\s*\+(\d+)金币(?:\s*气槽\+(\d+))?$/);
+ let name=(m?m[1]:String(e)).replace(/^[^\u4e00-\u9fa5]+/,'');
+ name=name.replace(/后面藏的|后面压的|垫子下的|底下的|深处藏的|夹层里的|里忘掏的|里夹的/g,'').replace(/里的/g,'')
+  .replace('电视私房钱','电视后私房钱').replace('显示器私房钱','显示器后私房钱')
+  .replace('扶手椅硬币','扶手椅下硬币').replace('衣柜零食钱','衣柜零食钱');
+ const val=m?('+'+m[2]+' 金币'+(m[3]?' · 气+'+m[3]:'')):'';
+ return {name,val}}
+function funSettleHTML(){const f=raidFun()||__lastFun;if(!f)return'';
+ let h='';
+ f.eggs.forEach(e=>{const s=eggShort(e);h+=settleRow('🎁',esc(s.name),esc(s.val),'good')});
+ if(f.caught)h+=settleRow('🧹','被房主抓住了','-'+f.comp+' 金币','bad',f.comp<f.compDue?'应赔 '+f.compDue+'，金币不够':'下次警觉满先逃');
+ else if(f.escaped)h+=settleRow('🏃','甩掉房主','+'+f.escapeBonus+' 金币','good');
+ return h}
+function settleHTML(o){ // o:{target,pct,combo,comboBonus,frag,coin,rows,note}
+ const pct=Math.round((o.pct||0)*100);
+ let h=lootRainHTML()+'<div class="settle"><div class="settleTarget">'+esc(o.target||'')+'</div>'
+  +'<div class="settleHero"><small>破坏度</small><strong>'+pct+'%</strong>'
+  +(o.combo>=2?'<span class="combo">🔥 '+o.combo+' 连砸'+(o.comboBonus?' · +'+o.comboBonus:'')+'</span>':'')+'</div>'
+  +'<div class="settleBar"><i style="width:'+pct+'%"></i></div>';
+ const cards=[];
+ if(o.frag!=null)cards.push('<div class="lootCard"><div class="ico">💎</div><b>+'+o.frag+'</b><span>碎片</span></div>');
+ if(o.coin!=null)cards.push('<div class="lootCard"><div class="ico">🪙</div><b>+'+o.coin+'</b><span>金币</span></div>');
+ if(cards.length)h+='<div class="settleLoot'+(cards.length===1?' one':'')+'">'+cards.join('')+'</div>';
+ if(o.rows)h+='<div class="settleRows">'+o.rows+'</div>';
+ if(o.note)h+='<div class="settleNote">'+o.note+'</div>';
+ return h+'</div>'}
+function settleModal(title,body,btns){modal(title,body,btns);
+ document.querySelector('#modal .box').classList.add('settleBox')}
+
 function startRaid(t,value,seize){const dep=tileDeposit(t,value);let usedCard=false;
  if(dep>0){const reqLvl=reqSmashTier(value),need=smashTierInfo(reqLvl),useLvl=pickSmashTier(reqLvl);
   if(!useLvl){toast(`对方房价 ${value} 金币，需要 ${need.icon}${need.name}，去商城购买吧！`);return}
   usedCard=true;if(!t.serverUserId){const tiers=ensureCardTiers();tiers[useLvl]--;ensureCardTiers();save()}
   toast(`${smashTierInfo(useLvl).icon}${smashTierInfo(useLvl).name}突破防砸金！`+(t.serverUserId?'结算时服务器扣卡':'剩余 '+smashCardBrief()))}
  comboN=0;comboMax=0;mode='raid';raidTarget={t,value,usedCard,seize:!!seize,clientRaidId:'c'+Date.now()+'_'+Math.random().toString(36).slice(2,8)};raidDamage=0;
- raidTotal=layoutHpTotal();
+ raidTotal=layoutHpTotal();raidTarget.fun=newRaidFun(raidTotal);__lastFun=raidTarget.fun;
  $('stage').className='';setTimeout(resize,50); // 俯视打砸要露出房间画布（explore 全屏地图会藏住 #view）
- $('hud').style.display='block';updateHud();toast(layoutLoadPending?'他家家具还在搬，好了自动摆齐；先点已到的家具打砸，砸够了点结算':'点家具打砸，砸够了点结算');renderTabs();
+ $('hud').style.display='block';updateHud();toast(layoutLoadPending?'他家家具还在搬，好了自动摆齐；先点已到的家具打砸，砸够了点结算':'武打打砸：轻击J · 重击K · 大招L；砸电视冰箱有彩蛋，房主警觉满了会抄扫帚追你');renderTabs();
  if(seize){raidDamage=raidTotal;redeem(t,value,0,12)}}
-function updateHud(){$('hud').innerHTML=`打砸 ${raidTarget.t.name}（${tileAddr(raidTarget.t)}）· 破坏度 ${Math.round(raidDamage/Math.max(1,raidTotal)*100)}%${comboN>=2?' · 🔥'+comboN+'连砸':''}${raidTarget.t.bounty?' · 🎯悬赏双倍':''}${raidTarget.t.pbounty?' · 🎯玩家悬赏+'+raidTarget.t.pbounty.reward:''} <button class="sbtn" id="settleBtn">结算</button>`;
+function updateHud(){$('hud').innerHTML=`打砸 ${raidTarget.t.name}（${tileAddr(raidTarget.t)}）· 破坏度 ${Math.round(raidDamage/Math.max(1,raidTotal)*100)}%${comboN>=2?' · 🔥'+comboN+'连砸':''}${raidTarget.t.bounty?' · 🎯悬赏双倍':''}${raidTarget.t.pbounty?' · 🎯玩家悬赏+'+raidTarget.t.pbounty.reward:''}<span id="funHud">${funHudText()}</span> <button class="sbtn" id="settleBtn">${raidFun()&&raidFun().chasing?'结算逃跑':'结算'}</button>`;
  const b=$('settleBtn');if(b)b.onclick=()=>{const pct=raidDamage/Math.max(1,raidTotal);
   redeem(raidTarget.t,raidTarget.value,Math.round(raidTarget.value*pct*.5),Math.round(4+pct*16))}}
 let redeeming=false;function redeem(t,value,ransom,frags){if(redeeming)return;
+ const _f=raidFun();if(_f&&_f.chasing&&!_f.caught&&!_f.escaped){_f.escaped=true;_f.chasing=false;_f.escapeBonus=40;gain(0,40);toast('🏃 甩掉房主了！逃跑奖励金币+40')}
  if(t.serverUserId&&srvOn()&&authState().token){redeeming=true;srvSettle(t).then(ok=>{if(!ok){redeeming=false;redeemLocal(t,value,ransom,frags)}});return}
  redeemLocal(t,value,ransom,frags)}
 function redeemLocal(t,value,ransom,frags){if(redeeming)return;redeeming=true;exitFP(true);ensureDay();S.tasks.raid=(S.tasks.raid||0)+1;mode='explore';$('stage').className='explore';$('hud').style.display='none';setTimeout(resize,50);
@@ -9372,29 +9980,30 @@ function redeemLocal(t,value,ransom,frags){if(redeeming)return;redeeming=true;ex
  const dep=tileDeposit(t,value);
  let pbTxt='';
  if(t.pbounty){
-  if(pct>0&&t.pbounty.server)pbTxt='<br>🎯 服务器悬赏本次未发放：降级本地结算的打砸没有服务器记录，赏金需服务器校验防刷，可重新接单砸成再领。';
+  if(pct>0&&t.pbounty.server)pbTxt=settleRow('🎯','悬赏未发放','','bad','本地结算无服务器记录');
   else if(pct>0){gain(0,t.pbounty.reward);if(t.pbounty.sim)pbMarkSimDone(t.pbounty.id);
-   pbTxt='<br>🎯 <b>玩家悬赏完成，赏金 +'+t.pbounty.reward+' 金币</b>（'+esc(t.pbounty.publisher||'发布者')+' 预付托管'+(t.pbounty.sim?'，单机模拟':'')+'）。'}
-  else pbTxt='<br>🎯 破坏度为 0，悬赏未完成，赏金未发放，可再接再砸。'}
+   pbTxt=settleRow('🎯','玩家悬赏','+'+t.pbounty.reward+' 金币','good',esc(t.pbounty.publisher||'发布者')+' 托管'+(t.pbounty.sim?' · 单机模拟':''))}
+  else pbTxt=settleRow('🎯','悬赏未完成','','bad','破坏度为 0')}
  let title,body;
  if(dep>0){const pay=Math.max(10,Math.round(dep*pct));gain(0,pay);t.deposit=0;
-  title='防砸金抵扣，'+t.name+' 保住了家';
-  body=lootRainHTML()+'你用打砸卡突破，破坏度 '+Math.round(pct*100)+'%'+(comboMax>=2?' · 最高 <b>'+comboMax+' 连砸</b>':'')
-   +'。<br><span class="lootBig">战利品：金币 +'+pay+'</span>'+pbTxt+'<br>房主提前放置的防砸金 '+dep+' 金币抵扣赎回，他家保留原样，防砸金已消耗，他需重新放置才能再受保护。'}
+  title='🛡️ 防砸金抵扣';
+  recordGrudge('out',t,pct,null,{caught:!!(raidFun()&&raidFun().caught),comp:raidFun()?raidFun().comp:0,escaped:!!(raidFun()&&raidFun().escaped),eggs:raidFun()?raidFun().eggs.length:0});
+  body=settleHTML({target:t.name,pct,combo:comboMax,coin:pay,
+   rows:pbTxt+funSettleHTML()+feudSettleHTML(t),note:'他家保住了 · 防砸金已消耗'})}
  else{let f=Math.max(2,Math.round(frags*pct)||4),lc=Math.round(60+140*pct);
   const comboBonus=Math.min(60,comboMax*3);lc+=comboBonus;
   let bountyTxt='';
-  if(t.spring&&pct>0){f*=3;lc*=3;S.springBounty={date:dateKey(nowMs()),done:1};bountyTxt='<br>🧧 <b>春节节日悬赏完成，战利品三倍！</b>明天刷新新活动房。'}
-  else if(t.bounty&&pct>0){f*=2;lc*=2;S.bounty={date:dateKey(nowMs()),done:1};bountyTxt='<br>🎯 <b>今日悬赏完成，战利品双倍！</b>明天刷新新悬赏。'}
+  if(t.spring&&pct>0){f*=3;lc*=3;S.springBounty={date:dateKey(nowMs()),done:1};bountyTxt=settleRow('🧧','春节悬赏','战利品 ×3','good')}
+  else if(t.bounty&&pct>0){f*=2;lc*=2;S.bounty={date:dateKey(nowMs()),done:1};bountyTxt=settleRow('🎯','今日悬赏','战利品 ×2','good')}
   gain(f,lc);t.damaged=true;
-  title=(t.spring?'🧧 节日悬赏拿下！':t.bounty?'🎯 悬赏拿下！':'')+t.name+' 没放防砸金，默认不赎回';
-  body=lootRainHTML()+'破坏度 '+Math.round(pct*100)+'%'+(comboMax>=2?' · 最高 <b>'+comboMax+' 连砸</b>（连砸奖励金币 +'+comboBonus+'）':'')
-   +'。<br><span class="lootBig">战利品：碎片 +'+f+' · 金币 +'+lc+'</span>'+bountyTxt+pbTxt
-   +'<br>他没提前放置防砸金=默认不赎回，没有事后补救，他家受损降级。'}
- recordGrudge('out',t,pct);save();tutOnSettle();lootSound(pct>=.5||!!t.bounty||!!t.pbounty);
- modal(title,body,
+  title=t.spring?'🧧 悬赏拿下！':t.bounty?'🎯 悬赏拿下！':'🔨 砸完了！';
+  recordGrudge('out',t,pct,null,{caught:!!(raidFun()&&raidFun().caught),comp:raidFun()?raidFun().comp:0,escaped:!!(raidFun()&&raidFun().escaped),eggs:raidFun()?raidFun().eggs.length:0});
+  body=settleHTML({target:t.name+' · 没放防砸金',pct,combo:comboMax,comboBonus,frag:f,coin:lc,
+   rows:bountyTxt+pbTxt+funSettleHTML()+feudSettleHTML(t),note:'不赎回 · 他家受损降级'})}
+ save();tutOnSettle();lootSound(pct>=.5||!!t.bounty||!!t.pbounty);
+ settleModal(title,body,
   [['回我家',goHome],['继续寻宝',()=>{redeeming=false;raidTarget=null;showHomeLayout();mode='explore';mapView=(t.bounty||t.pbounty)?'china':'prov';renderMap();if(!t.bounty&&!t.pbounty)previewNeighbor(t)}]])}
-function goHome(){disposeBldg3D();exitFP(true);viewLayout=S.layoutType;refreshLayoutWalls();syncPlan();if(fpGroup){scene.remove(fpGroup);fpGroup=null;doorPivot=null}rtJoinOwn();redeeming=false;raidTarget=null;$('hud').style.display='none';mode='home';$('stage').className='';$('btnHome').className='hbtn on';$('btnExplore').className='hbtn';
+function goHome(){disposeBldg3D();const __zc=$('zoomCtrl');if(__zc)__zc.style.display='';exitFP(true);viewLayout=S.layoutType;refreshLayoutWalls();syncPlan();if(fpGroup){scene.remove(fpGroup);fpGroup=null;doorPivot=null}rtJoinOwn();redeeming=false;raidTarget=null;$('hud').style.display='none';mode='home';$('stage').className='';$('btnHome').className='hbtn on';$('btnExplore').className='hbtn';
  applyLayout(homeLayoutCache||S.layout||defaultLayout());selected=null;updateSelBar();resize();focusRoom('all',true);flushAllPending()}
 $('btnHome').onclick=goHome;
 $('btnExplore').onclick=()=>{exitFP(true);if(mode==='raid'||mode==='visit'){$('hud').style.display='none';raidTarget=null}if(mode==='home')homeLayoutCache=layoutData();mode='explore';mapView='china';
@@ -9969,11 +10578,12 @@ function damageDecal(o){if(o.userData.decal)return;
  else{m.rotation.x=-Math.PI/2;m.position.set(center.x,box.max.y+.012,center.z)}
  scene.add(m);o.userData.decal=m}
 let comboN=0,comboMax=0,comboAt=0,pendingPower=1;
+const SKILL_CD={light:320,heavy:6000};const skillReadyAt={light:0,heavy:0};let skillBusy=false,skillNoGain=false,skillLastTarget=null;
 // ---------- 打砸音效引擎（WebAudio 合成，无外部音频文件） ----------
 // 旧版 audioCtx 未声明，smashSound/creak/thump 读未声明变量抛 ReferenceError 被 catch 吞掉，实际一直没声音。
 let audioCtx=null,audioMaster=null,audioNoiseBuf=null,chargeNodes=null;
 const audioEvents=[];
-function audioLog(type,extra){audioEvents.push(Object.assign({type,at:Date.now(),state:audioCtx?audioCtx.state:'none'},extra||{}));if(audioEvents.length>80)audioEvents.splice(0,audioEvents.length-80)}
+function audioLog(type,extra){audioEvents.push(Object.assign({type,at:Date.now(),state:audioCtx?audioCtx.state:'none'},extra||{}));if(audioEvents.length>240)audioEvents.splice(0,audioEvents.length-240)}
 function ensureAudio(){try{
  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
   audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=.9;
@@ -10063,7 +10673,8 @@ function smash(o,power){power=Math.max(1,Math.min(3,Math.round(power||pendingPow
  if(!o._comboCounted)comboTick();o._comboCounted=false;
  const dmg=Math.min(power,Math.max(1,o.userData.hp));
  o.userData.hp-=dmg;raidDamage+=dmg;updateHud();shake=.22+power*.16;
- const broke=o.userData.hp<=0;
+ const broke=o.userData.hp<=0;skillLastTarget=o;
+ if(!skillNoGain)addUltEnergy(8+power*3);
  if(!o._whooshAt||Date.now()-o._whooshAt>700)swingSound(power);smashSound(power,broke,o.userData.id);wobble(o,power);
  dmgPop(power>1?'蓄力重锤 -'+dmg:'-'+dmg);
  try{if(navigator.vibrate)navigator.vibrate(broke?[55,35,85]:power>1?[70]:[28])}catch(e){}
@@ -10094,7 +10705,161 @@ function smash(o,power){power=Math.max(1,Math.min(3,Math.round(power||pendingPow
  else{damageDecal(o);
   if(o.userData.decal){const r=1-o.userData.hp/Math.max(1,o.userData.maxHp);
    o.userData.decal.scale.setScalar(.65+r*.85);o.userData.decal.material.opacity=.55+r*.45}
-  o.scale.multiplyScalar(.94);setTimeout(()=>o.scale.multiplyScalar(1/.94),100)}}
+  o.scale.multiplyScalar(.94);setTimeout(()=>o.scale.multiplyScalar(1/.94),100)}
+ funOnSmash(o,dmg,broke)}
+
+// ---------- 武打打砸: 轻击连环锤 / 重击旋风锤 / 大招天降神锤 ----------
+function ultEnergy(){if(typeof S.ultEnergy!=='number'||isNaN(S.ultEnergy))S.ultEnergy=100;
+ return Math.max(0,Math.min(100,S.ultEnergy))}
+function addUltEnergy(n){const before=ultEnergy();S.ultEnergy=Math.min(100,before+n);
+ if(S.ultEnergy>=100&&before<100){toast('☄️ 大招气槽满了！点「大招」天降神锤（L）');skillSound('ready')}
+ if(Math.floor(before/10)!==Math.floor(S.ultEnergy/10))save();skillUI()}
+function skillBanner(txt){const el=$('skillBanner');if(!el)return;el.textContent=txt;
+ el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
+function skillSound(kind){if(!ensureAudio())return;const t=audioCtx.currentTime+.01;
+ if(kind==='spin'){for(let i=0;i<3;i++){const tt=t+i*.16;
+   const src=audioCtx.createBufferSource();src.buffer=audioNoiseBuf;src.loop=true;
+   const f=audioCtx.createBiquadFilter();f.type='bandpass';f.Q.value=1.6;
+   f.frequency.setValueAtTime(400,tt);f.frequency.exponentialRampToValueAtTime(1900,tt+.12);
+   f.frequency.exponentialRampToValueAtTime(500,tt+.16);
+   const g=audioCtx.createGain();g.gain.setValueAtTime(0,tt);
+   g.gain.linearRampToValueAtTime(.14,tt+.08);g.gain.exponentialRampToValueAtTime(.001,tt+.18);
+   src.connect(f);f.connect(g);g.connect(audioMaster);src.start(tt);src.stop(tt+.2)}}
+ else if(kind==='ultFall'){toneHit(t,1500,180,.5,'sine',.09);noiseHit(t,.5,'bandpass',900,1.2,.07)}
+ else if(kind==='ultBoom'){noiseHit(t,.7,'lowpass',420,.7,.6);toneHit(t,150,32,.75,'sine',.5);
+  for(let i=0;i<6;i++)noiseHit(t+.05+i*.06,.08,'highpass',1300+Math.random()*1800,.8,.12)}
+ else if(kind==='ready'){[784,1046,1568].forEach((fr,i)=>toneHit(t+i*.07,fr,fr,.18,'triangle',.07))}
+ audioLog('skill',{kind})}
+function makeSkillHammer(scale){const g=new THREE.Group();
+ const wood=new THREE.MeshStandardMaterial({color:0xa9743f,roughness:.65});
+ const steel=new THREE.MeshStandardMaterial({color:0x9aa4ae,roughness:.32,metalness:.75});
+ const gold=new THREE.MeshStandardMaterial({color:0xe0a83c,roughness:.3,metalness:.7});
+ const handle=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,1.15,12),wood);
+ handle.position.y=-.45;handle.castShadow=true;g.add(handle);
+ const head=new THREE.Mesh(new THREE.CylinderGeometry(.21,.21,.62,18),steel);
+ head.rotation.z=Math.PI/2;head.castShadow=true;g.add(head);
+ [-.3,.3].forEach(x=>{const cap=new THREE.Mesh(new THREE.CylinderGeometry(.225,.225,.07,18),gold);
+  cap.rotation.z=Math.PI/2;cap.position.x=x;cap.castShadow=true;g.add(cap)});
+ g.scale.setScalar(scale||1);return g}
+function skillCenter(){ // 技能落点: 进屋=角色位置, 俯视=上次命中/家具质心
+ if(fp.active)return{x:fp.pos.x,z:fp.pos.z};
+ if(skillLastTarget&&placed.includes(skillLastTarget)&&skillLastTarget.userData.hp>0)
+  return{x:skillLastTarget.position.x,z:skillLastTarget.position.z};
+ const alive=placed.filter(o=>o.userData.hp>0);
+ if(!alive.length)return{x:0,z:0};
+ return{x:alive.reduce((a,o)=>a+o.position.x,0)/alive.length,
+        z:alive.reduce((a,o)=>a+o.position.z,0)/alive.length}}
+function aliveSorted(cx,cz,radius){return placed.filter(o=>o.userData.hp>0&&
+ Math.hypot(o.position.x-cx,o.position.z-cz)<=radius)
+ .sort((a,b)=>Math.atan2(a.position.z-cz,a.position.x-cx)-Math.atan2(b.position.z-cz,b.position.x-cx))}
+function skillRing(cx,cz,r0,r1,dur,color){const ring=new THREE.Mesh(
+  new THREE.RingGeometry(.92,1,48),
+  new THREE.MeshBasicMaterial({color:color||0xf7d774,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}));
+ ring.rotation.x=-Math.PI/2;ring.position.set(cx,.04,cz);scene.add(ring);
+ const t0=performance.now();
+ (function step(){const k=Math.min(1,(performance.now()-t0)/dur);
+  const r=r0+(r1-r0)*k;ring.scale.set(r,r,r);ring.material.opacity=.85*(1-k);
+  if(k<1)requestAnimationFrame(step);else{scene.remove(ring);ring.geometry.dispose();ring.material.dispose()}})()}
+function skillLight(){if(mode!=='raid'||skillBusy)return;
+ const now=Date.now();if(now<skillReadyAt.light)return;
+ const alive=placed.filter(o=>o.userData.hp>0);
+ if(!alive.length){toast('没有可砸的家具了，点结算');return}
+ skillReadyAt.light=now+SKILL_CD.light;ensureAudio();
+ if(fp.active){const o=nearestSmashTarget();if(o)charSmash(o,1)}
+ else{const c=skillCenter();
+  const o=alive.slice().sort((a,b)=>Math.hypot(a.position.x-c.x,a.position.z-c.z)-
+   Math.hypot(b.position.x-c.x,b.position.z-c.z))[0];
+  const hammer=makeSkillHammer(1.15);hammer.position.set(o.position.x,1.7,o.position.z);
+  hammer.rotation.z=.7;scene.add(hammer);swingSound(1);
+  const t0=performance.now();
+  (function step(){const k=Math.min(1,(performance.now()-t0)/190);
+   hammer.rotation.z=.7-1.5*k*k;hammer.position.y=1.7-.75*k*k;
+   if(k<1)requestAnimationFrame(step);
+   else{scene.remove(hammer);if(mode==='raid'&&placed.includes(o)&&o.userData.hp>0)smash(o,1)}})()}
+ skillUI()}
+function skillHeavy(){if(mode!=='raid'||skillBusy)return;
+ const now=Date.now();
+ if(now<skillReadyAt.heavy){toast('旋风锤冷却中，还要 '+Math.ceil((skillReadyAt.heavy-now)/1000)+' 秒');return}
+ const c=skillCenter(),radius=fp.active?2.3:2.7;
+ let targets=aliveSorted(c.x,c.z,radius);
+ if(!targets.length){ // 周围没家具就扩到全屋最近的几件, 不空放
+  targets=placed.filter(o=>o.userData.hp>0)
+   .sort((a,b)=>Math.hypot(a.position.x-c.x,a.position.z-c.z)-Math.hypot(b.position.x-c.x,b.position.z-c.z))
+   .slice(0,5)}
+ if(!targets.length){toast('没有可砸的家具了，点结算');return}
+ skillReadyAt.heavy=now+SKILL_CD.heavy;skillBusy=true;ensureAudio();
+ skillBanner('🌀 旋风锤！');skillSound('spin');shake=Math.max(shake,.45);
+ try{if(navigator.vibrate)navigator.vibrate([45,30,65])}catch(e){}
+ const spinG=new THREE.Group();spinG.position.set(c.x,0,c.z);scene.add(spinG);
+ const hammer=makeSkillHammer(1.5);hammer.position.set(radius*.72,1.0,0);
+ hammer.rotation.z=-1.2;spinG.add(hammer);
+ skillRing(c.x,c.z,.4,radius,720,0xe88a5a);
+ const face0=fp.face,t0=performance.now();comboTick();targets.forEach(o=>o._comboCounted=true);
+ targets.forEach((o,i)=>{setTimeout(()=>{if(mode==='raid'&&placed.includes(o)&&o.userData.hp>0)smash(o,2)},
+  90+i*Math.max(55,Math.min(130,560/Math.max(1,targets.length))))});
+ (function step(){const k=Math.min(1,(performance.now()-t0)/760);
+  spinG.rotation.y=-k*Math.PI*4; // 转两圈
+  hammer.position.y=1.0+Math.sin(k*Math.PI)*.35;
+  if(fp.active)fp.face=face0-k*Math.PI*4;
+  if(k<1)requestAnimationFrame(step);
+  else{scene.remove(spinG);if(fp.active)fp.face=face0;skillBusy=false;skillUI()}})();
+ skillUI()}
+function skillUlt(){if(mode!=='raid'||skillBusy)return;
+ if(ultEnergy()<100){toast('大招气槽 '+Math.round(ultEnergy())+'%，轻击/重击砸家具攒气');return}
+ const alive=placed.filter(o=>o.userData.hp>0);
+ if(!alive.length){toast('没有可砸的家具了，点结算');return}
+ S.ultEnergy=0;save();skillBusy=true;ensureAudio();
+ skillBanner('☄️ 天降神锤！');skillSound('ultFall');
+ const c0=skillCenter();
+ const c=fp.active?{x:c0.x+Math.sin(fp.face)*1.35,z:c0.z+Math.cos(fp.face)*1.35}:c0;
+ skillRing(c.x,c.z,.5,3.4,650,0xf7d774);
+ const hammer=makeSkillHammer(3.9);hammer.position.set(c.x,9.5,c.z);
+ hammer.rotation.z=.35;scene.add(hammer);
+ const t0=performance.now();
+ (function fall(){const k=Math.min(1,(performance.now()-t0)/650);
+  hammer.position.y=9.5-(9.5-1.35)*k*k;hammer.rotation.z=.35*(1-k);
+  if(k<1){requestAnimationFrame(fall);return}
+  skillSound('ultBoom');shake=1.25;skillRing(c.x,c.z,.6,5.2,700,0xfff3c4);
+  try{if(navigator.vibrate)navigator.vibrate([90,40,140])}catch(e){}
+  const targets=aliveSorted(c.x,c.z,99); // 全屋: 落点附近重砸, 远处冲击波轻砸
+  comboTick();targets.forEach(o=>o._comboCounted=true);
+  skillNoGain=true;
+  targets.forEach((o,i)=>{setTimeout(()=>{
+    if(mode==='raid'&&placed.includes(o)&&o.userData.hp>0)smash(o,Math.hypot(o.position.x-c.x,o.position.z-c.z)<=3.1?3:1);
+    if(i===targets.length-1)skillNoGain=false},
+   i*Math.max(28,Math.min(80,620/Math.max(1,targets.length))))});
+  const t1=performance.now();
+  (function rise(){const k2=Math.min(1,(performance.now()-t1)/850);
+   if(k2>.45)hammer.position.y=1.35+(k2-.45)*7;
+   if(k2<1)requestAnimationFrame(rise);
+   else{scene.remove(hammer);skillBusy=false;skillUI()}})()})();
+ skillUI()}
+function skillUI(){const bar=$('skillBar'),wrap=$('ultWrap');if(!bar)return;
+ const on=mode==='raid';bar.classList.toggle('show',on);wrap.classList.toggle('show',on);
+ view.classList.toggle('raid',on);if(!on)return;
+ const now=Date.now();
+ [['skLight',skillReadyAt.light,SKILL_CD.light],['skHeavy',skillReadyAt.heavy,SKILL_CD.heavy]]
+ .forEach(([id,ready,cd])=>{const b=$(id),left=Math.max(0,ready-now);
+  b.classList.toggle('cd',left>0);
+  b.style.setProperty('--cd',left>0?Math.round(left/cd*100)+'%':'0%');
+  b.querySelector('.skCd').textContent=left>0?(left>=1000?Math.ceil(left/1000):(left/1000).toFixed(1)):''});
+ const e=Math.round(ultEnergy());
+ $('ultFill').style.width=e+'%';$('ultPct').textContent=e+'%'+(e>=100?' · 就绪！':'');
+ $('skUlt').classList.toggle('ready',e>=100&&!skillBusy)}
+[['skLight',skillLight],['skHeavy',skillHeavy],['skUlt',skillUlt]].forEach(([id,fn])=>{
+ const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();fn()})});
+addEventListener('keydown',e=>{if(mode!=='raid'||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.code==='KeyJ'||e.code==='Digit1')skillLight();
+ else if(e.code==='KeyK'||e.code==='Digit2')skillHeavy();
+ else if(e.code==='KeyL'||e.code==='Digit3')skillUlt()});
+setInterval(()=>{ // 冷却刷新 + 连招断档清零(comboMax保留结算) + 技能栏显隐
+ if(mode==='raid'&&comboN>0&&Date.now()-comboAt>4500){comboN=0;comboUI();updateHud()}
+ funTick();skillUI()},120);
+function skillState(){return{energy:Math.round(ultEnergy()),busy:skillBusy,
+ lightCd:Math.max(0,skillReadyAt.light-Date.now()),
+ heavyCd:Math.max(0,skillReadyAt.heavy-Date.now()),
+ barShown:$('skillBar').classList.contains('show')}}
 
 // ---------- first-person door / corridor (built on demand) ----------
 let fpGroup=null,doorPivot=null,plateCanvas=null,plateTex=null;
@@ -10192,7 +10957,7 @@ function enterFP(title,plate,ret){
  $('fpHint').textContent='推门中…光线涌进来了';
  setTimeout(creak,420);
 }
-function enterHomeFP(){if(mode!=='home'){toast('先回我的房间，或在寻宝地图点邻居开门');return}rtJoinOwn();
+function enterHomeFP(){if(mode!=='home'){disposeBldg3D();goHome()}rtJoinOwn();
  enterFP('我家 '+doorPlate(S.addr)+' · 进屋',doorPlate(S.addr),'home');hideOwnerOnly()}
 function enterNeighborFP(t,value,visit){
  if(t.serverUserId&&!t.layout){api('/houses/'+encodeURIComponent(t.serverUserId)).then(full=>{t.layout=full.house.layout;t.layoutType=full.house.layoutType;enterNeighborFP(t,value,visit)}).catch(e=>toast('加载邻居房屋失败：'+e.message));return}
@@ -10203,7 +10968,7 @@ function enterNeighborFP(t,value,visit){
  if(mode==='home')homeLayoutCache=layoutData();
  loadNeighborLayout(t);
  comboN=0;comboMax=0;mode=visit?'visit':'raid';raidTarget={t,value,usedCard:!visit&&tileDeposit(t,value)>0,seize:false,clientRaidId:'c'+Date.now()+'_'+Math.random().toString(36).slice(2,8)};raidDamage=0;if(t.serverUserId)srvVisit(t);
- raidTotal=layoutHpTotal();
+ raidTotal=layoutHpTotal();if(!visit){raidTarget.fun=newRaidFun(raidTotal);__lastFun=raidTarget.fun}
  if(visit){$('hud').style.display='none';toast(layoutLoadPending?'参观模式：只能看，不能砸；他家家具还在搬，好了自动摆齐':'参观模式：只能看，不能砸')}
  else{$('hud').style.display='block';updateHud()}
  enterFP(t.name+' '+doorPlate(t.addr)+(visit?' · 参观':' · 进屋打砸'),doorPlate(t.addr),'explore');placeOwner(t);if(t.serverUserId)rtJoin(t.serverUserId);else rtClose();
@@ -10426,21 +11191,30 @@ function hideChars(){if(playerChar)playerChar.g.visible=false;
  const b=$('talkBubble');if(b){b.className='';b.dataset.dismissed=''}}
 function hideOwnerOnly(){if(ownerChar)ownerChar.g.visible=false;ownerTile=null;const b=$('talkBubble');if(b)b.className=''}
 function angleLerp(a,b,t){let d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*Math.min(1,t)}
+function procWalkAnim(c,dt,moving,swingK){ // 程序化迈步摆臂: 走廊/进屋/真人/NPC共用, 无GLB也不滑行
+ if(moving){c.walkT+=dt*11;const s=Math.sin(c.walkT);
+  c.legL.rotation.x=s*.78;c.legR.rotation.x=-s*.78; // 双腿交替迈开
+  c.armL.rotation.x=-s*.62;if(swingK==null)c.armR.rotation.x=s*.62; // 双臂反向摆
+  c.procGroup.rotation.z=s*.045;c.head.rotation.z=-s*.03;
+  c.g.position.y=Math.abs(Math.cos(c.walkT))*.045}
+ else{const k=Math.max(0,1-dt*10);
+  c.legL.rotation.x*=k;c.legR.rotation.x*=k;c.armL.rotation.x*=k;
+  if(swingK==null)c.armR.rotation.x*=k;
+  c.procGroup.rotation.z*=k;c.head.rotation.z*=k;c.g.position.y*=k}
+ if(swingK!=null){const t=swingK;
+  c.armR.rotation.x=t<.4?(-2.5*(t/.4)):( -2.5+3.1*((t-.4)/.6) )}}
 function charAnim(c,dt,moving,swingK){
- if(c.mixer){c.mixer.update(dt);
+ if(c.mixer&&c.actions&&(moving?c.actions.walk:(swingK!=null?c.actions.swing:true))){
+  if(c.glbRoot)c.glbRoot.visible=true;if(c.procGroup)c.procGroup.visible=false;
+  c.mixer.update(dt);
   const want=swingK!=null&&c.actions.swing?'swing':(moving&&c.actions.walk?'walk':'idle');
   if(want!==c.curAct&&c.actions[want]){
    if(c.curAct&&c.actions[c.curAct])c.actions[c.curAct].fadeOut(.15);
    c.actions[want].reset().fadeIn(.15).play();c.curAct=want}
   return}
- if(moving){c.walkT+=dt*10;const s=Math.sin(c.walkT);
-  c.legL.rotation.x=s*.62;c.legR.rotation.x=-s*.62;
-  c.armL.rotation.x=-s*.5;if(swingK==null)c.armR.rotation.x=s*.5;
-  c.g.position.y=Math.abs(Math.sin(c.walkT))*.05}
- else{c.legL.rotation.x*=.8;c.legR.rotation.x*=.8;c.armL.rotation.x*=.8;
-  if(swingK==null)c.armR.rotation.x*=.8;c.g.position.y*=.8}
- if(swingK!=null){const t=swingK;
-  c.armR.rotation.x=t<.4?(-2.5*(t/.4)):( -2.5+3.1*((t-.4)/.6) )}}
+ // 无GLB或GLB缺walk动作: 切回程序化小人迈步, 不滑行
+ if(c.glbRoot)c.glbRoot.visible=false;if(c.procGroup)c.procGroup.visible=true;
+ procWalkAnim(c,dt,moving,swingK)}
 function startSwing(o,power){if(fp.swingT!=null&&fp.swingT>=0){fp.swingQueue=fp.swingQueue||[];if(fp.swingQueue.length<6)fp.swingQueue.push({o,power:power||1});return}rtSendHammer(o);
  fp.swingT=0;fp.swingHit=false;fp.swingTarget=o;fp.swingPower=power||1;o._whooshAt=Date.now();swingSound(power||1);
  const c=o.position;fp.face=Math.atan2(c.x-fp.pos.x,c.z-fp.pos.z);
@@ -10473,7 +11247,7 @@ function updateTalkBubble(){const b=$('talkBubble');if(!b)return;if(rtPeers.size
  const d=Math.hypot(ownerChar.g.position.x-fp.pos.x,ownerChar.g.position.z-fp.pos.z);
  if(d>2.6){b.className='';b.dataset.key='';return}
  const t=ownerTile,dep=raidTarget?tileDeposit(t,raidTarget.value):0;
- const line=mode==='raid'?(dep>0?'我放了防砸金你还用打砸卡进来…手下留情啊！':'哎哎哎，别砸我家！我没放防砸金啊！')
+ const line=(raidFun()&&raidFun().chasing)?'站住！砸我家还想跑？赔钱！':mode==='raid'?(dep>0?'我放了防砸金你还用打砸卡进来…手下留情啊！':'哎哎哎，别砸我家！我没放防砸金啊！')
   :'欢迎来做客！「'+(t.intro||'温馨小家，欢迎来做客！')+'」随便看，点交涉可以说常用语。';
  const key=t.name+'|'+line;
  if(b.dataset.key!==key){b.dataset.key=key;
@@ -10597,7 +11371,7 @@ function fpUpdate(dt){
   if(T>=2.95){fp.phase='roam';
    if(planActive()){fpCollide(fp.pos)}else if(mode==='home'){fp.pos.set(doorX()-1.1,1.6,Math.min(.7,RD/2-2.1));fpCollide(fp.pos);fp.face=Math.atan2(1.1,1.1);fp.yaw=Math.atan2(fp.pos.x-doorX(),fp.pos.z-Math.min(1.8,RD/2-1))}
    else{fp.pos.set(doorX(),1.6,Math.min(1.8,RD/2-1))}
-   $('fpHint').textContent=mode==='raid'?'点家具挥锤 · 长按「挥锤砸」蓄力重锤 · 连砸有 combo · 砸够点结算':'控制角色走动参观 · 靠近房主可交涉';
+   $('fpHint').textContent=mode==='raid'?'轻击J一锤一锤 · 重击K旋风锤 · 大招L天降神锤 · 点家具也可砸 · 砸够点结算':'控制角色走动参观 · 靠近房主可交涉';
    toast(mode==='raid'?'进来了！这就是他家的布置':mode==='visit'?'进来参观了，只能看不能砸':'欢迎回家')}
  }else{
   let mx=fp.joyX,mz=fp.joyY;
@@ -10640,8 +11414,10 @@ const m=Math.hypot(mx,mz);let moving=false;
   if(ownerChar&&ownerChar.g.visible){ownerChar.face=angleLerp(ownerChar.face,
     Math.atan2(fp.pos.x-ownerChar.g.position.x,fp.pos.z-ownerChar.g.position.z),dt*3);
    ownerChar.g.rotation.y=ownerChar.face;
-   ownerChar.armL.rotation.x=Math.sin(performance.now()*.0016)*.14-.15;
-   ownerChar.armR.rotation.x=-Math.sin(performance.now()*.0016)*.14-.15;
+    if(raidFun()&&raidFun().chasing){charAnim(ownerChar,dt,true,Math.abs(Math.sin(performance.now()*.011)));
+     ownerChar.armR.rotation.x=-2.1+Math.sin(performance.now()*.02)*.9}
+    else{ownerChar.armL.rotation.x=Math.sin(performance.now()*.0016)*.14-.15;
+    ownerChar.armR.rotation.x=-Math.sin(performance.now()*.0016)*.14-.15}
    ownerChar.head.rotation.z=Math.sin(performance.now()*.0011)*.05}
   updateTalkBubble();rtTick(dt);
   if(fp.view==='third'){
@@ -10836,7 +11612,7 @@ function openProfile(tab){const p=ensureProfile();
   +'<button class="bigbtn" id="profSigninBtn" style="margin-top:0">每日签到</button>'
   +'<button class="bigbtn alt" id="profSaveCodeBtn">存档码导出 / 导入</button>'
   +'<div style="font-size:12px;color:#96754e;margin-top:8px">存档码带校验，复制到另一台设备导入即可恢复全部进度（家具/金币/地址）；复制不完整会报错、不会覆盖现有存档。服务器模式下房屋还会同步到服务器，邻居能看到你的布置。</div>';
- const body='<div class="profHead">'+avatarHTML(p,54)+'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:18px">'+esc(p.nick)+'</b><button class="sbtn" id="copyIdBtn" type="button" style="padding:3px 10px;font-size:12px;border-radius:999px">复制 ID</button></div></div>'
+ const body='<div class="profHead">'+avatarHTML(p,54)+'<div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:18px">'+esc(p.nick)+'</b><button class="sbtn" id="copyIdBtn" type="button" style="padding:3px 10px;font-size:12px;border-radius:999px">复制永久ID</button></div><div style="font-size:12px;color:#96754e;margin-top:2px">永久ID：<b id="myPublicId">'+esc(authState().publicId||'登录服务器后发放')+'</b> · 终身不变，搬家改名都不变，别人可在悬赏里搜它锁定你</div></div></div>'
   +'<div class="profTabs" role="tablist">'+PROF_TABS.map(([id,label])=>
    '<button class="profTab'+(__profTab===id?' on':'')+'" data-proftab="'+id+'" role="tab" aria-selected="'+(__profTab===id)+'">'+label+'</button>').join('')+'</div>'
   +pane('overview',overview)+pane('look',look)+pane('server',server)+pane('save',saveTab);
@@ -10861,9 +11637,9 @@ function openProfile(tab){const p=ensureProfile();
   if(typeof srvSyncHouseSoon==='function')srvSyncHouseSoon();
   reopenProfile();toast('装扮已换，进屋看看新造型')});
  $('profMoveBtn').onclick=()=>{$('modal').style.display='none';__profDraft=null;openAddrForm()};
- if($('copyIdBtn'))$('copyIdBtn').onclick=()=>{const uid=(S.auth&&S.auth.userId)||p.id;
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(uid).then(()=>toast('ID 复制成功：'+uid)).catch(()=>toast('ID：'+uid))}
-  else{const ta=document.createElement('textarea');ta.value=uid;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('ID 复制成功：'+uid)}catch(e){toast('ID：'+uid)}ta.remove()}};
+ if($('copyIdBtn'))$('copyIdBtn').onclick=()=>{const uid=authState().publicId;if(!uid){toast('先在「服务器」页登录，服务端会发永久ID');return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(uid).then(()=>toast('永久ID复制成功：'+uid)).catch(()=>toast('永久ID：'+uid))}
+  else{const ta=document.createElement('textarea');ta.value=uid;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('永久ID复制成功：'+uid)}catch(e){toast('永久ID：'+uid)}ta.remove()}};
  if($('profHelpBtn'))$('profHelpBtn').onclick=()=>{$('modal').style.display='none';__profDraft=null;$('btnMore').click()};
  $('depPlaceBtn').onclick=()=>{placeDeposit();reopenProfile()};
  $('depWithdrawBtn').onclick=()=>{withdrawDeposit();reopenProfile()};
@@ -11013,9 +11789,9 @@ async function api(path,opts){opts=opts||{};const a=authState();const url=server
  if(!r.ok){const err=new Error((data&&data.error)||('服务器返回 '+r.status));err.status=r.status;err.data=data;throw err}
  return data}
 async function authRegister(account,password){const d=await api('/register',{method:'POST',body:{account,password}});
- Object.assign(authState(),{token:d.token,account:d.account,userId:d.user&&d.user.id,provider:'mock'});save();renderProfileBtn();return d}
+ Object.assign(authState(),{token:d.token,account:d.account,userId:d.user&&d.user.id,publicId:d.user&&d.user.publicId,provider:'mock'});save();renderProfileBtn();return d}
 async function authLogin(account,password){const d=await api('/login',{method:'POST',body:{account,password}});
- Object.assign(authState(),{token:d.token,account:d.account,userId:d.user&&d.user.id,provider:'mock'});save();renderProfileBtn();return d}
+ Object.assign(authState(),{token:d.token,account:d.account,userId:d.user&&d.user.id,publicId:d.user&&d.user.publicId,provider:'mock'});save();renderProfileBtn();return d}
 
 
 // ---------- 真人实时碰面（SSE 下行 + POST 上行；断了不影响异步玩法） ----------
@@ -11172,11 +11948,45 @@ function srvBarShow(txt,btnTxt,btnFn){const bar=$('srvBar');if(!bar)return;
 function srvBarHide(){const bar=$('srvBar');if(bar){bar.className='';resize()}}
 function relTime(t){const d=Date.now()-t;if(d<60000)return'刚刚';if(d<3600000)return Math.floor(d/60000)+' 分钟前';
  if(d<86400000)return Math.floor(d/3600000)+' 小时前';return new Date(t).toLocaleString()}
+// ---------- 永久ID锁定追踪: 个人事件通道,目标搬家/改名实时弹窗(离线补发) ----------
+let trackES=null,trackQueue=[],trackSeen=new Set(),trackShowing=false,__trackLast=null;
+function trackState(){return{publicId:authState().publicId||null,connected:!!trackES,queued:trackQueue.length,last:__trackLast}}
+function closeTrackEvents(){if(trackES){try{trackES.close()}catch(e){}trackES=null}}
+function connectTrackEvents(){if(!srvOn()||!authState().token||typeof EventSource==='undefined')return;closeTrackEvents();
+ try{trackES=new EventSource(serverUrl()+'/events/stream?token='+encodeURIComponent(authState().token))}catch(e){trackES=null;return}
+ trackES.onmessage=ev=>{try{const d=JSON.parse(ev.data);
+  if(d.publicId&&authState().publicId!==d.publicId){authState().publicId=d.publicId;save()}
+  if(d.type==='hello'&&Array.isArray(d.notifications))d.notifications.forEach(queueTrackNotif);
+  if(d.type==='track'&&d.notification)queueTrackNotif(d.notification)}catch(e){}};
+ trackES.onerror=()=>{/* EventSource自动重连,hello补发未读,seen去重不重复弹 */}}
+function queueTrackNotif(n){if(!n||!n.id||trackSeen.has(n.id))return;trackSeen.add(n.id);
+ trackQueue.push(n);__trackLast=n;maybeShowTrackNotif()}
+function maybeShowTrackNotif(){if(trackShowing||!trackQueue.length)return;
+ if($('modal')&&$('modal').style.display==='flex')return; // 等当前弹窗关了再弹,不打断操作
+ if(!(window.__ld&&__ld.playable))return;
+ const n=trackQueue.shift();trackShowing=true;
+ api('/notifications/ack',{method:'POST',body:{ids:[n.id]}}).catch(()=>{});
+ const what=n.kind==='rename'?'改名了':n.kind==='move'?'搬家了':'搬家又改名了';
+ const lines=[];
+ if(n.oldNick!==n.newNick)lines.push('昵称：<b>'+esc(n.oldNick)+'</b> → <b>'+esc(n.newNick)+'</b>');
+ if(n.newAddr)lines.push('新地址：<b>'+esc(addrStr(n.newAddr))+'</b>'
+  +(n.oldAddr&&JSON.stringify(n.oldAddr)!==JSON.stringify(n.newAddr)?'<br>原地址：'+esc(addrStr(n.oldAddr)):''));
+ modal('🎯 锁定目标'+what,'<div class="pbItem"><b>'+esc(n.newNick)+'家</b> · 永久ID <b>'+esc(n.targetPublicId)+'</b>（不变）<small>'
+  +lines.join('<br>')+'<br>你锁定了他，他搬到哪、改什么名都会通知你。</small></div>',
+  [['去看看他新家',async()=>{trackShowing=false;await goTrackedHouse(n.targetId,n.newNick)}],
+   ['知道了',()=>{trackShowing=false;setTimeout(maybeShowTrackNotif,350)},true]])}
+async function goTrackedHouse(userId,nick){try{const full=await api('/houses/'+encodeURIComponent(userId));const h=full.house;
+  const t={kind:'neighbor',name:(nick||h.nick)+'家',addr:h.addr,tpl:'温馨',intro:h.intro,look:h.look,
+   deposit:h.deposit,_value:h.value,serverUserId:userId,publicId:h.publicId,layout:h.layout,
+   layoutType:h.layoutType,open:true,protectionUntil:h.protectionUntil,damaged:h.damaged};
+  if(mode==='home')homeLayoutCache=layoutData();mode='explore';$('stage').className='explore';showRandomVisit(t)}
+ catch(e){toast('打开他家失败：'+e.message)}}
+setInterval(maybeShowTrackNotif,800);
 async function srvPoll(silent){ // 拉被砸动态，更新红点；有新的被砸且没在弹窗时提醒一次
  if(!srvOn()||!authState().token)return;
  try{const a=authState();
   const me=await api('/me');
-  if(me.user){a.userId=me.user.id;S.smashCards=me.user.smashCards;save();refreshRes()}
+  if(me.user){a.userId=me.user.id;a.publicId=me.user.publicId;S.smashCards=me.user.smashCards;save();refreshRes()}
   const raids=(await api('/raids/mine')).raids||[];
   const seen=a.notifSeenAt||0,ev=[];
   raids.forEach(r=>{const mine=r.targetUserId===a.userId;
@@ -11197,9 +12007,9 @@ async function srvConnect(){ // 拉配置+公告+打砸卡数，失败自动降�
  try{const d=await api('/config');window.__srvCfg=d.config;__srvOnline=true;
   const ann=d.config&&d.config.announcement;
   if(ann&&authState().annDismissed!==ann)srvBarShow('公告：'+ann);
-  await srvPoll(false);renderSrvBtn();rtJoinOwn();
+  await srvPoll(false);renderSrvBtn();rtJoinOwn();connectTrackEvents();
   clearInterval(__srvPollT);__srvPollT=setInterval(()=>srvPoll(true),45000);
-  return true}catch(e){__srvOnline=false;authState().serverMode=false;save();renderSrvBtn();rtClose();
+  return true}catch(e){__srvOnline=false;authState().serverMode=false;save();renderSrvBtn();rtClose();closeTrackEvents();
   srvBarShow('连不上服务器（'+e.message+'），已降级单机模式，模拟邻居照常玩。','重新连接',async()=>{
    authState().serverMode=true;save();srvBarHide();toast('正在重新连接服务器…');
    if(await srvConnect())toast('服务器已连接，真人邻居上线')});
@@ -11220,7 +12030,7 @@ function serverHTML(){const a=authState();
 function bindServerUI(){const a=authState();
  const readUrl=()=>{a.server=($('srvUrl').value||'').trim();save()};
  $('srvToggle').onclick=async()=>{readUrl();a.serverMode=!a.serverMode;save();
-  if(a.serverMode){toast('正在连接服务器…');if(await srvConnect()){toast('服务器模式已开启');srvSyncHouseSoon()}}
+  if(a.serverMode){toast('正在连接服务器…');if(await srvConnect()){toast('服务器模式已开启');srvSyncHouseSoon()}}else closeTrackEvents();
   openProfile()};
  $('srvReg').onclick=async()=>{readUrl();try{a.serverMode=true;await authRegister($('srvAccount').value.trim(),$('srvPass').value);
   await srvConnect();await srvSyncHouse();toast('注册成功，房屋已上传');openProfile()}catch(e){toast('注册失败：'+e.message)}};
@@ -11285,7 +12095,7 @@ async function openServerNeighbors(onlyOnline=false){
    return '<div class="nbCard" style="'+(isOn?'border-color:#6db852;background:#f8fcf6':'')+'"><div class="nbName" style="display:flex;align-items:center;justify-content:space-between"><span>'+esc(n.nick)+'家</span>'+stateBadge+'</div>'
    +'<div class="nbAddr">'+esc(addrStr(n.addr))+'</div>'
    +(n.intro?'<div class="nbIntro">“'+esc(n.intro)+'”</div>':'')
-   +'<div class="nbTags"><span class="nbTag">价值 '+n.value+' 金币</span><span class="nbTag">'+(n.area||100)+'㎡</span>'
+   +'<div class="nbTags">'+(n.publicId?'<span class="nbTag">永久ID '+esc(n.publicId)+'</span>':'')+'<span class="nbTag">价值 '+n.value+' 金币</span><span class="nbTag">'+(n.area||100)+'㎡</span>'
    +(n.deposit>0?'<span class="nbTag dep">防砸金 '+n.deposit+' · 需打砸卡</span>':'<span class="nbTag open">未放防砸金 · 可直接砸</span>')
    +(protMs>0?'<span class="nbTag prot">保护期约 '+fmtProt(protMs)+'</span>':'')
    +(n.damaged?'<span class="nbTag dep">受损待修复</span>':'')
@@ -11293,7 +12103,8 @@ async function openServerNeighbors(onlyOnline=false){
    +'<div class="nbBtns"><button data-srvvisit="'+i+'">开门参观</button>'
    +'<button class="alt" data-srvraid="'+i+'"'+(raidOff?' disabled':'')+'>'+raidLabel+'</button>'
    +'<button class="alt" data-srvmove="'+i+'">搬到他附近</button>'
-   +'<button class="alt" data-srvbounty="'+i+'">🎯 悬赏砸他家</button></div></div>'}).join('')
+   +'<button class="alt" data-srvbounty="'+i+'">🎯 悬赏砸他家</button>'
+   +'<button class="alt" data-srvtrack="'+i+'">'+(n.tracked?'🔓 已锁定':'🔒 锁定')+'</button></div></div>'}).join('')
   :'<div class="nbCard">'+(onlyOnline?'当前暂时没有其他在线邻居，切到「已装修」依然可以参观/打砸哦。':'还没有其他已装修的邻居，快去邀请朋友一起装修串门吧。')+'</div>';
  const body=filterBar+inbox+cardsHtml;
  modal('已装修邻居',body,[['刷新',()=>openServerNeighbors(onlyOnline)],['关闭',null,true]]);
@@ -11310,7 +12121,12 @@ async function openServerNeighbors(onlyOnline=false){
  document.querySelectorAll('[data-srvvisit]').forEach(b=>b.onclick=()=>go(+b.dataset.srvvisit,t=>enterNeighborFP(t,t._value,true)));
  document.querySelectorAll('[data-srvraid]').forEach(b=>b.onclick=()=>go(+b.dataset.srvraid,t=>previewNeighbor(t)));
  document.querySelectorAll('[data-srvmove]').forEach(b=>b.onclick=()=>{const n=list[+b.dataset.srvmove];$('modal').style.display='none';moveNearFriend({name:n.nick+'家',addr:n.addr})});
- document.querySelectorAll('[data-srvbounty]').forEach(b=>b.onclick=()=>{const n=list[+b.dataset.srvbounty];if(n)openPlayerBounty({serverTarget:n})})}
+ document.querySelectorAll('[data-srvbounty]').forEach(b=>b.onclick=()=>{const n=list[+b.dataset.srvbounty];if(n)openPlayerBounty({serverTarget:n})});
+ document.querySelectorAll('[data-srvtrack]').forEach(b=>b.onclick=async()=>{const n=list[+b.dataset.srvtrack];if(!n)return;
+  try{if(n.tracked){await api('/tracks/'+encodeURIComponent(n.userId),{method:'DELETE'});n.tracked=false;b.textContent='🔒 锁定';toast('已取消锁定 '+n.nick)}
+   else{await api('/tracks',{method:'POST',body:{targetUserId:n.userId}});n.tracked=true;b.textContent='🔓 已锁定';
+    toast('🔒 已锁定 '+n.nick+'（'+(n.publicId||'')+'），他搬家改名会实时弹窗通知你')}}
+  catch(e){toast('锁定操作失败：'+e.message)}})}
 function srvVisit(t){api('/houses/'+encodeURIComponent(t.serverUserId)+'/visit',{method:'POST'}).catch(()=>{})}
 async function srvSettle(t){ // 返回 true=服务器已结算；false=调用方降级本地结算
  const pct=raidTotal?Math.min(1,raidDamage/Math.max(1,raidTotal)):1;
@@ -11324,16 +12140,17 @@ async function srvSettle(t){ // 返回 true=服务器已结算；false=调用方
   let pbTxt='';
   if(t.pbounty&&t.pbounty.server&&pct>0){
    try{const cd=await api('/bounties/'+encodeURIComponent(t.pbounty.id)+'/claim',{method:'POST',body:{raidId:r.id}});
-    gain(0,cd.reward);pbTxt='<br>🎯 <b>玩家悬赏完成，赏金 +'+cd.reward+' 金币</b>（'+esc(t.pbounty.publisher||'发布者')+' 预付托管，服务器校验发放）。'}
-   catch(e){pbTxt='<br>🎯 悬赏赏金未发放：'+esc(e.message)}}
-  recordGrudge('out',t,pct);t.deposit=d.targetDeposit;save();
+    gain(0,cd.reward);pbTxt=settleRow('🎯','玩家悬赏','+'+cd.reward+' 金币','good',esc(t.pbounty.publisher||'发布者')+' 托管 · 服务器发放')}
+   catch(e){pbTxt=settleRow('🎯','悬赏未发放','','bad',esc(e.message))}}
+  recordGrudge('out',t,pct,null,{caught:!!(raidFun()&&raidFun().caught),comp:raidFun()?raidFun().comp:0,escaped:!!(raidFun()&&raidFun().escaped),eggs:raidFun()?raidFun().eggs.length:0});t.deposit=d.targetDeposit;save();
    const protMin=fmtProt((d.protectionUntil||0)-Date.now());
    tutOnSettle();lootSound(pct>=.5||!!t.pbounty);
-   modal(r.usedCard?'防砸金抵扣，'+t.name+' 保住了家':t.name+' 没放防砸金，默认不赎回',
-    lootRainHTML()+'<div class="nbHead" style="margin:0">破坏度 <b>'+Math.round(pct*100)+'%</b>（服务器结算）<br>'+(r.usedCard
-    ?'你用打砸卡突破，防砸金抵扣：<b>金币 +'+r.lootCoin+'</b>，他家保留原样，防砸金已消耗，需重新放置才再受保护。'
-    :'他没提前放置防砸金=默认不赎回：<b>碎片 +'+r.lootFrag+'</b>'+(r.lootCoin?'、<b>金币 +'+r.lootCoin+'</b>':'')+'，他家受损降级。')
-    +pbTxt+'<br>我的打砸卡还剩 <b>'+(S.smashCards||0)+' 张</b> · 对方保护期约 '+protMin+'，期间不能再砸。</div>',
+   settleModal(r.usedCard?'🛡️ 防砸金抵扣':'🔨 砸完了！',
+    settleHTML({target:t.name+(r.usedCard?'':' · 没放防砸金'),pct,combo:comboMax,
+     frag:r.usedCard?null:(r.lootFrag||0),coin:r.lootCoin||0,
+     rows:pbTxt+funSettleHTML()+feudSettleHTML(t)
+      +settleRow('🃏','打砸卡剩 '+(S.smashCards||0)+' 张','保护期 '+protMin),
+     note:r.usedCard?'他家保住了 · 防砸金已消耗':'不赎回 · 他家受损降级'}),
     [['回我家',goHome],['真人邻居',()=>openServerNeighbors()],
      ['继续寻宝',()=>{redeeming=false;raidTarget=null;showHomeLayout();mode='explore';renderMap()}]]);
   return true}catch(e){toast('服务器结算失败（'+e.message+'），降级本地结算');return false}}
@@ -11651,31 +12468,82 @@ async function openPlayerBountySrv(opts){
   :opts.targetTile&&opts.targetTile.serverUserId?n.userId===opts.targetTile.serverUserId:false));
  const addrTxt=a=>a?addrStr(a):'';
  const body='<div class="pbNote">📜 <b>真人悬赏（服务器托管）</b>：发布时预付赏金+10%手续费，服务端托管悬赏记录防重复领取；'
-  +'接单砸成结算（破坏度&gt;0）自动领赏金。目标放了防砸金需打砸卡突破。24小时没人完成，打开悬赏榜/地图时赏金自动退回发布者（手续费不退）。</div>'
+   +'接单砸成结算（破坏度&gt;0）自动领赏金。目标放了防砸金需打砸卡突破。24小时没人完成，打开悬赏榜/地图时赏金自动退回发布者（手续费不退）。</div>'
+  +'<div class="pbSec">🔍 按永久ID / 昵称找人锁定</div><div class="pbForm"><div class="boardRow">'
+  +'<input id="pbSearchQ" placeholder="输入永久ID（如 MH10000002）或昵称"><button id="pbSearchBtn" type="button">搜索</button></div>'
+  +'<div id="pbSearchRes" style="margin-top:8px"><small style="color:#96754e">永久ID终身不变；锁定后他搬家改名都会实时弹窗通知你，离线也会在下次登录时补弹。</small></div></div>'
+  +'<div class="pbSec">🎯 我锁定的目标</div><div id="pbTrackList"><div class="pbItem"><small>加载中…</small></div></div>'
   +'<div class="pbSec">可接悬赏（真人发布）</div>'
-  +(openOthers.length?openOthers.map(x=>pbItemHTML({publisher:x.publisherNick,targetName:x.targetNick+'家',
+  +(openOthers.length?openOthers.map(x=>pbItemHTML({publisher:x.publisherNick,targetName:x.targetNick+'家'+(x.targetPublicId?'（'+x.targetPublicId+'）':''),
      addrTxt:addrTxt(x.target&&x.target.addr),tpl:'温馨',value:x.target?x.target.value:0,
      deposit:x.target?x.target.deposit:0,reward:x.reward,expiresAt:x.expiresAt,
      statusTxt:x.target&&x.target.protectionUntil>Date.now()?'目标在保护期中，约 '+fmtProt(x.target.protectionUntil-Date.now())+' 后可砸':'',
      btnLabel:'接单去砸',btnAttr:'data-pbaccept-srv="'+x.id+'"'} )).join('')
     :'<div class="pbItem"><small>暂时没有真人发布的悬赏，你来发第一单吧。</small></div>')
   +'<div class="pbSec">我发布的</div>'
-  +(mine.length?mine.slice(0,5).map(x=>pbItemHTML({publisher:'我',targetName:x.targetNick+'家',
+  +(mine.length?mine.slice(0,5).map(x=>pbItemHTML({publisher:'我',targetName:x.targetNick+'家'+(x.targetPublicId?'（'+x.targetPublicId+'）':''),
      addrTxt:addrTxt(x.target&&x.target.addr),tpl:'温馨',value:x.target?x.target.value:0,
      deposit:x.target?x.target.deposit:0,reward:x.reward,
      expiresAt:x.status==='open'?x.expiresAt:null,
      statusTxt:x.status==='open'?'挂单中，等猎人接单':x.status==='claimed'?'已被 '+(x.claimedByNick||'猎人')+' 砸成，赏金已发放':x.status==='expired'?'已到期，赏金退回中…':'到期未完成，赏金已退回（手续费不退）',
      btnLabel:x.status==='open'?'自己发的 · 不可接单':null,btnAttr:'data-pbown="1"',disabled:true})).join('')
     :'<div class="pbItem"><small>还没发布过悬赏。在下面选个真人邻居，出赏金请人去砸他家。</small></div>')
-  +(targets.length?pbFormHTML(targets.map(n=>({label:n.nick+'家 · '+addrTxt(n.addr)+(n.deposit>0?' · 有防砸金':'')} )),selIdx)
+  +(targets.length?pbFormHTML(targets.map(n=>({label:n.nick+'家 · '+(n.publicId?n.publicId+' · ':'')+addrTxt(n.addr)+(n.deposit>0?' · 有防砸金':'')} )),selIdx)
     :'<div class="pbSec">发布悬赏</div><div class="pbItem"><small>还没有其他真人邻居上传房屋，暂时没法指定目标。邀请朋友来装修串门吧。</small></div>');
  modal('🎯 玩家悬赏',body,[['刷新',()=>{openPlayerBountySrv({});return false}],['关闭',null,true]]);
+ // 搜索锁定: 结果卡/锁定列表共用渲染,按钮按 userId 找人
+ const playerById=new Map();let lastSearch=null;
+ const playerCard=p=>{playerById.set(p.userId,p);
+  return '<div class="pbItem"><b>'+esc(p.nick)+'家</b> · 永久ID <b>'+esc(p.publicId)+'</b>'
+   +(p.isSelf?'（我自己）':'')+(p.online?' · ●在线':'')
+   +'<small>'+(p.hasHouse?esc(addrStr(p.addr))+' · 房屋价值约 '+p.value+' 金币'
+     +(p.deposit>0?' · 已放防砸金 '+p.deposit:' · 未放防砸金')
+     :'还没上传房屋，锁定后他上传、搬家或改名都会通知你')+'</small>'
+   +'<div class="trackBtns">'
+   +(!p.isSelf?'<button data-track-toggle="'+p.userId+'">'+(p.tracked?'🔓 取消锁定':'🔒 锁定追踪')+'</button>':'')
+   +(p.hasHouse&&!p.isSelf?'<button data-track-go="'+p.userId+'">去看看</button>'
+     +'<button data-track-bounty="'+p.userId+'">🎯 悬赏他</button>':'')
+   +'</div></div>'};
+ const bindPlayerBtns=root=>{if(!root)return;
+  root.querySelectorAll('[data-track-toggle]').forEach(b=>b.onclick=async()=>{
+   const p=playerById.get(b.dataset.trackToggle);if(!p)return;
+   try{if(p.tracked){await api('/tracks/'+encodeURIComponent(p.userId),{method:'DELETE'});
+     toast('已取消锁定 '+p.nick+'（'+p.publicId+'）')}
+    else{await api('/tracks',{method:'POST',body:{targetUserId:p.userId}});
+     toast('🔒 已锁定 '+p.nick+'（'+p.publicId+'），他搬家改名会实时弹窗通知你')}
+    if(lastSearch)renderSearch(lastSearch.map(x=>x.userId===p.userId?{...x,tracked:!p.tracked}:x),true);
+    renderTracks()}
+   catch(e){toast('锁定操作失败：'+e.message)}});
+  root.querySelectorAll('[data-track-go]').forEach(b=>b.onclick=()=>{
+   const p=playerById.get(b.dataset.trackGo);if(!p)return;
+   $('modal').style.display='none';goTrackedHouse(p.userId,p.nick)});
+  root.querySelectorAll('[data-track-bounty]').forEach(b=>b.onclick=()=>{
+   const p=playerById.get(b.dataset.trackBounty);if(p)openPlayerBountySrv({serverTarget:p})})};
+ const renderSearch=(players,keep)=>{if(!keep)lastSearch=players;else lastSearch=players;
+  const el=$('pbSearchRes');if(!el)return;
+  el.innerHTML=players.length?players.map(playerCard).join('')
+   :'<div class="pbItem"><small>没找到这个人，检查永久ID（MH开头8位数字）或昵称再搜。</small></div>';
+  bindPlayerBtns(el)};
+ const renderTracks=async()=>{const el=$('pbTrackList');if(!el)return;
+  try{const d=await api('/tracks');const list=d.tracks||[];
+   el.innerHTML=list.length?list.map(playerCard).join('')
+    :'<div class="pbItem"><small>还没锁定任何人。在上面搜永久ID或昵称，锁定后他搬家改名都会通知你。</small></div>';
+   bindPlayerBtns(el)}
+  catch(e){el.innerHTML='<div class="pbItem"><small>锁定列表加载失败：'+esc(e.message)+'</small></div>'}};
+ const doSearch=async()=>{const q=($('pbSearchQ').value||'').trim();
+  if(!q){toast('先输入永久ID或昵称');return}
+  $('pbSearchRes').innerHTML='<div class="pbItem"><small>搜索中…</small></div>';
+  try{const d=await api('/players/search?q='+encodeURIComponent(q));renderSearch(d.players||[])}
+  catch(e){$('pbSearchRes').innerHTML='<div class="pbItem"><small>搜索失败：'+esc(e.message)+'</small></div>'}};
+ if($('pbSearchBtn'))$('pbSearchBtn').onclick=doSearch;
+ if($('pbSearchQ'))$('pbSearchQ').onkeydown=e=>{if(e.key==='Enter')doSearch()};
+ renderTracks();
  document.querySelectorAll('[data-pbaccept-srv]').forEach(btn=>btn.onclick=async()=>{
   const x=openOthers.find(v=>v.id===btn.dataset.pbacceptSrv);if(!x)return;
   try{const full=await api('/houses/'+encodeURIComponent(x.targetUserId));
    const h=full.house;
    const t={kind:'neighbor',name:x.targetNick+'家',addr:h.addr,tpl:'温馨',intro:h.intro,look:h.look,
-    deposit:h.deposit,_value:h.value,serverUserId:x.targetUserId,layout:h.layout,layoutType:h.layoutType,
+    deposit:h.deposit,_value:h.value,serverUserId:x.targetUserId,publicId:x.targetPublicId,layout:h.layout,layoutType:h.layoutType,
     open:true,protectionUntil:h.protectionUntil,damaged:h.damaged,
     pbounty:{id:x.id,reward:x.reward,server:true,publisher:x.publisherNick}};
    $('modal').style.display='none';
@@ -11760,12 +12628,13 @@ function tutInit(){
 addEventListener('resize',()=>{if(planActive()&&!fp.active)planView(roomFocus)});
 // ---------- 邻里恩怨簿 + 房间评分炫耀卡 + 春节限定活动 ----------
 function grudgeList(){if(!Array.isArray(S.grudges))S.grudges=[];return S.grudges}
-function recordGrudge(dir,t,pct,at){
+function recordGrudge(dir,t,pct,at,extra){
  if(!t||!t.name)return;const list=grudgeList();
  const ts=at||nowMs(),addr=t.addr?tileAddr(t):'';
  if(list.some(g=>g.dir===dir&&g.name===t.name&&Math.abs((g.at||0)-ts)<2000))return;
  list.unshift({dir,name:t.name,addr,tpl:t.tpl||'温馨',value:t._value||t.value||0,
-  deposit:t.deposit||0,serverUserId:t.serverUserId||null,
+  deposit:t.deposit||0,serverUserId:t.serverUserId||null,publicId:t.publicId||null,
+   caught:!!(extra&&extra.caught),comp:(extra&&extra.comp)||0,escaped:!!(extra&&extra.escaped),eggs:(extra&&extra.eggs)||0,
   tile:t.serverUserId?null:JSON.parse(JSON.stringify({kind:'neighbor',open:true,city:t.city,name:t.name,tpl:t.tpl||'温馨',addr:t.addr||null,deposit:t.deposit||0,_value:t._value||t.value||0,intro:t.intro||''})),
   pct:Math.round((pct||0)*100),at:ts});
  S.grudges=list.slice(0,60);save()}
@@ -11778,6 +12647,35 @@ function grudgeTile(g){
  if(g.tile&&g.tile.addr)return Object.assign({},g.tile,{deposit:g.deposit||g.tile.deposit||0,_value:g.value||g.tile._value});
  const h=pbMix(hashStr('grudge-tile'+g.name+(g.addr||'')));const t=pbSimTile(h,0,(g.deposit||0)>0);
  t.name=g.name;t.tpl=g.tpl||t.tpl;if(g.value)t._value=g.value;return t}
+
+function feudRows(all){const map=new Map();
+ for(const g of all){const key=g.serverUserId||g.publicId||('name:'+g.name);
+  if(!map.has(key))map.set(key,{key,name:g.name,addr:g.addr,tpl:g.tpl,deposit:g.deposit||0,
+   serverUserId:g.serverUserId||null,publicId:g.publicId||null,tile:g.tile||null,sim:!!g.sim,
+   inN:0,outN:0,pctSum:0,caughtN:0,compSum:0,escapedN:0,eggN:0,lastAt:0,last:g});
+  const r=map.get(key);if(g.dir==='in')r.inN++;else r.outN++;
+  r.pctSum+=g.pct||0;if(g.caught)r.caughtN++;r.compSum+=g.comp||0;
+  if(g.escaped)r.escapedN++;r.eggN+=g.eggs||0;
+  if((g.at||0)>=r.lastAt){r.lastAt=g.at||0;r.last=g;r.name=g.name;r.addr=g.addr;
+   if(g.tile)r.tile=g.tile;if(g.serverUserId)r.serverUserId=g.serverUserId;
+   if(g.publicId)r.publicId=g.publicId;r.deposit=g.deposit||0}}
+ const rows=[...map.values()];
+ rows.forEach(r=>{r.score=r.inN*30+r.outN*22+Math.round(r.pctSum/4)+r.caughtN*18+r.escapedN*8+r.eggN*6;
+  r.title=r.score>=150?'💀 世仇':r.score>=90?'⚔️ 死对头':r.score>=45?'😤 冤家':'🌱 小摩擦';
+  const bits=[];
+  if(r.inN)bits.push('他砸你家'+r.inN+'次');if(r.outN)bits.push('你砸他家'+r.outN+'次');
+  if(r.caughtN)bits.push('他抓到你'+r.caughtN+'次赔了'+r.compSum+'金币');
+  if(r.escapedN)bits.push('你甩掉他'+r.escapedN+'次');
+  if(r.eggN)bits.push('你在他家翻出彩蛋'+r.eggN+'个');
+  r.story=bits.join(' · ')||'刚结下梁子'});
+ return rows.sort((a,b)=>b.score-a.score)}
+function feudSettleHTML(t){try{const rows=feudRows([...grudgeList(),...(srvOn()?[]:grudgeSimList())]);
+ const r=rows.find(x=>x.name===t.name||(t.serverUserId&&x.serverUserId===t.serverUserId));
+ if(!r)return'';
+ return settleRow('📕','恩怨+1 · '+esc(r.name),r.title.replace(/^\S+\s/,'')+' '+r.score,'',esc(r.story))}catch(e){return''}}
+function feudTile(r){if(r.tile&&r.tile.addr)return Object.assign({},r.tile,{deposit:r.deposit||r.tile.deposit||0,serverUserId:r.serverUserId,publicId:r.publicId});
+ return grudgeTile(r.last)}
+
 function openGrudge(){
  const mine=grudgeList();const sim=srvOn()?[]:grudgeSimList();
  const all=[...mine,...sim].sort((a,b)=>b.at-a.at);
@@ -11787,9 +12685,19 @@ function openGrudge(){
   +((g.deposit||0)>0?' · 已放防砸金 '+g.deposit+'，复仇需打砸卡':' · 未放防砸金')+'</small>'
   +'<button data-grudge-revenge="'+i+'">⚔️ 一键复仇串门</button>'
   +'<button class="alt" data-grudge-bounty="'+i+'">🎯 悬赏砸他家</button></div>';
+ const feuds=feudRows(all).slice(0,5);
+ const feudHTML='<div class="pbSec">🏆 江湖恩怨榜（恩怨越深排越前）</div>'
+  +(feuds.length?feuds.map((r,i)=>'<div class="feudItem"><span class="feudRank">第'+(i+1)+'名 · 恩怨值 '+r.score+'</span><b>'+esc(r.name)+'</b> '+r.title
+    +(r.publicId?' <small style="display:inline">永久ID '+esc(r.publicId)+'</small>':'')
+    +'<small>'+esc(r.story)+'<br>'+esc(r.addr||'地址不详')+' · 最近：'+(r.last.dir==='in'?'他砸了你家':'你砸过他家')+' 破坏度 '+r.last.pct+'% · '+relTime(r.lastAt)
+    +((r.deposit||0)>0?' · 已放防砸金，复仇需打砸卡':' · 未放防砸金')+'</small>'
+    +'<button data-feud-revenge="'+i+'">⚔️ 复仇串门</button>'
+    +'<button class="alt" data-feud-bounty="'+i+'">🎯 悬赏砸他</button>'
+    +'<button class="lock" data-feud-lock="'+i+'">🔒 锁定追踪</button></div>').join('')
+   :'<div class="grudgeItem"><small>江湖还很平静。去砸一家，或等谁来砸你，恩怨榜就开张了。</small></div>');
  const body='<div class="pbNote">📕 <b>恩怨簿</b>：被砸和砸人都记在这里。'
   +(srvOn()?'服务器动态已接入，真人砸你会自动记账。':'单机模式含模拟入侵记录（已标注），开启服务器后真人动态自动记账。')
-  +'复仇走正常串门打砸规则，防砸金/保护期照常；也可以挂玩家悬赏请人代砸。</div>'
+  +'复仇走正常串门打砸规则，防砸金/保护期照常；也可以挂玩家悬赏请人代砸，或锁定追踪他搬家改名都通知你。</div>'+feudHTML
   +'<div class="pbSec">谁砸过我</div>'
   +(all.filter(g=>g.dir==='in').length?all.map((g,i)=>g.dir==='in'?row(g,i):'').join(''):'<div class="grudgeItem"><small>还没人砸过你，岁月静好。记得放防砸金。</small></div>')
   +'<div class="pbSec">我砸过谁</div>'
@@ -11801,8 +12709,25 @@ function openGrudge(){
   if(mode==='home')homeLayoutCache=layoutData();
   mode='explore';$('stage').className='explore';showRandomVisit(t)});
  document.querySelectorAll('[data-grudge-bounty]').forEach(b=>b.onclick=()=>{
-  const g=all[+b.dataset.grudgeBounty];if(!g)return;
-  openPlayerBounty({targetTile:grudgeTile(g)})})}
+   const g=all[+b.dataset.grudgeBounty];if(!g)return;
+   openPlayerBounty({targetTile:grudgeTile(g)})});
+ document.querySelectorAll('[data-feud-revenge]').forEach(b=>b.onclick=()=>{
+   const r=feuds[+b.dataset.feudRevenge];if(!r)return;const t=feudTile(r);
+   $('modal').style.display='none';
+   if(mode==='home')homeLayoutCache=layoutData();
+   mode='explore';$('stage').className='explore';showRandomVisit(t)});
+ document.querySelectorAll('[data-feud-bounty]').forEach(b=>b.onclick=()=>{
+   const r=feuds[+b.dataset.feudBounty];if(!r)return;
+   openPlayerBounty({targetTile:feudTile(r)})});
+ document.querySelectorAll('[data-feud-lock]').forEach(b=>b.onclick=async()=>{
+   const r=feuds[+b.dataset.feudLock];if(!r)return;
+   if(r.serverUserId&&srvOn()&&authState().token){
+    try{await api('/tracks',{method:'POST',body:{targetUserId:r.serverUserId}});
+     toast('🔒 已锁定 '+r.name+(r.publicId?'（'+r.publicId+'）':'')+'，他搬家改名会实时弹窗通知你')}
+    catch(e){toast('锁定失败：'+e.message)}return}
+   if(!Array.isArray(S.localTracks))S.localTracks=[];
+   if(!S.localTracks.includes(r.name))S.localTracks.push(r.name);save();
+   toast('🔒 已锁定 '+r.name+'（单机模拟邻居；开启服务器后在悬赏里搜永久ID可锁定真人，搬家改名实时通知）')})}
 function roomScore(){
  const lay=(mode==='home')?layoutData():(homeLayoutCache||S.layout||[]);
  const pieces=lay.length,value=homeValue();
@@ -11894,9 +12819,10 @@ requestAnimationFrame(()=>{
 });
 window.__threeRoomShell=()=>({loaded:!!threeRoomPartitions,active:!!layoutGroup.getObjectByName('threeRoomPartitions'),
  meshes:threeRoomPartitions?(()=>{let n=0;threeRoomPartitions.traverse(o=>{if(o.isMesh)n++});return n})():0});
-/* THREE_PART_LOAD_END */window.__maopi={loadStats,roomStyle:()=>({wall:S.wall,floor:S.floor,wallHex:wallMat.color.getHexString(),fpWallHex:fpWallMat?fpWallMat.color.getHexString():null}),elev:()=>window.__elevState?window.__elevState():null,proto:()=>proto,spawn,catalog:()=>CATALOG,addContactShadow,envTex:()=>scene.environment,placed:()=>placed,camera,renderer,THREE,state:()=>S,mapView:()=>mapView,curProv:()=>curProv,curLoc:()=>({city:curCity,district:curDistrict,town:curTown}),enterProv,enterCity,enterDistrict,enterTown,provHeat,addrStr,pickTile,dig,openAddrForm,mapZoom,resetMapZoom,openHall,openPhotoTo3D,buyItem,bagCount,districtsOf,townsOf,tplMissing,openTemplate,PHRASE_GROUPS,PHRASES,negotiate,updateTalkBubble,tileIntro,openProfile,openSignin,claimSignin,exportSaveCode,importSaveCode,parseSaveCode,offlineInfo,checkOffline,houseValue,homeValue,placeDeposit,withdrawDeposit,tileDeposit,ensureProfile,openTestPanel,authRegister,authLogin,cloudUpload,srvPoll,serverUrl,serverUrlSource,openServerNeighbors,placeDeposit,withdrawDeposit,cloudDownload,switchSlot,camZoomBy,camResetView,camState:()=>({camR,camTheta,camPhi,camRMin:camRMin(),pixelRatio:renderer.getPixelRatio(),near:camera.near,fov:camera.fov,aspect:camera.aspect,pinching}),select,fp:()=>fp,chars:()=>({player:playerChar,owner:ownerChar}),enterNeighborFP,rt:()=>({house:rtHouse,peers:[...rtPeers.values()].map(x=>({userId:x.userId,nick:x.nick,x:x.char.g.position.x,z:x.char.g.position.z,tx:x.tx,tz:x.tz,bubble:x.bubbleTxt||''}))}),rtSay,mode:()=>mode,raid:()=>({raidDamage,raidTarget,comboN,comboMax,smashDbg}),tutorial:()=>S.tutorial,bounty:()=>dailyBounty(),openPlayerBounty,pbounties:()=>pbMine(),pbSim:()=>pbSimBounties(),pbCheckExpiry,layoutType:()=>({mine:S.layoutType,view:viewLayout,walls:layoutGroup.visible,area:S.area,RW,RD,
+/* THREE_PART_LOAD_END */
+window.__maopi={loadStats,roomStyle:()=>({wall:S.wall,floor:S.floor,wallHex:wallMat.color.getHexString(),fpWallHex:fpWallMat?fpWallMat.color.getHexString():null}),elev:()=>window.__elevState?window.__elevState():null,proto:()=>proto,spawn,catalog:()=>CATALOG,addContactShadow,envTex:()=>scene.environment,placed:()=>placed,camera,renderer,THREE,state:()=>S,mapView:()=>mapView,aptView:()=>aptView,settleRow,settleHTML,settleModal,eggShort,getAptUnit,openAptUnitAction,srvUnits:()=>__srvUnits,curProv:()=>curProv,curLoc:()=>({city:curCity,district:curDistrict,town:curTown}),enterProv,enterCity,enterDistrict,enterTown,provHeat,addrStr,pickTile,dig,openAddrForm,mapZoom,resetMapZoom,openHall,openPhotoTo3D,buyItem,bagCount,districtsOf,townsOf,tplMissing,openTemplate,PHRASE_GROUPS,PHRASES,negotiate,updateTalkBubble,tileIntro,openProfile,openSignin,claimSignin,exportSaveCode,importSaveCode,parseSaveCode,offlineInfo,checkOffline,houseValue,homeValue,placeDeposit,withdrawDeposit,tileDeposit,ensureProfile,openTestPanel,authRegister,authLogin,cloudUpload,srvPoll,serverUrl,serverUrlSource,openServerNeighbors,placeDeposit,withdrawDeposit,cloudDownload,switchSlot,camZoomBy,camResetView,camState:()=>({camR,camTheta,camPhi,camRMin:camRMin(),pixelRatio:renderer.getPixelRatio(),near:camera.near,fov:camera.fov,aspect:camera.aspect,pinching}),select,fp:()=>fp,chars:()=>({player:playerChar,owner:ownerChar}),enterNeighborFP,rt:()=>({house:rtHouse,peers:[...rtPeers.values()].map(x=>({userId:x.userId,nick:x.nick,x:x.char.g.position.x,z:x.char.g.position.z,tx:x.tx,tz:x.tz,bubble:x.bubbleTxt||''}))}),rtSay,mode:()=>mode,raid:()=>({raidDamage,raidTarget,comboN,comboMax,smashDbg}),skills:skillState,skillLight,skillHeavy,skillUlt,track:trackState,connectTrackEvents,closeTrackEvents,tutorial:()=>S.tutorial,bounty:()=>dailyBounty(),openPlayerBounty,pbounties:()=>pbMine(),pbSim:()=>pbSimBounties(),pbCheckExpiry,layoutType:()=>({mine:S.layoutType,view:viewLayout,walls:layoutGroup.visible,area:S.area,RW,RD,
    rooms:Object.fromEntries(Object.entries(layoutDef(viewLayout).rooms).map(([k,r])=>[k,{name:r.name,...roomDims(viewLayout,k,S.area)}])),
-   tiers:layoutDef(S.layoutType).tiers,templates:Object.keys(TEMPLATES)}),openLayoutTemplate,applyEmptyLayout,decorState:()=>({wedding:weddingDecor.visible,spring:springDecor.visible,hero:heroDecor.visible,tpl:S.tplStyle}),applyLayoutType,focusRoom,roomFocusState:()=>window.__roomFocus(),bountyDone:bountyDoneToday,smash,tutInit,audio:audioState,smashMaterial,snapshots:()=>snapList(),snapSave,snapRestore,snapDiff: i=>snapDiff(snapList()[i]),snapSlots,snapBuySlot,openGrudge,grudges:()=>grudgeList(),recordGrudge,roomScore,openShareCard,makeShareCard:()=>makeShareCard(),openSpringEvent,springBountyTile,collision:()=>({radius:FP_RADIUS,doorWidth:1.05,probe:(x,z)=>{const p={x,z};fpCollide(p);return p}})};refreshRes();renderTabs();renderCards();renderMap();resize();camUpdate();loop();tutInit();
+   tiers:layoutDef(S.layoutType).tiers,templates:Object.keys(TEMPLATES)}),openLayoutTemplate,applyEmptyLayout,decorState:()=>({wedding:weddingDecor.visible,spring:springDecor.visible,hero:heroDecor.visible,tpl:S.tplStyle}),applyLayoutType,focusRoom,roomFocusState:()=>window.__roomFocus(),bountyDone:bountyDoneToday,smash,tutInit,audio:audioState,smashMaterial,snapshots:()=>snapList(),snapSave,snapRestore,snapDiff: i=>snapDiff(snapList()[i]),snapSlots,snapBuySlot,openGrudge,grudges:()=>grudgeList(),recordGrudge,fun:funState,feuds:()=>feudRows([...grudgeList(),...(srvOn()?[]:grudgeSimList())]),roomScore,openShareCard,makeShareCard:()=>makeShareCard(),openSpringEvent,springBountyTile,collision:()=>({radius:FP_RADIUS,doorWidth:1.05,probe:(x,z)=>{const p={x,z};fpCollide(p);return p}})};refreshRes();renderTabs();renderCards();renderMap();resize();camUpdate();loop();tutInit();
 (S.customItems||[]).forEach(ci=>registerCustomItem(ci,false));
 // Saved coordinates already use the selected room's world units. Resolve the
 // dimensions before attaching the layout so applyArea cannot rescale it again.
