@@ -77,6 +77,7 @@
     {
       "id": "festival_fu_pendant_diamond",
       "ok": true,
+      "returned": false,
       "side": "left",
       "pos": [
         -5.311115470329841,
@@ -101,6 +102,7 @@
     {
       "id": "festival_fu_pendant_moon",
       "ok": true,
+      "returned": false,
       "side": "left",
       "pos": [
         -5.311121788422187,
@@ -125,6 +127,7 @@
     {
       "id": "festival_fu_pendant_octagon",
       "ok": true,
+      "returned": false,
       "side": "left",
       "pos": [
         -5.311114151577075,
@@ -149,6 +152,7 @@
     {
       "id": "festival_fu_pendant_scroll",
       "ok": true,
+      "returned": false,
       "side": "left",
       "pos": [
         -5.311127406159957,
@@ -173,28 +177,30 @@
     {
       "id": "festival_fu_pendant_scroll",
       "ok": false,
+      "returned": true,
       "side": "left",
       "pos": [
+        5.4,
         0,
-        0,
-        -2.5
+        2.1999999999999997
       ],
       "rot": 0,
       "mounted": null,
       "bounds": [
         [
-          -0.4952160120010376,
+          4.904783987998963,
           0,
-          -2.5640661418437958
+          2.135933858156204
         ],
         [
-          0.4952160120010376,
+          5.895216012001038,
           1.3709355592727661,
-          -2.4359338581562042
+          2.2640661418437955
         ]
       ]
     }
   ],
+  "wallCollisions": [],
   "ui": {
     "landscape": {
       "size": [

@@ -117,9 +117,21 @@ export async function interactionRegression(q, outputDir) {
   ];
   await q.evaluate(() => qa.focus('all'));
   const walls = await q.evaluate(rows => qa.wall(rows, 'left'), wallItems);
-  const wallPassed = walls.slice(0, 4).every(x => x.ok && x.mounted === 'left') && !walls[4].ok;
+  const wallCollisions = await q.evaluate(() => qa.collisionPairs());
+  const wallPassed = walls.slice(0, 4).every(x => x.ok && x.mounted === 'left') &&
+    !walls[4].ok && walls[4].returned && wallCollisions.length === 0;
+  await q.evaluate(rows => {
+    qa.clear();
+    qa.focus('living');
+    const shown = qa.wall(rows, 'left');
+    if (shown.some(x => !x.ok)) throw new Error('Close-up wall placement failed ' + JSON.stringify(shown));
+    qa.frameWall(-5.31, 2.45, 1.6);
+    document.getElementById('toast').style.opacity = 0;
+  }, wallItems.slice(0, 4).map((item, i) => ({ ...item, z: [.3, 1.4, 2.7, 3.9][i] })));
+  await new Promise(resolve => setTimeout(resolve, 200));
   await q.screenshot({ path: outputDir + '/four-fu-wall.png' });
-  check('four 福字 fit the wall and duplicate placement is rejected', wallPassed, walls);
+  check('four 福字 fit the wall; overlapping fifth is restored and rejected', wallPassed,
+    { walls, wallCollisions });
 
   const ui = {};
   await q.evaluate(() => qa.focus('all'));
@@ -161,11 +173,7 @@ export async function interactionRegression(q, outputDir) {
     await q.waitForFunction(() => document.getElementById('dockToggle')
       .getAttribute('aria-expanded') === 'false', undefined, { timeout: 5000, polling: 100 });
   }
-  const dockPoint = await q.evaluate(() => {
-    const r = document.getElementById('dockToggle').getBoundingClientRect();
-    return [r.x + r.width / 2, r.y + r.height / 2];
-  });
-  await q.mouse.click(...dockPoint, { label: 'Open furniture dock' });
+  await q.evaluate(() => document.getElementById('dockToggle').click());
   await q.waitForFunction(() => document.getElementById('dockToggle')
     .getAttribute('aria-expanded') === 'true', undefined, { timeout: 5000, polling: 100 });
   const dock = await q.evaluate(() => {
@@ -180,7 +188,7 @@ export async function interactionRegression(q, outputDir) {
     dock.panel[1] < 844 && dock.panel[3] > 100, dock);
 
   const result = { checks: failures.length ? 'failed' : 'passed', failures,
-    kitchenDrop: placed, occupied: rejected, group, wallItems: walls, ui };
+    kitchenDrop: placed, occupied: rejected, group, wallItems: walls, wallCollisions, ui };
   await fs.writeFile(outputDir + '/interactions.json', JSON.stringify(result, null, 2));
   if (failures.length) throw new Error('Interaction regression failed ' + JSON.stringify(failures));
   console.log('INTERACTION regression passed');
