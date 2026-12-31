@@ -532,6 +532,58 @@ for group,entries in [('wall',WALL),('light',LIGHTS),('table',TABLE),('floor',FL
         coll.hide_render=True; coll.hide_viewport=True; saved.append(coll)
         print('FESTIVAL_ASSET',cid,dims,tris,flush=True)
 
+# These four refined 福 pendants were authored in the saved collection scene.
+# Bring their editable collections into a clean build so the main pipeline
+# regenerates all 60 catalog GLBs and thumbnails instead of silently stopping at 56.
+PENDANT_SOURCE=ROOT/'blender'/'festival-pendants-source.blend'
+PENDANTS=[
+    ('festival_fu_pendant_diamond','菱形福字挂饰'),
+    ('festival_fu_pendant_moon','月牙福字挂饰'),
+    ('festival_fu_pendant_octagon','八角福字挂饰'),
+    ('festival_fu_pendant_scroll','卷轴福字挂饰'),
+]
+if not PENDANT_SOURCE.is_file():
+    raise FileNotFoundError(f'Missing editable pendant source scene: {PENDANT_SOURCE}')
+with bpy.data.libraries.load(str(PENDANT_SOURCE),link=False) as (source,data):
+    missing=[cid for cid,_ in PENDANTS if cid not in source.collections]
+    if missing: raise RuntimeError(f'Pendant collections missing from source scene: {missing}')
+    data.collections=[cid for cid,_ in PENDANTS]
+for cid,name,coll in zip((cid for cid,_ in PENDANTS),(name for _,name in PENDANTS),data.collections):
+    if coll is None: raise RuntimeError(f'Could not load editable collection {cid}')
+    objects=[o for o in coll.all_objects if o.type=='MESH']
+    origins={(round(o.location.x,6),round(o.location.y,6),round(o.location.z,6)) for o in objects}
+    if not objects or len(origins)!=1:
+        raise RuntimeError(f'{cid}: expected mesh objects with a shared origin, got {origins}')
+    scene.collection.children.link(coll)
+    offset=objects[0].location.copy()
+    for obj in objects:
+        obj.location-=offset
+        for slot_index,source_material in enumerate(obj.data.materials):
+            if source_material is None: continue
+            material_name=source_material.name.rsplit('.',1)[0]
+            shared=next((candidate for candidate in M.values() if candidate.name==material_name),None)
+            if shared is not None: obj.data.materials[slot_index]=shared
+    bpy.context.view_layer.update()
+    points=[obj.matrix_world@vertex.co for obj in objects for vertex in obj.data.vertices]
+    dims=[round(max(v[k] for v in points)-min(v[k] for v in points),3) for k in range(3)]
+    tris=sum(len(poly.vertices)-2 for obj in objects for poly in obj.data.polygons)
+    bpy.ops.object.select_all(action='DESELECT')
+    for obj in objects: obj.select_set(True)
+    bpy.context.view_layer.objects.active=objects[0]
+    target=OUT/(cid+'.glb')
+    bpy.ops.export_scene.gltf(filepath=str(target),export_format='GLB',export_yup=True,
+        use_selection=True,export_cameras=False,export_lights=False,export_animations=False,
+        export_materials='EXPORT',export_normals=True,export_texcoords=True)
+    render_thumb(objects,TH/(cid+'.png'),True)
+    meta.append(dict(id=cid,name=name,group='wall',dimensions_xyz=dims,triangles=tris,
+                     bytes=target.stat().st_size))
+    grid=Vector(((len(saved)%8)*3,(len(saved)//8)*3,0))
+    for obj in objects:
+        obj.location+=grid
+        obj.select_set(False)
+    coll.hide_render=True; coll.hide_viewport=True; saved.append(coll)
+    print('FESTIVAL_ASSET',cid,dims,tris,flush=True)
+
 camera.hide_viewport=True
 camera.hide_render=True
 for coll in saved:
