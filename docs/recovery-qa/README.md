@@ -42,6 +42,7 @@
 - 小屏竖屏：[small-portrait.png](small-portrait.png)
 - Blender 四视角检查：[pendant-blender-review.png](pendant-blender-review.png)
 - 商城“春节”分类：[festival-shop-category.png](festival-shop-category.png)
+- 本地运行页面：[festival-shop-running.png](festival-shop-running.png)
 
 JSON 明细在同一目录：`catalog.json`、`stack-rotations.json`、`festival-grid.json`、`room-focus.json`、`interactions.json`。
 
