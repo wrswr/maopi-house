@@ -108,7 +108,7 @@ console.log('LAYOUT',JSON.stringify(lt));
 ok('three layout 11x10 empty',lt.view==='three'&&lt.RW===11&&lt.RD===10);
 const coll=await P.eval(`__maopi.collision()`);
 console.log('COLLISION',JSON.stringify(coll));
-ok('radius .21 door 0.9',coll.radius===0.21&&coll.doorWidth===0.9);
+ok('radius .21 door 1.05',coll.radius===0.21&&coll.doorWidth===1.05);
 ok('click enter home',await P.clickSel('#btnDoor'));
 ok('entered roam phase',await P.waitFor(`__maopi.fp().active&&__maopi.fp().phase==='roam'`,20000));
 let fp=await fpPos(P);console.log('FP ENTER',JSON.stringify(fp));
