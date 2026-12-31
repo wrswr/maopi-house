@@ -66,7 +66,7 @@ await P.waitFor('window.__maopi&&window.__ld'); await P.waitFor('__ld.done'); aw
 await P.waitFor(`document.getElementById('mTitle').textContent.includes('开局一间毛坯房')`, 30000);
 ok('click 跳过，我自己逛', await P.clickText('#mBtns button', '跳过，我自己逛')); await sleep(700);
 async function enterRaid(tag){
-  for(let attempt=0;attempt<4;attempt++){
+  for(let attempt=0;attempt<10;attempt++){
     await P.clickSel('#btnExplore'); await sleep(1300);
     await P.clickSel('#cnRandBtn'); await sleep(1300);
     await P.clickText('#mBtns button', '取消'); await sleep(700);

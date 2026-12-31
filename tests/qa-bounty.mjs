@@ -84,7 +84,7 @@ async function skipTutorial(P){
 }
 
 // QA_SEGMENT=land 只跑横屏段(低负载复跑用,桌面/竖屏已过时避免整脚本超时)
-const LAND_ONLY=process.env.QA_SEGMENT==='land';
+const LAND_ONLY=process.env.QA_SEGMENT==='land';let M=null;
 if(!LAND_ONLY){
 // ---------- desktop ----------
 const P = await makePage(1024, 700, false);
@@ -93,7 +93,7 @@ await P.eval(`(()=>{const S=__maopi.state();S.coin=5000;S.frag=999;return true})
 ok('click 寻宝探索', await P.clickSel('#btnExplore')); await sleep(1200);
 await P.shot('desk-map');
 ok('daily+player bounty cards on china map', await P.eval(`!!document.getElementById('bountyCard')&&!!document.getElementById('pbountyCard')&&document.getElementById('pbountyCard').innerText.includes('玩家悬赏')&&document.getElementById('pbountyCard').innerText.includes('单机模拟可接 3 单')`));
-ok('click 悬赏榜', await P.clickSel('#pbountyBtn')); await sleep(900);
+ok('click 悬赏榜', await P.clickSel('[data-explore-tab="pbounty"]'),await P.clickSel('#pbountyBtn')); await sleep(900);
 await P.shot('desk-list');
 const listInfo = await P.eval(`({title:document.getElementById('mTitle').textContent,body:document.getElementById('mBody').innerText,accepts:document.querySelectorAll('[data-pbaccept]').length,hasForm:!!document.getElementById('pbPublish')})`);
 console.log('LIST', JSON.stringify({title:listInfo.title,accepts:listInfo.accepts,hasForm:listInfo.hasForm}));
@@ -102,7 +102,7 @@ ok('deposit bounty shows smash-card rule', listInfo.body.includes('已放防砸�
 // publish 500 (+50 fee)
 const coin0 = await P.eval(`__maopi.state().coin`);
 ok('click chip 500', await P.clickSel('[data-pbchip="500"]')); await sleep(300);
-ok('cost line shows escrow total 550', await P.eval(`document.getElementById('pbCost').innerText.includes('预付 550')`));
+ok('cost line shows escrow total 550', await P.eval(`(document.getElementById('pbCost')?.innerText||'').includes('预付 550')`));
 ok('click 预付发布', await P.clickSel('#pbPublish')); await sleep(900);
 await P.shot('desk-published');
 const pub = await P.eval(`({coin:__maopi.state().coin,mine:__maopi.pbounties().map(b=>({reward:b.reward,fee:b.fee,status:b.status,target:b.target.name,ttlH:Math.round((b.expiresAt-b.createdAt)/3600000)})),body:document.getElementById('mBody').innerText,ownBtn:(()=>{const b=document.querySelector('[data-pbown]');return b?{text:b.textContent,disabled:b.disabled}:null})()})`);
@@ -139,10 +139,10 @@ ok('click 结算', await P.clickSel('#settleBtn')); await sleep(1300);
 await P.shot('desk-settle');
 const settle = await P.eval(`({title:document.getElementById('mTitle').textContent,body:document.getElementById('mBody').innerText,coin:__maopi.state().coin})`);
 console.log('SETTLE', JSON.stringify(settle), 'coin1', coin1);
-ok('settle pays bounty reward text', settle.body.includes('玩家悬赏完成，赏金 +'+sim0.reward));
+ok('settle pays bounty reward text', settle.body.includes('玩家悬赏')&&settle.body.includes('+'+sim0.reward+' 金币'));
 ok('coin gained at least reward', settle.coin >= coin1 + sim0.reward);
 ok('click 继续寻宝', await P.clickText('#mBtns button','继续寻宝')); await sleep(1000);
-ok('reopen 悬赏榜', await P.clickSel('#pbountyBtn')); await sleep(800);
+ok('reopen 悬赏榜', await P.clickSel('[data-explore-tab="pbounty"]'),await P.clickSel('#pbountyBtn')); await sleep(800);
 ok('completed sim bounty marked done', await P.eval(`(()=>{const b=document.querySelector('[data-pbaccept="${sim0.id}"]');return !!b&&b.disabled&&b.textContent.includes('已完成')})()`));
 await P.shot('desk-done');
 // expiry refund simulation: move my bounty expiry into the past, reopen map
@@ -153,14 +153,14 @@ const refund = await P.eval(`({coin:__maopi.state().coin,status:__maopi.pbountie
 console.log('REFUND', JSON.stringify(refund), 'coin2', coin2);
 ok('expiry refunds reward 500 (fee kept)', refund.coin===coin2+500 && refund.status==='refunded');
 await P.shot('desk-refund-map');
-ok('open list shows refunded', await P.clickSel('#pbountyBtn')); await sleep(800);
+ok('open list shows refunded', await P.clickSel('[data-explore-tab="pbounty"]'),await P.clickSel('#pbountyBtn')); await sleep(800);
 ok('refunded status text', await P.eval(`document.getElementById('mBody').innerText.includes('到期未完成，赏金已退回')`));
 await P.shot('desk-refund-list');
 await P.clickText('#mBtns button','关闭'); await sleep(400);
 
 // ---------- mobile portrait ----------
 await send('Target.closeTarget', { targetId: P.targetId }).catch(()=>{});
-const M = await makePage(390, 844, true);
+M = await makePage(390, 844, true);
 await skipTutorial(M);
 await M.eval(`(()=>{const S=__maopi.state();S.coin=5000;return true})()`).catch(()=>{});
 ok('mob click 寻宝探索', await M.clickSel('#btnExplore')); await sleep(1200);
@@ -168,7 +168,7 @@ await M.shot('mob-map');
 const mr = await M.rect('#pbountyCard');
 console.log('MOB PB CARD', JSON.stringify(mr));
 ok('mob player bounty card within viewport', !!mr && mr.left>=0 && mr.right<=392);
-ok('mob click 悬赏榜', await M.clickSel('#pbountyBtn')); await sleep(900);
+ok('mob click 悬赏榜', await M.clickSel('[data-explore-tab="pbounty"]'),await M.clickSel('#pbountyBtn')); await sleep(900);
 await M.shot('mob-list');
 const mbox = await M.rect('#modal .box');
 console.log('MOB MODAL', JSON.stringify(mbox));
@@ -185,7 +185,7 @@ await L.shot('land-map');
 const lr = await L.rect('#pbountyCard');
 console.log('LAND PB CARD', JSON.stringify(lr));
 ok('land player bounty card within viewport', !!lr && lr.left>=0 && lr.right<=846);
-ok('land click 悬赏榜', await L.clickSel('#pbountyBtn')); await sleep(900);
+ok('land click 悬赏榜', await L.clickSel('[data-explore-tab="pbounty"]'),await L.clickSel('#pbountyBtn')); await sleep(900);
 await L.shot('land-list');
 const lbox = await L.rect('#modal .box');
 console.log('LAND MODAL', JSON.stringify(lbox));

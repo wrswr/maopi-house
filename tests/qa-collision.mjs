@@ -1,5 +1,5 @@
 // Three-bedroom layout QA: customer real clicks, 3 viewports.
-// Run: node tests/qa-signin.mjs (spawns own server on 18796)
+// Run: node tests/qa-collision.mjs (spawns own server on 18796)
 import { spawn } from 'child_process';
 import fs from 'fs'; import os from 'os'; import path from 'path';
 import { fileURLToPath } from 'url';
@@ -91,75 +91,80 @@ async function keyUp(P,code){await send('Input.dispatchKeyEvent',{type:'keyUp',c
 async function walkUntil(P,expr,timeout=70000){await keyDown(P,'KeyW');const t0=Date.now();let hit=false;
  while(Date.now()-t0<timeout){if(await P.eval(expr)){hit=true;break}await sleep(250)}
  await keyUp(P,'KeyW');return hit}
-const fpPos=P=>P.eval(`(()=>{const f=__maopi.fp();return{x:+f.pos.x.toFixed(3),z:+f.pos.z.toFixed(3),phase:f.phase,active:f.active}})()`);
 async function setFp(P,x,z,yaw){await P.eval(`(()=>{const f=__maopi.fp();f.pos.set(${x},1.6,${z});f.yaw=${yaw};f.face=${yaw};return true})()`);await sleep(350)}
-
-// desktop: three-bedroom template via real clicks, then enter home
+const fpPos=P=>P.eval(`(()=>{const f=__maopi.fp();return{x:+f.pos.x.toFixed(3),z:+f.pos.z.toFixed(3),phase:f.phase,active:f.active}})()`);
+// desktop: three-bedroom EMPTY layout via real clicks (current UI: 模板页三户型卡 + 面积套用),
+// then enter home and walk doors/walls/furniture. 110㎡ = 11x10m, ref coords == world metres:
+// master door centre (-3.4,-1.6) w0.9, inner wall z=-1.6, living room x<-1.3.
 const P=await makePage(960,600,false);
 await skipTutorial(P);
 await P.eval(`(()=>{__maopi.renderer.setPixelRatio(0.55);dispatchEvent(new Event('resize'));return true})()`);await sleep(800);
 await P.eval(`(()=>{const S=__maopi.state();S.coin=99999;S.frag=9999;return true})()`);
-ok('click wall/floor tab',await P.clickText('.tab','墙面地板'));await sleep(500);
-ok('click three-bedroom card',await P.clickText('.card','三室一厅户型'));await sleep(800);
 ok('click template tab',await P.clickText('.tab','模板'));await sleep(500);
-ok('click three template card',await P.clickText('.card','三室一厅模板'));await sleep(600);
-ok('confirm template apply',await P.clickText('#mBtns button','套用'));await sleep(2500);
+ok('click three-bedroom card',await P.clickText('.card','三室一厅一厨一卫'));await sleep(700);
+ok('confirm 110sqm apply',await P.clickText('#mBtns button','110㎡ 套用'));await sleep(1500);
+const lt=await P.eval(`__maopi.layoutType()`);
+console.log('LAYOUT',JSON.stringify(lt));
+ok('three layout 11x10 empty',lt.view==='three'&&lt.RW===11&&lt.RD===10);
 const coll=await P.eval(`__maopi.collision()`);
 console.log('COLLISION',JSON.stringify(coll));
-ok('radius .21 door 1.05',coll.radius===0.21&&coll.doorWidth===1.05);
+ok('radius .21 door 0.9',coll.radius===0.21&&coll.doorWidth===0.9);
 ok('click enter home',await P.clickSel('#btnDoor'));
 ok('entered roam phase',await P.waitFor(`__maopi.fp().active&&__maopi.fp().phase==='roam'`,20000));
 let fp=await fpPos(P);console.log('FP ENTER',JSON.stringify(fp));
 await P.shot('desk-enter');
 
-// 1) door edge: z=0.38 is inside 1.05m doorway but old .3 inflation left only |z|<.175
-await setFp(P,-1.05,0.38,-Math.PI/2);
+// 1) door edge: centre x=-3.4, walk at x=-3.22 (0.18 off-centre, 0.9m door, radius .21)
+await setFp(P,-3.22,-2.6,Math.PI);
 await P.shot('desk-door-edge-before');
-ok('walk through door near edge (z=.38)',await walkUntil(P,`__maopi.fp().pos.x>-0.05`));
+ok('walk through door near edge',await walkUntil(P,`__maopi.fp().pos.z>-0.75`,45000));
 fp=await fpPos(P);console.log('DOOR EDGE',JSON.stringify(fp));
-ok('now in second bedroom',fp.x>-0.05&&fp.z>-1.4&&fp.z<1.4);
+ok('now in living room',fp.z>-0.75&&fp.x<-2.6&&fp.x>-3.9);
 await P.shot('desk-door-edge-through');
 
-// 2) other two doors, centred
-for(const [name,dz] of [['master',-2.8],['study',2.8]]){
- await setFp(P,-1.05,dz,-Math.PI/2);
- ok('walk through '+name+' door',await walkUntil(P,`__maopi.fp().pos.x>-0.05`));
+// 2) other two bedroom doors, centred (x=0.4 bed2, x=3.8 bed3)
+for(const [name,dx] of [['bed2',0.4],['bed3',3.8]]){
+ await setFp(P,dx,-2.6,Math.PI);
+ ok('walk through '+name+' door',await walkUntil(P,`__maopi.fp().pos.z>-0.75`,45000));
  fp=await fpPos(P);console.log('DOOR',name,JSON.stringify(fp));
 }
 
-// 3) inner wall still blocks (no door at z=-1.4)
-await setFp(P,-1.02,-1.4,-Math.PI/2);
-await key(P,'KeyW',9000);
+// 3) inner wall still blocks (no door at x=-2.2)
+await setFp(P,-2.2,-2.6,Math.PI);
+await key(P,'KeyW',6000);
 fp=await fpPos(P);console.log('WALL BLOCK',JSON.stringify(fp));
-ok('inner wall blocks, no穿墙',fp.x<-0.8&&fp.x>-1.05);
+ok('inner wall blocks, no穿墙',fp.z<-1.8&&fp.z>-2.3);
 await P.shot('desk-wall-block');
 
-// 4) furniture gap: two dining chairs, 0.52m clear gap (old .34 inflation needed .68m)
-const gapSetup=await P.eval(`(()=>{const ch=__maopi.placed().filter(o=>o.userData.id==='dining_chair');
- if(ch.length<2)return{err:'chairs '+ch.length};
- [[-3,-0.55],[-3,0.55]].forEach((pos,i)=>{const o=ch[i];o.position.set(pos[0],0,pos[1]);o.rotation.y=0;o.userData.hostRef=null;o.userData._collSig=null});
- return{chairs:ch.slice(0,2).map(o=>({x:o.position.x,z:o.position.z}))}})()`);
+// 4) furniture gap: two dining chairs spawned in living room, 0.52m clear gap
+const gapSetup=await P.eval(`(()=>{const out=[];
+ for(const pos of [[-3,-0.55],[-3,0.55]]){const o=__maopi.spawn('dining_chair',pos[0],pos[1],0,0,null,0,1);
+  if(o){__maopi.placed().push(o);out.push({x:o.position.x,z:o.position.z})}}
+ return{chairs:out}})()`);
 console.log('GAP SETUP',JSON.stringify(gapSetup));
+ok('chairs spawned (proto from template)',gapSetup.chairs.length===2);
 await setFp(P,-3.95,0,-Math.PI/2);
 await P.shot('desk-gap-before');
-ok('walk through 0.52m furniture gap',await walkUntil(P,`__maopi.fp().pos.x>-2.05`));
+ok('walk through 0.52m furniture gap',await walkUntil(P,`__maopi.fp().pos.x>-2.35`,45000));
 fp=await fpPos(P);console.log('GAP THROUGH',JSON.stringify(fp));
 await P.shot('desk-gap-through');
 
 // 5) furniture still blocks: walk into dining table front
-await setFp(P,-3.2,2.15,Math.PI);
-await key(P,'KeyW',9000);
+await P.eval(`(()=>{const o=__maopi.spawn('dining_table',-3,2.6,0,0,null,0,1);if(o)__maopi.placed().push(o);return !!o})()`);
+await setFp(P,-3,1.2,Math.PI);
+await key(P,'KeyW',6000);
 fp=await fpPos(P);console.log('TABLE BLOCK',JSON.stringify(fp));
-ok('dining table blocks, no穿模',fp.z>2.18&&fp.z<2.55);
+ok('dining table blocks, no穿模',fp.z>1.35&&fp.z<1.85);
 await P.shot('desk-table-block');
 
-// 6) wall hanging does not block: poster on inner wall in second bedroom, probe + walk past
-const probe=await P.eval(`(()=>{const c=__maopi.collision();const poster=__maopi.placed().find(o=>o.userData.id==='poster');
- return{poster:poster?{x:poster.position.x,y:poster.position.y,z:poster.position.z}:null,
-  atPoster:poster?c.probe(poster.position.x,poster.position.z+0.45):null}})()`);
-console.log('POSTER PROBE',JSON.stringify(probe));
-ok('wall probe pushed out',await P.eval(`__maopi.collision().probe(-0.6,-1.4).x<-0.85`));
-ok('wall poster zone walkable',!!probe.poster&&Math.abs(probe.atPoster.x-probe.poster.x)<0.01&&Math.abs(probe.atPoster.z-(probe.poster.z+0.45))<0.01);
+// 6) wall hanging does not block; wall probe pushed out
+const probe=await P.eval(`(()=>{const c=__maopi.collision();
+ const o=__maopi.spawn('wall_clock',-0.6,-1.45,0,0,null,1.85,1);if(o)__maopi.placed().push(o);
+ return{clock:o?{x:o.position.x,y:o.position.y,z:o.position.z}:null,
+  atClock:c.probe(-0.6,-1.0),atWall:c.probe(-2.2,-1.6)}})()`);
+console.log('WALL PROBE',JSON.stringify(probe));
+ok('wall probe pushed out',probe.atWall.z<-1.8||probe.atWall.z>-1.4);
+ok('wall clock zone walkable',!!probe.clock&&Math.abs(probe.atClock.x+0.6)<0.01&&Math.abs(probe.atClock.z+1.0)<0.01);
 
 // exit + mobile portrait enter screenshot
 ok('exit FP',await P.clickSel('#fpExit'));await sleep(600);
@@ -167,8 +172,8 @@ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScal
 await sleep(1200);
 ok('mobile click enter home',await P.clickSel('#btnDoor'));
 ok('mobile entered roam',await P.waitFor(`__maopi.fp().active&&__maopi.fp().phase==='roam'`,20000));
-await setFp(P,-1.05,0.38,-Math.PI/2);
-ok('mobile walk through door edge',await walkUntil(P,`__maopi.fp().pos.x>0.15`));
+await setFp(P,-3.22,-2.6,Math.PI);
+ok('mobile walk through door edge',await walkUntil(P,`__maopi.fp().pos.z>-0.75`,45000));
 fp=await fpPos(P);console.log('MOBILE DOOR',JSON.stringify(fp));
 await P.shot('mob-door-through');
 

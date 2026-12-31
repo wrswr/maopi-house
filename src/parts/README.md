@@ -2,7 +2,7 @@
 
 `src/index.html` 是运行和发布用的完整单文件。TapTap H5 ZIP 根层只放 `index.html`。
 
-衣食住行112件新模型版（商城254件：衣物28/餐食28/日用32/出行24）：客厅样板房/三室一厅一厨一卫/三室两厅一厨一卫，各三档面积；房屋模型写实打磨（真实材质纹理/光影对比/AO/玄关飘窗阳台吊顶背景墙），去卡通去糖果色。
+当前商城共 314 件商品，含 60 件春节装扮和三室户型用的厨卫模型。模板包含客厅样板房、三室一厅一厨一卫和三室两厅一厨一卫，各三档面积。房屋模型使用真实材质纹理、光影和 AO，包含玄关、飘窗、阳台、吊顶及背景墙。
 
 Windows 双击 `restore.bat`，Mac 或 Linux 运行 `sh src/parts/restore.sh`，即可还原 `src/index.html`。
 
@@ -10,5 +10,5 @@ Windows 双击 `restore.bat`，Mac 或 Linux 运行 `sh src/parts/restore.sh`，
 
 ## 还原校验
 
-- 字节数 19,114,913
-- SHA-256 `16566a13bd9a1b0079952c5664fc2b89a61965f8bde7f03b8f8dd105d259d786`
+- 字节数 18,827,086
+- SHA-256 `48d4e667c2aa7cd77999ba6a3d8bb9bbb33f8c855a146eab40e303dd350c4eb5`

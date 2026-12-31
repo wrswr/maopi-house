@@ -92,7 +92,7 @@ let info = await P.eval(`(()=>{const out={placed:__maopi.placed().length,items:{
 console.log('PLACED', info.placed, 'POLISH', JSON.stringify(info.polish));
 for (const id of ['sofa','fridge','tv','coffee_table','washer','desk']) console.log(id, JSON.stringify(info.items[id]));
 ok('big items placed', info.placed >= 14);
-ok('mall polish hook present', !!info.polish && info.polish.enhanced >= 130);
+ok('mall polish hook present (on-demand: core+HD only)', !!info.polish && info.polish.enhanced >= 20);
 ok('sofa contact shadow', !!(info.items.sofa && info.items.sofa.shadow));
 ok('fridge contact shadow', !!(info.items.fridge && info.items.fridge.shadow));
 ok('rug no contact shadow (flat)', !(info.items.rug && info.items.rug.shadow));

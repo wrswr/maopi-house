@@ -114,10 +114,13 @@ await stage('load', async () => {
   await P.waitFor('__ld.playable', 'playable');
   await P.waitFor('__ld.done', 'all loaded', 240000);
   await P.eval(`__maopi.state().coin=999999;__maopi.state().frag=99999;__maopi.state().smashCards=5`);
+  // welcome modal (new player) blocks clicks: dismiss via its real button
+  await P.clickBtn('跳过，我自己逛').catch(()=>{}); await sleep(500);
   check('loaded', true);
 });
 await stage('dress up in profile', async () => {
   await P.eval(`__maopi.openProfile()`); await sleep(600);
+  await P.clickEl('.profTab[data-proftab="look"]'); await sleep(500); // 装扮 pane (swatches hidden on 概览)
   const n = await P.eval(`document.querySelectorAll('.lookSw').length`);
   check('look swatches 24', n === 24, 'n=' + n);
   await P.clickEl('.lookSw[data-look="top"][data-color="#e58bb0"]'); await sleep(700);
