@@ -12,9 +12,10 @@
 
 | 验收项 | 结果 |
 | --- | --- |
-| 单文件语法、自检 | 792 通过，0 失败 |
+| 单文件语法、自检 | 793 通过，0 失败 |
 | 房屋、商城资源、布局和分片 | 308 个已有 GLB、6 件厨卫资源、七个房间边界及四分片校验通过 |
 | 春节模型 | 60 件模型、缩略图、GLB 结构与面数校验通过 |
+| 商城分类 | “春节”分类筛出 60 件春节商品，60 个 ID 唯一；Ego 实际点击筛选通过 |
 | Blender 重建 | 从干净场景重建 60 件，四款福字都能装回并导出 |
 | 服务端 API | 76 通过，0 失败 |
 | Ego 模型加载 | 314 件目录模型全部加载，尺寸有效，无加载失败 |
@@ -40,6 +41,7 @@
 - 竖屏：[portrait.png](portrait.png)
 - 小屏竖屏：[small-portrait.png](small-portrait.png)
 - Blender 四视角检查：[pendant-blender-review.png](pendant-blender-review.png)
+- 商城“春节”分类：[festival-shop-category.png](festival-shop-category.png)
 
 JSON 明细在同一目录：`catalog.json`、`stack-rotations.json`、`festival-grid.json`、`room-focus.json`、`interactions.json`。
 

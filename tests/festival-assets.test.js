@@ -5,6 +5,12 @@ const section=html.split('/* FESTIVAL_ASSETS_BEGIN */')[1]?.split('/* FESTIVAL_A
 assert.ok(section,'missing festival assets');
 const assets=JSON.parse('{'+section.slice(1)+'}');
 const ids=Object.keys(assets); assert.ok(ids.length>=50);
+const catalogSection=html.split('/* FESTIVAL_CATALOG_BEGIN */')[1]?.split('/* FESTIVAL_CATALOG_END */')[0];
+assert.ok(catalogSection,'missing festival catalog');
+const festivalRows=[...catalogSection.matchAll(/\{id:'(festival_[^']+)',name:'[^']+',cat:'([^']+)'/g)];
+assert.equal(festivalRows.length,ids.length,'festival catalog item count');
+assert.ok(festivalRows.every(([,id,cat])=>assets[id]&&cat==='春节'),'all festival items use the 春节 shop category');
+assert.ok(html.includes("const HALL_CATS=['全部','春节'"),'dedicated 春节 mall tab');
 for(const id of ids){
   assert.ok(html.includes("{id:'"+id+"',name:"),id+' catalog');
   assert.ok(html.includes(id+':{foot:['),id+' footprint');
@@ -32,7 +38,6 @@ for(const id of ids){
   }
   assert.equal(sourceTris,tris,id+' source triangles');
 }
-assert.ok(html.includes("'春节元宵'"));
 const parts=Buffer.concat([1,2,3,4].map(i=>Buffer.from(fs.readFileSync('src/parts/index.part'+i+'.txt','utf8').replace(/\r\n/g,'\n'))));
 assert.equal(crypto.createHash('sha256').update(parts).digest('hex'),crypto.createHash('sha256').update(html).digest('hex'));
 console.log('Festival catalog: '+ids.length+' assets passed');

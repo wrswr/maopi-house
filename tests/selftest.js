@@ -106,6 +106,7 @@ check('stack host move/delete linkage', html.includes('function stackDescendants
 check('stack save host index + restore link', html.includes("placed.indexOf(o.userData.hostRef)")&&html.includes("['rug','yoga_mat','led_strip'].includes(o.userData.id)")&&html.includes('o.userData.hostRef=placedByIdx[o.userData.hostIdx]'));
 check('catalog 136 legacy + 112 daily-life items', ids.length===136&&(html.match(/cat:'(衣物|餐食|日用|出行)'/g)||[]).length===112&&['亚麻窗帘','遮光窗帘','羽绒被','三层鞋架','落地衣帽架','双肩包','滑板车'].every(n=>html.includes(n))&&['冰箱','洗衣机','大衣柜','鞋柜','空调','挂钟','穿衣镜','哑铃','瑜伽垫','猫窝','玩偶熊','马克杯'].every(n=>html.includes(n)));
 check('hall search cats sort', html.includes('id="hallSearch"')&&html.includes('HALL_CATS')&&html.includes('hallSort')&&['衣物','餐食','日用','出行','客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'].every(c=>html.includes("'"+c+"'")));
+check('dedicated 春节 mall category', html.includes("HALL_CATS=['全部','春节'")&&html.includes("cat:'春节'")&&!html.includes("cat:'春节元宵'"));
 check('hall dual currency buy', html.includes('function buyItem')&&html.includes('碎片购买')&&html.includes('金币购买')&&html.includes('已拥有')&&html.includes('未拥有'));
 check('hall preview + place', html.includes('function hallPreview')&&html.includes('摆进房间')&&html.includes('placeFromCatalog'));
 check('small items 22 in mall', ['风铃','彩虹贴画','蚊帐','呼啦圈','钥匙扣','汽车摆件','鱼缸','抱枕娃娃','台历','香薰','多肉盆栽','耳机','手办','奖杯','跳绳','宠物碗','猫抓板','星空海报','灯带','篮球','纸巾盒','拖鞋'].every(n=>html.includes(n)));
