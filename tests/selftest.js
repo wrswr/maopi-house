@@ -183,7 +183,18 @@ check('test panel slots time mock', html.includes('function openTestPanel')&&htm
 
 check('no copy feature (user removed)', !html.includes('dupBtn')&&!html.includes('doCopy'));
 check('camera zoom magnifier buttons', html.includes('camZoomIn')&&html.includes('camZoomOut')&&html.includes('camReset')&&html.includes('function camZoomBy'));
+check('mobile select camera focus can zoom close', ['id="camFocus"','function camFocusSelected','if(camPrecision)return 2.2','camPrecisionObject===selected','camPrecision=false'].every(k=>html.includes(k)));
+check('mobile precision nudging offers 4cm and 16cm', ['id="mvStep"','let moveStepFine=false','moveStepFine ? 0.04 : 0.16','sub-move #mvStep'].every(k=>html.includes(k)));
+check('mobile precision toolbar docks clear of selected object', ["#selBar.precision{","bar.classList.toggle('precision',precision)","r.bottom-h-8","grid-template-columns:repeat(6"].every(k=>html.includes(k)));
 check('pinch zoom canvas', html.includes('pinchZoom')&&html.includes('camZoomBy(lastDist/d)'));
+check('mobile focus layout hides global chrome and preserves dock toggle', ['id="focusLayoutBtn"','function setMobileFocus(on)','mobileFocusDockRestore','mobileFocusBtnHome','document.body.appendChild(btn)','app.immersive #hud','app.immersive #dock.collapsed','app.immersive #coinTimer','app.immersive #moodBar','app.immersive #areaDrop','app.immersive #roomFocus'].every(k=>html.includes(k)));
+check('touch joystick visibly captures movement and release', ["joy.addEventListener('pointerdown'","joy.classList.add('active')","joy.classList.remove('active')",'touch-action:none'].every(k=>html.includes(k)));
+check('first person hammer button directly attacks nearest target', ["function fpHammerAction(e)","addEventListener('pointerdown',fpHammerAction)","nearestSmashTarget()",'aria-label="挥锤打击最近家具"'].every(k=>html.includes(k)));
+check('newly placed furniture starts fixed', ['const o=spawn(id,tx,tz,0,0,null,0);if(o)o.userData.locked=true','已放进房间并固定'].every(k=>html.includes(k)));
+check('caught result is compact with home and reward choices', ["caughtPrompt","caughtQuick","查看奖励","赔付 '+f.comp+' 金币，奖励已入账"].every(k=>html.includes(k)));
+check('treasure tile and neighbor cards use visual compact previews', ['function tilePeek(i,t,opened)','class="tPeekArt"','class="neighborPeek"','neighborMoreBtn','tReward frag'].every(k=>html.includes(k)));
+check('apartment treasure prompts use illustrated clues and compact reward cards', ['function treasureModal(title,body,buttons)','class="treasurePromptCard"','探索这里 · 消耗1点','treasurePromptReward','classList.remove(\'profBox\',\'settleBox\',\'caughtPrompt\',\'treasurePrompt\')'].every(k=>html.includes(k)));
+check('mobile treasure map reduces long text and keeps action access', ['#stage.explore #mapHead>p{display:none!important}','#stage.explore #bountyCard .bMain small{display:none}','#stage.explore #goMyProv,#stage.explore #addrBtn{display:none!important}'].every(k=>html.includes(k)));
 
 check('audit ad daily cap', html.includes('S.tasks.ad>=8'));
 check('audit adaptive pixel ratio', html.includes('fps<18')&&html.includes('fps>55')&&html.includes('__playableAt>9000'));

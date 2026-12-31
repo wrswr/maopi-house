@@ -96,11 +96,48 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .heatLegend{display:flex;align-items:center;gap:6px;font-size:11px;color:#8a6f52;margin:2px 0 8px}
 .heatLegend .bar{flex:1;height:9px;border-radius:99px;background:linear-gradient(90deg,hsl(38,55%,88%),hsl(31,72%,69%),hsl(24,90%,50%))}
 #previewCard{margin-top:12px;background:#fffaf2;border:1px solid #e8d9c4;border-radius:14px;padding:12px;font-size:14px;line-height:1.55}
+#modal .box.caughtPrompt{width:min(88vw,350px);max-height:42dvh;overflow:auto;padding:18px 16px 14px}
+#modal .box.caughtPrompt #mTitle{font-size:20px;margin:0 0 8px}
+#modal .box.caughtPrompt #mBody{font-size:13px;line-height:1.45}
+#modal .box.caughtPrompt #mBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#modal .box.caughtPrompt .bigbtn{margin:0;padding:10px 7px;font-size:13px;min-height:42px}
+.caughtQuick{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid #ead7b6;border-radius:14px;background:linear-gradient(135deg,#fff8e8,#f7e5c5)}
+.caughtQuick .ico{font-size:30px;line-height:1}
+.caughtQuick b,.caughtQuick small{display:block}.caughtQuick small{margin-top:3px;color:#826447}
+#modal .box.treasurePrompt{width:min(90vw,360px);max-height:58dvh;overflow:auto;padding:17px 15px 14px}
+#modal .box.treasurePrompt #mTitle{font-size:19px;margin:0 0 9px}
+#modal .box.treasurePrompt #mBody{font-size:13px;line-height:1.42}
+#modal .box.treasurePrompt #mBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#modal .box.treasurePrompt .bigbtn{margin:0;padding:10px 7px;font-size:12px;min-height:42px}
+.treasurePromptCard{display:grid;gap:9px;padding:10px;border:1px solid #ead9bc;border-radius:15px;background:linear-gradient(145deg,#fffaf0,#f7edda)}
+.treasurePromptHead{display:grid;grid-template-columns:48px 1fr auto;gap:9px;align-items:center}.treasurePromptArt{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#ffe8b6,#edc779);box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(120,80,30,.13)}
+.treasurePromptCopy b,.treasurePromptCopy small{display:block}.treasurePromptCopy b{font-size:14px}.treasurePromptCopy small{margin-top:3px;color:#80694d;font-size:11px}
+.treasurePromptClue,.treasurePromptCost,.treasurePromptReward{display:flex;align-items:center;gap:7px;padding:8px 9px;border-radius:11px;background:#fff8e9;color:#735737}.treasurePromptClue .ico,.treasurePromptCost .ico,.treasurePromptReward .ico{font-size:19px}.treasurePromptCost{justify-content:space-between;background:#f2ead9;font-size:11px}.treasurePromptCost b{font-size:12px;color:#795128}.treasurePromptReward{justify-content:space-between;background:#f5e8ce;font-size:12px;font-weight:800}.treasurePromptQuote{padding:8px 9px;border-radius:11px;background:#f5ecd9;color:#735b3c;font-size:12px;line-height:1.4}
+.tPeek{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:5px 9px}
+.tPeekArt{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:linear-gradient(145deg,#ffedc5,#f2cc83);box-shadow:inset 0 1px 0 #fff,0 2px 7px rgba(120,80,30,.14)}
+.tPeekCopy b,.tPeekCopy small{display:block}.tPeekCopy b{font-size:14px}.tPeekCopy small{margin-top:2px;color:#8b7354;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tPeekTag{padding:4px 7px;border-radius:999px;background:#f6e5c7;color:#815528;font-size:10px;font-weight:800;white-space:nowrap}
+.tPeekHint,.tPeekSummary,.tPeekRewards,.tPeek .bigbtn{grid-column:1/-1}
+.tPeekHint,.tPeekSummary{margin:2px 0;color:#745a3a;font-size:12px;line-height:1.4}
+.tPeekRewards{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0}.tReward{padding:4px 8px;border-radius:999px;background:#fff1cd;color:#805521;font-weight:800;font-size:11px}.tReward.frag{background:#eee5ff;color:#664c9b}.tReward.neutral{background:#edf0e9;color:#526b59}
+.tPeek .bigbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:3px 0 0;padding:9px 10px;font-size:13px}
+.tPeek .bigbtn small{font-weight:600;opacity:.86}
+.neighborPeek{display:grid;gap:8px}.neighborHero{display:grid;grid-template-columns:48px 1fr auto;gap:9px;align-items:center}.neighborArt{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#e8f0e4,#c3d7bf);display:grid;place-items:center;font-size:25px}.neighborCopy b,.neighborCopy small{display:block}.neighborCopy b{font-size:14px}.neighborCopy small{margin-top:3px;color:#80694d;font-size:11px;line-height:1.3}.neighborStatus{padding:4px 7px;border-radius:999px;background:#e7eee5;color:#4e6a52;font-size:10px;font-weight:800;white-space:nowrap}.neighborStatus.blocked{background:#f5ded1;color:#9b4b28}.neighborIntro{padding:7px 9px;background:#f5ecd9;border-radius:10px;color:#735b3c;font-size:12px;line-height:1.4}.neighborActions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.neighborActions .bigbtn,.neighborMore .bigbtn{margin:0;padding:9px 7px;font-size:12px}.neighborMoreToggle{width:100%;border:0;background:transparent;color:#8a6948;padding:6px;font-size:11px;font-weight:800}.neighborMore{border-top:1px solid #eadcc6;padding-top:7px;font-size:12px;line-height:1.4}
+@media(max-width:760px){#focusLayoutBtn{display:flex}#app.immersive{position:fixed;inset:0;z-index:10;overflow:hidden}#app.immersive>header,#app.immersive #srvBar{display:none!important}#app.immersive #stage{position:fixed;inset:0;display:block!important;min-height:0;overflow:hidden}#app.immersive #view{position:absolute;inset:0;width:100%;height:100%;min-height:0;flex:none}#app.immersive #hud{display:none!important}#app.immersive #mapPanel{display:none!important}#app.immersive #dock{position:absolute;left:0;right:0;bottom:0;max-height:44dvh;overflow:auto;z-index:30}#app.immersive #dock.collapsed{height:0!important;min-height:0!important;padding:0!important;border:0;background:transparent;overflow:visible}#app.immersive #dockToggle{top:-36px;bottom:auto}#app.immersive #dock.collapsed #dockToggle{top:-52px}#app.immersive #focusLayoutBtn{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:10px;left:auto;bottom:auto;z-index:40;width:38px;height:38px;background:rgba(255,250,242,.82);backdrop-filter:blur(8px)}#app.immersive #view:not(.has-selection) #camZoom{display:none!important}#app.immersive #view.has-selection #camZoom{display:flex!important}
+#app:has(#stage.explore) header #btnDoor,#app:has(#stage.explore) header #btnSrv,#app:has(#stage.explore) header #btnMore{display:none!important}#stage.explore #mapHead{padding:8px 10px 7px!important;gap:5px}#stage.explore #mapHead>p{display:none!important}#stage.explore .mapBar{gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:3px 0}#stage.explore .mapBar::-webkit-scrollbar{display:none}#stage.explore .mapBar>span{font-size:11px!important}#stage.explore #goMyProv,#stage.explore #addrBtn{display:none!important}#stage.explore .exploreTabs{gap:4px;margin:5px 0}#stage.explore .exploreTabs button{padding:6px 7px;font-size:10.5px}#stage.explore #bountyCard{min-height:46px;padding:6px 8px;gap:6px}#stage.explore #bountyCard .bIco{font-size:18px}#stage.explore #bountyCard .bMain b{font-size:12px}#stage.explore #bountyCard .bMain small{display:none}#stage.explore #bountyCard button{padding:7px 9px;font-size:11px;white-space:nowrap}#stage.explore .heatLegend{margin-top:4px;padding:2px 0;font-size:10px}#stage.explore #previewCard{flex:none;min-height:0;max-height:160px;overflow:auto;margin-top:6px;padding:9px 10px;font-size:12px;line-height:1.4}#stage.explore .tPeek .bigbtn{padding:8px 9px}#stage.explore .neighborPeek{gap:6px}#stage.explore .neighborMore{max-height:130px;overflow:auto}}
 .bigbtn{display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#c96f3b;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
 .bigbtn.alt{background:#5d7a68}.bigbtn:disabled{background:#cbb99f}
 #dock{position:relative;background:rgba(255,250,242,.96);border-top:1px solid #e8d9c4;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5}
 #dockToggle{position:absolute;left:50%;top:-34px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:5px;border:1.5px solid #e3c9a4;background:rgba(255,250,242,.97);color:#8a5a2b;border-radius:999px;padding:5px 16px 5px 13px;font-weight:800;font-size:12.5px;cursor:pointer;box-shadow:0 4px 14px rgba(90,60,30,.22);white-space:nowrap}
 #dockToggle:active{transform:translateX(-50%) scale(.96)}
+#focusLayoutBtn{display:none;position:absolute;left:calc(50% + 72px);top:-35px;width:34px;height:34px;align-items:center;justify-content:center;border:1.5px solid #e3c9a4;border-radius:50%;background:rgba(255,250,242,.97);color:#8a5a2b;box-shadow:0 4px 14px rgba(90,60,30,.2);cursor:pointer;z-index:10}
+#focusLayoutBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#focusLayoutBtn:active{transform:scale(.92)}
+@media(max-width:760px){#focusLayoutBtn{display:flex!important}}
+@media(max-width:760px){#stage.explore #mapPanel[data-map-view="china"] #cnRank,#stage.explore #mapPanel[data-map-view="china"] #previewCard{display:none!important}}
+@media(max-width:760px){#app.immersive #coinTimer,#app.immersive #moodBar,#app.immersive #areaDrop,#app.immersive #roomFocus{display:none!important}}
+@media(max-width:760px){#app.immersive #focusLayoutBtn{position:fixed!important;top:calc(env(safe-area-inset-top) + 10px)!important;right:10px!important;left:auto!important;bottom:auto!important;z-index:40;width:38px;height:38px;background:rgba(255,250,242,.82);backdrop-filter:blur(8px)}}
+@media(max-width:760px){body>#focusLayoutBtn{position:fixed!important;top:calc(env(safe-area-inset-top) + 10px)!important;right:10px!important;left:auto!important;bottom:auto!important;z-index:40;width:38px;height:38px;background:rgba(255,250,242,.82);backdrop-filter:blur(8px)}}
 #dockToggle svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .32s ease}
 #dock.collapsed #dockToggle svg{transform:rotate(180deg)}
 #dock.collapsed{padding-top:15px}
@@ -203,7 +240,16 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #selBar #mvD{left:134px;top:22px;transform:translate(-50%,-50%)}
 #selBar #mvL{left:92px;top:-22px;transform:translate(-50%,-50%)}
 #selBar #mvR{left:176px;top:-22px;transform:translate(-50%,-50%)}
+#selBar #mvStep{left:134px;top:-120px;width:54px;height:28px;border-radius:999px;font-size:10px;letter-spacing:-.3px;transform:translate(-50%,-50%)}
+#selBar.sub-move #mvStep{display:flex}
+#selBar #mvStep.fine{background:#c96f3b;border-color:#c96f3b;color:#fff}
 #selBar.sub-move #moveMenuBtn{left:134px;top:-22px;opacity:.92}
+#selBar.precision{width:min(344px,calc(100vw - 16px));height:auto;box-sizing:border-box;padding:6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:38px;gap:4px;align-content:center;border:1px solid rgba(227,201,164,.95);border-radius:16px;background:rgba(255,250,242,.97);box-shadow:0 5px 18px rgba(70,45,25,.3);transform:translateX(-50%);pointer-events:auto}
+#selBar.precision::before{display:none}
+#selBar.precision b{position:static;grid-column:1/-1;justify-self:center;align-self:center;transform:none;padding:0 6px;border:0;background:none;box-shadow:none;font-size:12px;line-height:20px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#selBar.precision .sbtn{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:100%;height:38px;padding:0;border-radius:12px;font-size:11px;box-shadow:0 2px 6px rgba(90,60,30,.16)}
+#selBar.precision .sbtn:active{transform:scale(.94)!important}
+#selBar.precision #mvStep{width:100%;height:38px;letter-spacing:0}
 .sbtn{border:1px solid #e0cba8;background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;color:#6b4f33}
 .sbtn.danger{background:#c0392b;border-color:#a93226;color:#fff;display:inline-flex;align-items:center;gap:5px;padding:8px 16px;box-shadow:0 2px 8px rgba(192,57,43,.35)}
 .sbtn.danger:active{background:#a93226}
@@ -268,9 +314,9 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .lookSw{width:30px;height:30px;border-radius:50%;border:2px solid #e8d9c4;cursor:pointer;padding:0}
 .lookSw.on{border-color:#c96f3b;box-shadow:0 0 0 2px #f6d9bd}
 #fpHint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(60,42,26,.78);color:#fff;border-radius:999px;padding:7px 14px;font-size:12px;white-space:nowrap;max-width:94%}
-#fpJoy{position:absolute;left:20px;bottom:56px;width:112px;height:112px;border-radius:50%;background:rgba(255,250,242,.28);border:2px solid rgba(255,250,242,.75);pointer-events:auto;touch-action:none}
+#fpJoy{position:absolute;left:20px;bottom:56px;width:112px;height:112px;border-radius:50%;background:rgba(255,250,242,.28);border:2px solid rgba(255,250,242,.75);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}#fpJoy.active{background:rgba(255,250,242,.5);box-shadow:0 0 0 5px rgba(255,250,242,.2),0 8px 22px rgba(50,30,10,.24)}
 #fpKnob{position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:50%;background:rgba(255,250,242,.92);border:1px solid #e0cba8;transform:translate(-50%,-50%);box-shadow:0 4px 12px rgba(90,60,30,.3)}
-#fpHammer{position:absolute;right:26px;bottom:34px;width:92px;height:92px;transform-origin:78% 88%;filter:drop-shadow(0 6px 8px rgba(60,35,15,.45))}
+#fpHammer{position:absolute;right:26px;bottom:34px;width:92px;height:92px;transform-origin:78% 88%;filter:drop-shadow(0 6px 8px rgba(60,35,15,.45));pointer-events:auto;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}#fpHammer:active{filter:drop-shadow(0 2px 3px rgba(60,35,15,.5)) brightness(1.08)}
 #fpHammer.swing{animation:fpSwing .32s ease-out}
 #comboPop{position:absolute;left:50%;top:16%;transform:translate(-50%,0);z-index:9;pointer-events:none;text-align:center;font-weight:900;color:#fff;text-shadow:0 3px 0 #b3541e,0 6px 18px rgba(90,40,10,.55);opacity:0}
 #comboPop.show{opacity:1}
@@ -524,6 +570,9 @@ header{gap:5px;padding:6px 8px;overflow-x:auto;scrollbar-width:none}header::-web
 #camZoom{position:absolute;right:12px;bottom:12px;z-index:8;display:flex;flex-direction:column;gap:7px}
 #camZoom button{width:44px;height:44px;white-space:nowrap;flex:none;border-radius:50%;border:2px solid #e3c9a4;background:rgba(255,250,242,.95);color:#6b4f33;font-weight:900;font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(90,60,30,.22);display:flex;align-items:center;justify-content:center}
 #camZoom button:active{transform:scale(.94)}
+#camZoom #camFocus{display:none}
+#view.has-selection #camZoom #camFocus{display:flex}
+#camZoom #camFocus.active{background:#c96f3b;color:#fff;border-color:#c96f3b}
 #camZoom svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
 #view{position:relative}
 
@@ -543,7 +592,7 @@ header{gap:5px;padding:6px 8px;overflow-x:auto;scrollbar-width:none}header::-web
  #dock{padding:7px 10px calc(66px + env(safe-area-inset-bottom))}
  .tabs{margin-bottom:6px}.tab{padding:7px 15px;font-size:13.5px}
  .card{flex-basis:80px;padding:5px}.card img,.thumbwrap,.thumbwrap img{height:48px}
- #camZoom{right:10px;bottom:10px;gap:6px}#camZoom button{width:40px;height:40px}
+ #camZoom{right:10px;bottom:10px;gap:6px}#camZoom button{width:46px;height:46px}
  /* 地图模式：地图上、线索预览中、房间预览下，层级清楚不挤压 */
  #stage.explore{flex-direction:column}
  #mapPanel{width:100%;max-width:none;flex:0 0 57%;max-height:57%;padding:8px 12px 10px;overflow:hidden;display:none}
@@ -1211,14 +1260,14 @@ if(window.__ld)window.__ld._el=el;})();
 <div id="srvBar"><span class="grow" id="srvBarTxt"></span><button id="srvBarBtn" style="display:none"></button><button id="srvBarX">知道了</button></div>
 <div id="stage">
 <aside id="mapPanel"><div id="mapHead"></div><div id="cnWrap"></div><div id="provWrap" style="display:none"><div id="crumbs"></div><div id="cityChips" style="display:none"></div><div id="regionWrap"></div><div id="gridViewport"><div id="grid"></div></div><div id="mapCtrlBar"><div id="mapHint">拖拽平移 · 滚轮/双指缩放</div><div id="zoomCtrl"><button id="zoomIn" title="放大">+</button><button id="zoomOut" title="缩小">−</button><button id="zoomReset" title="复位">复位</button></div></div></div><div id="previewCard">点一个省份，进省里寻宝。颜色越深，那里玩的人越多。</div></aside>
-<div id="view"><div id="hud"></div><div id="skillBanner"></div><div id="ultWrap">大招气槽 <span id="ultPct">0%</span><div id="ultBar"><div id="ultFill"></div></div></div><div id="skillBar"><button class="skillBtn" id="skLight" title="轻击：连环锤，一锤一锤（J）"><span class="skIco">🔨</span><span class="skName">轻击</span><span class="skKey">J 连环锤</span><span class="skCd"></span></button><button class="skillBtn" id="skHeavy" title="重击：旋风锤，旋转横扫周围家具（K，冷却6秒）"><span class="skIco">🌀</span><span class="skName">重击</span><span class="skKey">K 旋风锤</span><span class="skCd"></span></button><button class="skillBtn" id="skUlt" title="大招：天降神锤，气槽满了从天而降砸全屋（L）"><span class="skIco">☄️</span><span class="skName">大招</span><span class="skKey">L 天降神锤</span><span class="skCd"></span></button></div><div id="camZoom"><button id="camZoomIn" title="放大模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="camZoomOut" title="缩小模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg></button><button id="camReset" title="复位视角" style="font-size:12px">复位</button></div>
+<div id="view"><div id="hud"></div><div id="skillBanner"></div><div id="ultWrap">大招气槽 <span id="ultPct">0%</span><div id="ultBar"><div id="ultFill"></div></div></div><div id="skillBar"><button class="skillBtn" id="skLight" title="轻击：连环锤，一锤一锤（J）"><span class="skIco">🔨</span><span class="skName">轻击</span><span class="skKey">J 连环锤</span><span class="skCd"></span></button><button class="skillBtn" id="skHeavy" title="重击：旋风锤，旋转横扫周围家具（K，冷却6秒）"><span class="skIco">🌀</span><span class="skName">重击</span><span class="skKey">K 旋风锤</span><span class="skCd"></span></button><button class="skillBtn" id="skUlt" title="大招：天降神锤，气槽满了从天而降砸全屋（L）"><span class="skIco">☄️</span><span class="skName">大招</span><span class="skKey">L 天降神锤</span><span class="skCd"></span></button></div><div id="camZoom"><button id="camZoomIn" title="放大模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button><button id="camFocus" title="聚焦选中物件"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M12 8v8M8 12h8"/></svg></button><button id="camZoomOut" title="缩小模型"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg></button><button id="camReset" title="复位视角" style="font-size:12px">复位</button></div>
 <div id="fpUI"><div id="fpGlow"></div><div id="fpFade"></div>
 <div id="fpTop"><div id="fpTitle">开门进屋</div><button id="fpExit">退出进屋</button></div>
 <div id="fpBtns"><button class="fpBtn" id="fpView">第三人称</button><button class="fpBtn" id="fpSmash" style="display:none">挥锤砸</button><div id="rtLog"><div id="rtLogHead"><span>在线聊 · 退出不保存</span><button id="rtLogToggle" type="button">收起</button></div><div id="rtLogList"></div><div id="rtChat"><div id="rtWho"></div><div id="rtQuick"></div></div></div></div>
 <div id="talkBubble"></div>
 <div id="fpCross"></div>
-<div id="fpJoy"><div id="fpKnob"></div></div>
-<svg id="fpHammer" viewBox="0 0 100 100"><rect x="58" y="34" width="10" height="58" rx="5" transform="rotate(-24 63 63)" fill="#a9743f"/><rect x="18" y="12" width="58" height="26" rx="7" transform="rotate(-24 47 25)" fill="#7d8791"/><rect x="18" y="12" width="14" height="26" rx="7" transform="rotate(-24 47 25)" fill="#5d666f"/></svg>
+<div id="fpJoy" role="button" aria-label="拖动摇杆走动"><div id="fpKnob"></div></div>
+<svg id="fpHammer" role="button" aria-label="挥锤打击最近家具" tabindex="0" viewBox="0 0 100 100"><rect x="58" y="34" width="10" height="58" rx="5" transform="rotate(-24 63 63)" fill="#a9743f"/><rect x="18" y="12" width="58" height="26" rx="7" transform="rotate(-24 47 25)" fill="#7d8791"/><rect x="18" y="12" width="14" height="26" rx="7" transform="rotate(-24 47 25)" fill="#5d666f"/></svg>
 <div id="fpHint">拖动环视 · WASD/方向键或摇杆移动 · 点家具打砸</div>
 </div></div>
 </div>
@@ -1226,7 +1275,7 @@ if(window.__ld)window.__ld._el=el;})();
 <button class="sbtn" id="rotMenuBtn">旋转</button>
 <button class="sbtn sub" id="rotL">左转</button><button class="sbtn sub" id="rotR">右转</button>
 <button class="sbtn" id="moveMenuBtn">移动</button>
-<button class="sbtn sub" id="mvU">上</button><button class="sbtn sub" id="mvD">下</button><button class="sbtn sub" id="mvL">左</button><button class="sbtn sub" id="mvR">右</button>
+<button class="sbtn sub" id="mvU">上</button><button class="sbtn sub" id="mvD">下</button><button class="sbtn sub" id="mvL">左</button><button class="sbtn sub" id="mvR">右</button><button class="sbtn sub" id="mvStep" type="button" title="切换移动精度">16cm</button>
 <button class="sbtn" id="scaleDown" title="缩小所选物件">缩小</button><button class="sbtn" id="scaleUp" title="放大所选物件">放大</button>
 <button class="sbtn" id="tintBtn">换色</button>
 <button class="sbtn" id="lockBtn" title="固定/解除固定">固定</button>
@@ -1234,7 +1283,7 @@ if(window.__ld)window.__ld._el=el;})();
 <span class="selHint" style="font-size:12px;color:#a07c55">拖动移动 · Delete键删除</span></div>
 <div id="dock">
 <button id="dockToggle" title="收起家具坞" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><span id="dockToggleTxt">收起家具</span></button>
-<div class="tabs" id="tabs"></div>
+<button id="focusLayoutBtn" type="button" aria-label="进入专注布局" title="进入专注布局"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><div class="tabs" id="tabs"></div>
 <div id="cards"></div>
 </div></div>
 
@@ -4976,15 +5025,15 @@ let __saveHintT=0;function save(){delete S.boards;store.set(JSON.stringify(S));c
 const $=id=>document.getElementById(id);
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2400)}
 let __modalSeq=0;
-function modal(title,body,btns){const seq=++__modalSeq;document.querySelector('#modal .box').classList.remove('profBox','settleBox');$('mTitle').textContent=title;$('mBody').innerHTML=body;const b=$('mBtns');b.innerHTML='';
+function modal(title,body,btns){const seq=++__modalSeq;document.querySelector('#modal .box').classList.remove('profBox','settleBox','caughtPrompt','treasurePrompt');$('mTitle').textContent=title;$('mBody').innerHTML=body;const b=$('mBtns');b.innerHTML='';
  btns.forEach(([label,fn,alt])=>{const btn=document.createElement('button');btn.className='bigbtn'+(alt?' alt':'');btn.textContent=label;btn.onclick=()=>{const r=fn&&fn();if(r===false)return;if(r&&typeof r.then==='function'){r.then(v=>{if(v!==false&&__modalSeq===seq)$('modal').style.display='none'}).catch(()=>{});return}if(__modalSeq===seq)$('modal').style.display='none'};b.appendChild(btn)});
  $('modal').style.display='flex'}
 // ---------- three ----------
 const view=$('view'),scene=new THREE.Scene();scene.background=new THREE.Color(0xdcd8cc);
 scene.fog=new THREE.Fog(0xcfc9ba,42,95);
 const camera=new THREE.PerspectiveCamera(42,1,.08,90);
-let camTheta=.55,camPhi=1.02,camR=16.2;let pinching=false;
-function camRMin(){try{if(typeof roomFocus!=='undefined'&&roomFocus!=='all')return 4.2}catch(e){}if(RW===10.2&&RD===15.2)return 4.5;const sc=(typeof RW!=='undefined')?Math.max(RW/12.4,RD/8.4):1;return Math.max(6.4,8.2*sc)} // 双指放大失真修复:最小距离按房间缩放(100㎡8.2m,旧6m相机进屋内透视拉伸穿家具)
+let camTheta=.55,camPhi=1.02,camR=16.2;let pinching=false,camPrecision=false,camPrecisionObject=null;
+function camRMin(){if(camPrecision)return 2.2;try{if(typeof roomFocus!=='undefined'&&roomFocus!=='all')return 4.2}catch(e){}if(RW===10.2&&RD===15.2)return 4.5;const sc=(typeof RW!=='undefined')?Math.max(RW/12.4,RD/8.4):1;return Math.max(6.4,8.2*sc)} // 双指放大失真修复:最小距离按房间缩放(100㎡8.2m,旧6m相机进屋内透视拉伸穿家具)
 function camClampR(){camR=Math.max(camRMin(),Math.min(32,camR))}const camTarget=new THREE.Vector3(0,.7,0);
 function camUpdate(){camClampR();camera.near=camR<10?.05:.08;camera.updateProjectionMatrix();camera.position.set(camTarget.x+camR*Math.sin(camPhi)*Math.sin(camTheta),camTarget.y+camR*Math.cos(camPhi),camTarget.z+camR*Math.sin(camPhi)*Math.cos(camTheta));camera.lookAt(camTarget)}
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true})}
@@ -5201,7 +5250,7 @@ function planPlace(id,x,z){ // 摆放默认进聚焦房间;厨卫件默认进厨
  if(fp2){tx=fp2.x;tz=fp2.z}
  else if(viewLayout!=='single'&&/^b_/.test(id)){const L=layoutDef(viewLayout),key=(id==='b_wc'||id==='b_vanity'||id==='b_shower')?'bath':'kitchen',r=L.rooms[key]&&L.rooms[key].r;
   if(r){tx=((r[0]+r[1])/2/L.ref[0]-.5)*RW;tz=((r[2]+r[3])/2/L.ref[1]-.5)*RD}}
- const o=spawn(id,tx,tz,0,0,null,0);
+ const o=spawn(id,tx,tz,0,0,null,0);if(o)o.userData.locked=true;
  if(o&&/^b_/.test(id)&&viewLayout!=='single'){
   const key=/^b_(wc|vanity|shower)$/.test(id)?'bath':'kitchen';
   if(!fp2||roomFocus===key){
@@ -6046,7 +6095,7 @@ function flushPendingPlace(id){for(let i=pendingPlace.length-1;i>=0;i--){if(pend
   if(!S.unlocked.includes(id))continue;
   const o=planPlace(id,(Math.random()-.5)*2,(Math.random()-.5)*1.6);
   if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();
-   toast(CATALOG.find(c=>c.id===id).name+' 搬到了，已自动摆进房间')}}}
+   toast(CATALOG.find(c=>c.id===id).name+' 搬进房间并固定')}}}
 function flushAllPending(){[...new Set(pendingPlace)].forEach(id=>{if(proto[id])flushPendingPlace(id);else boostLoad(id)})}
 function startLoading(){
  // 核心件 = 当前摆放(desiredLayout) + 已拥有(S.unlocked);顺序:先摆着的,后背包里的。
@@ -6459,7 +6508,7 @@ let areaAnimToken=0;function applyArea(area,animate){const myToken=++areaAnimTok
  toast('房屋面积切换为 '+cfg.area+'㎡（'+cfg.w+'×'+cfg.d+'m）');
 }
 // ---------- dock UI ----------
-let dockAnim=0;
+let dockAnim=0,mobileFocusDockRestore=null,mobileFocusBtnHome=null,mobileFocusBtnNext=null;
 function applyDockCollapsed(animate){const dock=$('dock'),c=!!S.dockCollapsed,startH=dock.offsetHeight;
  dock.classList.toggle('collapsed',c);
  $('dockToggleTxt').textContent=c?'展开家具':'收起家具';
@@ -6472,8 +6521,10 @@ function applyDockCollapsed(animate){const dock=$('dock'),c=!!S.dockCollapsed,st
   dock.style.height=(startH+(endH-startH)*e)+'px';resize();
   if(k<1)dockAnim=requestAnimationFrame(step);else{dock.style.height='';dock.style.overflow='';resize()}};
  dockAnim=requestAnimationFrame(step)}
-$('dockToggle').onclick=()=>{S.dockCollapsed=S.dockCollapsed?0:1;save();applyDockCollapsed(true)};
+$('dockToggle').onclick=()=>{S.dockCollapsed=S.dockCollapsed?0:1;save();applyDockCollapsed(true);if($('app').classList.contains('immersive'))mobileFocusDockRestore=!!S.dockCollapsed};
 applyDockCollapsed(false);
+function setMobileFocus(on){const app=$('app'),btn=$('focusLayoutBtn');if(!app||innerWidth>760)return;const active=app.classList.contains('immersive');if(on===active)return;if(on){mobileFocusDockRestore=!!S.dockCollapsed;S.dockCollapsed=1;save();applyDockCollapsed(false);if(btn){mobileFocusBtnHome=btn.parentNode;mobileFocusBtnNext=btn.nextSibling;document.body.appendChild(btn)}app.classList.add('immersive')}else{app.classList.remove('immersive');if(mobileFocusDockRestore!==null){S.dockCollapsed=mobileFocusDockRestore?1:0;save();applyDockCollapsed(false)}mobileFocusDockRestore=null;if(btn&&mobileFocusBtnHome){if(mobileFocusBtnNext&&mobileFocusBtnNext.parentNode===mobileFocusBtnHome)mobileFocusBtnHome.insertBefore(btn,mobileFocusBtnNext);else mobileFocusBtnHome.appendChild(btn);mobileFocusBtnHome=null;mobileFocusBtnNext=null}}if(btn){btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?'退出专注布局':'进入专注布局');btn.title=on?'退出专注布局':'进入专注布局';btn.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>'}resize();if(selected)updateSelBar()}
+$('focusLayoutBtn').onclick=()=>setMobileFocus(!$('app').classList.contains('immersive'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('app').classList.contains('immersive'))setMobileFocus(false)});
 let tab='背包';
 
 // ---- 装修快照 + 一键恢复: 免费3槽,扩容递增,恢复按损坏等值 ----
@@ -7132,7 +7183,7 @@ function openBagRemove(item){
    if(bagFull(item.id)){toast(item.name+'已摆满背包数量 ×'+bagCount(item.id)+'，去商城再买一件');return}
    if(!proto[item.id]){const wasFailed=loadState[item.id].status==='failed';queuePendingPlace(item.id);boostLoad(item.id);toast(wasFailed?'重新搬运'+item.name+'，好了自动摆进房间':'正在优先搬'+item.name+'，好了自动摆进房间');return}
    const o=planPlace(item.id,(Math.random()-.5)*2,(Math.random()-.5)*1.6);
-   if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast(item.name+' 已放进房间，拖动它摆位置')}});
+   if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast(item.name+' 已放进房间并固定，点解锁后可调整')}});
   const el=$('cards').lastElementChild,db=el&&el.querySelector('.bagDel');if(db)db.onclick=e=>{e.stopPropagation();openBagRemove(item)}})}
  else if(tab==='模板'){
   const m=tplMissing('温馨');
@@ -7266,7 +7317,7 @@ function placeFromCatalog(item){if(mode!=='home'){toast('先回我的房间再�
  if(bagFull(item.id)){toast(item.name+'已摆满背包数量 ×'+bagCount(item.id)+'，可再买一件');return}
  if(!proto[item.id]){queuePendingPlace(item.id);boostLoad(item.id);toast('正在优先搬'+item.name+'，好了自动摆进房间');return}
  const o=planPlace(item.id,(Math.random()-.5)*2,(Math.random()-.5)*1.6);
- if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();toast(item.name+' 已放进房间，拖动它摆位置')}}
+ if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();toast(item.name+' 已放进房间并固定，点解锁后可调整')}}
 $('hallClose').onclick=()=>{closeHall();tab='背包';renderTabs();renderCards()};
 $('hallSearch').addEventListener('input',renderHall);
 $('hallSort').addEventListener('change',renderHall);
@@ -7280,9 +7331,9 @@ function updateDecorLocation(){
  if(key){$('findDecor').dataset.room=key;$('findDecor').textContent=rooms[key].name+'›'}
 }
 $('findDecor').onclick=()=>{if(selected)focusRoom($('findDecor').dataset.room,true)};
-function select(o){if(o!==selected)selSub='';selected=o;updateSelBar()}
+function select(o){if(o!==selected)selSub='';if(o!==selected&&camPrecision){camPrecision=false;camPrecisionObject=null}selected=o;updateSelBar()}
 let selTopY=1;
-function updateSelBar(){const bar=$('selBar');bar.className=(selected&&mode==='home'?'show':'')+(selected&&String(selected.userData.id).startsWith('cust_')?' custom':'');bar.id='selBar';
+function updateSelBar(){const v=$('view');if(v)v.classList.toggle('has-selection',!!selected&&mode==='home');const cf=$('camFocus');if(cf)cf.classList.toggle('active',!!selected&&camPrecision&&camPrecisionObject===selected);const bar=$('selBar');bar.className=(selected&&mode==='home'?'show':'')+(selected&&String(selected.userData.id).startsWith('cust_')?' custom':'');bar.id='selBar';
  if(selected){const nm=CATALOG.find(c=>c.id===selected.userData.id).name;
   $('selName').textContent=(selected.userData.locked?'🔒 ':'')+nm;
   if(mode==='home'){
@@ -7300,6 +7351,7 @@ function updateSelBar(){const bar=$('selBar');bar.className=(selected&&mode==='h
 const _selV=new THREE.Vector3();
 function positionSelBar(){const bar=$('selBar');if(!selected||mode!=='home'||fp.active){bar.classList.remove('show');return}
  bar.classList.add('show');bar.classList.toggle('dragging',!!dragObj);
+ const precision=camPrecision&&camPrecisionObject===selected&&innerWidth<760;bar.classList.toggle('precision',precision);if(precision){const r=renderer.domElement.getBoundingClientRect(),x=r.left+r.width/2,h=bar.offsetHeight||116,y=Math.max(r.top+8,r.bottom-h-8);bar.style.left=Math.round(x)+'px';bar.style.top=Math.round(y)+'px';return}
  _selV.set(selected.position.x,selected.position.y+selTopY*.5,selected.position.z).project(camera);
  const r=renderer.domElement.getBoundingClientRect();
  let x=r.left+(_selV.x*.5+.5)*r.width,y=r.top+(-_selV.y*.5+.5)*r.height;
@@ -7454,7 +7506,7 @@ function finishFurnitureEdit(edit,quiet=false){
 function nudgeSel(dir){
  if(!selected||mode!=='home')return;
  if(selected.userData.locked){toast('已固定，先点解锁再移动');return}
- const step=.16,o=selected;
+ const step=moveStepFine ? 0.04 : 0.16,o=selected;
  const side=mountedSide(o);
  if(side){
   const pos=o.position.clone();
@@ -7517,6 +7569,8 @@ $('mvU').onclick=()=>nudgeSel('u');
 $('mvD').onclick=()=>nudgeSel('d');
 $('mvL').onclick=()=>nudgeSel('l');
 $('mvR').onclick=()=>nudgeSel('r');
+let moveStepFine=false;function updateMoveStep(){const b=$('mvStep');if(!b)return;b.textContent=moveStepFine?'4cm':'16cm';b.classList.toggle('fine',moveStepFine);b.title=moveStepFine?'每次移动 4 厘米，点击切换到 16 厘米':'每次移动 16 厘米，点击切换到 4 厘米';b.setAttribute('aria-pressed',String(moveStepFine))}
+$('mvStep').onclick=()=>{moveStepFine=!moveStepFine;updateMoveStep();toast(moveStepFine?'精细移动：每步 4 厘米':'常规移动：每步 16 厘米')};updateMoveStep();
 $('rotL').onclick=()=>rotateSel(Math.PI/8);
 $('rotR').onclick=()=>rotateSel(-Math.PI/8);
 function rotateSel(d){if(!selected)return;if(selected.userData.locked){toast('已固定，先点解锁再旋转');return}
@@ -7876,6 +7930,7 @@ function refreshRoomFocusUI(){
  roomFocusEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.room===roomFocus));
 }
 function focusRoom(key,quiet){
+ camPrecision=false;camPrecisionObject=null;const cf=$('camFocus');if(cf)cf.classList.remove('active');
  const rooms=focusRooms();if(!rooms[key]||viewLayout==='single')key='all';
  roomFocus=key;refreshRoomFocusUI();applyRoomZoom();
  if(selected)updateDecorLocation();
@@ -8411,7 +8466,7 @@ function clueFor(i){const x=i%5,y=(i/5)|0;const near=[];
  [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const nx=x+dx,ny=y+dy;
   if(nx>=0&&nx<5&&ny>=0&&ny<5){const t=S.map.tiles[ny*5+nx];if(!t.open&&CLUE[t.kind])near.push(t.kind)}});
  return near[0]||null}
-function renderMap(){if(mapView==='china')renderChina();else if(mapView==='prov')renderProv();else renderRegion()}
+function renderMap(){const panel=$('mapPanel');if(panel)panel.dataset.mapView=mapView;if(mapView==='china')renderChina();else if(mapView==='prov')renderProv();else renderRegion()}
 function crumbsHTML(){const parts=[['china','中国']];
  if(mapView!=='china'){parts.push(['city',curProv]);
   if(mapView==='district'||mapView==='town'||mapView==='prov')parts.push(['district',curCity]);
@@ -8676,7 +8731,7 @@ function moveNearFriend(t){const na=nearAddrOf(t);if(!na){toast('对方地址不
   toast('你已经和'+t.name+'住同一小区了，就在附近');return}
  confirmMove(na,'搬到'+t.name+'附近',`和${esc(t.name)}同住${esc(na.community)}，门牌相邻，以后串门打砸都方便。`)}
 function enterProv(p){curProv=p;mapView='city';renderMap();
- preview(`<b>${p}</b> · ${fmtHeat(provHeat(p))} 位玩家<br>按 市 → 区/县 → 镇/街道 一级级下钻，最后进小区街区寻宝，房子价值和布置开门才知道。`)}
+ preview(`<div class="tPeek"><div class="tPeekArt">🗺️</div><div class="tPeekCopy"><b>${p} · ${fmtHeat(provHeat(p))} 热度</b><small>选城市继续寻宝</small></div><span class="tPeekTag">找邻居</span></div>`)}
 function streetSVG(prov){const [r1,r2]=roadNames(prov);let g='';
  // 地块底色: 公园/绿化绿, 市场学校便利店暖色
  ZONES.forEach((z,i)=>{const x=(i%5)*100,y=((i/5)|0)*100;
@@ -8932,6 +8987,7 @@ function getAptUnit(fl,u){
  return{t:vacant,wi:idx,ti:-1,unitNo,fl,u};
 }
 function enterOwnHomeFromLobby(){disposeBldg3D();goHome();enterHomeFP()}
+function treasureModal(title,body,buttons){modal(title,body,buttons);document.querySelector('#modal .box').classList.add('treasurePrompt')}
 async function moveIntoUnit(unitNo){
  const u=unitNo%100,fl=Math.floor(unitNo/100);
  const prev=Object.assign({},S.addr);
@@ -8970,16 +9026,15 @@ function openAptUnitAction(t,unitNo){
  }
  if(!t.open){
   pickTile(selTile,true);
-  const c=clueFor(selTile);
-  const clueText=c?{neighbor:'附近有脚印，像是有人家',legend:'金光很盛，不寻常',chest:'隐约有金光',mine:'地下有叮当声',dog:'有狗叫声，小心',event:'气氛怪怪的'}[c]:'一点线索都没有，全凭运气';
-  modal(`🏢 ${unitNo}室 · 神秘住户`,`线索：${clueText}<br>探索后即可查看屋内情况并参观/打砸。`,[
-   ['探索这里（耗1探索点）',()=>{
+  const c=clueFor(selTile),clueText=c?{neighbor:'附近有脚印，像是有人家',legend:'门缝透出不寻常的金光',chest:'门后隐约有宝箱亮光',mine:'地下传来叮当声',dog:'门后传来狗叫声',event:'这里似乎有特别动静'}[c]:'还没有发现线索，试试运气',clueArt={neighbor:'🚪',legend:'✨',chest:'🎁',mine:'⛏️',dog:'🐕',event:'🧧'}[c]||'🧭',clueTitle={neighbor:'门后像是有人家',legend:'发现奇怪的金光',chest:'疑似藏着宝箱',mine:'地下传来敲击声',dog:'小心看门狗',event:'附近有特别动静'}[c]||'迷雾中的房间';
+  treasureModal(`🏢 ${unitNo}室 · 未探索`,`<div class="treasurePromptCard"><div class="treasurePromptHead"><div class="treasurePromptArt">${clueArt}</div><div class="treasurePromptCopy"><b>${clueTitle}</b><small>${esc(curTown)} · ${unitNo}室</small></div><span class="tPeekTag">未探索</span></div><div class="treasurePromptClue"><span class="ico">👀</span><span>${clueText}</span></div><div class="treasurePromptCost"><span class="ico">🧭</span><b>探索 1 点</b><span>揭晓门后发现</span></div></div>`,[
+   ['探索这里 · 消耗1点',()=>{
      const idx=selTile;
      if(!dig(idx))return false; // 探索点不够时 dig 已弹提示, 保持当前弹窗不误关
      if(t.kind==='neighbor'||t.kind==='legend'){toast('🔍 探索成功：'+t.name+'，可以进屋了');openAptUnitAction(t,unitNo)}
-     else modal('🔍 探索结果 · '+unitNo+'室',(t.result||'探索完成')+'<br>探索点剩余 '+S.points+' 点。',[['知道了',null],['取消',null,true]]);
+     else{const rewardTitle={chest:'宝箱发现',mine:'材料发现',dog:'遇到看门狗',event:'随机事件',empty:'暂时没有发现'}[t.kind]||'探索完成',rewardIcon={chest:'🎁',mine:'⛏️',dog:'🐕',event:'✨',empty:'🌿'}[t.kind]||'🧭';treasureModal('✨ '+rewardTitle,`<div class="treasurePromptCard"><div class="treasurePromptHead"><div class="treasurePromptArt">${rewardIcon}</div><div class="treasurePromptCopy"><b>${rewardTitle}</b><small>${esc(curTown)} · ${unitNo}室</small></div><span class="tPeekTag">已探索</span></div><div class="treasurePromptReward"><span class="ico">✨</span><span>${esc(t.result||'探索完成')}</span></div><div class="treasurePromptCost"><span class="ico">🧭</span><b>剩余 ${S.points} 点</b><span>还可以继续寻宝</span></div></div>`,[['收下奖励',null],['返回走廊',null,true]])}
     }],
-   ['取消',null,true]
+   ['返回走廊',null,true]
   ]);return;
  }
  if(t.kind==='neighbor'||t.kind==='legend'){
@@ -8988,9 +9043,9 @@ function openAptUnitAction(t,unitNo){
   const dep=tileDeposit(t,value),reqLvl=reqSmashTier(value),need=smashTierInfo(reqLvl),useLvl=pickSmashTier(reqLvl);
   const protMs=t.serverUserId?Math.max(0,(t.protectionUntil||0)-Date.now()):0;
   const blocked=(dep>0&&!useLvl)||protMs>0;
-  const statusTxt=protMs>0?`保护期中（约 ${fmtProt(protMs)}）`:dep>0?`已放防砸金 ${dep} 币（需 ${need.icon}${need.name}，${useLvl?'已具备':'缺卡'}）`:'未放防砸金（可直接打砸）';
-  modal(`🏠 ${esc(t.name)}（${unitNo}室）`,
-   `${esc(tileAddr(t))} · ${t.tpl}风格<br>“${esc(tileIntro(t))}”<br>房屋价值约 <b>${value}</b> 金币 · ${statusTxt}`,[
+  const statusTxt=protMs>0?'保护中':dep>0?(useLvl?`已设防 · ${need.name}可破`:`已设防 · 需要${need.name}`):'可参观 / 可打砸';
+  treasureModal(`🏠 ${unitNo}室 · ${esc(t.name)}`,
+   `<div class="treasurePromptCard"><div class="treasurePromptHead"><div class="treasurePromptArt">🏠</div><div class="treasurePromptCopy"><b>${esc(t.tpl)}风格</b><small>${esc(tileAddr(t))}</small></div><span class="tPeekTag">${statusTxt}</span></div><div class="treasurePromptQuote">“${esc(tileIntro(t))}”</div><div class="treasurePromptCost"><span class="ico">🪙</span><b>估值 ${value} 金币</b><span>${protMs>0?'暂不可打砸':'点按钮选择玩法'}</span></div></div>`,[
     ['🚪 开门参观',()=>enterNeighborFP(t,value,true)],
     [dep>0?`🔨 用${need.icon}${need.name}打砸`:'🔨 开门进屋打砸',()=>{
      if(blocked){
@@ -9828,16 +9883,9 @@ setInterval(()=>{for(let k=0;k<3;k++){const p=PROVINCES[Math.floor(Math.random()
   S.heat[p.n]=(S.heat[p.n]||0)+1+Math.floor(Math.random()*4)}
  if(mapView==='china'&&mode==='explore'&&document.activeElement.id!=='myProvSel')renderChina()},25000);
 function preview(html){$('previewCard').innerHTML=html}
-function pickTile(i,skipRender){selTile=i;backfillMap();if(!skipRender)renderMap();const t=S.map.tiles[i];
- if(!t.open){const c=clueFor(i);const clueText=c?{neighbor:'附近有脚印，像是有人家',legend:'金光很盛，不寻常',chest:'隐约有金光',mine:'地下有叮当声',dog:'有狗叫声，小心',event:'气氛怪怪的'}[c]:'一点线索都没有，全凭运气';
-  const where=ZONES[i]==='bld'?'迷雾中的居民楼，楼牌被雾遮住了':placeName(i,t);
-  preview(`<b>${where}</b> · ${curProv}<br>线索：${clueText}（只提示这块或旁边）<br><button class="bigbtn" id="digBtn">探索这里（耗1探索点）</button>`);
-  $('digBtn').onclick=()=>dig(i);return}
- if(t.kind==='home'){preview(`<b>⌂ 我家</b> · ${esc(addrStr(t.addr))}<div class="introCard"><span class="intro">“${esc(S.homeIntro)}”</span></div>门牌 ${doorPlate(t.addr)}${t.damaged?' · <b style="color:#b3541e">受损待修复</b>':''}<br>${(S.deposit||0)>0?'防砸金已放置 '+S.deposit+' 金币（房屋等值价 '+homeValue()+'）：别人只能参观':'未放置防砸金（房屋等值价 '+homeValue()+'）：被砸默认不赎回，去档案页放置'}<br><button class="bigbtn alt" id="editIntroBtn">编辑我家介绍</button>`);
-$('editIntroBtn').onclick=editHomeIntro;showHomeLayout();return}
- if(t.kind==='neighbor'||t.kind==='legend'){previewNeighbor(t);return}
- preview(`<b>${{chest:'宝箱',mine:'材料堆',dog:'看门狗',event:'神秘事件',empty:'空地'}[t.kind]}</b> · ${placeName(i,t)}<br>${t.result||''}<br><button class="bigbtn alt" id="nextBtn">继续探索下一处</button>`);
- const nb=$('nextBtn');if(nb)nb.onclick=()=>preview('点一块迷雾地块继续。')}
+function tilePeek(i,t,opened){const info={chest:['🎁','宝箱'],mine:['⛏️','材料堆'],dog:['🐕','看门狗'],event:['✨','随机事件'],empty:['🌿','空地']}[t.kind]||['🧭','寻宝线索'],where=ZONES[i]==='bld'?'迷雾中的居民楼':placeName(i,t);if(!opened){const c=clueFor(i),hints={neighbor:'附近像有人家',legend:'有不寻常的金光',chest:'隐约发现金光',mine:'地下传来叮当声',dog:'听见狗叫，小心',event:'这里有些古怪'};return '<div class="tPeek"><div class="tPeekArt">🧭</div><div class="tPeekCopy"><b>迷雾线索</b><small>'+esc(where)+' · '+esc(curProv)+'</small></div><span class="tPeekTag">未探索</span><p class="tPeekHint">'+(c?(hints[c]||'点开看看'):'这一格还没有线索')+'</p><button class="bigbtn" id="digBtn"><span>探索这里</span><small>消耗 1 点</small></button></div>'}const result=String(t.result||''),frag=(result.match(/碎片[+＋]?(\d+)/)||[])[1],coin=(result.match(/金币[+＋]?(\d+)/)||[])[1],chips=[];if(frag)chips.push('<span class="tReward frag">💎 +'+frag+'</span>');if(coin)chips.push('<span class="tReward">🪙 '+(t.kind==='dog'?'-':'＋')+coin+'</span>');if(!chips.length)chips.push('<span class="tReward neutral">'+(t.kind==='empty'?'继续找线索':'已探索')+'</span>');const summary=t.kind==='chest'?'宝箱已经打开':t.kind==='mine'?'找到了一些装修材料':t.kind==='dog'?'看门狗护主，掉了些金币':t.kind==='event'?result:t.kind==='empty'?'这里暂时没有发现':result;return '<div class="tPeek"><div class="tPeekArt">'+info[0]+'</div><div class="tPeekCopy"><b>'+info[1]+'</b><small>'+esc(where)+' · '+esc(curProv)+'</small></div><span class="tPeekTag">已探索</span><div class="tPeekRewards">'+chips.join('')+'</div><p class="tPeekSummary">'+esc(summary)+'</p><button class="bigbtn alt" id="nextBtn">继续探索下一处</button></div>'}
+function pickTile(i,skipRender){selTile=i;backfillMap();if(!skipRender)renderMap();const t=S.map.tiles[i];if(!t.open){preview(tilePeek(i,t,false));$('digBtn').onclick=()=>dig(i);return}if(t.kind==='home'){const status=t.damaged?'房屋受损待修复':(S.deposit||0)>0?'已放置防砸金 '+S.deposit+' 金币':'尚未放置防砸金';preview('<div class="tPeek"><div class="tPeekArt">🏠</div><div class="tPeekCopy"><b>我家</b><small>'+esc(addrStr(t.addr))+'</small></div><span class="tPeekTag">我的家</span><p class="tPeekHint">'+status+'</p><button class="bigbtn alt" id="editIntroBtn">编辑我家介绍</button></div>');$('editIntroBtn').onclick=editHomeIntro;showHomeLayout();return}if(t.kind==='neighbor'||t.kind==='legend'){previewNeighbor(t);return}preview(tilePeek(i,t,true));const nb=$('nextBtn');if(nb)nb.onclick=()=>preview('<div class="tPeek"><div class="tPeekArt">🧭</div><div class="tPeekCopy"><b>继续寻宝</b><small>'+esc(curProv)+'</small></div><span class="tPeekTag">下一格</span><p class="tPeekHint">点一块迷雾地块继续探索。</p></div>')}
+
 function dig(i){const _t=S.map.tiles[i];if(!_t||_t.open)return false;if(S.points<1){modal('探索点不够','在线每60秒恢复1点，或看广告+1。',[['看广告 +1',watchAd],['等等',null,true]]);return false}
  ensureDay();S.points--;const t=S.map.tiles[i];t.open=true;S.tasks.explore=(S.tasks.explore||0)+1;
  if(t.kind==='chest'){const f=8+Math.floor(Math.random()*13),c=80+Math.floor(Math.random()*100);
@@ -9860,30 +9908,7 @@ function loadNeighborLayout(t){
 }
 function showHomeLayout(){viewLayout=S.layoutType;refreshLayoutWalls();syncPlan();if(fpGroup){scene.remove(fpGroup);fpGroup=null;doorPivot=null}if(mode!=='home')applyLayout(homeLayoutCache||S.layout||defaultLayout())}
 function fmtProt(ms){const m=Math.max(1,Math.ceil(ms/60000));return m>=60?Math.floor(m/60)+' 小时'+(m%60?' '+m%60+' 分钟':''):m+' 分钟'}
-function previewNeighbor(t){if(mode==='home')homeLayoutCache=layoutData();
- applyLayout(homeLayoutCache||S.layout||defaultLayout());
- const value=t._value||(t._value=tileValue(t));
- const dep=tileDeposit(t,value),cards=S.smashCards||0;
- const protMs=t.serverUserId?Math.max(0,(t.protectionUntil||0)-Date.now()):0;
- const blocked=(dep>0&&cards<1)||protMs>0;
- const hint={'温馨':'门缝里透出暖光，有电视的声音','少女':'门上贴着贴纸，隐约有甜香','运动':'屋里有球鞋摩擦地板的动静','猫奴':'隔着门听见猫叫，门垫上全是猫毛','电竞':'门缝闪着氛围灯的光，有键盘声'}[t.tpl]||'屋里很安静';
- const depLine=protMs>0?'<b style="color:#4a6a96">保护期中</b>：刚被砸过，约 '+fmtProt(protMs)+' 内不能再砸，只能参观。'
-  :dep>0
-  ?'<b style="color:#b3541e">已放置防砸金 '+dep+' 金币（=房屋等值价）</b>：房主想保留，你'+(cards<1?'没有打砸卡，只能参观，不能砸。抽卡15%出打砸卡。':'可用打砸卡突破一次（现有 '+cards+' 张），防砸金抵扣保留他家原样并消耗。')
-  :'<b>未放置防砸金</b>：默认不赎回，可以直接砸，砸完按受损降级结算，没有事后赎回。';
- const pbLine=t.pbounty?`<br><b style="color:#5d4390">🎯 玩家悬赏：${esc(t.pbounty.publisher||'有人')} 出 ${t.pbounty.reward} 金币悬赏砸这家，砸成结算（破坏度&gt;0）领赏金${dep>0?'；已放防砸金，需打砸卡突破':''}。</b>`:'';
- preview(`<b>${t.name}</b>${t.serverUserId?' <span class="nbTag open">已装修</span>':''} · ${esc(tileAddr(t))} · ${t.tpl}风格<div class="introCard"><span class="intro">“${esc(tileIntro(t))}”</span></div>房屋价值约 ${value} 金币${t.damaged?' · <b style="color:#b3541e">受损待修复</b>':''}<br>${depLine}${pbLine}<br>${hint}。<br>布置细节开门才看清，谁都不知道里面摆了什么。<br>
- <button class="bigbtn" id="visitBtn">开门参观</button>
- <button class="bigbtn" id="doorBtn" ${blocked?'disabled style="opacity:.45"':''}>${dep>0?'用打砸卡开门打砸':'开门进屋打砸'}</button>
- <button class="bigbtn alt" id="raidBtn" ${blocked?'disabled style="opacity:.45"':''}>${dep>0?'用打砸卡俯视打砸':'俯视打砸'}</button><button class="bigbtn alt" id="seizeBtn" ${blocked?'disabled style="opacity:.45"':''}>直接夺取</button><button class="bigbtn alt" id="moveNearBtn">搬到他附近</button><button class="bigbtn alt" id="pbBtn">🎯 悬赏砸他家</button>`);
- $('pbBtn').onclick=()=>openPlayerBounty({targetTile:t});
- $('moveNearBtn').onclick=()=>moveNearFriend(t);
- $('visitBtn').onclick=()=>enterNeighborFP(t,value,true);
- $('doorBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}enterNeighborFP(t,value)};
- $('raidBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}
-  loadNeighborLayout(t);startRaid(t,value)};
- $('seizeBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}
-  loadNeighborLayout(t);startRaid(t,value,true)}}
+function previewNeighbor(t){if(mode==='home')homeLayoutCache=layoutData();applyLayout(homeLayoutCache||S.layout||defaultLayout());const value=t._value||(t._value=tileValue(t)),dep=tileDeposit(t,value),cards=S.smashCards||0,protMs=t.serverUserId?Math.max(0,(t.protectionUntil||0)-Date.now()):0,blocked=(dep>0&&cards<1)||protMs>0,hint={'温馨':'门缝里透出暖光','少女':'门上贴着可爱贴纸','运动':'屋里传来球鞋声','猫奴':'隔着门听见猫叫','电竞':'门缝闪着氛围灯'}[t.tpl]||'屋里安安静静';const depLine=protMs>0?'<b style="color:#4a6a96">保护期中</b>：约 '+fmtProt(protMs)+' 内不能再砸，只能参观。':dep>0?'<b style="color:#b3541e">已放置防砸金 '+dep+' 金币</b>：'+(cards<1?'你没有打砸卡，只能参观。':'可用打砸卡突破一次，防砸金会抵扣。'):'<b>未放置防砸金</b>：可直接打砸，结算后房屋受损降级。';const pbLine=t.pbounty?'<div><b style="color:#5d4390">🎯 玩家悬赏 '+t.pbounty.reward+' 金币</b> · 由 '+esc(t.pbounty.publisher||'邻居')+' 托管</div>':'';const status=protMs>0?'保护中':dep>0?(cards<1?'已设防':'需要打砸卡'):'可以打砸';preview('<div class="neighborPeek"><div class="neighborHero"><div class="neighborArt">🏠</div><div class="neighborCopy"><b>'+esc(t.name)+(t.serverUserId?' · 已装修':'')+'</b><small>'+esc(tileAddr(t))+' · '+esc(t.tpl)+'风格 · 约 '+value+' 金币</small></div><span class="neighborStatus'+(blocked?' blocked':'')+'">'+status+'</span></div><div class="neighborIntro">“'+esc(tileIntro(t))+'”</div><div class="neighborActions"><button class="bigbtn alt" id="visitBtn">🚪 参观</button><button class="bigbtn" id="doorBtn" '+(blocked?'disabled style="opacity:.45"':'')+'>'+((dep>0?'🔨 用卡打砸':'🔨 进屋打砸'))+'</button></div><button class="neighborMoreToggle" id="neighborMoreBtn" type="button">房屋详情与其他玩法　⌄</button><div class="neighborMore" id="neighborMore" style="display:none"><div>'+depLine+'</div>'+pbLine+'<div class="neighborIntro">✨ '+hint+' · 开门查看家具布局</div><div class="neighborActions"><button class="bigbtn alt" id="raidBtn" '+(blocked?'disabled style="opacity:.45"':'')+'>俯视打砸</button><button class="bigbtn alt" id="seizeBtn" '+(blocked?'disabled style="opacity:.45"':'')+'>直接夺取</button><button class="bigbtn alt" id="moveNearBtn">搬到他附近</button><button class="bigbtn alt" id="pbBtn">🎯 悬赏砸他家</button></div></div></div>');$('neighborMoreBtn').onclick=()=>{const e=$('neighborMore'),open=e.style.display==='block';e.style.display=open?'none':'block';$('neighborMoreBtn').textContent=open?'房屋详情与其他玩法　⌄':'收起详情　⌃'};$('pbBtn').onclick=()=>openPlayerBounty({targetTile:t});$('moveNearBtn').onclick=()=>moveNearFriend(t);$('visitBtn').onclick=()=>enterNeighborFP(t,value,true);$('doorBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}enterNeighborFP(t,value)};$('raidBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}loadNeighborLayout(t);startRaid(t,value)};$('seizeBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}loadNeighborLayout(t);startRaid(t,value,true)}}
 
 // ---------- 可玩性三件: 房主反击 / 藏宝彩蛋 / 邻里恩怨剧情 ----------
 let __lastFun=null;
@@ -10064,12 +10089,11 @@ function redeemLocal(t,value,ransom,frags){if(redeeming)return;redeeming=true;ex
   body=settleHTML({target:t.name+' · 没放防砸金',pct,combo:comboMax,comboBonus,frag:f,coin:lc,
    rows:bountyTxt+pbTxt+funSettleHTML()+feudSettleHTML(t),note:'不赎回 · 他家受损降级'})}
  save();tutOnSettle();lootSound(pct>=.5||!!t.bounty||!!t.pbounty);
- settleModal(title,body,
-  [['回我家',goHome],['继续寻宝',()=>{redeeming=false;raidTarget=null;showHomeLayout();mode='explore';mapView=(t.bounty||t.pbounty)?'china':'prov';renderMap();if(!t.bounty&&!t.pbounty)previewNeighbor(t)}]])}
+ const resultBtns=[['回我家',goHome],['继续寻宝',()=>{redeeming=false;raidTarget=null;showHomeLayout();mode='explore';mapView=(t.bounty||t.pbounty)?'china':'prov';renderMap();if(!t.bounty&&!t.pbounty)previewNeighbor(t)}]],caught=raidFun()&&raidFun().caught;if(caught){const f=raidFun();modal('🧹 被房主逮到','<div class="caughtQuick"><span class="ico">🧹</span><div><b>这一轮已经结算</b><small>赔付 '+f.comp+' 金币，奖励已入账</small></div></div>',[['回我家',goHome],['查看奖励',()=>settleModal(title,body,resultBtns)]]);document.querySelector('#modal .box').classList.add('caughtPrompt')}else settleModal(title,body,resultBtns)}
 function goHome(){disposeBldg3D();const __zc=$('zoomCtrl');if(__zc)__zc.style.display='';exitFP(true);viewLayout=S.layoutType;refreshLayoutWalls();syncPlan();if(fpGroup){scene.remove(fpGroup);fpGroup=null;doorPivot=null}rtJoinOwn();redeeming=false;raidTarget=null;$('hud').style.display='none';mode='home';$('stage').className='';$('btnHome').className='hbtn on';$('btnExplore').className='hbtn';
  applyLayout(homeLayoutCache||S.layout||defaultLayout());selected=null;updateSelBar();resize();focusRoom('all',true);flushAllPending()}
 $('btnHome').onclick=goHome;
-$('btnExplore').onclick=()=>{exitFP(true);if(mode==='raid'||mode==='visit'){$('hud').style.display='none';raidTarget=null}if(mode==='home')homeLayoutCache=layoutData();mode='explore';mapView='china';
+$('btnExplore').onclick=()=>{setMobileFocus(false);exitFP(true);if(mode==='raid'||mode==='visit'){$('hud').style.display='none';raidTarget=null}if(mode==='home')homeLayoutCache=layoutData();mode='explore';mapView='china';
  $('stage').className='explore';$('btnExplore').className='hbtn on';$('btnHome').className='hbtn';
  selected=null;updateSelBar();renderMap();preview('点一个省份，进省里寻宝。颜色越深，那里玩的人越多；⌂是我家。');setTimeout(resize,50)};
 $('btnMore').onclick=()=>modal('玩法','这是你亲手布置的房间：下方卡片点家具放进来，拖动移动、旋转、换色，墙面地板也能换。<br>碎片解锁新家具单品，来源：寻宝、打砸邻居、抽卡、任务、广告、在线产出。<br>寻宝地图是中国省份热力图：选我家省份，点任意省份进省里城市寻宝，邻居宝箱陷阱事件全藏在迷雾下，集齐3块藏宝图碎片定位传说豪宅。<br>点「开门进屋」可第一视角推门进屋漫游，拖动环视、WASD或摇杆移动；邻居家也要开门才看清布置。<br>防砸金：装扮好后在档案页提前放置与房屋等值的金币=想保留，别人只能参观，抽到打砸卡（抽卡15%）才能突破一次，防砸金抵扣保留原样并消耗；没放置默认不赎回，被砸受损降级，无事后补救。',[['知道了',null]]);
@@ -11078,9 +11102,9 @@ addEventListener('keyup',e=>{fp.keys[e.code]=false});
 // virtual joystick
 (function(){const joy=$('fpJoy'),knob=$('fpKnob');let pid=null;
  function setKnob(dx,dy){knob.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`}
- joy.addEventListener('pointerdown',e=>{pid=e.pointerId;joy.setPointerCapture(pid);move(e);e.stopPropagation()});
+ joy.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;joy.classList.add('active');joy.setPointerCapture(pid);move(e);e.stopPropagation()});
  joy.addEventListener('pointermove',e=>{if(e.pointerId===pid)move(e)});
- function end(e){if(e.pointerId===pid){pid=null;fp.joyX=fp.joyY=0;setKnob(0,0)}}
+ function end(e){if(e.pointerId===pid){pid=null;joy.classList.remove('active');fp.joyX=fp.joyY=0;setKnob(0,0)}}
  joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);
  joy.addEventListener('lostpointercapture',end);
  function releaseControls(){fp.keys={};fp.looking=false;pid=null;fp.joyX=fp.joyY=0;setKnob(0,0)}
@@ -11325,6 +11349,8 @@ function fpTap(e){
  if(mode==='raid')charSmash(o);
  else toast(item.name+(mode==='visit'?' · 参观模式，不能砸':' · 纯参观，自己的家具舍不得砸'));
 }
+function fpHammerAction(e){e.preventDefault();e.stopPropagation();if(!fp.active||fp.phase!=='roam')return;const h=$('fpHammer');h.classList.remove('swing');void h.offsetWidth;h.classList.add('swing');const o=nearestSmashTarget();if(!o){toast('附近没有可以打击的家具');return}if(mode==='raid'){charSmash(o);return}const item=CATALOG.find(c=>c.id===o.userData.id);toast((item?item.name:'家具')+(mode==='visit'?' · 参观模式，不能砸':' · 自己的家具只看不砸'))}
+$('fpHammer').addEventListener('pointerdown',fpHammerAction);
 // 进屋角色碰撞: 角色按圆形半径.21(模型躯干/手臂实际约.24, 旧版家具膨胀.34+门洞膨胀.3,
 // 0.95m门洞有效只剩.35m、家具间隙要.68m才过得去, 明明有空却进不去)。
 // 墙/家具都用圆对盒最近点判定(拐角圆角化), 家具用朝向盒(OBB)+PHYS底座占地封顶,
@@ -12321,10 +12347,12 @@ function camQuality(){try{const dpr=devicePixelRatio||1,want=Math.min(dpr,camR<1
   placed.forEach(root=>{root.traverse(o=>{const ms=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
    ms.forEach(m=>{['map','roughnessMap','normalMap'].forEach(k=>{if(m[k]&&m[k].anisotropy<maxA){m[k].anisotropy=maxA;m[k].needsUpdate=true}})})})})}}catch(e){}}
 function camZoomBy(f){f=Math.max(.9,Math.min(1.11,f));camR*=f;camClampR();camUpdate();camQuality()} // 单步钳制防抖动跳变
-function camResetView(){if(planActive())return planView();++roomFocusAnim;cancelFurnitureDrag();camTheta=.55;camPhi=1.02;camR=16.2*Math.max(RW/12.4,RD/8.4)*(innerWidth<innerHeight?1.45:1);camTarget.set(0,.7,0);roomFocus='all';refreshRoomFocusUI();applyRoomZoom();if(selected)updateDecorLocation();camUpdate();toast('视角已复位')}
+function camFocusSelected(){if(!selected||mode!=='home'||planActive()){toast('请先选中一件家具');return}++roomFocusAnim;cancelFurnitureDrag();const box=new THREE.Box3().setFromObject(selected),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());let b=roomFocus&&roomFocus!=='all'?roomBounds(roomFocus):null;if(!b){let best=Infinity;const rooms=focusRooms();for(const key of Object.keys(rooms)){if(key==='all')continue;const r=roomBounds(key);if(!r)continue;const x=(r[0]+r[1])/2,z=(r[2]+r[3])/2,d=(x-center.x)*(x-center.x)+(z-center.z)*(z-center.z);if(d<best){best=d;b=r}}}let targetTheta=camTheta;if(b){const dx=(b[0]+b[1])/2-center.x,dz=(b[2]+b[3])/2-center.z;if(Math.hypot(dx,dz)>.3)targetTheta=Math.atan2(dx,dz)}const from={x:camTarget.x,y:camTarget.y,z:camTarget.z,r:camR,theta:camTheta,phi:camPhi},to={x:center.x,y:center.y,z:center.z,r:Math.max(2.8,Math.max(size.x,size.y,size.z)*1.85),theta:targetTheta,phi:1.02},dTheta=Math.atan2(Math.sin(to.theta-from.theta),Math.cos(to.theta-from.theta)),token=++roomFocusAnim,t0=performance.now(),dur=420;camPrecision=true;camPrecisionObject=selected;updateSelBar();const step=now=>{if(token!==roomFocusAnim)return;const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);camTarget.set(from.x+(to.x-from.x)*e,from.y+(to.y-from.y)*e,from.z+(to.z-from.z)*e);camR=from.r+(to.r-from.r)*e;camTheta=from.theta+dTheta*e;camPhi=from.phi+(to.phi-from.phi)*e;camUpdate();if(k<1)requestAnimationFrame(step);else{camQuality();toast('已聚焦物件，双指可继续放大')}};const cf=$('camFocus');if(cf)cf.classList.add('active');requestAnimationFrame(step)}
+function camResetView(){if(planActive())return planView();camPrecision=false;camPrecisionObject=null;const cf=$('camFocus');if(cf)cf.classList.remove('active');++roomFocusAnim;cancelFurnitureDrag();camTheta=.55;camPhi=1.02;camR=16.2*Math.max(RW/12.4,RD/8.4)*(innerWidth<innerHeight?1.45:1);camTarget.set(0,.7,0);roomFocus='all';refreshRoomFocusUI();applyRoomZoom();if(selected)updateDecorLocation();camUpdate();toast('视角已复位')}
 $('camZoomIn').onclick=()=>camZoomBy(.78);
 $('camZoomOut').onclick=()=>camZoomBy(1.28);
 $('camReset').onclick=camResetView;
+$('camFocus').onclick=camFocusSelected;
 (function pinchZoom(){const ptrs=new Map();let lastDist=0;
  const cv=renderer.domElement;
  cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
