@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>开局一间毛坯房 · DIY</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f3e9dc;color:#4a3826;overflow:hidden}
 #app{display:flex;flex-direction:column;height:100dvh}
-header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,250,242,.92);backdrop-filter:blur(8px);z-index:5;box-shadow:0 1px 8px rgba(90,60,30,.12)}
+header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));background:rgba(255,250,242,.92);backdrop-filter:blur(8px);z-index:5;box-shadow:0 1px 8px rgba(90,60,30,.12)}
 .logo{font-weight:800;font-size:17px;letter-spacing:.5px}.logo span{color:#c96f3b}
 .pill{background:#fff;border:1px solid #e8d9c4;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
 .sp{flex:1}.hbtn{border:1px solid #e8d9c4;background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;color:#6b4f33;cursor:pointer;font-size:13px}
@@ -151,7 +151,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 .card b{display:block;font-size:12px;margin-top:3px}.card small{color:#a07c55;font-size:11px}
 .card.locked img{filter:grayscale(.9);opacity:.55}
 .card .qty{position:absolute;top:4px;left:4px;padding:1px 6px;font-weight:800;color:#fff;background:#c96f3b;border-radius:7px;font-size:10px;z-index:4}
-.card .bagDel{position:absolute;top:3px;right:3px;width:19px;height:19px;border-radius:50%;border:0;background:rgba(90,60,30,.55);color:#fff;font-size:12px;line-height:19px;text-align:center;padding:0;cursor:pointer;z-index:5}
+.card .bagDel{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(90,60,30,.55);color:#fff;font-size:14px;line-height:28px;text-align:center;padding:0;cursor:pointer;z-index:5}
 .card .bagDel:hover{background:#c0392b}
 .card b,.card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cards .emptyBag{flex:1;text-align:center;padding:14px 10px;color:#96754e;font-size:13px;font-weight:700}
@@ -211,11 +211,11 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #gachaRes.rare{color:#d43a2e;text-shadow:0 0 10px rgba(240,180,50,.7)}
 .gSpark{position:absolute;left:50%;top:45%;font-size:16px;pointer-events:none;animation:gFly .75s ease-out forwards}
 @keyframes gFly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot));opacity:0}}
-#selBar{display:none;position:fixed;z-index:55;width:0;height:0;pointer-events:none}
+#selBar{display:none;position:fixed;z-index:57;width:0;height:0;pointer-events:none}
 #selBar.show{display:block}
 #selBar.dragging{opacity:.35;pointer-events:none}
 #selBar::before{content:'';position:absolute;left:0;top:0;width:154px;height:154px;border-radius:50%;border:2px dashed rgba(201,111,59,.48);background:radial-gradient(circle,rgba(255,250,242,.08) 55%,rgba(201,111,59,.07) 100%);transform:translate(-50%,-50%);pointer-events:none}
-#selBar b{position:absolute;left:0;top:-92px;transform:translate(-50%,-50%);background:rgba(255,250,242,.96);border:1.5px solid #e3cda6;border-radius:999px;padding:4px 12px;font-size:13px;color:#5a4020;white-space:nowrap;box-shadow:0 4px 14px rgba(90,60,30,.22);pointer-events:auto}
+#selBar b{position:absolute;left:0;top:-92px;max-width:min(72vw,340px);overflow:hidden;text-overflow:ellipsis;transform:translate(-50%,-50%);background:rgba(255,250,242,.96);border:1.5px solid #e3cda6;border-radius:999px;padding:4px 12px;font-size:13px;color:#5a4020;white-space:nowrap;box-shadow:0 4px 14px rgba(90,60,30,.22);pointer-events:auto}
 #selBar .selHint{display:none}
 #selBar .sbtn{position:absolute;width:48px;height:48px;padding:0;border-radius:50%;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 5px 16px rgba(90,60,30,.28);pointer-events:auto;touch-action:manipulation;transition:transform .12s}
 #selBar .sbtn:active{transform:translate(-50%,-50%) scale(.92)!important}
@@ -228,8 +228,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #selBar #lockBtn.locked{background:#e0a83c;border-color:#c98a2b;color:#fff}
 #selBar #delBtn{left:70px;top:52px;transform:translate(-50%,-50%);padding:0}
 #selBar #delBtn svg{width:14px;height:14px}
-#selBar #scaleDown,#selBar #scaleUp{display:none;width:42px;height:42px;background:#fffaf2;border:1.5px solid #c96f3b;color:#8a4b1f}
-#selBar.custom #scaleDown,#selBar.custom #scaleUp{display:flex}
+#selBar #scaleDown,#selBar #scaleUp{display:flex;width:42px;height:42px;background:#fffaf2;border:1.5px solid #c96f3b;color:#8a4b1f}
 #selBar #scaleDown{left:-82px;top:-82px;transform:translate(-50%,-50%)}
 #selBar #scaleUp{left:82px;top:-82px;transform:translate(-50%,-50%)}
 #selBar.sub-rot #rotL,#selBar.sub-rot #rotR{display:flex}
@@ -257,7 +256,7 @@ header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(
 #undoToast{position:fixed;left:50%;bottom:238px;transform:translateX(-50%);background:rgba(60,42,26,.94);color:#fff;padding:9px 10px 9px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;display:flex;gap:12px;align-items:center;max-width:92vw}
 #undoToast.show{opacity:1;pointer-events:auto}
 #undoBtn{background:#e8873a;color:#fff;border:0;border-radius:999px;padding:6px 16px;font-weight:800;cursor:pointer;font-size:14px}
-#toast{position:fixed;left:50%;bottom:228px;transform:translateX(-50%);background:rgba(60,42,26,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:85;max-width:90vw;text-align:center}
+#toast{pointer-events:none;position:fixed;left:50%;bottom:228px;transform:translateX(-50%);background:rgba(60,42,26,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:85;max-width:90vw;text-align:center}
 #modal{display:none;position:fixed;inset:0;background:rgba(50,35,20,.45);z-index:80;align-items:center;justify-content:center;padding:18px}
 #modal .box{background:#fffaf2;border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 #modal h2{margin:0 0 8px}#modal #mBody{line-height:1.6;color:#6b4f33}
@@ -1165,20 +1164,12 @@ body:has(#modal[style*="flex"]) #toast{bottom:auto!important;top:16px!important}
  .settleRows{gap:4px}.settleRow{padding:5px 9px}
  #modal .box.settleBox #mBtns .bigbtn{margin-top:9px;min-height:42px}
 }
-#selBar.fest.show{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:212px;height:auto;padding:7px;background:#fff9ef;border:1px solid #e3cda6;border-radius:16px;box-shadow:0 4px 18px #54300d35;pointer-events:auto}
-#selBar.fest::before,#selBar.fest.mounted #rotMenuBtn,#selBar.fest #delBtn svg{display:none}
-#selBar.fest.dragging{visibility:hidden}
-#selBar.fest b{grid-column:1/-1;position:static;transform:none;background:none;box-shadow:none;border:0;padding:2px;text-align:center;font-size:12px}
-#selBar.fest .sbtn[id]{position:static;transform:none!important;width:auto!important;height:38px!important;border-radius:10px;box-shadow:none;border:1px solid #ead6b8}
-#selBar.fest .sbtn:active{transform:scale(.94)!important}
-#selBar.fest #scaleDown,#selBar.fest #scaleUp{display:flex;background:#fff0d9}
-#selBar.fest .sub{order:2}
-#selBar.fest #rotL,#selBar.fest #rotR,#selBar.fest.mounted #moveMenuBtn,#selBar.fest #lockBtn{grid-column:span 2}
-#selBar.fest #delBtn{color:#a43b24}
-#selBar.fest.locatable b{grid-column:1/4;align-self:center}
+/* 选中工具条环绕模型(恢复): 角落面板已删, 缩放/房间定位/挂件隐藏旋转并入环绕圈 */
+#selBar.mounted #rotMenuBtn{display:none}
 #findDecor{display:none}
-#selBar.fest.locatable #findDecor{display:block;border:0;background:#f9e5ca;color:#804315;border-radius:8px;font-weight:700;font-size:12px;padding:6px 0;cursor:pointer}
-@media(max-height:440px){#selBar.fest .sbtn[id]{height:36px!important}}
+#selBar.locatable #findDecor{display:block;position:absolute;left:0;top:-58px;transform:translate(-50%,-50%);border:1.5px solid #e3cda6;background:#f9e5ca;color:#804315;border-radius:999px;font-weight:800;font-size:12px;padding:4px 12px;cursor:pointer;pointer-events:auto;white-space:nowrap;box-shadow:0 4px 14px rgba(90,60,30,.22)}
+#selBar{transform-origin:0 0}
+@media(max-width:560px),(max-height:440px){#selBar{transform:scale(.78)}}
 @media(orientation:landscape) and (max-height:520px){
  #hallPrev .hpBox{display:grid;width:min(660px,94vw);grid-template-columns:34% 1fr;align-items:center;gap:8px 16px;padding:16px}
  #hallPrev img{grid-row:1/4;height:min(220px,65vh)}
@@ -5002,7 +4993,7 @@ const TPL_THUMBS={"温馨":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
 const FLOORS=['木地板','大理石','水泥地'],WALLS=[['奶油白',0xf3e8d8],['雾霾蓝',0xb9c8cc],['樱花粉',0xf3c2d1],['鼠尾草',0xc4cfba],['水泥灰',0xb8b4ac],['深海蓝',0x39536b],['墨绿',0x42604e],['炭灰',0x3d3d4a],['活力黄',0xf5cd72]];
 const TINTS=[null,0xf2c9c4,0xbcd3e8,0xcfe3c0,0xf5dfae,0xd9c8ec,0x9a9a9a];
 const store={get(){try{return localStorage.getItem('maopi_diy')}catch(e){return null}},
- set(v){try{localStorage.setItem('maopi_diy',v)}catch(e){}}};
+ set(v){try{localStorage.setItem('maopi_diy',v);return true}catch(e){return false}}};
 const __hadSave=!!store.get();let S=null;try{S=JSON.parse(store.get()||'null')}catch(e){S=null}
 const SDEF={frag:0,coin:0,unlocked:['sofa','coffee_table'],counts:{},layout:null,floor:0,wall:0,points:6,area:100,map:null,day:'',tasks:{},pity:0,heat:{},myProv:'广东',homeIntro:'温馨小家，欢迎来做客！',profile:null,signin:null,lastSeen:0,auth:{},testTimeOffset:0,deposit:0,smashCards:0,ultEnergy:100,dockCollapsed:0,look:null,lightT:0,customItems:[],layoutType:'single'};
 S=(S&&typeof S==='object'&&!Array.isArray(S))?Object.assign({},SDEF,S):Object.assign({},SDEF);
@@ -5019,15 +5010,23 @@ if(typeof S.frag!=='number')S.frag=0;if(typeof S.coin!=='number')S.coin=0;
 if(typeof S.points!=='number')S.points=6;if(typeof S.floor!=='number')S.floor=0;if(typeof S.wall!=='number')S.wall=0;
 if(!S.testGrant10000){S.frag=(S.frag||0)+10000;S.coin=(S.coin||0)+10000;S.testGrant10000=1}
 if(!S.area)S.area=100;
-let __saveHintT=0;function save(){delete S.boards;store.set(JSON.stringify(S));const n=Date.now();
+let __saveHintT=0,__saveFailT=0;function save(){delete S.boards;const okSave=store.set(JSON.stringify(S));const n=Date.now();
+ if(!okSave){const e=document.getElementById('saveHint');if(e)e.textContent='⚠️ 保存失败：浏览器存储已满或被禁用，进度可能丢失';
+  if(n-__saveFailT>60000){__saveFailT=n;try{toast('⚠️ 保存失败：浏览器存储已满或被禁用，进度可能丢失')}catch(_){}}return}
  if(n-__saveHintT>1000){__saveHintT=n;const e=document.getElementById('saveHint');
   if(e)e.textContent='已自动保存 '+String(new Date().getHours()).padStart(2,'0')+':'+String(new Date().getMinutes()).padStart(2,'0')}}
 const $=id=>document.getElementById(id);
-function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2400)}
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,Math.min(6500,2400+String(t).length*70))}
 let __modalSeq=0;
 function modal(title,body,btns){const seq=++__modalSeq;document.querySelector('#modal .box').classList.remove('profBox','settleBox','caughtPrompt','treasurePrompt');$('mTitle').textContent=title;$('mBody').innerHTML=body;const b=$('mBtns');b.innerHTML='';
  btns.forEach(([label,fn,alt])=>{const btn=document.createElement('button');btn.className='bigbtn'+(alt?' alt':'');btn.textContent=label;btn.onclick=()=>{const r=fn&&fn();if(r===false)return;if(r&&typeof r.then==='function'){r.then(v=>{if(v!==false&&__modalSeq===seq)$('modal').style.display='none'}).catch(()=>{});return}if(__modalSeq===seq)$('modal').style.display='none'};b.appendChild(btn)});
  $('modal').style.display='flex'}
+function dismissModal(){const m=$('modal');if(m.style.display!=='flex')return;
+ const btns=[...$('mBtns').querySelectorAll('button')];
+ const b=btns.find(x=>x.classList.contains('alt'))||(btns.length===1?btns[0]:null);
+ if(b)b.click()}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))dismissModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dismissModal()});
 // ---------- three ----------
 const view=$('view'),scene=new THREE.Scene();scene.background=new THREE.Color(0xdcd8cc);
 scene.fog=new THREE.Fog(0xcfc9ba,42,95);
@@ -5041,6 +5040,11 @@ catch(e){window.__ld&&__ld.error('你的设备/浏览器没能启动 WebGL 3D �
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;renderer.domElement.style.filter='saturate(1.03) contrast(1.06)';
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<900?1.75:2)); /*双指放大失真修复:手机像素比上限1.25→1.75*/ renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;view.appendChild(renderer.domElement);
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();try{save()}catch(_){}
+ const d=document.createElement('div');d.id='glLost';d.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(247,236,215,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:800;color:#5a4020;text-align:center;padding:24px';
+ d.innerHTML='<div style="font-size:20px">画面中断了（显存不足或切后台太久）</div><div style="font-size:14px;color:#8a6f52">进度已尝试保存，点下面重新打开游戏</div><button style="border:0;background:#c96f3b;color:#fff;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:800;cursor:pointer" onclick="location.reload()">重新打开</button>';
+ document.body.appendChild(d)});
+renderer.domElement.addEventListener('webglcontextrestored',()=>location.reload());
 // 写实 HDRI 室内柔光反射环境贴图（零外部依赖，大幅提升金属/玻璃/木地板物理质感）
 try{
  const pmrem=new THREE.PMREMGenerator(renderer),es=new THREE.Scene();
@@ -7337,7 +7341,7 @@ function updateSelBar(){const v=$('view');if(v)v.classList.toggle('has-selection
  if(selected){const nm=CATALOG.find(c=>c.id===selected.userData.id).name;
   $('selName').textContent=(selected.userData.locked?'🔒 ':'')+nm;
   if(mode==='home'){
-   bar.classList.add('fest');bar.classList.toggle('mounted',!!mountedSide(selected)||!!fixtureRoom(selected.userData.id));
+   bar.classList.toggle('mounted',!!mountedSide(selected)||!!fixtureRoom(selected.userData.id));
    $('selName').textContent=nm+' · '+Math.round((selected.userData.scaleVal||1)*100)+'%';
    updateDecorLocation();
   }
@@ -7355,16 +7359,10 @@ function positionSelBar(){const bar=$('selBar');if(!selected||mode!=='home'||fp.
  _selV.set(selected.position.x,selected.position.y+selTopY*.5,selected.position.z).project(camera);
  const r=renderer.domElement.getBoundingClientRect();
  let x=r.left+(_selV.x*.5+.5)*r.width,y=r.top+(-_selV.y*.5+.5)*r.height;
- if(bar.classList.contains('fest')){
-  const w=bar.offsetWidth,h=bar.offsetHeight;
-  const wide=r.width>=650;
-  x=wide?(x<r.left+r.width*.6?r.right-w-66:r.left+124):r.left+(r.width-w)/2;
-  y=wide?Math.min(r.bottom-h-6,Math.max(r.top+52,y-h/2)):
-    (y<r.top+r.height*.55?r.bottom-h-42:r.top+100);
-  bar.style.left=Math.round(x)+'px';bar.style.top=Math.round(Math.max(4,y))+'px';return
- }
- x=Math.max(108,Math.min(innerWidth-108,x));
- y=Math.max(115,Math.min(innerHeight-95,y));
+ const sc=(innerWidth<=560||innerHeight<=440)?.78:1;
+ const mxL=(bar.classList.contains('sub-rot')?158:112)*sc,mxR=(bar.classList.contains('sub-move')?198:112)*sc,my=112*sc;
+ x=r.left+mxL>r.right-mxR?(r.left+r.right)/2:Math.max(r.left+mxL,Math.min(r.right-mxR,x));
+ y=r.top+my>r.bottom-my?(r.top+r.bottom)/2:Math.max(r.top+my,Math.min(r.bottom-my,y));
  bar.style.left=x+'px';bar.style.top=y+'px'}
 let selSub='';
 function setSelSub(sub){selSub=(selSub===sub?'':sub);
@@ -7372,7 +7370,8 @@ function setSelSub(sub){selSub=(selSub===sub?'':sub);
  bar.classList.toggle('sub-rot',selSub==='rot');
  bar.classList.toggle('sub-move',selSub==='move');
  if($('rotMenuBtn'))$('rotMenuBtn').classList.toggle('active',selSub==='rot');
- if($('moveMenuBtn'))$('moveMenuBtn').classList.toggle('active',selSub==='move')}
+ if($('moveMenuBtn'))$('moveMenuBtn').classList.toggle('active',selSub==='move');
+ positionSelBar()}
 const _clBox=new THREE.Box3(),_ovBoxA=new THREE.Box3(),_ovBoxB=new THREE.Box3();
 const FLAT_FLOOR_IDS=new Set(['rug','yoga_mat','led_strip','door_mat']);
 // 地毯/瑜伽垫/灯带是地面铺件: 永不堆叠、永不跟随宿主(旧存档带错宿主也在这里摘掉)
@@ -7416,7 +7415,7 @@ function clampInRoom(o,moveKids){
  // 整叠并集盒钳制: 电视等上层件也不出界/不穿墙, 且只钳一次
  stackDescendants(o).forEach(c=>{c.updateMatrixWorld(true);_clBox.union(new THREE.Box3().setFromObject(c))});
  if(planActive())return planClamp(o,_clBox,moveKids);
- const pad=.12;
+ const pad=.008; // 紧挨墙面只留8mm,不再12cm大缝
  let dx=0,dz=0;
  if(_clBox.min.x<-RW/2+pad)dx=(-RW/2+pad)-_clBox.min.x;
  else if(_clBox.max.x>RW/2-pad)dx=(RW/2-pad)-_clBox.max.x;
@@ -7428,7 +7427,7 @@ function clampInRoom(o,moveKids){
   for(let iter=0;iter<3;iter++){o.updateMatrixWorld(true);_clBox.setFromObject(o);stackDescendants(o).forEach(c=>{c.updateMatrixWorld(true);_clBox.union(new THREE.Box3().setFromObject(c))});let moved=false;
    for(const sg of layoutSegsWorld()){
     if(_clBox.min.x<sg.x2&&_clBox.max.x>sg.x1&&_clBox.min.z<sg.z2&&_clBox.max.z>sg.z1){
-     const dl=_clBox.max.x-sg.x1,dr=sg.x2-_clBox.min.x,dn=_clBox.max.z-sg.z1,df=sg.z2-_clBox.min.z;
+     const dl=_clBox.max.x-sg.x1+.004,dr=sg.x2-_clBox.min.x+.004,dn=_clBox.max.z-sg.z1+.004,df=sg.z2-_clBox.min.z+.004;
      const m=Math.min(dl,dr,dn,df);let mx=0,mz=0;
      if(m===dl)mx=-dl;else if(m===dr)mx=dr;else if(m===dn)mz=-dn;else mz=df;
      o.position.x+=mx;o.position.z+=mz;
@@ -7441,12 +7440,12 @@ function clampInRoom(o,moveKids){
 }
 function hasFloorOverlap(o){
  if(!o||FLAT_FLOOR_IDS.has(o.userData.id)||o.userData.hostRef||o.position.y>.22)return false;
- o.updateMatrixWorld(true);_ovBoxA.setFromObject(o);
- const m=.06;
+ _ovBoxA.copy(placementBounds(o));
+ const m=.002; // 只容忍4mm内微重叠,底座占地封顶后可紧挨
  for(const other of placed){
   if(other===o||isStackDescendant(other,o)||isStackDescendant(o,other))continue;
   if(FLAT_FLOOR_IDS.has(other.userData.id)||other.position.y>.22)continue;
-  other.updateMatrixWorld(true);_ovBoxB.setFromObject(other);
+  _ovBoxB.copy(placementBounds(other));
   if(_ovBoxA.min.x+m<_ovBoxB.max.x-m&&_ovBoxA.max.x-m>_ovBoxB.min.x+m&&
      _ovBoxA.min.z+m<_ovBoxB.max.z-m&&_ovBoxA.max.z-m>_ovBoxB.min.z+m)return true;
  }
@@ -7474,6 +7473,66 @@ function settleContact(o){
   ['kitchen','bath','balcony'].some(k=>{const a=roomBounds(k);return a&&inRoomView(o.position,a)})?.02:0;
  if(o.userData.hostRef||o.position.y<.25)o.position.y+=surface-hangingBounds(o).min.y
 }
+
+// 紧挨摆放: 碰撞盒用视觉包围盒(排除接触阴影/点击代理等占地虚胖部分)只收2mm;
+// 落定时自动推到约4mm微缝而不是整组退回原位留大空隙, 底座与视觉都不穿插。
+const TIGHT_GAP=.004;
+function placementBounds(o){
+ const b=hangingBounds(o);
+ if(!b.isEmpty()&&!isFlatFloor(o)){b.min.x+=.002;b.max.x-=.002;b.min.z+=.002;b.max.z-=.002}
+ return b;
+}
+function resolveTightContact(edit){
+ if(!edit||!edit.length)return;
+ const group=edit.map(t=>t.o),groupSet=new Set(group),root=group[0];
+ if(isFlatFloor(root)||mountedSide(root))return;
+ const outside=placed.filter(o=>o.visible&&!groupSet.has(o)&&!isFlatFloor(o)&&
+  !group.some(g=>o===g.userData.hostRef||isStackDescendant(o,g)||isStackDescendant(g,o)));
+ const host0=root.userData.hostRef;
+ if(host0&&PHYS[host0.userData.id]?.sup?.flat){
+  const t=surfaceTarget(root,host0,root.position.x,root.position.z);
+  const cx=t.x-root.position.x,cz=t.z-root.position.z;
+  if(cx||cz)group.forEach(g=>{g.position.x+=cx;g.position.z+=cz});
+ }
+ if(!outside.length)return;
+ let pushed=0;
+ for(let iter=0;iter<16;iter++){
+  let move=null;
+  for(const g of group){
+   if(isFlatFloor(g))continue;
+   const b=placementBounds(g);
+   if(b.isEmpty())continue;
+   for(const x of outside){
+    const a=placementBounds(x);
+    if(a.isEmpty())continue;
+    const ox=Math.min(b.max.x,a.max.x)-Math.max(b.min.x,a.min.x);
+    const oz=Math.min(b.max.z,a.max.z)-Math.max(b.min.z,a.min.z);
+    const oy=Math.min(b.max.y,a.max.y)-Math.max(b.min.y,a.min.y);
+    if(ox<=TIGHT_GAP||oz<=TIGHT_GAP||oy<=.004)continue;
+    let dx=0,dz=0;
+    if(ox<oz)dx=((b.min.x+b.max.x)>=(a.min.x+a.max.x)?1:-1)*(ox+TIGHT_GAP);
+    else dz=((b.min.z+b.max.z)>=(a.min.z+a.max.z)?1:-1)*(oz+TIGHT_GAP);
+    if(!move||Math.hypot(dx,dz)<Math.hypot(move.dx,move.dz))move={dx,dz};
+   }
+  }
+  if(!move)break;
+  const dist=Math.hypot(move.dx,move.dz);
+  if(pushed+dist>.65)break;
+  pushed+=dist;
+  group.forEach(g=>{g.position.x+=move.dx;g.position.z+=move.dz});
+  const host=root.userData.hostRef;
+  if(host&&PHYS[host.userData.id]?.sup?.flat){
+   const t=surfaceTarget(root,host,root.position.x,root.position.z);
+   const cx=t.x-root.position.x,cz=t.z-root.position.z;
+   if(cx||cz)group.forEach(g=>{g.position.x+=cx;g.position.z+=cz});
+  }else if(!root.userData.hostRef){
+   const rx=root.position.x,rz=root.position.z;
+   clampInRoom(root,false);
+   const cx=root.position.x-rx,cz=root.position.z-rz;
+   if(cx||cz)group.slice(1).forEach(g=>{g.position.x+=cx;g.position.z+=cz});
+  }
+ }
+}
 function finishFurnitureEdit(edit,quiet=false){
  if(!edit)return true;
  const group=new Set(edit.map(t=>t.o));
@@ -7484,10 +7543,12 @@ function finishFurnitureEdit(edit,quiet=false){
   if(!boxes.has(o))boxes.set(o,hangingBounds(o));
   return boxes.get(o)
  }
+ edit.forEach(({o})=>settleContact(o));
+ resolveTightContact(edit);
  for(const {o} of edit){
-  settleContact(o);
   const b=bounds(o).clone().expandByScalar(-.0001);
-  const collision=!isFlatFloor(o)&&outside.some(x=>x!==o.userData.hostRef&&!isStackDescendant(o,x)&&b.intersectsBox(bounds(x)));
+  const pb=placementBounds(o).clone().expandByScalar(-TIGHT_GAP/2);
+  const collision=!isFlatFloor(o)&&outside.some(x=>x!==o.userData.hostRef&&!isStackDescendant(o,x)&&pb.intersectsBox(placementBounds(x).clone().expandByScalar(-TIGHT_GAP/2)));
   const focus=roomBounds(roomFocus)||fixtureRoom(o.userData.id);
   const clipped=focus&&(!inRoomView(b.min,focus)||!inRoomView(b.max,focus));
   const wall=b.min.x<-RW/2||b.max.x>RW/2||b.min.z<-RD/2||b.max.z>RD/2||b.max.y>RH||
@@ -7506,13 +7567,17 @@ function finishFurnitureEdit(edit,quiet=false){
 function nudgeSel(dir){
  if(!selected||mode!=='home')return;
  if(selected.userData.locked){toast('已固定，先点解锁再移动');return}
- const step=moveStepFine ? 0.04 : 0.16,o=selected;
+ const o=selected,step=moveStepSize(); // 细步 4cm; 粗步按家具尺寸自适应, 最大 16cm
  const side=mountedSide(o);
  if(side){
-  const pos=o.position.clone();
-  if(dir==='u'||dir==='d')o.position.y+=dir==='u'?step:-step;
-  else{const f=wallFace(side);o.position[f.along]+=(dir==='r'?step:-step)*(f.axis==='z'?f.sign:-f.sign)}
-  if(!fitWallItem(o,side)){o.position.copy(pos);toast('墙面空间不足，已保留原位');return}
+  const pos=o.position.clone();let done=false;
+  for(const st of [step,step/2,step/4,.01,.005]){
+   o.position.copy(pos);
+   if(dir==='u'||dir==='d')o.position.y+=dir==='u'?st:-st;
+   else{const f=wallFace(side);o.position[f.along]+=(dir==='r'?st:-st)*(f.axis==='z'?f.sign:-f.sign)}
+   if(fitWallItem(o,side)){done=true;break}
+  }
+  if(!done){o.position.copy(pos);toast('已经紧挨着了');return}
   persistLayout();return;
  }
  const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);fwd.y=0;if(fwd.lengthSq()<.001)fwd.set(0,0,-1);fwd.normalize();
@@ -7527,9 +7592,9 @@ function nudgeSel(dir){
  const ox=o.position.x,oz=o.position.z,oy=o.position.y;
  o.position.x+=dv.x;o.position.z+=dv.z;
  clampInRoom(o,false);
- if(hasFloorOverlap(o)||!festivalFits(o)){o.position.set(ox,oy,oz);toast('碰到其他家具了');return}
  followKids(o,o.position.x-ox,o.position.z-oz);
  if(!finishFurnitureEdit(edit))return;
+ if(Math.hypot(o.position.x-ox,o.position.z-oz)<.001)toast('已经紧挨着了');
  persistLayout();
 }
 function scaleSel(f){if(!selected||mode!=='home')return;if(selected.userData.locked){toast('已固定，先点解锁再缩放');return}
@@ -7538,7 +7603,7 @@ function scaleSel(f){if(!selected||mode!=='home')return;if(selected.userData.loc
  const edit=side?null:beginFurnitureEdit(selected);
  const resize=value=>{
   selected.userData.scaleVal=value;
-  selected.scale.copy(proto[selected.userData.id].scale).multiplyScalar(value)
+  selected.scale.setScalar((selected.userData.baseScale||1)*value)
  };
  resize(next);
  if(side&&!fitWallItem(selected,side)){
@@ -7569,8 +7634,9 @@ $('mvU').onclick=()=>nudgeSel('u');
 $('mvD').onclick=()=>nudgeSel('d');
 $('mvL').onclick=()=>nudgeSel('l');
 $('mvR').onclick=()=>nudgeSel('r');
-let moveStepFine=false;function updateMoveStep(){const b=$('mvStep');if(!b)return;b.textContent=moveStepFine?'4cm':'16cm';b.classList.toggle('fine',moveStepFine);b.title=moveStepFine?'每次移动 4 厘米，点击切换到 16 厘米':'每次移动 16 厘米，点击切换到 4 厘米';b.setAttribute('aria-pressed',String(moveStepFine))}
-$('mvStep').onclick=()=>{moveStepFine=!moveStepFine;updateMoveStep();toast(moveStepFine?'精细移动：每步 4 厘米':'常规移动：每步 16 厘米')};updateMoveStep();
+let moveStepFine=false;function moveStepSize(){if(moveStepFine)return .04;const foot=selected&&typeof PHYS!=='undefined'&&PHYS[selected.userData.id]?.foot||[.6,.6];return Math.max(.02,Math.min(.16,Math.max(foot[0],foot[1])*.35))}
+function updateMoveStep(){const b=$('mvStep');if(!b)return;const cm=Math.round(moveStepSize()*100);b.textContent=cm+'cm';b.classList.toggle('fine',moveStepFine);b.title=moveStepFine?'每次移动 4 厘米，点击切换到按家具尺寸调整（最多 16 厘米）':`每次移动 ${cm} 厘米，点击切换到 4 厘米精细步进`;b.setAttribute('aria-pressed',String(moveStepFine))}
+$('mvStep').onclick=()=>{moveStepFine=!moveStepFine;updateMoveStep();toast(moveStepFine?'精细移动：每步 4 厘米':'常规移动：每步 '+Math.round(moveStepSize()*100)+' 厘米')};updateMoveStep();
 $('rotL').onclick=()=>rotateSel(Math.PI/8);
 $('rotR').onclick=()=>rotateSel(-Math.PI/8);
 function rotateSel(d){if(!selected)return;if(selected.userData.locked){toast('已固定，先点解锁再旋转');return}
@@ -10154,9 +10220,9 @@ function festivalFits(o,adjust=false){
   }
  }
  const b=hangingBounds(o);
- if(b.max.y>RH-.08||b.min.x<-RW/2+.139||b.max.x>RW/2-.139||b.min.z<-RD/2+.139||b.max.z>RD/2-.115)return false;
+ if(b.max.y>RH-.08||b.min.x<-RW/2+.01||b.max.x>RW/2-.01||b.min.z<-RD/2+.01||b.max.z>RD/2-.01)return false;
  if(viewLayout!=='single'){
-  if(layoutSegsWorld().some(s=>b.min.x<s.x2+.045&&b.max.x>s.x1-.045&&b.min.z<s.z2+.045&&b.max.z>s.z1-.045))return false;
+  if(layoutSegsWorld().some(s=>b.min.x<s.x2+.006&&b.max.x>s.x1-.006&&b.min.z<s.z2+.006&&b.max.z>s.z1-.006))return false;
   // Keep the clear width of doorways, even when the footprint fits between the jambs.
   const l=layoutDef(viewLayout);
   for(const [x,z,x2,z2,doors] of l.walls){
@@ -10172,9 +10238,10 @@ function festivalFits(o,adjust=false){
   }
  }
  if(b.max.z>RD/2-.8&&b.max.x>doorX()-.62&&b.min.x<doorX()+.62)return false;
+ const pb=placementBounds(o).clone().expandByScalar(-TIGHT_GAP/2);
  for(const other of placed){
   if(o===other||other===h||isFlatFloor(other)||isStackDescendant(other,o))continue;
-  if(hangingBounds(other).intersectsBox(b))return false
+  if(placementBounds(other).clone().expandByScalar(-TIGHT_GAP/2).intersectsBox(pb))return false
  }
  return true
 }
@@ -10266,17 +10333,17 @@ function fitWallItem(o,side,restoring=false){
   const lo=along==='x'?0:2;
   if(!inRoomView(o.position,focus)||b.min[along]<focus[lo]||b.max[along]>focus[lo+1])return false
  }
- if(seg&&(b.min[along]<seg[along+'1']+.09||b.max[along]>seg[along+'2']-.09))return false;
+ if(seg&&(b.min[along]<seg[along+'1']+.01||b.max[along]>seg[along+'2']-.01))return false;
  if(b.isEmpty()||b.min.y<-.001||b.max.y>RH-.12||b.min[along]<-limit+.31||b.max[along]>limit-.31)return false;
  const overlaps=(a,gap)=>a.min[along]<b.max[along]+gap&&a.max[along]>b.min[along]-gap&&a.min.y<b.max.y+gap&&a.max.y>b.min.y-gap;
  for(const other of placed){
-  if(other!==o&&mountedSide(other)===side&&overlaps(hangingBounds(other),.045))return false
+  if(other!==o&&mountedSide(other)===side&&overlaps(hangingBounds(other),.006))return false
  }
  roomGroup.updateWorldMatrix(true,true);
  for(const picture of roomGroup.children){
   if(seg||!picture.userData.wallPicture||!picture.visible)continue;
   const a=new THREE.Box3().setFromObject(picture);
-  if(Math.abs(a.getCenter(new THREE.Vector3())[axis]*sign-edge)<.35&&overlaps(a,.045))return false
+  if(Math.abs(a.getCenter(new THREE.Vector3())[axis]*sign-edge)<.35&&overlaps(a,.006))return false
  }
  if(side==='right'&&b.min.z<-.385&&b.max.z>-1.615&&b.min.y<2.74&&b.max.y>1.76)return false;
  if(!fu)return true;
@@ -10445,18 +10512,25 @@ function surfaceTarget(item,host,x,z){
  const a=host.rotation.y,c=Math.cos(a),t=Math.sin(a),dx=x-host.position.x,dz=z-host.position.z;
  const u=(dx*c-dz*t)/s-(sup.x||0),v=(dx*t+dz*c)/s-(sup.z||0);
  const angle=item.rotation.y-a,cs=Math.abs(Math.cos(angle)),sn=Math.abs(Math.sin(angle));
- const fw=(w*cs+d*sn)*k/s,fd=(d*cs+w*sn)*k/s;
+ let fw=(w*cs+d*sn)*k/s,fd=(d*cs+w*sn)*k/s;
+ try{const bb=hangingBounds(item),bw=bb.max.x-bb.min.x,bd=bb.max.z-bb.min.z;
+  if(isFinite(bw)&&bw>0&&isFinite(bd)&&bd>0){
+   fw=Math.min(fw,(bw*Math.abs(Math.cos(a))+bd*Math.abs(Math.sin(a)))/s);
+   fd=Math.min(fd,(bd*Math.abs(Math.cos(a))+bw*Math.abs(Math.sin(a)))/s);
+  }}catch(e){}
  const hx=(sup.w-fw)/2,hz=(sup.d-fd)/2;
- const fits=hx>=-1e-5&&hz>=-1e-5;
- const stable=fits&&Math.abs(u)<=hx+.001&&Math.abs(v)<=hz+.001;
- const px=(Math.max(-hx,Math.min(hx,u))+(sup.x||0))*s;
- const pz=(Math.max(-hz,Math.min(hz,v))+(sup.z||0))*s;
+ const fits=hx>=-.012&&hz>=-.012; // 容忍1.2cm微悬边, 如马克杯放书堆顶
+ const stable=fits&&Math.abs(u)<=Math.max(0,hx)+.001&&Math.abs(v)<=Math.max(0,hz)+.001;
+ const px=(Math.max(-Math.max(0,hx),Math.min(Math.max(0,hx),u))+(sup.x||0))*s;
+ const pz=(Math.max(-Math.max(0,hz),Math.min(Math.max(0,hz),v))+(sup.z||0))*s;
  return {fits,stable,fw,fd,inside:Math.abs(u)<=sup.w/2&&Math.abs(v)<=sup.d/2,
   x:host.position.x+px*c+pz*t,z:host.position.z-px*t+pz*c}
 }
 function physName(id){const c=CATALOG.find(c=>c.id===id);return c?c.name:id}
 // Require the actual orientation to fit, even if a quarter turn would fit.
+const FLOOR_FURNITURE=new Set(['sofa','sofa2','sofa_l','armchair','bed','bed_single','bunk_bed','wardrobe','wardrobe2','bookshelf','dining_table','dining_chair','coffee_table','side_table','round_table','desk','tv_console','drawer','fridge','fridge_single','fridge_double','washer','washer_top','shoe_cabinet','sideboard','nightstand','vanity','cat_tree','hanging_chair','rocking_chair','lounge_chair','gaming_chair','exercise_bike','desktop_pc','stove','aircon_floor','water_dispenser','coat_rack','hat_stand','scarf_rack','shoe_rack','shoe_rack_tier','shoe_bench','shelf_rack']);
 function canStack(item,host){
+ if(FLOOR_FURNITURE.has(item.userData.id))return {ok:false,reason:physName(item.userData.id)+'是落地家具，不能摆到台面上'};
  if(festivalFloor(item.userData.id)||wallDecoration(item.userData.id)||ceilingMount(item.userData.id)||item.userData.id.startsWith('b_'))return {ok:false,reason:'该装饰需要落地或挂墙'};
  const ip=PHYS[item.userData.id]||{foot:[.42,.22],sup:null},hp=PHYS[host.userData.id];
  if(!ip||!hp||!hp.sup)return{ok:false,reason:physName(host.userData.id)+'没有能放东西的平面'};
@@ -10480,7 +10554,7 @@ function evalStack(item,x,z){if(isFlatFloor(item)){detachFlat(item);return null}
   }else if(v.ok&&placed.some(o=>o!==item&&o.visible&&o.userData.hostRef===h)){
    const b=hangingBounds(item).clone();
    b.translate(new THREE.Vector3(target.x-item.position.x,sy-b.min.y,target.z-item.position.z)).expandByScalar(-.0001);
-   if(placed.some(o=>o!==item&&o.visible&&o.userData.hostRef===h&&b.intersectsBox(hangingBounds(o)))){
+   if(placed.some(o=>o!==item&&o.visible&&o.userData.hostRef===h&&placementBounds(item).clone().translate(new THREE.Vector3(target.x-item.position.x,sy-placementBounds(item).min.y,target.z-item.position.z)).expandByScalar(-TIGHT_GAP/2).intersectsBox(placementBounds(o).clone().expandByScalar(-TIGHT_GAP/2)))){
     cand.ok=false;cand.blocked=true;cand.reason='这个位置已有物品'
    }
   }
@@ -10605,8 +10679,8 @@ function canvasPointerUp(e){
     }
     const _upX=dragObj.position.x,_upZ=dragObj.position.z;
     const ev=evalStack(dragObj,dragObj.position.x,dragObj.position.z);
-    if(ev?.blocked&&dragEdit){cancelFurnitureDrag();toast(ev.reason+'，已退回原位');return}
-    if(ev&&ev.ok){const host=ev.host;dragObj.userData.hostRef=host;dragObj.position.y=supportY(host);
+    if(ev?.blocked&&ev.reason!=='这个位置已有物品'&&dragEdit){cancelFurnitureDrag();toast(ev.reason+'，已退回原位');return}
+    if(ev&&(ev.ok||ev.blocked)){const host=ev.host;dragObj.userData.hostRef=host;dragObj.position.y=supportY(host);
      dragObj.position.x=ev.target.x;dragObj.position.z=ev.target.z;
      toast('已放到'+physName(host.userData.id)+'的'+PHYS[host.userData.id].sup.label+'上')}
     else{dragObj.userData.hostRef=null;dragObj.position.y=CATALOG.find(c=>c.id===dragObj.userData.id)?.fit?.[2]||0;
@@ -10615,19 +10689,10 @@ function canvasPointerUp(e){
      const side=!planActive()&&wy!==undefined&&(dragObj.position.z<-RD/2+1.05?'back':dragObj.position.x<-RW/2+1.05?'left':dragObj.position.x>RW/2-1.05?'right':null);
      if(side){if(dropOnWall(dragObj,side,wy))toast(nm+({left:' 已挂到左墙上',right:' 已挂到右墙上',back:' 已挂到后墙上'})[side])}
      else{setStandeeBase(dragObj,true);clampInRoom(dragObj,false);
-     if(hasFloorOverlap(dragObj)&&dragObj.userData._dragStart){
-      const ds=dragObj.userData._dragStart;
-      const dx=ds.x-dragObj.position.x,dz=ds.z-dragObj.position.z;
-      dragObj.position.set(ds.x,ds.y,ds.z);dragObj.rotation.y=ds.rot;dragObj.userData.hostRef=isFlatFloor(dragObj)?null:ds.hostRef;
-      toast('不能和其他家具穿模重叠，已退回原位')}
-     else if(ev&&ev.inside)toast(ev.reason+'，已落回地面')}}
+     if(ev&&ev.inside)toast(ev.reason+'，已落回地面')}}
     // 落定调整(入宿主钳制/挂墙/钳制/退回)位移全后代只跟随一次
     followKids(dragObj,dragObj.position.x-_upX,dragObj.position.z-_upZ);
-    if(dragObj.userData.id.startsWith('festival_')&&!festivalFits(dragObj,true)){
-     const ds=dragObj.userData._dragStart;
-     if(ds){dragObj.position.set(ds.x,ds.y,ds.z);dragObj.rotation.y=ds.rot;dragObj.userData.hostRef=ds.hostRef}
-     toast('会碰到墙、门或其他物件，已退回原位')
-    }
+    // festival件的紧挨推挤在finishFurnitureEdit里统一做, 这里不预先退回
     const pin=dragObj.getObjectByName('wallPin');if(pin)pin.visible=!!mountedSide(dragObj);
     resetStackY(dragObj,false);detachFlat(dragObj);showDropRing(null);dragEval=null;
     finishFurnitureEdit(dragEdit);persistLayout()}dragObj=null;dragEdit=null}
@@ -11459,7 +11524,7 @@ function fpUpdate(dt){
   if(T>=2.95){fp.phase='roam';
    if(planActive()){fpCollide(fp.pos)}else if(mode==='home'){fp.pos.set(doorX()-1.1,1.6,Math.min(.7,RD/2-2.1));fpCollide(fp.pos);fp.face=Math.atan2(1.1,1.1);fp.yaw=Math.atan2(fp.pos.x-doorX(),fp.pos.z-Math.min(1.8,RD/2-1))}
    else{fp.pos.set(doorX(),1.6,Math.min(1.8,RD/2-1))}
-   $('fpHint').textContent=mode==='raid'?'轻击J一锤一锤 · 重击K旋风锤 · 大招L天降神锤 · 点家具也可砸 · 砸够点结算':'控制角色走动参观 · 靠近房主可交涉';
+   $('fpHint').textContent=mode==='raid'?(matchMedia('(pointer:coarse)').matches?'点轻击一锤一锤 · 重击旋风锤 · 大招天降神锤 · 点家具也可砸 · 砸够点结算':'轻击J一锤一锤 · 重击K旋风锤 · 大招L天降神锤 · 点家具也可砸 · 砸够点结算'):'控制角色走动参观 · 靠近房主可交涉';
    toast(mode==='raid'?'进来了！这就是他家的布置':mode==='visit'?'进来参观了，只能看不能砸':'欢迎回家')}
  }else{
   let mx=fp.joyX,mz=fp.joyY;

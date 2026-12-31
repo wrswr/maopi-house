@@ -98,7 +98,7 @@ check('delete selected persist + undo toast 12s', html.includes('function delete
 check('undo respawn restore select', html.includes('placed.splice(Math.min(d.idx,placed.length),0,o)')&&html.includes("toast('已恢复'+d.name)"));
 check('delete keyboard shortcut', html.includes("e.code==='Delete'||e.code==='Backspace'")&&html.includes('deleteSelected();return'));
 check('stack PHYS footprint+support table', html.includes('const PHYS={')&&html.includes("sofa:{foot:[2.3,.95],sup:{y:.5,w:2.0,d:.62,flat:1,label:'座面'}}")&&html.includes("floor_lamp:{foot:[.44,.44],sup:{y:1.84,w:.48,d:.48,flat:0,label:'灯罩'}}"));
-check('stack rule uses rotated physical footprint', html.includes('function surfaceTarget(item,host,x,z)')&&html.includes('const angle=item.rotation.y-a')&&html.includes('const fits=hx>=-1e-5&&hz>=-1e-5')&&html.includes('function canStack(item,host)')&&html.includes('if(!sup.flat)')&&html.includes('请把物件转 90° 再摆放'));
+check('stack rule uses rotated physical footprint', html.includes('function surfaceTarget(item,host,x,z)')&&html.includes('const angle=item.rotation.y-a')&&html.includes('const fits=hx>=-.012&&hz>=-.012')&&html.includes('function canStack(item,host)')&&html.includes('if(!sup.flat)')&&html.includes('请把物件转 90° 再摆放'));
 check('stack eval shows valid surfaces and occupied conflicts', html.includes('function evalStack(item,x,z)')&&html.includes('showDropRing(dragEval)')&&html.includes('new THREE.PlaneGeometry(1,1)')&&html.includes('ev.ok?0x48c394:0xd43a2e')&&html.includes('这个位置已有物品'));
 check('drag stays aligned when moving from floor to raised surfaces', html.includes('Keep the finger-to-object offset on one world plane')&&html.includes('if(ray.ray.intersectPlane(floorPlane,hitP))')&&!html.includes('if(onTop||ray.ray.intersectPlane(floorPlane,hitP))'));
 check('stack settle supportY + reject toast fall', html.includes('dragObj.userData.hostRef=host;dragObj.position.y=supportY(host)')&&html.includes('已放到')&&html.includes("toast(ev.reason+'，已落回地面')"));
@@ -184,7 +184,7 @@ check('test panel slots time mock', html.includes('function openTestPanel')&&htm
 check('no copy feature (user removed)', !html.includes('dupBtn')&&!html.includes('doCopy'));
 check('camera zoom magnifier buttons', html.includes('camZoomIn')&&html.includes('camZoomOut')&&html.includes('camReset')&&html.includes('function camZoomBy'));
 check('mobile select camera focus can zoom close', ['id="camFocus"','function camFocusSelected','if(camPrecision)return 2.2','camPrecisionObject===selected','camPrecision=false'].every(k=>html.includes(k)));
-check('mobile precision nudging offers 4cm and 16cm', ['id="mvStep"','let moveStepFine=false','moveStepFine ? 0.04 : 0.16','sub-move #mvStep'].every(k=>html.includes(k)));
+check('mobile precision nudging offers 4cm and item-scaled coarse step', ['id="mvStep"','let moveStepFine=false','function moveStepSize()','return .04','Math.min(.16,Math.max(foot[0],foot[1])*.35)','sub-move #mvStep'].every(k=>html.includes(k)));
 check('mobile precision toolbar docks clear of selected object', ["#selBar.precision{","bar.classList.toggle('precision',precision)","r.bottom-h-8","grid-template-columns:repeat(6"].every(k=>html.includes(k)));
 check('pinch zoom canvas', html.includes('pinchZoom')&&html.includes('camZoomBy(lastDist/d)'));
 check('mobile focus layout hides global chrome and preserves dock toggle', ['id="focusLayoutBtn"','function setMobileFocus(on)','mobileFocusDockRestore','mobileFocusBtnHome','document.body.appendChild(btn)','app.immersive #hud','app.immersive #dock.collapsed','app.immersive #coinTimer','app.immersive #moodBar','app.immersive #areaDrop','app.immersive #roomFocus'].every(k=>html.includes(k)));
@@ -208,7 +208,11 @@ check('realtime presence sse peers chat', html.includes('/rt/stream')&&html.incl
 check('realtime hammer sync + online tag', html.includes('rtSendHammer')&&html.includes('在家可碰面')&&html.includes('function rtSmashVisual'));
 check('move near friend + confirm + cooldown fee', html.includes('function moveNearFriend')&&html.includes('搬到他附近')&&html.includes('data-srvmove')&&html.includes('moveNearBtn')&&html.includes('function confirmMove')&&html.includes('moveCooldownLeft')&&html.includes('profMoveBtn'));
 check('admin divisions expanded cities districts', html.includes("'喀什'")&&html.includes("'唐山'")&&html.includes("'路南区'")&&html.includes("'义乌市'")&&html.includes("'延边'")&&html.includes('districtsOf')&&html.includes('模拟名称'));
-check('floating selbar beside model', html.includes('function positionSelBar')&&html.includes('#selBar.dragging')&&html.includes('position:fixed;z-index:55'));
+check('floating selbar beside model', html.includes('function positionSelBar')&&html.includes('#selBar.dragging')&&html.includes('position:fixed;z-index:57'));
+check('selbar ring not corner panel', !html.includes('#selBar.fest')&&!html.includes("classList.add('fest')")&&html.includes('#selBar.mounted #rotMenuBtn{display:none}')&&html.includes('#selBar.locatable #findDecor'));
+check('viewport fit cover safe area', html.includes('viewport-fit=cover')&&html.includes('env(safe-area-inset-top)'));
+check('webgl context lost overlay', html.includes('webglcontextlost')&&html.includes('glLost'));
+check('save failure surfaced', html.includes('保存失败：浏览器存储已满或被禁用'));
 check('random visit modal enter house', html.includes('function showRandomVisit')&&html.includes('随机匹配到：')&&html.includes('换一家'));
 check('memorial album simplified modal', html.includes('📷 生活纪念册')&&html.includes('拍照片生成纪念册')&&['mini','small','medium','big','wall'].every(k=>html.includes('value="'+k+'"'))&&html.includes('墙面相册（约 95cm）')&&html.includes('id="p3dMode" style="display:none"')&&html.includes('id="p3dReliefStyle" style="display:none"')&&html.includes('p3dThick')&&html.includes('p3dProg'));
 check('photo relief local depth mesh', ['function buildPhotoRelief','photoReliefFront','photoReliefSide','photoReliefBack','Flood-fill the connected border background','Chamfer distance'].every(k=>html.includes(k)));
@@ -274,6 +278,7 @@ check('regression physical dimensions include plant and tv', html.includes('plan
 check('regression camera clips at interior walls', html.includes('内墙遮挡钳制')&&html.includes('layoutSegsWorld()'));
 check('regression auto smash gives up when blocked', ['function setFpAuto','A.stuck>1.4','够不着那件家具，路被挡住了'].every(k=>html.includes(k)));
 check('regression template art style', html.includes('class="tplArt"')&&html.includes('.card .tplArt{'));
+check('tight placement resolves to micro gap not revert', html.includes('function resolveTightContact(edit)')&&html.includes('const TIGHT_GAP=.004')&&html.includes('function placementBounds(o)')&&html.includes('已经紧挨着了'));
 check('entry resize debounce prevents empty flash', html.includes('同尺寸 setSize 也会清空画布')&&html.includes('__resizeTimer=setTimeout(apply,140)')&&html.includes('_frameRendered'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
