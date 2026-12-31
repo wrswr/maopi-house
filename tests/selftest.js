@@ -93,7 +93,7 @@ check('delete button red trash svg label', html.includes('id="delBtn"')&&html.in
 check('delete selected persist + undo toast 12s', html.includes('function deleteSelected()')&&html.includes("persistLayout();\n $('undoMsg')")&&html.includes('id="undoToast"')&&html.includes('id="undoBtn">撤销')&&html.includes('},12000)'));
 check('undo respawn restore select', html.includes('placed.splice(Math.min(d.idx,placed.length),0,o)')&&html.includes("toast('已恢复'+d.name)"));
 check('delete keyboard shortcut', html.includes("e.code==='Delete'||e.code==='Backspace'")&&html.includes('deleteSelected();return'));
-check('stack PHYS footprint+support table', html.includes('const PHYS={')&&html.includes("sofa:{foot:[2.3,.95],sup:{y:.5,w:2.0,d:.62,flat:1,label:'座面'}}")&&html.includes("floor_lamp:{foot:[.3,.3],sup:{y:1.84,w:.48,d:.48,flat:0,label:'灯罩'}}"));
+check('stack PHYS footprint+support table', html.includes('const PHYS={')&&html.includes("sofa:{foot:[2.3,.95],sup:{y:.5,w:2.0,d:.62,flat:1,label:'座面'}}")&&html.includes("floor_lamp:{foot:[.44,.44],sup:{y:1.84,w:.48,d:.48,flat:0,label:'灯罩'}}"));
 check('stack rule canStack flat+fits', html.includes('function canStack(item,host)')&&html.includes('if(!sup.flat)')&&html.includes('fw<=sup.w+.03&&fd<=sup.d+.03')&&html.includes('容纳不下放不稳'));
 check('stack eval + red/orange drop ring', html.includes('function evalStack(item,x,z)')&&html.includes('showDropRing(dragEval)')&&html.includes('ev.ok?0xe8873a:(ev.inside?0xd43a2e:0xb8a888)')&&html.includes('RingGeometry'));
 check('stack settle supportY + reject toast fall', html.includes('dragObj.userData.hostRef=host;dragObj.position.y=supportY(host)')&&html.includes('已放到')&&html.includes("toast(ev.reason+'，已落回地面')"));
@@ -180,7 +180,7 @@ check('camera zoom magnifier buttons', html.includes('camZoomIn')&&html.includes
 check('pinch zoom canvas', html.includes('pinchZoom')&&html.includes('camZoomBy(lastDist/d)'));
 
 check('audit ad daily cap', html.includes('S.tasks.ad>=8'));
-check('audit adaptive pixel ratio', html.includes('fps<20')&&html.includes('fps>50'));
+check('audit adaptive pixel ratio no oscillation', html.includes('fps<18')&&html.includes('fps>55')&&html.includes('__adapted=true')&&html.includes('杜绝3秒一闪的像素比振荡'));
 check('multiplayer entry status badge bar', html.includes('btnSrv')&&html.includes('srvDot')&&html.includes('srvBadge')&&html.includes('srvBar'));
 check('multiplayer notifications inbox', html.includes('function srvPoll')&&html.includes('你家被砸了')&&html.includes('最近动态')&&html.includes('notifSeenAt'));
 check('multiplayer neighbor cards badges', html.includes('nbCard')&&html.includes('需打砸卡')&&html.includes('未放防砸金 · 可直接砸')&&html.includes('全服真实玩家'));
@@ -199,7 +199,7 @@ check('photo relief save restore scale', html.includes('customItems:[]')&&html.i
 check('photo relief quality gate full fallback', ['function reliefMaskClean','function reliefQualityGate','autoFull','photoReliefFrame','整图浮雕 · 完整照片相框','抠图浮雕 · 只留主体','p3dReliefStyle','背景复杂，自动整图浮雕保证完整'].every(k=>html.includes(k)));
 check('photo relief server AI first fallback local', ['/api/photo-relief-ai','ci.aiMask','服务端 AI 抠图+深度','连不上服务端 AI，本地生成'].every(k=>html.includes(k)));
 check('mall default colors 2026 trend palette', html.includes('const DEFAULT_COLORS={')&&html.includes('sofa:{cream_fabric:0x5e3418}')&&html.includes('armchair:{cream_fabric:0x55663c}')&&html.includes('fridge:{fridgebody:0x8f8268')&&html.includes('washer:{washer:0x8f8268')&&html.includes('pillow:{white:0x7a2e3c}')&&html.includes('rugborder:0x3d1620'));
-check('tv lcd thin panel default colors', html.includes('tv:{tvframe:0x35291f')&&!html.includes('function paintTV')&&html.includes("tv:{foot:[.73,.30]"));
+check('tv lcd thin panel default colors', html.includes('tv:{tvframe:0x35291f')&&!html.includes('function paintTV')&&html.includes("tv:{foot:[1.02,.30]"));
 check('photo relief fallback standee', html.includes('深度浮雕生成失败，已降级为平面立牌')&&html.includes('function buildPhotoStandee'));
 check('ui reaudit AB mood anchors', html.includes('#app.fp-on #moodBar{top:58px')&&html.includes('#app.fp-on header{display:none')&&html.includes('#moodBar{top:8px!important;bottom:auto!important'));
 check('ui reaudit AB neighbor empty state', html.includes("$('btnSrv').onclick=()=>openServerNeighbors();")&&html.includes("openProfile('server')"));
@@ -220,7 +220,7 @@ check('room zoom hides others spawn focused', ['function applyRoomZoom','functio
 check('house polish wainscot panel inlay facade', ['housePolish','__housePolish','墙裙分色','地面拼花边','砖砌基座','前院木平台'].every(k=>html.includes(k)));
 check('snapshot tab right of welfare', ['SNAP_FREE=3','SNAP_SLOT_PRICE','function snapSave','function snapRestore','function snapDiff','一键恢复','扩快照槽','不会往背包里复制',"'福利','快照'","tab==='快照'"].every(k=>html.includes(k)) && !html.includes("tab==='模板'){renderSnapCards"));
 check('topbar no logo home-door adjacent', !html.includes('<div class="logo">') && html.indexOf('id="btnHome"')<html.indexOf('id="btnDoor"') && html.indexOf('id="btnDoor"')<html.indexOf('id="btnExplore"') && html.indexOf('id="btnExplore"')<html.indexOf('id="btnSrv"'));
-check('fp collision radius door obb slide', ['FP_RADIUS=.21','doorWidth:1.05','function collPushCircle','function collLocalBounds','function fpMove','墙面挂件/纪念册上墙不挡路','占地封顶'].every(k=>html.includes(k))&&!html.includes('const ex=.34'));
+check('fp collision radius door obb slide', ['FP_RADIUS=.21','doorWidth:0.9','function collPushCircle','function collLocalBounds','function fpMove','墙面挂件/纪念册上墙不挡路','占地封顶'].every(k=>html.includes(k))&&!html.includes('const ex=.34'));
 check('currency icons not text', html.includes('class="curIco"') && html.includes('title="碎片"') && html.includes('title="金币"') && !html.includes('<div class="pill">碎片') && !html.includes('<div class="pill">金币'));
 check('grudge book revenge bounty server', ['function openGrudge','function recordGrudge','邻里恩怨簿','一键复仇串门','data-grudge-bounty','grudgeSimList','服务器动态已接入'].every(k=>html.includes(k)));
 check('room score share card canvas', ['function roomScore','function makeShareCard','function openShareCard','房间评分炫耀卡','shareCardImg','navigator.share','保存图片'].every(k=>html.includes(k)));
@@ -236,13 +236,22 @@ check('fun3 feud leaderboard bounty lock', ['function feudRows','江湖恩怨榜
 check('apt scene day night rain toggle', ['aptSceneMode','aptModeBtn','换天气','__aptScene','夜幕降临'].every(k=>html.includes(k)));
 check('apt scene compound shops street laundry', ['小卖部','快递驿站','早餐店','理发店','快递柜','movingCar','laundryMeshes','rainPts','aptLitWin'].every(k=>html.includes(k)));
 check('lobby corridor decor doors life', ['__lobbyDecor','物业通知','文明养犬','安全出口 EXIT','floorSignMesh','轿厢内暖光'].every(k=>html.includes(k)));
-check('loader resizeobserver benign not fatal', html.includes('/ResizeObserver loop/.test(m)')&&html.includes('if(this.done)return;if(this.playable'));
+check('loader resizeobserver benign not fatal', html.includes('/ResizeObserver|Script error')&&html.includes('if(this.done)return;if(this.playable'));
+check('entry anti flicker resize guard', html.includes('同尺寸 setSize 也会清空画布')&&html.includes('__resizeTimer=setTimeout(apply,140)')&&html.includes('requestFinish')&&html.includes('_frameRendered'));
+check('entry anti flicker first paint', html.indexOf('id="loader"')<html.indexOf('*{box-sizing')&&html.includes('ldShimmer')&&html.includes('#cards{min-height:116px'));
 check('apt rain glow dimmed pets scaled poster unmirrored', html.includes('shopEi=isNight?.75:isRain?.38')&&html.includes('pet.g.scale.setScalar(1.85)')&&!html.includes('tx.repeat.x=-1')&&html.includes("addLobbyPet('cat',0x5a5a64,0xd8dce2,0,'sleep',7.45,1.42"));
 check('apt pets cats dogs animated', ['function buildPet','function animatePet','aptPets','lobbyPets','遛狗主人','胡须','项圈'].every(k=>html.includes(k)));
 check('move into vacant unit own door enter server visible', ['function moveIntoUnit','function enterOwnHomeFromLobby','__srvUnits','其他人搬进来/搬走','每次点门按最新住户状态判断','S.addr.room===unitNo'].every(k=>html.includes(k))&&!html.includes('S.homeAddr=fillAddrAdmin'));
 check('char walk stride arm swing corridor home', ['function procWalkAnim','c.legL.rotation.x=s*.78','c.armL.rotation.x=-s*.62','setAnim(myAvatar,moving,dt)','charAnim(dogOwner,dt,true)','GLB缺walk动作'].every(k=>html.includes(k)));
 check('explore drilldown direct 1F corridor exterior optional', html.includes('直接进1F走廊')&&html.includes("aptView='lobby'")&&html.includes("if(aptView==='exterior')renderProv()")&&html.includes('看楼外观'));
 check('settle card short rows no long doc', ['function settleHTML','function settleRow','function settleModal','settleHero','settleLoot','不赎回 · 他家受损降级'].every(k=>html.includes(k))&&!html.includes('他没提前放置防砸金=默认不赎回，没有事后补救'));
+check('regression HD no double scale', html.includes('hd.scale.set(sx/px,sy/py,sz/pz)')&&html.includes('catalog scale 乘两次')&&html.includes('baseScale*(scaleVal||1)'));
+check('regression contact shadow local space', html.includes('影子被二次放大')&&html.includes("o.name==='contactShadow'||o.name==='hitProxy'"));
+check('regression template fit tiers', ['function fitLayoutEntries','function layoutHalf','堆叠件跟随宿主总位移'].every(k=>html.includes(k)));
+check('regression phys plant tv foot', html.includes('plant:{foot:[.78,.74]')&&html.includes('tv:{foot:[1.02,.30]'));
+check('regression camera inner wall', html.includes('内墙遮挡钳制')&&html.includes('layoutSegsWorld()'));
+check('regression auto stuck timeout', ['function setFpAuto','A.stuck>1.4','够不着那件家具，路被挡住了'].every(k=>html.includes(k)));
+check('regression template card ui', html.includes('class="tplArt"')&&html.includes('.card .tplArt{height:58px'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
 // loading screen checks appended in loading-screen module (see docs/acceptance/loading-screen.md)

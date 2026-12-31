@@ -125,6 +125,7 @@ await stage('loading rings', async () => {
   console.log('loader pct samples:', pcts.join(' '));
   await P.waitFor('__ld.playable', 'playable');
   await P.eval(`document.getElementById('tpClose')?.click()`); await sleep(300);
+  await P.clickBtn('跳过，我自己逛').catch(()=>{}); await sleep(500); // welcome modal
   await P.shot('fresh-01-home.jpg');
   check('home placed furniture >30', await P.eval('__maopi.placed().length') > 30);
   await P.waitFor(`__ld.done`, 'all furniture loaded', 120000);
@@ -133,7 +134,9 @@ await stage('loading rings', async () => {
 });
 
 await stage('profile nickname + signin', async () => {
-  await P.clickEl('#btnProfile'); await sleep(400); await P.shot('fresh-02-profile.jpg');
+  await P.clickEl('#btnProfile'); await sleep(400);
+  await P.clickEl('.profTab[data-proftab="look"]'); await sleep(400); // nick input lives in 装扮 pane
+  await P.shot('fresh-02-profile.jpg');
   await P.eval(`document.getElementById('nickInput').value='新鲜玩家'`);
   await P.clickBtn('保存昵称头像'); await sleep(300);
   check('nickname saved', await P.eval(`__maopi.state().profile.nick==='新鲜玩家'`));
@@ -154,7 +157,7 @@ await stage('backpack place/drag/rotate/tint/delete/undo, no copy', async () => 
   await P.eval(`__maopi.select(__maopi.placed().filter(o=>o.userData.id==='sofa').pop())`);
   await sleep(300); await P.clickEl('#delBtn'); await sleep(600);
   const before = await P.eval('__maopi.placed().length');
-  await P.clickEl('#cards .card', '布艺沙发'); await sleep(600);
+  await P.clickEl('#cards .card', '三人沙发'); await sleep(600);
   const after = await P.eval('__maopi.placed().length');
   check('place sofa from backpack', after === before + 1, before + '->' + after);
   await P.shot('fresh-04-placed.jpg');
@@ -228,7 +231,7 @@ await stage('template charge confirm', async () => {
   await P.clickEl('#tabs .tab', '模板'); await sleep(500);
   await P.shot('fresh-12-templates.jpg');
   const coin0 = await P.eval('__maopi.state().coin');
-  await P.clickEl('#cards .card', '少女'); await sleep(700);
+  await P.clickEl('#cards .card', '客厅样板房'); await sleep(700);
   const title = await P.eval(`document.getElementById('mTitle').textContent`);
   const body = await P.eval(`document.getElementById('mBody').textContent.slice(0,160)`);
   console.log('template modal:', title, '|', body);
@@ -244,13 +247,14 @@ await stage('template charge confirm', async () => {
   await P.shot('fresh-14-template-applied.jpg');
 });
 
-await stage('area switch 200 then 100', async () => {
-  await P.clickEl('#tabs .tab', '墙面地板'); await sleep(500);
+await stage('area switch 60 then 100 (dropdown tiers)', async () => {
   await P.shot('fresh-15-wall-area.jpg');
-  await P.clickEl('#cards .card', '200'); await sleep(1200);
-  check('area 200', await P.eval('__maopi.state().area===200'));
-  await P.shot('fresh-16-area200.jpg');
-  await P.clickEl('#cards .card', '100'); await sleep(1200);
+  await P.clickEl('#areaBadge'); await sleep(500);
+  await P.clickEl('#areaMenu [data-area]', '60'); await sleep(1200);
+  check('area 60', await P.eval('__maopi.state().area===60'));
+  await P.shot('fresh-16-area60.jpg');
+  await P.clickEl('#areaBadge'); await sleep(500);
+  await P.clickEl('#areaMenu [data-area]', '100'); await sleep(1200);
   check('area back 100', await P.eval('__maopi.state().area===100'));
 });
 

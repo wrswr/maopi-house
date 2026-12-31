@@ -111,6 +111,7 @@ async function run(label,w,h,mobile,prefix){
  await P.waitFor('__ld.done','loaded',240000);
  await P.eval(`__maopi.state().coin=99999;__maopi.state().frag=9999;__maopi.state().smashCards=5`);
  await sleep(800);
+ await P.clickEl('#mBtns button','跳过，我自己逛').catch(()=>{}); await sleep(500); // welcome modal
  let ov=await overflow(P); check(label+' home no h-overflow',ov.sw<=ov.iw+1,JSON.stringify(ov));
  await P.shot(prefix+'-01-home.jpg');
  // backpack / mall tab

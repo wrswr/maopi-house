@@ -125,7 +125,7 @@ await sleep(500); st=await info(); console.log('SETUP orphan tv',JSON.stringify(
 const rel0={x:st.tv.x-st.console.x,z:st.tv.z-st.console.z};
 // real drag console by its front edge (grab offset) to new spot
 await P.clickText('button','收起家具');await sleep(600);
-const _cands=[];for(const [xx,yy] of [[0.1,0.35],[-0.3,0.35],[0.5,0.35],[0.1,0.15],[0.9,0.35]])_cands.push(await proj(P,xx,yy,1.5));
+const _cands=[];for(const yy of [0.15,0.35,0.55,0.8])for(const dx of [-0.8,-0.4,0,0.4,0.8])_cands.push(await proj(P,0.5+dx,yy,1.5));
 const _dp=await pickNamed(P,'电视柜',_cands);ok('picked tv_console by real click',!!_dp);
 await P.shot('desk-selected');
 if(_dp)await drag(P,_dp,await proj(P,-2.2,0,-0.6));
@@ -180,7 +180,7 @@ await P.shot('desk-wall-clamp');
 // Plan B: enter via wall tab card, place tv+console there, drag, no double displacement
 await P.clickText('button','展开家具');await sleep(600);
 await P.clickText('.tab','墙面地板');await sleep(700);
-await P.clickText('.card','方案 B');await sleep(800);
+const _planB=await P.clickText('.card','方案 B');await sleep(800);if(!_planB){console.log('SKIP planB segment: template removed 2026-12-24');}else{
 await P.clickText('#mBtns button','免费套用');await sleep(2500);
 st=await info();console.log('PLANB entered',JSON.stringify(st.layout),st.count);
 await P.eval(`(()=>{const S=__maopi.state();S.coin=99999;S.frag=9999;return true})()`);
@@ -216,7 +216,7 @@ if(st.tv&&st.console){
  ok('planB tv claimed+followed once (no double)',st.tv.host==='tv_console'&&Math.abs((st.tv.x-st.console.x)-pr.x)<0.15&&Math.abs((st.tv.z-st.console.z)-pr.z)<0.15);
  await P.shot('planb-tv-console');
 } else ok('planB tv+console placed',false);
-
+}
 await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true},P.sessionId);
 await sleep(1200);await P.shot('mob-after');
 const known404=errors.filter(e=>/\.glb|404/.test(e));
