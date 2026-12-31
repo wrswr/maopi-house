@@ -97,8 +97,8 @@ check('delete button red trash svg label', html.includes('id="delBtn"')&&html.in
 check('delete selected persist + undo toast 12s', html.includes('function deleteSelected()')&&html.includes("persistLayout();\n $('undoMsg')")&&html.includes('id="undoToast"')&&html.includes('id="undoBtn">撤销')&&html.includes('},12000)'));
 check('undo respawn restore select', html.includes('placed.splice(Math.min(d.idx,placed.length),0,o)')&&html.includes("toast('已恢复'+d.name)"));
 check('delete keyboard shortcut', html.includes("e.code==='Delete'||e.code==='Backspace'")&&html.includes('deleteSelected();return'));
-check('stack PHYS footprint+support table', html.includes('const PHYS={')&&html.includes("sofa:{foot:[2.3,.95],sup:{y:.5,w:2.0,d:.62,flat:1,label:'座面'}}")&&html.includes("floor_lamp:{foot:[.3,.3],sup:{y:1.84,w:.48,d:.48,flat:0,label:'灯罩'}}"));
-check('stack rule uses rotated physical footprint', html.includes('function surfaceTarget(item,host,x,z)')&&html.includes('const angle=item.rotation.y-a')&&html.includes('const fits=hx>=-1e-5&&hz>=-1e-5')&&html.includes('function canStack(item,host)')&&html.includes('if(!sup.flat)')&&html.includes('请把物件转 90° 再摆放'));
+check('stack PHYS footprint+support table', html.includes('const PHYS={')&&html.includes("sofa:{foot:[2.3,.95],sup:{y:.5,w:2.0,d:.62,flat:1,label:'座面'}}")&&html.includes("floor_lamp:{foot:[.44,.44],sup:{y:1.84,w:.48,d:.48,flat:0,label:'灯罩'}}"));
+check('stack rule uses rotated physical footprint', html.includes('function surfaceTarget(item,host,x,z)')&&html.includes('const angle=item.rotation.y-a')&&html.includes('const fits=hx>=-.012&&hz>=-.012')&&html.includes('function canStack(item,host)')&&html.includes('if(!sup.flat)')&&html.includes('请把物件转 90° 再摆放'));
 check('stack eval shows valid surfaces and occupied conflicts', html.includes('function evalStack(item,x,z)')&&html.includes('showDropRing(dragEval)')&&html.includes('new THREE.PlaneGeometry(1,1)')&&html.includes('ev.ok?0x48c394:0xd43a2e')&&html.includes('这个位置已有物品'));
 check('drag stays aligned when moving from floor to raised surfaces', html.includes('Keep the finger-to-object offset on one world plane')&&html.includes('if(ray.ray.intersectPlane(floorPlane,hitP))')&&!html.includes('if(onTop||ray.ray.intersectPlane(floorPlane,hitP))'));
 check('stack settle supportY + reject toast fall', html.includes('dragObj.userData.hostRef=host;dragObj.position.y=supportY(host)')&&html.includes('已放到')&&html.includes("toast(ev.reason+'，已落回地面')"));
@@ -197,7 +197,11 @@ check('realtime presence sse peers chat', html.includes('/rt/stream')&&html.incl
 check('realtime hammer sync + online tag', html.includes('rtSendHammer')&&html.includes('在家可碰面')&&html.includes('function rtSmashVisual'));
 check('move near friend + confirm + cooldown fee', html.includes('function moveNearFriend')&&html.includes('搬到他附近')&&html.includes('data-srvmove')&&html.includes('moveNearBtn')&&html.includes('function confirmMove')&&html.includes('moveCooldownLeft')&&html.includes('profMoveBtn'));
 check('admin divisions expanded cities districts', html.includes("'喀什'")&&html.includes("'唐山'")&&html.includes("'路南区'")&&html.includes("'义乌市'")&&html.includes("'延边'")&&html.includes('districtsOf')&&html.includes('模拟名称'));
-check('floating selbar beside model', html.includes('function positionSelBar')&&html.includes('#selBar.dragging')&&html.includes('position:fixed;z-index:55'));
+check('floating selbar beside model', html.includes('function positionSelBar')&&html.includes('#selBar.dragging')&&html.includes('position:fixed;z-index:57'));
+check('selbar ring not corner panel', !html.includes('#selBar.fest')&&!html.includes("classList.add('fest')")&&html.includes('#selBar.mounted #rotMenuBtn{display:none}')&&html.includes('#selBar.locatable #findDecor'));
+check('viewport fit cover safe area', html.includes('viewport-fit=cover')&&html.includes('env(safe-area-inset-top)'));
+check('webgl context lost overlay', html.includes('webglcontextlost')&&html.includes('glLost'));
+check('save failure surfaced', html.includes('保存失败：浏览器存储已满或被禁用'));
 check('random visit modal enter house', html.includes('function showRandomVisit')&&html.includes('随机匹配到：')&&html.includes('换一家'));
 check('memorial album simplified modal', html.includes('📷 生活纪念册')&&html.includes('拍照片生成纪念册')&&['mini','small','medium','big','wall'].every(k=>html.includes('value="'+k+'"'))&&html.includes('墙面相册（约 95cm）')&&html.includes('id="p3dMode" style="display:none"')&&html.includes('id="p3dReliefStyle" style="display:none"')&&html.includes('p3dThick')&&html.includes('p3dProg'));
 check('photo relief local depth mesh', ['function buildPhotoRelief','photoReliefFront','photoReliefSide','photoReliefBack','Flood-fill the connected border background','Chamfer distance'].every(k=>html.includes(k)));
@@ -205,7 +209,7 @@ check('photo relief save restore scale', html.includes('customItems:[]')&&html.i
 check('photo relief quality gate full fallback', ['function reliefMaskClean','function reliefQualityGate','autoFull','photoReliefFrame','整图浮雕 · 完整照片相框','抠图浮雕 · 只留主体','p3dReliefStyle','背景复杂，自动整图浮雕保证完整'].every(k=>html.includes(k)));
 check('photo relief server AI first fallback local', ['/api/photo-relief-ai','ci.aiMask','服务端 AI 抠图+深度','连不上服务端 AI，本地生成'].every(k=>html.includes(k)));
 check('mall default colors 2026 trend palette', html.includes('const DEFAULT_COLORS={')&&html.includes('sofa:{cream_fabric:0x5e3418}')&&html.includes('armchair:{cream_fabric:0x55663c}')&&html.includes('fridge:{fridgebody:0x8f8268')&&html.includes('washer:{washer:0x8f8268')&&html.includes('pillow:{white:0x7a2e3c}')&&html.includes('rugborder:0x3d1620'));
-check('tv lcd thin panel default colors', html.includes('tv:{tvframe:0x35291f')&&!html.includes('function paintTV')&&html.includes("tv:{foot:[.73,.30]"));
+check('tv lcd thin panel default colors', html.includes('tv:{tvframe:0x35291f')&&!html.includes('function paintTV')&&html.includes("tv:{foot:[1.02,.30]"));
 check('photo relief fallback standee', html.includes('深度浮雕生成失败，已降级为平面立牌')&&html.includes('function buildPhotoStandee'));
 check('ui reaudit AB mood anchors', html.includes('#app.fp-on #moodBar{top:58px')&&html.includes('#app.fp-on header{display:none')&&html.includes('#moodBar{top:8px!important;bottom:auto!important'));
 check('ui reaudit AB neighbor empty state', html.includes("$('btnSrv').onclick=()=>openServerNeighbors();")&&html.includes("openProfile('server')"));
@@ -263,6 +267,7 @@ check('regression physical dimensions include plant and tv', html.includes('plan
 check('regression camera clips at interior walls', html.includes('内墙遮挡钳制')&&html.includes('layoutSegsWorld()'));
 check('regression auto smash gives up when blocked', ['function setFpAuto','A.stuck>1.4','够不着那件家具，路被挡住了'].every(k=>html.includes(k)));
 check('regression template art style', html.includes('class="tplArt"')&&html.includes('.card .tplArt{'));
+check('tight placement resolves to micro gap not revert', html.includes('function resolveTightContact(edit)')&&html.includes('const TIGHT_GAP=.004')&&html.includes('function placementBounds(o)')&&html.includes('已经紧挨着了'));
 check('entry resize debounce prevents empty flash', html.includes('同尺寸 setSize 也会清空画布')&&html.includes('__resizeTimer=setTimeout(apply,140)')&&html.includes('_frameRendered'));
 console.log(`\n${pass} pass, ${fail} fail, file ${(html.length/1048576).toFixed(2)}MB`);
 process.exit(fail?1:0);
