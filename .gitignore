@@ -19,3 +19,8 @@ assets/custom/
 
 # optional AI photo-relief models (download via server/download-ai-models.py)
 server/ai-models/
+
+# Android WebView wrapper build output and local machine config
+android/.gradle/
+android/local.properties
+android/app/build/
