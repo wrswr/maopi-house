@@ -1275,6 +1275,8 @@ body:has(#modal[style*="flex"]) #toast{bottom:auto!important;top:16px!important}
 .cnTile b{font-size:11.5px}
 .cnTile span{display:none}
 .cnTile:hover span,.cnTile:active span,.cnTile.mine span{display:block}
+
+.card .tplArt svg{width:100%;height:100%;display:block}
 </style></head><body>
 <div id="loader" style="background:linear-gradient(160deg,#f7ecd7,#eeddc0)"><div class="ld-house"><div class="ld-roof"></div><div class="ld-body"></div><div class="ld-win"></div><div class="ld-door"></div></div>
 <div class="ld-title">开局一间<span>毛坯房</span></div><div class="ld-sub">家具全靠抢 · 豪宅全靠砸</div>
@@ -5248,6 +5250,12 @@ const LAYOUTS={
   walls:[[4.8,0,4.8,3.4,[]],[8.2,0,8.2,3.4,[]],[0,3.4,11.8,3.4,[[2.4,.9],[6.5,.9],[10,.9]]],[4.8,3.4,4.8,11.4,[[6.2,1.8],[10.6,1.4]]],[0,9.8,4.8,9.8,[[2.4,1.8]]],[4.8,4.6,11.8,4.6,[[6.5,1.6]]],[9.4,4.6,9.4,7,[[5.8,.8]]],[9.4,7,11.8,7,[]],[8.2,4.6,8.2,11.4,[[5.8,1.2],[9.7,1.2]]],[8.8,8,11.8,8,[]],[8.8,8,8.8,11.4,[[9.7,.9]]]]}
 };
 function layoutDef(type){return LAYOUTS[type]||LAYOUTS.single}
+function layoutThumbSVG(type){const L=layoutDef(type),W=L.ref[0],D=L.ref[1];
+ const colors={living:'#f2d8a7',dining:'#f6e3bd',entry:'#e8dcc3',balcony:'#cfe3c0',master:'#d9e6f2',bed2:'#e3ecf6',bed3:'#eef3f9',kitchen:'#f6cfc0',bath:'#c8e6e2'};
+ const rects=Object.entries(L.rooms).map(([k,r])=>{const x=r.r[0]/W*100,y=(1-r.r[3]/D)*100,w=(r.r[1]-r.r[0])/W*100,h=(r.r[3]-r.r[2])/D*100;
+  return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+(colors[k]||'#eee')+'" stroke="#8a6b44" stroke-width="1.2"/>'
+   +'<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+h/2+3).toFixed(1)+'" font-size="8.5" font-weight="700" fill="#5d3d20" text-anchor="middle">'+r.name+'</text>'}).join('');
+ return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="'+L.name+'户型图">'+rects+'</svg>'}
 function layoutName(type){return layoutDef(type).name}
 function layoutTier(type,area){const L=layoutDef(type);const a=L.tiers.includes(+area)?+area:L.def;const d=L.dims[a];return{area:a,w:d[0],d:d[1]}}
 function migrateLayoutArea(type,area){type=LAYOUTS[type]?type:(type==='planB'?'three':'single');
@@ -7317,9 +7325,9 @@ function openBagRemove(item){
   const m=tplMissing('温馨');
   card(`<img src="${TPL_THUMBS['温馨']}"><b>客厅样板房</b><small>默认装扮 · ${TEMPLATES['温馨'].length}件 · 60/80/100㎡ · 默认送 · 免费套用</small>`,
    ()=>openLayoutTemplate('single'));
-  card(`<div class="tplArt" style="background:linear-gradient(135deg,#e8f0e4,#c4d8bc);color:#315944">三室一厅</div><b>三室一厅一厨一卫</b><small>空户型 · 90/110/135㎡ · 自己布置</small>`,
+  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three')}</div><b>三室一厅一厨一卫</b><small>空户型 · 90/110/135㎡ · 自己布置</small>`,
    ()=>openLayoutTemplate('three'));
-  card(`<div class="tplArt" style="background:linear-gradient(135deg,#e4ecf4,#bccfe0);color:#2f4a63">三室两厅</div><b>三室两厅一厨一卫</b><small>空户型 · 110/135/160㎡ · 自己布置</small>`,
+  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three2')}</div><b>三室两厅一厨一卫</b><small>空户型 · 110/135/160㎡ · 自己布置</small>`,
    ()=>openLayoutTemplate('three2'))}
  else if(tab==='墙面地板'){
   // 面积只在左上角下拉切换（#areaBadge），户型只在模板页选；墙面地板页只留墙面/地板更换（用户 2026-12-24 两次截图反馈）
@@ -10700,7 +10708,7 @@ function showDropRing(ev){
  dropRing.visible=true;dropRing.material.color.set(ev.ok?0x48c394:0xd43a2e);
  dropRing.rotation.set(-Math.PI/2,a,0,'YXZ');
  dropRing.position.set(host.position.x+x*Math.cos(a)+z*Math.sin(a),ev.sy+.008,host.position.z-x*Math.sin(a)+z*Math.cos(a));
- dropRing.scale.set(sup.w*s,sup.d*s,1)
+ dropRing.scale.set(Math.max(sup.w*s,.3),Math.max(sup.d*s,.3),1) // 占地指示至少30cm见方,小件也看得清落点
 }
 function pickFurniture(e){setPtr(e);ray.setFromCamera(ptr,camera);
  const hits=ray.intersectObjects(placed.filter(o=>o.visible),true).filter(h=>inRoomView(h.point));
