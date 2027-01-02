@@ -92,6 +92,9 @@ async function makePage(w, h, mobile) {
 const byText = (sel, txt) => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>e.getClientRects().length).find(e=>e.textContent.includes(${JSON.stringify(txt)}))`;
 
 const P = await makePage(1280, 800, false);
+// 新手欢迎弹窗先跳过(客户真实路径), 否则点击被弹窗挡住
+try { await P.waitFor(`document.getElementById('mTitle').textContent.includes('开局一间毛坯房')`, 20000);
+  await P.clickEl(byText('#mBtns button', '跳过'), '跳过新手'); await sleep(800); } catch (e) {}
 await P.shot('01-home');
 await P.clickEl(`document.getElementById('btnExplore')`, '寻宝探索');
 await sleep(1100); await P.shot('02-china');
@@ -99,13 +102,16 @@ await P.clickEl(byText('.cnTile', '四川') + `||document.querySelector('.cnTile
 await sleep(1100); await P.shot('03-province');
 for (let i = 0; i < 6; i++) {
   console.log('region step', i, await P.eval(`document.getElementById('mapHead').textContent.slice(0,40)`));
-  if (await P.eval(`!!document.getElementById('enterLobbyBtn')`)) break;
+  if (await P.eval(`!!document.getElementById('exitLobbyBtn')`)) break;
   await P.clickEl(`document.querySelector('.regionCard')`, '地区卡' + i);
   await sleep(1000);
 }
-ok('reached building view', await P.eval(`!!document.getElementById('enterLobbyBtn')`));
-await sleep(900); await P.shot('04-building');
-// customer path to 2005: enter building -> type doorplate 2005 -> door in corridor
+ok('drill-down skips exterior direct 1F corridor', await P.eval(`__maopi.aptView()==='lobby'&&document.getElementById('mapHead').textContent.includes('1F 走廊')&&!document.getElementById('enterLobbyBtn')`));
+await sleep(900); await P.shot('04-lobby1f');
+// exterior is optional: corridor -> 看楼外观 -> 进楼坐电梯 back to corridor
+await P.clickEl(`document.getElementById('exitLobbyBtn')`, '看楼外观');
+await sleep(1200); await P.shot('04b-exterior-optional');
+ok('exterior optional entry', await P.eval(`__maopi.aptView()==='exterior'&&!!document.getElementById('enterLobbyBtn')`));
 await P.clickEl(`document.getElementById('enterLobbyBtn')`, '进楼坐电梯');
 await sleep(1800); await P.shot('05-lobby');
 ok('in corridor lobby', await P.eval(`!!document.getElementById('openElevBtn')`));

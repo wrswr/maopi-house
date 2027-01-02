@@ -71,6 +71,8 @@ async function makePage(w, h, mobile) {
   await page.waitFor('__ld.done');
   await page.eval(`__maopi.state().coin=99999;__maopi.state().frag=9999;__maopi.state().smashCards=5`);
   await sleep(900);
+  await page.clickText('#mBtns button','跳过，我自己逛').catch(()=>{}); await sleep(500); // welcome modal
+  await page.eval(`(()=>{const m=document.getElementById('modal');if(m&&m.style.display==='flex'&&document.getElementById('mBody').innerText.includes('启动金'))m.style.display='none';return true})()`);
   return page;
 }
 async function closeModal(P) {

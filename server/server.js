@@ -104,7 +104,23 @@ const DEFAULT_CONFIG = {
 };
 let db = null;
 function freshDB() {
-  return { version: 1, users: {}, tokens: {}, houses: {}, raids: [], visits: [], bounties: [], config: { ...DEFAULT_CONFIG } };
+  return { version: 1, users: {}, tokens: {}, houses: {}, raids: [], visits: [], bounties: [], tracks: [], notifications: [], meta: { nextPublicSeq: 10000001 }, config: { ...DEFAULT_CONFIG } };
+}
+// 永久唯一ID: 服务端按注册顺序发放 MH+8位序号, 写进账号记录后终身不变,
+// 搬家/改名/换设备登录都不变, 序号只增不复用(注销/封禁也不回收)。
+function ensurePublicIds() {
+  if (!db.meta || typeof db.meta !== 'object') db.meta = {};
+  let next = Math.max(10000001, Math.floor(+db.meta.nextPublicSeq || 0));
+  const seen = new Set();
+  for (const u of Object.values(db.users)) {
+    const m = /^MH(\d+)$/.exec(String(u.publicId || ''));
+    if (m && !seen.has(u.publicId)) { seen.add(u.publicId); next = Math.max(next, +m[1] + 1); }
+    else if (u.publicId) delete u.publicId; // 格式不对/重复的旧值清掉重发,保证唯一
+  }
+  const missing = Object.values(db.users).filter(u => !u.publicId)
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0) || String(a.id).localeCompare(String(b.id)));
+  for (const u of missing) { u.publicId = 'MH' + next++; seen.add(u.publicId); }
+  db.meta.nextPublicSeq = next;
 }
 function loadDB() {
   try { db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); }
@@ -113,7 +129,8 @@ function loadDB() {
       try { fs.renameSync(DATA_FILE, q); console.log('[server] 数据文件损坏，已隔离保留: ' + q); } catch (_) {} }
     if (!process.env.DATA_FILE) importMock(); }
   for (const k of ['users', 'tokens', 'houses']) if (!db[k]) db[k] = {};
-  for (const k of ['raids', 'visits', 'bounties']) if (!Array.isArray(db[k])) db[k] = [];
+  for (const k of ['raids', 'visits', 'bounties', 'tracks', 'notifications']) if (!Array.isArray(db[k])) db[k] = [];
+  ensurePublicIds(); // 老账号迁移补发永久ID,已有的保持不变
   delete db.messages; // 留言功能已下线:旧留言数据启动时清除,不再保存
   for (const u of Object.values(db.users)) if (u.cloud && u.cloud.save) delete u.cloud.save.boards;
   db.config = { ...DEFAULT_CONFIG, ...(db.config || {}) }; delete db.config.maxMessagesPerHouse;
@@ -217,7 +234,7 @@ function pickSmashTier(tiers, reqLvl) {
   for (let l = reqLvl; l <= 4; l++) if ((tiers[l] || 0) > 0) return l;
   return 0;
 }
-function publicUser(u) { const tiers = ensureCardTiers(u.wallet); return { id: u.id, account: u.account, nick: u.nick, provider: u.provider, smashCards: u.wallet.smashCards, smashCardTiers: tiers, createdAt: u.createdAt }; }
+function publicUser(u) { const tiers = ensureCardTiers(u.wallet); return { id: u.id, publicId: u.publicId, account: u.account, nick: u.nick, provider: u.provider, smashCards: u.wallet.smashCards, smashCardTiers: tiers, createdAt: u.createdAt }; }
 function findByAccount(account) { return Object.values(db.users).find(u => u.account === account); }
 // ---------- 实时碰面（SSE 下行 + POST 上行，零依赖） ----------
 const rtRooms=new Map(); // houseUserId -> Set<client>
@@ -230,7 +247,7 @@ function rtBroadcast(house,evt,except){const set=rtRooms.get(house);if(!set)retu
  for(const c of set){if(c===except)continue;try{c.res.write(line)}catch(e){}}}
 function houseSummary(h) {
   const u = db.users[h.userId];
-  return { userId: h.userId, nick: u ? u.nick : '已注销', addr: h.addr, intro: h.intro, look: h.look,
+  return { userId: h.userId, publicId: u ? u.publicId : null, nick: u ? u.nick : '已注销', addr: h.addr, intro: h.intro, look: h.look,
     area: h.area, layoutType: h.layoutType || 'single', value: h.value, deposit: h.deposit, damaged: !!h.damaged,
     protectionUntil: h.protectionUntil || 0, updatedAt: h.updatedAt, online: rtOnline(h.userId), atHome: rtAtHome(h.userId) };
 }
@@ -258,14 +275,58 @@ function bountyLazyExpire() {
 }
 function publicBounty(b, meId) {
   const pub = db.users[b.publisherId], tgt = db.users[b.targetUserId], h = db.houses[b.targetUserId];
-  return { id: b.id, publisherId: b.publisherId, publisherNick: pub ? pub.nick : '已注销',
-    targetUserId: b.targetUserId, targetNick: tgt ? tgt.nick : '已注销',
+  return { id: b.id, publisherId: b.publisherId, publisherPublicId: pub ? pub.publicId : null, publisherNick: pub ? pub.nick : '已注销',
+    targetUserId: b.targetUserId, targetPublicId: tgt ? tgt.publicId : null, targetNick: tgt ? tgt.nick : '已注销',
     reward: b.reward, fee: b.fee, status: b.status, mine: b.publisherId === meId,
     createdAt: b.createdAt, expiresAt: b.expiresAt,
     claimedByNick: b.claimedBy && db.users[b.claimedBy] ? db.users[b.claimedBy].nick : null,
     target: h ? { addr: h.addr, value: h.value, deposit: h.deposit, damaged: !!h.damaged,
       protectionUntil: h.protectionUntil || 0, area: h.area, layoutType: h.layoutType || 'single',
       intro: h.intro, look: h.look, online: rtOnline(h.userId), atHome: rtAtHome(h.userId) } : null };
+}
+
+// ---------- 永久ID搜索 / 锁定追踪 / 搬家改名通知 ----------
+// 锁定关系存服务端(watcherId->targetId),目标搬家改名不影响锁定;
+// 事件先落 notifications(离线下次登录弹),在线的经个人 SSE 通道实时推。
+const eventClients = new Map(); // userId -> Set<res>
+function isTracked(watcherId, targetId) {
+  return db.tracks.some(t => t.watcherId === watcherId && t.targetId === targetId);
+}
+function playerSummary(u, meId) {
+  const h = db.houses[u.id];
+  return { userId: u.id, publicId: u.publicId, nick: u.nick, isSelf: u.id === meId,
+    tracked: meId ? isTracked(meId, u.id) : false, hasHouse: !!h,
+    addr: h ? h.addr : null, intro: h ? h.intro : '', look: h ? h.look : null,
+    value: h ? h.value : 0, deposit: h ? h.deposit : 0, area: h ? h.area : null,
+    layoutType: h ? (h.layoutType || 'single') : null, damaged: h ? !!h.damaged : false,
+    protectionUntil: h ? (h.protectionUntil || 0) : 0, updatedAt: h ? h.updatedAt : u.lastSeenAt,
+    online: rtOnline(u.id), atHome: rtAtHome(u.id) };
+}
+function resolvePlayer(ref) { // 内部id / 永久ID(MH10000001,大小写/纯数字都认)
+  if (!ref) return null;
+  const raw = String(ref).trim();
+  if (db.users[raw]) return db.users[raw];
+  const norm = raw.toUpperCase().replace(/[\s-]/g, '');
+  const pid = /^MH\d+$/.test(norm) ? norm : (/^\d+$/.test(norm) ? 'MH' + norm : null);
+  if (!pid) return null;
+  return Object.values(db.users).find(u => u.publicId === pid) || null;
+}
+function emitTrackEvent(target, kind, detail) {
+  const watchers = db.tracks.filter(t => t.targetId === target.id);
+  if (!watchers.length) return 0;
+  for (const t of watchers) {
+    const n = { id: uid('n_'), watcherId: t.watcherId, targetId: target.id,
+      targetPublicId: target.publicId, kind, ...detail, at: now(), read: false };
+    db.notifications.push(n);
+    const set = eventClients.get(t.watcherId);
+    if (set) { const line = 'data: ' + JSON.stringify({ type: 'track', notification: n }) + '\n\n';
+      for (const res of set) { try { res.write(line); } catch (e) {} } }
+  }
+  if (db.notifications.length > 2000) // 只裁已读旧通知,未读不丢
+    db.notifications = db.notifications.filter(n => !n.read)
+      .concat(db.notifications.filter(n => n.read).slice(-500));
+  persist();
+  return watchers.length;
 }
 
 // ---------- 可选 AI 拍照浮雕（抠图+深度） ----------
@@ -450,7 +511,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       db.users[id] = { id, account: esc(b.account), salt, pw: hashPw(b.password, salt), pwAlgo: 'scrypt',
         nick: esc(b.nick || b.account), banned: false, provider: 'password', cloud: null,
         wallet: { smashCards: db.config.starterSmashCards }, createdAt: now(), lastSeenAt: now() };
-      persist();
+      ensurePublicIds(); persist();
       return send(res, 200, { account: b.account, token: issueToken(id), user: publicUser(db.users[id]) });
     }
     if (urlPath === '/login' && method === 'POST') {
@@ -477,6 +538,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
         u = db.users[id] = { id, account: openid, openid, salt: '', pw: '', nick: esc(b.nick || 'TapTap玩家'),
           banned: false, provider: 'taptap', cloud: null, wallet: { smashCards: db.config.starterSmashCards },
           createdAt: now(), lastSeenAt: now() };
+        ensurePublicIds();
       }
       if (u.banned) return send(res, 403, { error: '账号已被封禁' });
       persist();
@@ -565,6 +627,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
         return send(res, 400, { error: '布局清单无效' });
       if (!b.addr || !b.addr.prov || !b.addr.city) return send(res, 400, { error: '地址层级不完整（至少省市）' });
       const prev = db.houses[me.id] || {};
+      const oldNick = me.nick, oldAddr = prev.addr ? { ...prev.addr } : null;
       if (b.nick) me.nick = esc(b.nick);
       db.houses[me.id] = {
         userId: me.id, layout: b.layout, area: +b.area || 100, layoutType: ['three','three2'].includes(b.layoutType) ? b.layoutType : 'single', floor: +b.floor || 0, wall: +b.wall || 0,
@@ -576,6 +639,14 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
         damaged: false, protectionUntil: prev.protectionUntil || 0, updatedAt: now(),
       };
       me.lastSeenAt = now(); persist();
+      // 搬家/改名通知锁定我的人(首次上传房屋不算搬家,不打扰)
+      if (oldAddr) {
+        const renamed = me.nick !== oldNick;
+        const moved = JSON.stringify(oldAddr) !== JSON.stringify(db.houses[me.id].addr);
+        if (renamed || moved)
+          emitTrackEvent(me, renamed && moved ? 'rename_move' : renamed ? 'rename' : 'move',
+            { oldNick, newNick: me.nick, oldAddr, newAddr: { ...db.houses[me.id].addr } });
+      }
       return send(res, 200, { house: houseSummary(db.houses[me.id]) });
     }
     if (urlPath === '/house' && method === 'GET') {
@@ -592,7 +663,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       if (prov) list = list.filter(h => h.addr.prov === prov);
       if (city) list = list.filter(h => h.addr.city === city);
       list.sort((a, b) => b.updatedAt - a.updatedAt);
-      return send(res, 200, { neighbors: list.slice(0, limit).map(houseSummary), regions: regionStats() });
+      return send(res, 200, { neighbors: list.slice(0, limit).map(h => ({ ...houseSummary(h), tracked: isTracked(me.id, h.userId) })), regions: regionStats() });
     }
     if (urlPath === '/neighbors/random' && method === 'GET') {
       if (!needAuth()) return;
@@ -605,6 +676,78 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       return send(res, 200, { neighbor: houseSummary(h) });
     }
     if (urlPath === '/regions' && method === 'GET') return send(res, 200, regionStats());
+
+    // 永久ID/昵称搜索(悬赏里找人锁定): ID精确命中优先,昵称子串匹配
+    if (urlPath === '/players/search' && method === 'GET') {
+      if (!needAuth()) return;
+      if (rateLimited('search:' + me.id, 60)) return send(res, 429, { error: '搜索太频繁，歇一分钟' });
+      const query = String(q.get('q') || '').trim().slice(0, 40);
+      if (!query) return send(res, 200, { players: [] });
+      const exact = resolvePlayer(query);
+      let list = Object.values(db.users).filter(u => !u.banned &&
+        (u === exact || u.nick.toLowerCase().includes(query.toLowerCase())));
+      list.sort((a, b2) => (b2 === exact) - (a === exact)
+        || (rtOnline(b2.id) - rtOnline(a.id))
+        || ((db.houses[b2.id]?.updatedAt || 0) - (db.houses[a.id]?.updatedAt || 0)));
+      return send(res, 200, { players: list.slice(0, 20).map(u => playerSummary(u, me.id)) });
+    }
+    // 锁定追踪: 列表 / 锁定 / 取消锁定(关系存服务端,目标搬家改名照样跟住)
+    if (urlPath === '/tracks' && method === 'GET') {
+      if (!needAuth()) return;
+      const list = db.tracks.filter(t => t.watcherId === me.id && db.users[t.targetId] && !db.users[t.targetId].banned)
+        .map(t => ({ ...playerSummary(db.users[t.targetId], me.id), trackedAt: t.createdAt }));
+      return send(res, 200, { tracks: list });
+    }
+    if (urlPath === '/tracks' && method === 'POST') {
+      if (!needAuth()) return;
+      const b = await readBody(req);
+      const target = b && resolvePlayer(b.targetUserId || b.publicId || b.q);
+      if (!target) return send(res, 404, { error: '没找到这个玩家，检查永久ID或昵称' });
+      if (target.id === me.id) return send(res, 400, { error: '不能锁定自己' });
+      if (target.banned) return send(res, 403, { error: '对方账号已被封禁' });
+      if (isTracked(me.id, target.id))
+        return send(res, 200, { ok: true, already: true, player: playerSummary(target, me.id) });
+      if (db.tracks.filter(t => t.watcherId === me.id).length >= 50)
+        return send(res, 409, { error: '最多同时锁定 50 个人，先取消几个再锁' });
+      db.tracks.push({ watcherId: me.id, targetId: target.id, createdAt: now() });
+      persist();
+      return send(res, 200, { ok: true, player: playerSummary(target, me.id) });
+    }
+    const trackM = /^\/tracks\/([^/]+)$/.exec(urlPath);
+    if (trackM && method === 'DELETE') {
+      if (!needAuth()) return;
+      const target = resolvePlayer(decodeURIComponent(trackM[1]));
+      const before = db.tracks.length;
+      db.tracks = db.tracks.filter(t => !(t.watcherId === me.id && target && t.targetId === target.id));
+      if (db.tracks.length !== before) persist();
+      return send(res, 200, { ok: true, removed: db.tracks.length !== before });
+    }
+    // 个人事件通道: 锁定目标搬家/改名实时推送;连上先补发未读(离线期间的)
+    if (urlPath === '/events/stream' && method === 'GET') {
+      const uid2 = db.tokens[q.get('token') || ''];
+      const u2 = uid2 && db.users[uid2];
+      if (!u2 || u2.banned) return send(res, 401, { error: '未登录或登录已失效' });
+      res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache', Connection: 'keep-alive', 'Access-Control-Allow-Origin': '*' });
+      if (!eventClients.has(u2.id)) eventClients.set(u2.id, new Set());
+      eventClients.get(u2.id).add(res);
+      const unread = db.notifications.filter(n => n.watcherId === u2.id && !n.read).slice(-20);
+      res.write('data: ' + JSON.stringify({ type: 'hello', publicId: u2.publicId, notifications: unread }) + '\n\n');
+      const hb = setInterval(() => { try { res.write(': hb\n\n'); } catch (e) {} }, 25000);
+      req.on('close', () => { clearInterval(hb);
+        const set = eventClients.get(u2.id); if (set) { set.delete(res); if (!set.size) eventClients.delete(u2.id); } });
+      return;
+    }
+    if (urlPath === '/notifications/ack' && method === 'POST') {
+      if (!needAuth()) return;
+      const b = await readBody(req) || {};
+      const ids = Array.isArray(b.ids) ? b.ids : null;
+      let n = 0;
+      for (const x of db.notifications)
+        if (x.watcherId === me.id && !x.read && (!ids || ids.includes(x.id))) { x.read = true; n++; }
+      if (n) persist();
+      return send(res, 200, { ok: true, acked: n });
+    }
 
     // 实时碰面：SSE 订阅房屋频道（EventSource 不能带头，token 走 query）
     if (urlPath === '/rt/stream' && method === 'GET') {
@@ -749,6 +892,7 @@ if (urlPath === '/api/photo-relief-ai' && method === 'POST') {
       if (!needAuth()) return;
       if (rateLimited('bounty:' + me.id, 10)) return send(res, 429, { error: '发布悬赏太频繁，歇一分钟' });
       const b = await readBody(req);
+      if (b && !b.targetUserId && b.targetPublicId) { const tp = resolvePlayer(b.targetPublicId); if (tp) b.targetUserId = tp.id; }
       if (!b || !b.targetUserId) return send(res, 400, { error: '请选择悬赏目标邻居' });
       if (b.targetUserId === me.id) return send(res, 400, { error: '不能悬赏自己家' });
       const target = db.users[b.targetUserId], th = db.houses[b.targetUserId];

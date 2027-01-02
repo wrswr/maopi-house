@@ -94,8 +94,9 @@ async function setupThree(P,name){
  await P.eval(`__maopi.applyLayoutType('three',true);true`);await sleep(600);
  ok(name+' click three card',await P.eval(`__maopi.layoutType().walls`));
  await P.clickText('.tab','模板');await sleep(500);
- ok(name+' click three template',await P.clickText('.card','三室一厅模板'));await sleep(600);
- ok(name+' apply template',await P.clickText('#mBtns button','套用'));await P.waitFor(`__maopi.placed().length>=28`,90000);await sleep(800);
+ // 三户型改版: 卡片名+面积弹窗, 空户型不套装扮(placed不要求>=28)
+ ok(name+' click three template',await P.clickText('.card','三室一厅一厨一卫'));await sleep(600);
+ ok(name+' apply template',await P.clickText('#mBtns button','110'));await sleep(1500);
  st=await P.eval(`__maopi.roomFocusState()`);
  console.log(name.toUpperCase(),'FOCUS UI',JSON.stringify(st));
  ok(name+' focus buttons visible all active',st.visible&&st.key==='all'&&st.active==='全屋');

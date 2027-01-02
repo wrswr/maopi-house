@@ -43,3 +43,4 @@
 | 多人在线UI双客户端对玩 | [multiplayer-ui.md](multiplayer-ui.md) | 入口/状态/公告条/被砸通知/邻居卡片优化，对玩验收 |
 | 真人实时碰面 | [realtime-presence.md](realtime-presence.md) | SSE房间频道/互相走动/气泡交涉/挥锤同步，双客户端对玩验收 |
 | 搬到好友附近+省市县补全 | [move-near-friend.md](move-near-friend.md) | 一键搬同小区相邻门牌/391城380城真实区县，双客户端对玩验收 |
+| 商城模型真·按需加载 | [ondemand-load.md](ondemand-load.md) | 启动只解析核心件，QA 36/36 |

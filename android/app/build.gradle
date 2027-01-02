@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+def gameHtml = rootProject.file('../src/index.html')
+def generatedGameAssets = layout.buildDirectory.dir('generated/game-assets')
+
+android {
+    namespace 'com.maopihouse.game'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.maopihouse.game'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir(generatedGameAssets)
+        }
+    }
+}
+
+tasks.register('syncGameHtml', Copy) {
+    inputs.file(gameHtml)
+    outputs.dir(generatedGameAssets)
+    from(gameHtml)
+    into(generatedGameAssets)
+    rename { 'index.html' }
+}
+
+tasks.named('preBuild').configure {
+    dependsOn tasks.named('syncGameHtml')
+}

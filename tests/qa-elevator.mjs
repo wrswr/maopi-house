@@ -87,12 +87,11 @@ async function gotoLobby(P) {
   await P.clickTextReal('.cnTile', '四川');
   await sleep(1000);
   for (let i = 0; i < 6; i++) {
-    if (await P.eval(`!!document.getElementById('enterLobbyBtn')`)) break;
+    if (await P.eval(`!!document.getElementById('exitLobbyBtn')`)) break;
     await P.clickTextReal('.regionCard', '');
     await sleep(900);
   }
-  ok('enterLobbyBtn visible', await P.eval(`!!document.getElementById('enterLobbyBtn')`));
-  await P.clickId('enterLobbyBtn');
+  ok('drill-down direct 1F corridor (no exterior)', await P.eval(`__maopi.aptView()==='lobby'&&document.getElementById('mapHead').textContent.includes('1F 走廊')`));
   ok('lobby elevator state hook', await P.waitFor(`window.__maopi&&__maopi.elev()&&__maopi.elev().state==='off'`, 30000));
   await sleep(1200);
   // real drag to turn around and face the elevator panel (customer path)
