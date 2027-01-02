@@ -7111,7 +7111,7 @@ function registerCustomItem(ci,autoPlace,prebuilt){
   proto[ci.id]=wrap;loadState[ci.id]={status:'done',pct:100};renderCards();
   if(autoPlace&&mode==='home'){
    const o=spawn(ci.id,(Math.random()-.5)*1.6,(Math.random()-.5)*1.2,0,0);
-   if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();
+   if(o){o.userData.locked=true;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();
     const rl=wrap.userData.relief||{};
     toast('🎉 '+ci.name+(ci.mode==='relief'
      ?(rl.autoFull?' 背景复杂，已自动整图浮雕保证完整，转着看有厚度！'
@@ -7143,7 +7143,7 @@ function registerCustomItem(ci,autoPlace,prebuilt){
    renderCards();
    if(autoPlace&&mode==='home'){
     const o=spawn(ci.id,(Math.random()-.5)*1.6,(Math.random()-.5)*1.2,0,0);
-    if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast('🎉 '+ci.name+' 已生成 3D 并摆进房间！')}
+    if(o){o.userData.locked=true;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast('🎉 '+ci.name+' 已生成 3D 并摆进房间！')}
    }else if(typeof desiredLayout!=='undefined'&&desiredLayout)placeArrived();
   },undefined,()=>{loadState[ci.id]={status:'failed',pct:0};renderCards()});
  }
@@ -7303,7 +7303,7 @@ function openBagRemove(item){
    if(bagFull(item.id)){toast(item.name+'已摆满背包数量 ×'+bagCount(item.id)+'，去商城再买一件');return}
    if(!proto[item.id]){const wasFailed=loadState[item.id].status==='failed';queuePendingPlace(item.id);boostLoad(item.id);toast(wasFailed?'重新搬运'+item.name+'，好了自动摆进房间':'正在优先搬'+item.name+'，好了自动摆进房间');return}
    const o=planPlace(item.id,(Math.random()-.5)*2,(Math.random()-.5)*1.6);
-   if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast(item.name+' 已放进房间并固定，点解锁后可调整')}});
+   if(o){o.userData.locked=true;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast(item.name+' 已放进房间并固定，点解锁后可调整')}});
   const el=$('cards').lastElementChild,db=el&&el.querySelector('.bagDel');if(db)db.onclick=e=>{e.stopPropagation();openBagRemove(item)}})}
  else if(tab==='模板'){
   const m=tplMissing('温馨');
