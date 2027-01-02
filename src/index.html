@@ -1269,6 +1269,12 @@ body:has(#modal[style*="flex"]) #toast{bottom:auto!important;top:16px!important}
 .rgPhone{width:52px;height:94px;margin:0 auto;border:3.5px solid #4a3826;border-radius:13px;display:flex;align-items:center;justify-content:center;animation:rgTurn 1.5s ease-in-out infinite alternate}
 .rgScreen{width:34px;height:64px;border-radius:6px;background:linear-gradient(160deg,#f6cc78,#c96f3b)}
 @keyframes rgTurn{0%,25%{transform:rotate(0)}75%,100%{transform:rotate(90deg)}}
+
+/* 寻宝地图减字:省气泡默认只显省名,热度数字选中/悬停/我家省才显 */
+.cnTile{min-height:40px;border-radius:12px}
+.cnTile b{font-size:11.5px}
+.cnTile span{display:none}
+.cnTile:hover span,.cnTile:active span,.cnTile.mine span{display:block}
 </style></head><body>
 <div id="loader" style="background:linear-gradient(160deg,#f7ecd7,#eeddc0)"><div class="ld-house"><div class="ld-roof"></div><div class="ld-body"></div><div class="ld-win"></div><div class="ld-door"></div></div>
 <div class="ld-title">开局一间<span>毛坯房</span></div><div class="ld-sub">家具全靠抢 · 豪宅全靠砸</div>
