@@ -104,6 +104,8 @@ header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-
 .caughtQuick{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid #ead7b6;border-radius:14px;background:linear-gradient(135deg,#fff8e8,#f7e5c5)}
 .caughtQuick .ico{font-size:30px;line-height:1}
 .caughtQuick b,.caughtQuick small{display:block}.caughtQuick small{margin-top:3px;color:#826447}
+#modal .box.caughtPrompt #mTitle{text-align:center}
+#modal .box.caughtPrompt #mBtns .bigbtn.alt{background:#fff6e3!important;color:#8a5a2b!important;border:1.5px solid #e0a83c!important;box-shadow:none!important}
 #modal .box.treasurePrompt{width:min(90vw,360px);max-height:58dvh;overflow:auto;padding:17px 15px 14px}
 #modal .box.treasurePrompt #mTitle{font-size:19px;margin:0 0 9px}
 #modal .box.treasurePrompt #mBody{font-size:13px;line-height:1.42}
@@ -10271,7 +10273,7 @@ function redeemLocal(t,value,ransom,frags){if(redeeming)return;redeeming=true;ex
   body=settleHTML({target:t.name+' · 没放防砸金',pct,combo:comboMax,comboBonus,frag:f,coin:lc,
    rows:bountyTxt+pbTxt+funSettleHTML()+feudSettleHTML(t),note:'不赎回 · 他家受损降级'})}
  save();tutOnSettle();lootSound(pct>=.5||!!t.bounty||!!t.pbounty);
- const resultBtns=[['回我家',goHome],['继续寻宝',()=>{redeeming=false;raidTarget=null;showHomeLayout();mode='explore';mapView=(t.bounty||t.pbounty)?'china':'prov';renderMap();if(!t.bounty&&!t.pbounty)previewNeighbor(t)}]],caught=raidFun()&&raidFun().caught;if(caught){const f=raidFun();modal('🧹 被房主逮到','<div class="caughtQuick"><span class="ico">🧹</span><div><b>这一轮已经结算</b><small>赔付 '+f.comp+' 金币，奖励已入账</small></div></div>',[['回我家',goHome],['查看奖励',()=>settleModal(title,body,resultBtns)]]);document.querySelector('#modal .box').classList.add('caughtPrompt')}else settleModal(title,body,resultBtns)}
+ const resultBtns=[['回我家',goHome],['继续寻宝',()=>{redeeming=false;raidTarget=null;showHomeLayout();mode='explore';mapView=(t.bounty||t.pbounty)?'china':'prov';renderMap();if(!t.bounty&&!t.pbounty)previewNeighbor(t)}]],caught=raidFun()&&raidFun().caught;if(caught){const f=raidFun();modal('🧹 被房主逮到','<div class="caughtQuick"><span class="ico">🧹</span><div><b>这一轮已经结算</b><small>💸 赔付 '+f.comp+' 金币</small><small>🎁 奖励已入账，点查看奖励看明细</small></div></div>',[['🏠 回我家',goHome],['🎁 查看奖励',()=>settleModal(title,body,resultBtns),true]]);document.querySelector('#modal .box').classList.add('caughtPrompt')}else settleModal(title,body,resultBtns)}
 function goHome(){disposeBldg3D();const __zc=$('zoomCtrl');if(__zc)__zc.style.display='';exitFP(true);viewLayout=S.layoutType;refreshLayoutWalls();syncPlan();if(fpGroup){scene.remove(fpGroup);fpGroup=null;doorPivot=null}rtJoinOwn();redeeming=false;raidTarget=null;$('hud').style.display='none';mode='home';$('stage').className='';$('btnHome').className='hbtn on';$('btnExplore').className='hbtn';
  applyLayout(homeLayoutCache||S.layout||defaultLayout());selected=null;updateSelBar();resize();focusRoom('all',true);flushAllPending()}
 $('btnHome').onclick=goHome;
