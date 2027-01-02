@@ -216,41 +216,46 @@ header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-
 #selBar{display:none;position:fixed;z-index:57;width:0;height:0;pointer-events:none}
 #selBar.show{display:block}
 #selBar.dragging{opacity:.35;pointer-events:none}
-#selBar::before{content:'';position:absolute;left:0;top:0;width:154px;height:154px;border-radius:50%;border:2px dashed rgba(201,111,59,.48);background:radial-gradient(circle,rgba(255,250,242,.08) 55%,rgba(201,111,59,.07) 100%);transform:translate(-50%,-50%);pointer-events:none}
-#selBar b{position:absolute;left:0;top:-92px;max-width:min(72vw,340px);overflow:hidden;text-overflow:ellipsis;transform:translate(-50%,-50%);background:rgba(255,250,242,.96);border:1.5px solid #e3cda6;border-radius:999px;padding:4px 12px;font-size:13px;color:#5a4020;white-space:nowrap;box-shadow:0 4px 14px rgba(90,60,30,.22);pointer-events:auto}
+#selBar::before{content:'';position:absolute;left:0;top:0;width:136px;height:136px;border-radius:50%;border:2px dashed rgba(201,111,59,.48);background:none;transform:translate(-50%,-50%);pointer-events:none}
+#selBar b{position:absolute;left:0;top:-84px;max-width:min(72vw,340px);overflow:hidden;text-overflow:ellipsis;transform:translate(-50%,-50%);background:rgba(255,250,242,.96);border:1.5px solid #e3cda6;border-radius:999px;padding:4px 12px;font-size:13px;color:#5a4020;white-space:nowrap;box-shadow:0 4px 14px rgba(90,60,30,.22);pointer-events:auto}
 #selBar .selHint{display:none}
 #selBar .sbtn{position:absolute;width:48px;height:48px;padding:0;border-radius:50%;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 5px 16px rgba(90,60,30,.28);pointer-events:auto;touch-action:manipulation;transition:transform .12s}
 #selBar .sbtn:active{transform:translate(-50%,-50%) scale(.92)!important}
-#selBar .sbtn.sub{display:none;width:42px;height:42px;font-size:12px;background:#fffaf2;border:1.5px solid #c96f3b;color:#8a4b1f}
+#selBar .sbtn.sub{display:none;width:48px;height:48px;font-size:12px;background:#fffaf2;border:1.5px solid #c96f3b;color:#8a4b1f}
 #selBar .sbtn.active{background:#c96f3b;border-color:#c96f3b;color:#fff}
-#selBar #rotMenuBtn{left:-82px;top:-22px;transform:translate(-50%,-50%)}
-#selBar #moveMenuBtn{left:82px;top:-22px;transform:translate(-50%,-50%)}
-#selBar #tintBtn{left:-70px;top:52px;transform:translate(-50%,-50%)}
-#selBar #lockBtn{left:0;top:86px;transform:translate(-50%,-50%)}
+#selBar #rotMenuBtn{left:-74px;top:-18px;transform:translate(-50%,-50%)}
+#selBar #moveMenuBtn{left:74px;top:-18px;transform:translate(-50%,-50%)}
+#selBar #tintBtn{left:-62px;top:46px;transform:translate(-50%,-50%)}
+#selBar #lockBtn{left:0;top:60px;transform:translate(-50%,-50%)}
+#selBar #selClose{left:108px;top:-108px;transform:translate(-50%,-50%);font-size:22px;line-height:1;background:#fffaf2;border:1.5px solid #c96f3b;color:#8a4b1f}
+#selBar #lockBtn.lockPulse{animation:lockPulse .45s ease-in-out 4;outline:3px solid #e8873a;outline-offset:2px}
+@keyframes lockPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.22)}}
 #selBar #lockBtn.locked{background:#e0a83c;border-color:#c98a2b;color:#fff}
-#selBar #delBtn{left:70px;top:52px;transform:translate(-50%,-50%);padding:0}
+#selBar #delBtn{left:62px;top:46px;transform:translate(-50%,-50%);padding:0}
 #selBar #delBtn svg{width:14px;height:14px}
-#selBar #scaleDown,#selBar #scaleUp{display:flex;width:42px;height:42px;background:#fffaf2;border:1.5px solid #c96f3b;color:#8a4b1f}
-#selBar #scaleDown{left:-82px;top:-82px;transform:translate(-50%,-50%)}
-#selBar #scaleUp{left:82px;top:-82px;transform:translate(-50%,-50%)}
+#selBar #scaleDown,#selBar #scaleUp{display:flex;width:48px;height:48px;background:#fffaf2;border:1.5px solid #c96f3b;color:#8a4b1f}
+#selBar #scaleDown{left:-74px;top:-74px;transform:translate(-50%,-50%)}
+#selBar #scaleUp{left:74px;top:-74px;transform:translate(-50%,-50%)}
 #selBar.sub-rot #rotL,#selBar.sub-rot #rotR{display:flex}
-#selBar #rotL{left:-134px;top:-52px;transform:translate(-50%,-50%)}
-#selBar #rotR{left:-134px;top:6px;transform:translate(-50%,-50%)}
+#selBar #rotL{left:-126px;top:-46px;transform:translate(-50%,-50%)}
+#selBar #rotR{left:-126px;top:10px;transform:translate(-50%,-50%)}
 #selBar.sub-move #mvU,#selBar.sub-move #mvD,#selBar.sub-move #mvL,#selBar.sub-move #mvR{display:flex}
-#selBar #mvU{left:134px;top:-66px;transform:translate(-50%,-50%)}
-#selBar #mvD{left:134px;top:22px;transform:translate(-50%,-50%)}
-#selBar #mvL{left:92px;top:-22px;transform:translate(-50%,-50%)}
-#selBar #mvR{left:176px;top:-22px;transform:translate(-50%,-50%)}
-#selBar #mvStep{left:134px;top:-120px;width:54px;height:28px;border-radius:999px;font-size:10px;letter-spacing:-.3px;transform:translate(-50%,-50%)}
+#selBar #mvU{left:126px;top:-60px;transform:translate(-50%,-50%)}
+#selBar #mvD{left:126px;top:16px;transform:translate(-50%,-50%)}
+#selBar #mvL{left:80px;top:-18px;transform:translate(-50%,-50%)}
+#selBar #mvR{left:172px;top:-18px;transform:translate(-50%,-50%)}
+#selBar #mvStep{left:126px;top:-112px;width:64px;height:44px;border-radius:999px;font-size:10px;letter-spacing:-.3px;transform:translate(-50%,-50%)}
 #selBar.sub-move #mvStep{display:flex}
 #selBar #mvStep.fine{background:#c96f3b;border-color:#c96f3b;color:#fff}
-#selBar.sub-move #moveMenuBtn{left:134px;top:-22px;opacity:.92}
-#selBar.precision{width:min(344px,calc(100vw - 16px));height:auto;box-sizing:border-box;padding:6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:38px;gap:4px;align-content:center;border:1px solid rgba(227,201,164,.95);border-radius:16px;background:rgba(255,250,242,.97);box-shadow:0 5px 18px rgba(70,45,25,.3);transform:translateX(-50%);pointer-events:auto}
+#selBar.sub-move #moveMenuBtn{left:126px;top:-18px;opacity:.92}
+#selBar.precision{width:min(344px,calc(100vw - 16px));height:auto;box-sizing:border-box;padding:6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:24px;grid-auto-rows:44px;gap:4px;align-content:center;border:1px solid rgba(227,201,164,.95);border-radius:16px;background:rgba(255,250,242,.97);box-shadow:0 5px 18px rgba(70,45,25,.3);transform:translateX(-50%);pointer-events:auto}
 #selBar.precision::before{display:none}
 #selBar.precision b{position:static;grid-column:1/-1;justify-self:center;align-self:center;transform:none;padding:0 6px;border:0;background:none;box-shadow:none;font-size:12px;line-height:20px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-#selBar.precision .sbtn{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:100%;height:38px;padding:0;border-radius:12px;font-size:11px;box-shadow:0 2px 6px rgba(90,60,30,.16)}
+#selBar.precision .sbtn{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:100%;height:44px;min-height:44px;padding:0;border-radius:12px;font-size:11px;box-shadow:0 2px 6px rgba(90,60,30,.16)}
 #selBar.precision .sbtn:active{transform:scale(.94)!important}
-#selBar.precision #mvStep{width:100%;height:38px;letter-spacing:0}
+#selBar.precision #mvStep{width:100%;height:44px;letter-spacing:0}
+#selBar.precision #selClose{font-size:20px}
+#selBar.precision #scaleDown,#selBar.precision #scaleUp{width:100%;height:44px}
 .sbtn{border:1px solid #e0cba8;background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;color:#6b4f33}
 .sbtn.danger{background:#c0392b;border-color:#a93226;color:#fff;display:inline-flex;align-items:center;gap:5px;padding:8px 16px;box-shadow:0 2px 8px rgba(192,57,43,.35)}
 .sbtn.danger:active{background:#a93226}
@@ -1170,9 +1175,9 @@ body:has(#modal[style*="flex"]) #toast{bottom:auto!important;top:16px!important}
 /* 选中工具条环绕模型(恢复): 角落面板已删, 缩放/房间定位/挂件隐藏旋转并入环绕圈 */
 #selBar.mounted #rotMenuBtn{display:none}
 #findDecor{display:none}
-#selBar.locatable #findDecor{display:block;position:absolute;left:0;top:-58px;transform:translate(-50%,-50%);border:1.5px solid #e3cda6;background:#f9e5ca;color:#804315;border-radius:999px;font-weight:800;font-size:12px;padding:4px 12px;cursor:pointer;pointer-events:auto;white-space:nowrap;box-shadow:0 4px 14px rgba(90,60,30,.22)}
+#selBar.locatable #findDecor{display:block;position:absolute;left:0;top:-52px;min-height:44px;transform:translate(-50%,-50%);border:1.5px solid #e3cda6;background:#f9e5ca;color:#804315;border-radius:999px;font-weight:800;font-size:12px;padding:4px 12px;cursor:pointer;pointer-events:auto;white-space:nowrap;box-shadow:0 4px 14px rgba(90,60,30,.22)}
 #selBar{transform-origin:0 0}
-@media(max-width:560px),(max-height:440px){#selBar{transform:scale(.78)}}
+/* 选中圆环按钮保持48px实测尺寸,不再整体缩放<44px */
 @media(orientation:landscape) and (max-height:520px){
  #hallPrev .hpBox{display:grid;width:min(660px,94vw);grid-template-columns:34% 1fr;align-items:center;gap:8px 16px;padding:16px}
  #hallPrev img{grid-row:1/4;height:min(220px,65vh)}
@@ -1365,6 +1370,7 @@ if(window.__ld)window.__ld._el=el;})();
 <button class="sbtn" id="tintBtn">换色</button>
 <button class="sbtn" id="lockBtn" title="固定/解除固定">固定</button>
 <button class="sbtn danger" id="delBtn" title="删除这件家具（Delete键）"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M10 11v6M14 11v6"/></svg>删除</button>
+<button class="sbtn" id="selClose" type="button" title="取消选中" aria-label="取消选中">×</button>
 <span class="selHint" style="font-size:12px;color:#a07c55">拖动移动 · Delete键删除</span></div>
 <div id="dock">
 <button id="dockToggle" title="收起家具坞" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><span id="dockToggleTxt">收起家具</span></button>
@@ -5058,7 +5064,7 @@ const CATALOG=[/* FESTIVAL_CATALOG_BEGIN */{id:'festival_couplet_spring',name:'�
 {id:'vase',name:'花瓶',cost:6,coin:110,scale:1.2,hp:1,cat:'装饰'},
 {id:'desk_lamp',name:'台灯',cost:9,coin:160,scale:0.8,hp:2,cat:'照明'},
 {id:'console',name:'游戏机',cost:16,coin:300,scale:1.2,hp:2,cat:'电竞'},
-{id:'wall_clock',name:'挂钟',cost:8,coin:150,scale:1.6,hp:2,cat:'装饰'},
+{id:'wall_clock',name:'挂钟',cost:8,coin:150,scale:1.6,hp:2,cat:'装饰'} /* 视觉高约0.51m;曾误报1.52m是旧点击代理盒(.95x1.6),代理已按实物修正 */,
 {id:'mirror',name:'穿衣镜',cost:12,coin:220,scale:1.5,hp:3,cat:'卧室'},
 {id:'books',name:'书本堆',cost:5,coin:90,scale:0.8,hp:1,cat:'装饰'},
 {id:'trash_can',name:'垃圾桶',cost:5,coin:90,scale:0.42,hp:2,cat:'餐厨'},
@@ -5137,6 +5143,8 @@ const view=$('view'),scene=new THREE.Scene();scene.background=new THREE.Color(0x
 scene.fog=new THREE.Fog(0xcfc9ba,42,95);
 const camera=new THREE.PerspectiveCamera(42,1,.08,90);
 let camTheta=.55,camPhi=1.02,camR=16.2;let pinching=false,camPrecision=false,camPrecisionObject=null;
+let selFocusFor=null,selManualView=false; // 自动聚焦只在新点选/摆好时一次;手动轨道/缩放后本次选中不再拽回
+function markManualView(){if(typeof selected!=='undefined'&&selected)selManualView=true;try{roomFocusAnim++}catch(e){}}
 function camRMin(){if(camPrecision)return 2.2;try{if(typeof roomFocus!=='undefined'&&roomFocus!=='all')return 4.2}catch(e){}if(RW===10.2&&RD===15.2)return 4.5;const sc=(typeof RW!=='undefined')?Math.max(RW/12.4,RD/8.4):1;return Math.max(6.4,8.2*sc)} // 双指放大失真修复:最小距离按房间缩放(100㎡8.2m,旧6m相机进屋内透视拉伸穿家具)
 function camClampR(){camR=Math.max(camRMin(),Math.min(32,camR))}const camTarget=new THREE.Vector3(0,.7,0);
 function fitCamR(sc){sc=sc||((typeof RW!=='undefined')?Math.max(RW/12.4,RD/8.4):1);const a=(view.clientWidth&&view.clientHeight)?view.clientWidth/view.clientHeight:innerWidth/Math.max(1,innerHeight);const f=a>=2.15?1:a<=0.75?1.45:1+(2.15-a)/1.4*0.45;return 16.2*sc*f} // 全屋取景距离按舞台宽高比:横屏侧栏/竖屏都完整入框
@@ -5363,12 +5371,51 @@ function seatFixture(o){
  else o.position.x+=room[1]-.19*RW/12.4-.002-b.max.x;
  o.position.y+=({b_hood:1.59,b_cupboard:1.48,b_vanity:.14}[id]||.02)-b.min.y
 }
+
+// 当前聚焦房间;全屋时取相机目标所在房间(用户正看着的那间),再退客厅
+function currentRoomBounds(){
+ const fb=roomBounds(roomFocus);if(fb)return{key:roomFocus,b:fb};
+ if(viewLayout!=='single'){
+  for(const k of Object.keys(layoutDef(viewLayout).rooms)){
+   const r=roomRect(k);
+   if(r&&camTarget.x>=r[0]&&camTarget.x<=r[1]&&camTarget.z>=r[2]&&camTarget.z<=r[3])return{key:k,b:r}}
+  const r=roomRect('living');if(r)return{key:'living',b:r}}
+ return{key:null,b:[-RW/2,RW/2,-RD/2,RD/2]}}
+// 小件优先摆当前房间桌面/柜顶,而不是随机落地板
+function tryDesktopPlace(o,area){
+ try{
+  const foot=(typeof PHYS!=='undefined'&&PHYS[o.userData.id]?.foot)||[.42,.22];
+  if(Math.max(foot[0],foot[1])>.72||isFlatFloor(o)||ceilingMount(o.userData.id))return false;
+  if(typeof FLOOR_FURNITURE!=='undefined'&&FLOOR_FURNITURE.has(o.userData.id))return false;
+  const cx=(area[0]+area[1])/2,cz=(area[2]+area[3])/2;
+  const hosts=placed.filter(h=>h.visible&&h!==o&&PHYS[h.userData.id]?.sup?.flat
+   &&PHYS[h.userData.id].sup.y>=.3&&PHYS[h.userData.id].sup.y<=1.15
+   &&h.position.x>=area[0]-.2&&h.position.x<=area[1]+.2&&h.position.z>=area[2]-.2&&h.position.z<=area[3]+.2)
+   .sort((a,b)=>{
+    const rank=h=>/桌面|台面|备餐/.test(PHYS[h.userData.id].sup.label||'')?0:1;
+    return rank(a)-rank(b)||Math.hypot(a.position.x-cx,a.position.z-cz)-Math.hypot(b.position.x-cx,b.position.z-cz)});
+  for(const host of hosts){
+   const sup=PHYS[host.userData.id].sup,hs=host.userData.scaleVal||1;
+   const offs=[[0,0],[.28,0],[-.28,0],[0,.28],[0,-.28],[.28,.28],[-.28,-.28],[.28,-.28],[-.28,.28]];
+   for(const [fx,fz] of offs){
+    const x=host.position.x+fx*sup.w*hs,z=host.position.z+fz*sup.d*hs;
+    o.position.set(x,supportY(host),z);o.userData.hostRef=null;
+    const ev=evalStack(o,x,z);
+    if(ev&&ev.ok&&ev.host===host){
+     o.userData.hostRef=host;o.position.set(ev.target.x,supportY(host),ev.target.z);return true}
+   }
+  }
+ }catch(e){}
+ o.userData.hostRef=null;return false}
 function planPlace(id,x,z){ // 摆放默认进聚焦房间;厨卫件默认进厨房/卫生间
- let tx=x,tz=z;const fp2=(typeof focusSpawnPos==='function')?focusSpawnPos():null;
+ const cur=currentRoomBounds();
+ let tx=(cur.b[0]+cur.b[1])/2,tz=(cur.b[2]+cur.b[3])/2;
+ if(viewLayout==='single'){tx=Math.max(-RW/2+.6,Math.min(RW/2-.6,camTarget.x));tz=Math.max(-RD/2+.6,Math.min(RD/2-.6,camTarget.z))}
+ const fp2=(typeof focusSpawnPos==='function')?focusSpawnPos():null;
  if(fp2){tx=fp2.x;tz=fp2.z}
  else if(viewLayout!=='single'&&/^b_/.test(id)){const L=layoutDef(viewLayout),key=(id==='b_wc'||id==='b_vanity'||id==='b_shower')?'bath':'kitchen',r=L.rooms[key]&&L.rooms[key].r;
   if(r){tx=((r[0]+r[1])/2/L.ref[0]-.5)*RW;tz=((r[2]+r[3])/2/L.ref[1]-.5)*RD}}
- const o=spawn(id,tx,tz,0,0,null,0);if(o)o.userData.locked=true;
+ const o=spawn(id,tx,tz,0,0,null,0);if(o)o.userData.locked=false; // 新摆入不锁死,可直接拖动调整
  if(o&&/^b_/.test(id)&&viewLayout!=='single'){
   const key=/^b_(wc|vanity|shower)$/.test(id)?'bath':'kitchen';
   if(!fp2||roomFocus===key){
@@ -5377,20 +5424,30 @@ function planPlace(id,x,z){ // 摆放默认进聚焦房间;厨卫件默认进厨
   }else{scene.remove(o);toast('请切到'+(key==='bath'?'卫生间':'厨房')+'安装');return null}
  }
  if(o&&wallDecoration(id)){
-  const focus=roomBounds(roomFocus);
+  const focus=roomBounds(roomFocus),cands=[];
   for(const side of ['left','right','back',...partitionFaces()]){
-   const {along,seg}=wallFace(side),limit=(along==='x'?RW:RD)/2;
-   const start=seg?seg[along+'1']:-limit,end=seg?seg[along+'2']:limit;
+   const f=wallFace(side),limit=(f.along==='x'?RW:RD)/2;
+   const start=f.seg?f.seg[f.along+'1']:-limit,end=f.seg?f.seg[f.along+'2']:limit;
+   const visible=(camera.position[f.axis]-f.face)*f.sign>0;
    for(let v=start+.65;v<end-.3;v+=.25){
-    o.position[along]=v;positionOnWall(o,side,wallHeightFor(id));
-    if(focus&&(o.position.x<focus[0]||o.position.x>focus[1]||o.position.z<focus[2]||o.position.z>focus[3]))continue;
-    if(fitWallItem(o,side))return o
-   }
+    const px=f.along==='x'?v:f.face,pz=f.along==='z'?v:f.face;
+    const inCur=px>=cur.b[0]-.05&&px<=cur.b[1]+.05&&pz>=cur.b[2]-.05&&pz<=cur.b[3]+.05;
+    const score=(inCur?0:100)+(visible?0:12)+Math.hypot(px-camTarget.x,pz-camTarget.z);
+    cands.push({side,v,score})}
+  }
+  cands.sort((a,b)=>a.score-b.score);
+  let tries=0;
+  for(const c of cands){
+   if(++tries>90)break;
+   const {along}=wallFace(c.side);
+   o.position[along]=c.v;positionOnWall(o,c.side,wallHeightFor(id));
+   if(focus&&(o.position.x<focus[0]||o.position.x>focus[1]||o.position.z<focus[2]||o.position.z>focus[3]))continue;
+   if(fitWallItem(o,c.side))return o
   }
   scene.remove(o);toast('找不到空墙面，挂件已留在背包');return null
  }
  if(o&&id.startsWith('festival_')){
-  const room=roomBounds(roomFocus);
+  const room=cur.key?cur.b:roomBounds(roomFocus);
   // Search locally first. In a crowded room also try the far side of the
   // apartment before reporting that the item cannot be placed.
   const [xl,xr,zl,zr]=room||[-RW/2,RW/2,-RD/2,RD/2];
@@ -5413,8 +5470,8 @@ function planPlace(id,x,z){ // 摆放默认进聚焦房间;厨卫件默认进厨
   scene.remove(o);toast('附近没有合适的摆放空间');return null
  }
  if(!o)return null;
- const area=roomBounds(roomFocus)||[-RW/2,RW/2,-RD/2,RD/2];
- const bedroom=['master','bed2','bed3'].includes(roomFocus);
+ const area=cur.b;
+ const bedroom=['master','bed2','bed3'].includes(cur.key);
  if(bedroom){
   const [l,r,a,b]=area,mid=(l+r)/2,ledge=a+.75*RD/8.4+.015;
   const bed=placed.find(p=>p.visible&&['bed','bed_single'].includes(p.userData.id));
@@ -5439,22 +5496,27 @@ function planPlace(id,x,z){ // 摆放默认进聚焦房间;厨卫件默认进厨
    }
   }
  }
+ if(tryDesktopPlace(o,area))return o; // 小件优先当前房间桌面
  const flat=isFlatFloor(o),others=placed.filter(p=>flat===isFlatFloor(p)&&p.visible).map(hangingBounds);
  const b=hangingBounds(o),start=o.position.clone(),walls=viewLayout==='single'?[]:layoutSegsWorld();
  const trial=b.clone(),delta=new THREE.Vector3();
- for(let i=0;i<850;i++){
-  const radius=.235*Math.sqrt(i),px=tx+radius*Math.cos(i*2.4),pz=tz+radius*Math.sin(i*2.4);
-  const wet=['kitchen','bath','balcony'].some(k=>{const a=roomBounds(k);return a&&inRoomView({x:px,z:pz},a)});
-  const floorY=wet?.02:0;
-  delta.set(px-start.x,ceilingMount(id)?RH-b.max.y:floorY-b.min.y,pz-start.z);
-  trial.copy(b).translate(delta);
-  if(bedroom&&trial.max.z>area[3]-.69&&trial.max.x>(area[0]+area[1])/2-.235&&trial.min.x<(area[0]+area[1])/2+.235)continue;
-  if(trial.min.x<area[0]+.13||trial.max.x>area[1]-.13||trial.min.z<area[2]+.13||trial.max.z>area[3]-.13)continue;
-  if(walls.some(s=>trial.min.x<s.x2+.045&&trial.max.x>s.x1-.045&&trial.min.z<s.z2+.045&&trial.max.z>s.z1-.045))continue;
-  if(others.some(a=>trial.intersectsBox(a)))continue;
-  if(viewLayout!=='single'&&layoutGroup.children.some(m=>m.isMesh&&m.geometry.type==='BoxGeometry'&&m.position.y>.035&&trial.intersectsBox(new THREE.Box3().setFromObject(m))))continue;
-  o.position.copy(start).add(delta);return o
- }
+ const search=(ar,cx,cz)=>{
+  for(let i=0;i<850;i++){
+   const radius=.235*Math.sqrt(i),px=cx+radius*Math.cos(i*2.4),pz=cz+radius*Math.sin(i*2.4);
+   const wet=['kitchen','bath','balcony'].some(k=>{const a=roomBounds(k);return a&&inRoomView({x:px,z:pz},a)});
+   const floorY=wet?.02:0;
+   delta.set(px-start.x,ceilingMount(id)?RH-b.max.y:floorY-b.min.y,pz-start.z);
+   trial.copy(b).translate(delta);
+   if(bedroom&&ar===area&&trial.max.z>ar[3]-.69&&trial.max.x>(ar[0]+ar[1])/2-.235&&trial.min.x<(ar[0]+ar[1])/2+.235)continue;
+   if(trial.min.x<ar[0]+.13||trial.max.x>ar[1]-.13||trial.min.z<ar[2]+.13||trial.max.z>ar[3]-.13)continue;
+   if(walls.some(s=>trial.min.x<s.x2+.045&&trial.max.x>s.x1-.045&&trial.min.z<s.z2+.045&&trial.max.z>s.z1-.045))continue;
+   if(others.some(a=>trial.intersectsBox(a)))continue;
+   if(viewLayout!=='single'&&layoutGroup.children.some(m=>m.isMesh&&m.geometry.type==='BoxGeometry'&&m.position.y>.035&&trial.intersectsBox(new THREE.Box3().setFromObject(m))))continue;
+   o.position.copy(start).add(delta);return true}
+  return false};
+ if(search(area,tx,tz))return o;
+ const whole=[-RW/2,RW/2,-RD/2,RD/2];
+ if(cur.key&&search(whole,(whole[0]+whole[1])/2,(whole[2]+whole[3])/2))return o; // 当前房间满了才退全屋,摆完会聚焦过去
  scene.remove(o);toast('没有足够空间，请换个房间或腾出位置');return null}
 function planCard(){}
 function doorX(){return -RW/2+layoutDef(viewLayout).entry*RW}
@@ -6212,9 +6274,9 @@ function flushPendingPlace(id){for(let i=pendingPlace.length-1;i>=0;i--){if(pend
   if(mode!=='home')continue; // 先留着,回家时 flushAllPending 补摆,不静默丢
   pendingPlace.splice(i,1);
   if(!S.unlocked.includes(id))continue;
-  const o=planPlace(id,(Math.random()-.5)*2,(Math.random()-.5)*1.6);
-  if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();
-   toast(CATALOG.find(c=>c.id===id).name+' 搬进房间并固定')}}}
+  const o=planPlace(id,0,0);
+  if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();focusPlaced(o);
+   toast(CATALOG.find(c=>c.id===id).name+' 已摆进房间，可直接拖动调整')}}}
 function flushAllPending(){[...new Set(pendingPlace)].forEach(id=>{if(proto[id])flushPendingPlace(id);else boostLoad(id)})}
 function startLoading(){
  // 核心件 = 当前摆放(desiredLayout) + 已拥有(S.unlocked);顺序:先摆着的,后背包里的。
@@ -6509,7 +6571,7 @@ function spawn(id,x,z,rot,tint,parent,yOff,scaleVal){
  const baseScale=item.scale||Math.abs(obj.scale.x)||1;
  obj.userData={id,hp:item.hp,maxHp:item.hp,tint:tint||0,baseRot:item.rotY||0,hostRef:null,hostIdx:-1,scaleVal:scaleVal||1,baseScale};
  obj.scale.setScalar(baseScale*(scaleVal||1)); // catalog scale 与用户缩放相乘, 缩放钮不再把 tv 的1.7冲掉
- if(festivalWall(id)||id==='festival_knot_table'){const b=new THREE.Box3().setFromObject(proto[id]),dim=b.getSize(new THREE.Vector3());const proxy=new THREE.Mesh(new THREE.BoxGeometry(dim.x,dim.y,Math.max(dim.z,.035)),new THREE.MeshBasicMaterial({visible:false}));b.getCenter(proxy.position);proxy.name='hitProxy';obj.add(proxy)}else if(typeof WALL_ITEMS!=='undefined'&&WALL_ITEMS[id]!==undefined){const proxy=new THREE.Mesh(new THREE.BoxGeometry(.85,.95,.16),new THREE.MeshBasicMaterial({visible:false}));proxy.position.y=.45;proxy.name='hitProxy';obj.add(proxy)}
+ if(festivalWall(id)||id==='festival_knot_table'){const b=new THREE.Box3().setFromObject(proto[id]),dim=b.getSize(new THREE.Vector3());const proxy=new THREE.Mesh(new THREE.BoxGeometry(dim.x,dim.y,Math.max(dim.z,.035)),new THREE.MeshBasicMaterial({visible:false}));b.getCenter(proxy.position);proxy.name='hitProxy';obj.add(proxy)}else if(typeof WALL_ITEMS!=='undefined'&&WALL_ITEMS[id]!==undefined){const pb=new THREE.Box3().setFromObject(proto[id]),pd=pb.getSize(new THREE.Vector3()),pc=pb.getCenter(new THREE.Vector3()),ps=baseScale*(scaleVal||1);const proxy=new THREE.Mesh(new THREE.BoxGeometry(Math.min(.95,Math.max(.3,pd.x*ps)),Math.min(1.15,Math.max(.3,pd.y*ps)),Math.max(.12,pd.z*ps)),new THREE.MeshBasicMaterial({visible:false}));proxy.position.set(pc.x*ps,pc.y*ps,pc.z*ps);proxy.name='hitProxy';obj.add(proxy)}
  if(tint)obj.traverse(o=>{if(o.isMesh){o.material=o.material.clone();if(o.material.color)o.material.color.lerp(new THREE.Color(tint),.72)}});
  (parent||scene).add(obj);
  // 落地件贴地自校准（修复单人床悬空 13cm / 电竞椅沉地 6.7cm 等原点偏移）
@@ -6620,7 +6682,7 @@ let areaAnimToken=0;function applyArea(area,animate){const myToken=++areaAnimTok
   if(tab==='墙面地板')renderCards()};
  if(animate===false){finish();return}
  const t0=performance.now(),dur=650;
- const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
+ const step=()=>{const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)),e=1-Math.pow(1-k,3);
   roomGroup.scale.set(fromScale.x+(toScale.x-fromScale.x)*e,1,fromScale.z+(toScale.z-fromScale.z)*e);
   moves.forEach(m=>{m.o.position.x=m.fx+(m.tx-m.fx)*e;m.o.position.z=m.fz+(m.tz-m.fz)*e});
   camR=fromCam+(toCam-fromCam)*e;camUpdate();renderer.shadowMap.needsUpdate=true;
@@ -7135,8 +7197,8 @@ function registerCustomItem(ci,autoPlace,prebuilt){
  const finish=wrap=>{
   proto[ci.id]=wrap;loadState[ci.id]={status:'done',pct:100};renderCards();
   if(autoPlace&&mode==='home'){
-   const o=spawn(ci.id,(Math.random()-.5)*1.6,(Math.random()-.5)*1.2,0,0);
-   if(o){o.userData.locked=true;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();
+   const o=planPlace(ci.id,0,0)||spawn(ci.id,0,0,0,0);
+   if(o){o.userData.locked=false;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();focusPlaced(o);
     const rl=wrap.userData.relief||{};
     toast('🎉 '+ci.name+(ci.mode==='relief'
      ?(rl.autoFull?' 背景复杂，已自动整图浮雕保证完整，转着看有厚度！'
@@ -7167,8 +7229,8 @@ function registerCustomItem(ci,autoPlace,prebuilt){
    proto[ci.id]=wrap;loadState[ci.id]={status:'done',pct:100};
    renderCards();
    if(autoPlace&&mode==='home'){
-    const o=spawn(ci.id,(Math.random()-.5)*1.6,(Math.random()-.5)*1.2,0,0);
-    if(o){o.userData.locked=true;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast('🎉 '+ci.name+' 已生成 3D 并摆进房间！')}
+    const o=planPlace(ci.id,0,0)||spawn(ci.id,0,0,0,0);
+    if(o){o.userData.locked=false;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();focusPlaced(o);toast('🎉 '+ci.name+' 已生成 3D 并摆进房间！')}
    }else if(typeof desiredLayout!=='undefined'&&desiredLayout)placeArrived();
   },undefined,()=>{loadState[ci.id]={status:'failed',pct:0};renderCards()});
  }
@@ -7327,8 +7389,8 @@ function openBagRemove(item){
   ()=>{if(mode!=='home'){toast('先回我的房间再摆家具');return}
    if(bagFull(item.id)){toast(item.name+'已摆满背包数量 ×'+bagCount(item.id)+'，去商城再买一件');return}
    if(!proto[item.id]){const wasFailed=loadState[item.id].status==='failed';queuePendingPlace(item.id);boostLoad(item.id);toast(wasFailed?'重新搬运'+item.name+'，好了自动摆进房间':'正在优先搬'+item.name+'，好了自动摆进房间');return}
-   const o=planPlace(item.id,(Math.random()-.5)*2,(Math.random()-.5)*1.6);
-   if(o){o.userData.locked=true;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();toast(item.name+' 已放进房间并固定，点解锁后可调整')}});
+   const o=planPlace(item.id,0,0);
+   if(o){o.userData.locked=false;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();focusPlaced(o);toast(item.name+' 已放进房间，可直接拖动调整')}});
   const el=$('cards').lastElementChild,db=el&&el.querySelector('.bagDel');if(db)db.onclick=e=>{e.stopPropagation();openBagRemove(item)}})}
  else if(tab==='模板'){
   const m=tplMissing('温馨');
@@ -7461,8 +7523,8 @@ let buyLockUntil=0;function buyItem(item,pay){if(Date.now()<buyLockUntil)return;
 function placeFromCatalog(item){if(mode!=='home'){toast('先回我的房间再摆家具');return}
  if(bagFull(item.id)){toast(item.name+'已摆满背包数量 ×'+bagCount(item.id)+'，可再买一件');return}
  if(!proto[item.id]){queuePendingPlace(item.id);boostLoad(item.id);toast('正在优先搬'+item.name+'，好了自动摆进房间');return}
- const o=planPlace(item.id,(Math.random()-.5)*2,(Math.random()-.5)*1.6);
- if(o){placed.push(o);select(o);heroDecor.visible=false;persistLayout();toast(item.name+' 已放进房间并固定，点解锁后可调整')}}
+ const o=planPlace(item.id,0,0);
+ if(o){o.userData.locked=false;placed.push(o);select(o);heroDecor.visible=false;persistLayout();focusPlaced(o);toast(item.name+' 已放进房间，可直接拖动调整')}}
 $('hallClose').onclick=()=>{closeHall();tab='背包';renderTabs();renderCards()};
 $('hallSearch').addEventListener('input',renderHall);
 $('hallSort').addEventListener('change',renderHall);
@@ -7476,7 +7538,35 @@ function updateDecorLocation(){
  if(key){$('findDecor').dataset.room=key;$('findDecor').textContent=rooms[key].name+'›'}
 }
 $('findDecor').onclick=()=>{if(selected)focusRoom($('findDecor').dataset.room,true)};
-function select(o){if(o!==selected)selSub='';if(o!==selected&&camPrecision){camPrecision=false;camPrecisionObject=null}selected=o;updateSelBar()}
+function select(o){if(o!==selected){selSub='';selFocusFor=null;selManualView=false;if(camPrecision){camPrecision=false;camPrecisionObject=null}}selected=o;updateSelBar()}
+function deselect(){selected=null;selFocusFor=null;selManualView=false;selSub='';updateSelBar()}
+// 自动聚焦一次:新点选/摆好时调用;手动轨道/缩放后(selManualView)本次选中不再拽回
+function focusSelectedOnce(o){
+ if(!o||selected!==o||mode!=='home'||selManualView||selFocusFor===o)return false;
+ selFocusFor=o;
+ setTimeout(()=>{if(selected===o&&!selManualView&&mode==='home')camFocusSelected(true)},70);
+ return true}
+function focusPlaced(o){selFocusFor=null;selManualView=false;return focusSelectedOnce(o)}
+// 选中描边:包围盒橙色线框,地毯等扁平件也看得清
+let selOutline=null,selOutlineFor=null;
+function syncSelOutline(){
+ if(!selOutline||selOutlineFor!==selected)return;
+ try{const b=hangingBounds(selected);if(b.isEmpty())return;
+  const sz=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());
+  selOutline.scale.set(Math.max(sz.x,.14)+.07,Math.max(sz.y,.05)+.07,Math.max(sz.z,.14)+.07);
+  selOutline.position.copy(c)}catch(e){}}
+function updateSelOutline(){
+ if(selOutlineFor===selected&&selOutline){syncSelOutline();return}
+ if(selOutline){scene.remove(selOutline);selOutline.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material)m.material.dispose()});selOutline=null;selOutlineFor=null}
+ if(!selected||mode!=='home')return;
+ selOutline=new THREE.Group();
+ const fill=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),
+  new THREE.MeshBasicMaterial({color:0xe8873a,transparent:true,opacity:.13,depthWrite:false,depthTest:false}));
+ const edges=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1)),
+  new THREE.LineBasicMaterial({color:0xd96a1e,transparent:true,opacity:1,depthTest:false}));
+ fill.renderOrder=998;edges.renderOrder=999;
+ selOutline.add(fill);selOutline.add(edges);
+ selOutlineFor=selected;scene.add(selOutline);syncSelOutline()}
 let selTopY=1;
 function updateSelBar(){const v=$('view');if(v)v.classList.toggle('has-selection',!!selected&&mode==='home');const cf=$('camFocus');if(cf)cf.classList.toggle('active',!!selected&&camPrecision&&camPrecisionObject===selected);const bar=$('selBar');bar.className=(selected&&mode==='home'?'show':'')+(selected&&String(selected.userData.id).startsWith('cust_')?' custom':'');bar.id='selBar';
  if(selected){const nm=CATALOG.find(c=>c.id===selected.userData.id).name;
@@ -7486,22 +7576,23 @@ function updateSelBar(){const v=$('view');if(v)v.classList.toggle('has-selection
    $('selName').textContent=nm+' · '+Math.round((selected.userData.scaleVal||1)*100)+'%';
    updateDecorLocation();
   }
-  const lb=$('lockBtn');if(lb){lb.textContent=selected.userData.locked?'🔒解锁':'固定';lb.classList.toggle('locked',!!selected.userData.locked)}
+  const lb=$('lockBtn');if(lb){lb.textContent=selected.userData.locked?'🔒解锁':'🔒固定';lb.classList.toggle('locked',!!selected.userData.locked)}
   bar.classList.toggle('sub-rot',selSub==='rot');bar.classList.toggle('sub-move',selSub==='move');
   if($('rotMenuBtn'))$('rotMenuBtn').classList.toggle('active',selSub==='rot');
   if($('moveMenuBtn'))$('moveMenuBtn').classList.toggle('active',selSub==='move');
   try{const bb=new THREE.Box3().setFromObject(selected);selTopY=Math.max(.3,bb.max.y-selected.position.y)}catch(e){selTopY=1}
   positionSelBar()}
- else{selSub='';if($('rotMenuBtn'))$('rotMenuBtn').classList.remove('active');if($('moveMenuBtn'))$('moveMenuBtn').classList.remove('active')}}
+ else{selSub='';if($('rotMenuBtn'))$('rotMenuBtn').classList.remove('active');if($('moveMenuBtn'))$('moveMenuBtn').classList.remove('active')}
+ updateSelOutline()}
 const _selV=new THREE.Vector3();
-function positionSelBar(){const bar=$('selBar');if(!selected||mode!=='home'||fp.active){bar.classList.remove('show');return}
+function positionSelBar(){const bar=$('selBar');if(!selected||mode!=='home'||fp.active){bar.classList.remove('show');if(selOutline)selOutline.visible=false;return}
+ if(selOutlineFor!==selected)updateSelOutline();else if(selOutline){selOutline.visible=true;if((positionSelBar._n=(positionSelBar._n||0)+1)%4===0)syncSelOutline()}
  bar.classList.add('show');bar.classList.toggle('dragging',!!dragObj);
  const precision=camPrecision&&camPrecisionObject===selected&&innerWidth<760;bar.classList.toggle('precision',precision);if(precision){const r=renderer.domElement.getBoundingClientRect(),x=r.left+r.width/2,h=bar.offsetHeight||116,y=Math.max(r.top+8,r.bottom-h-8);bar.style.left=Math.round(x)+'px';bar.style.top=Math.round(y)+'px';return}
  _selV.set(selected.position.x,selected.position.y+selTopY*.5,selected.position.z).project(camera);
  const r=renderer.domElement.getBoundingClientRect();
  let x=r.left+(_selV.x*.5+.5)*r.width,y=r.top+(-_selV.y*.5+.5)*r.height;
- const sc=(innerWidth<=560||innerHeight<=440)?.78:1;
- const mxL=(bar.classList.contains('sub-rot')?158:112)*sc,mxR=(bar.classList.contains('sub-move')?198:112)*sc,my=112*sc;
+ const mxL=bar.classList.contains('sub-rot')?152:108,mxR=bar.classList.contains('sub-move')?198:136,my=140;
  x=r.left+mxL>r.right-mxR?(r.left+r.right)/2:Math.max(r.left+mxL,Math.min(r.right-mxR,x));
  y=r.top+my>r.bottom-my?(r.top+r.bottom)/2:Math.max(r.top+my,Math.min(r.bottom-my,y));
  bar.style.left=x+'px';bar.style.top=y+'px'}
@@ -7635,7 +7726,7 @@ function resolveTightContact(edit){
   const cx=t.x-root.position.x,cz=t.z-root.position.z;
   if(cx||cz)group.forEach(g=>{g.position.x+=cx;g.position.z+=cz});
  }
- if(!outside.length)return;
+ if(!outside.length)return 0;
  let pushed=0;
  for(let iter=0;iter<16;iter++){
   let move=null;
@@ -7673,7 +7764,49 @@ function resolveTightContact(edit){
    if(cx||cz)group.slice(1).forEach(g=>{g.position.x+=cx;g.position.z+=cz});
   }
  }
-}
+ return pushed}
+// 紧挨磁吸:落定时与邻件/外墙只差6cm内,自动贴到2mm微缝
+function snapTight(edit){
+ if(!edit||!edit.length)return false;
+ const group=edit.map(t=>t.o),groupSet=new Set(group),root=group[0];
+ if(isFlatFloor(root)||mountedSide(root))return false;
+ const outside=placed.filter(o=>o.visible&&!groupSet.has(o)&&!isFlatFloor(o)&&
+  !group.some(g=>o===g.userData.hostRef||isStackDescendant(o,g)||isStackDescendant(g,o)));
+ let best=null;
+ const consider=(dx,dz,gap)=>{if(gap>.004&&gap<=.09&&(!best||gap<best.gap))best={dx,dz,gap}};
+ for(const g of group){
+  if(isFlatFloor(g))continue;
+  const b=placementBounds(g);if(b.isEmpty())continue;
+  for(const x of outside){
+   const a=placementBounds(x);if(a.isEmpty())continue;
+   const oy=Math.min(b.max.y,a.max.y)-Math.max(b.min.y,a.min.y);
+   if(oy<=.004)continue;
+   const ox=Math.min(b.max.x,a.max.x)-Math.max(b.min.x,a.min.x);
+   const oz=Math.min(b.max.z,a.max.z)-Math.max(b.min.z,a.min.z);
+   if(oz>.02&&ox<0)consider((b.min.x>=a.max.x?-1:1)*(-ox-.002),0,-ox);
+   if(ox>.02&&oz<0)consider(0,(b.min.z>=a.max.z?-1:1)*(-oz-.002),-oz);
+  }
+  if(!root.userData.hostRef){
+   consider(-(b.min.x+RW/2-.008),0,b.min.x+RW/2);
+   consider(RW/2-.008-b.max.x,0,RW/2-b.max.x);
+   consider(0,-(b.min.z+RD/2-.008),b.min.z+RD/2);
+   consider(0,RD/2-.008-b.max.z,RD/2-b.max.z);
+  }
+ }
+ if(!best||(!best.dx&&!best.dz))return false;
+ const before=group.map(g=>({x:g.position.x,z:g.position.z}));
+ group.forEach(g=>{g.position.x+=best.dx;g.position.z+=best.dz});
+ const host=root.userData.hostRef;
+ if(host&&PHYS[host.userData.id]?.sup?.flat){
+  if(!surfaceTarget(root,host,root.position.x,root.position.z).stable){
+   group.forEach((g,i)=>{g.position.x=before[i].x;g.position.z=before[i].z});return false}
+ }else if(!host){
+  const rx=root.position.x,rz=root.position.z;
+  clampInRoom(root,false);
+  const cx=root.position.x-rx,cz=root.position.z-rz;
+  if(cx||cz)group.slice(1).forEach(g=>{g.position.x+=cx;g.position.z+=cz});
+ }
+ return true}
 function finishFurnitureEdit(edit,quiet=false){
  if(!edit)return true;
  const group=new Set(edit.map(t=>t.o));
@@ -7685,7 +7818,7 @@ function finishFurnitureEdit(edit,quiet=false){
   return boxes.get(o)
  }
  edit.forEach(({o})=>settleContact(o));
- resolveTightContact(edit);
+ const snapped=snapTight(edit)||resolveTightContact(edit)>0;
  for(const {o} of edit){
   const b=bounds(o).clone().expandByScalar(-.0001);
   const pb=placementBounds(o).clone().expandByScalar(-TIGHT_GAP/2);
@@ -7703,6 +7836,7 @@ function finishFurnitureEdit(edit,quiet=false){
   if(!quiet)toast(clipped?'请切换到全屋再跨房间移动':'摆放空间不足，整组已退回原位');
   return false
  }
+ if(snapped&&!quiet)toast('已紧挨');
  return true
 }
 function nudgeSel(dir){
@@ -7845,6 +7979,7 @@ function deleteSelected(){if(!selected||mode!=='home')return;if(selected.userDat
  $('undoToast').className='show';clearTimeout(undoTimer);
  undoTimer=setTimeout(()=>{$('undoToast').className='';lastDeleted=null},12000)}
 $('delBtn').onclick=deleteSelected;
+$('selClose').onclick=()=>deselect();
 $('lockBtn').onclick=()=>{if(!selected||mode!=='home')return;
  selected.userData.locked=!selected.userData.locked;
  selSub='';updateSelBar();persistLayout();
@@ -8137,6 +8272,7 @@ function refreshRoomFocusUI(){
  roomFocusEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.room===roomFocus));
 }
 function focusRoom(key,quiet){
+ if(selected)selManualView=true;
  camPrecision=false;camPrecisionObject=null;const cf=$('camFocus');if(cf)cf.classList.remove('active');
  const rooms=focusRooms();if(!rooms[key]||viewLayout==='single')key='all';
  roomFocus=key;refreshRoomFocusUI();applyRoomZoom();
@@ -8148,8 +8284,8 @@ function focusRoom(key,quiet){
   :Math.max(wet?6.05:6.9,Math.max(b[1]-b[0],b[3]-b[2])*1.55)*(portrait?1.35:1);
  const fromT={x:camTarget.x,y:camTarget.y,z:camTarget.z},fromR=camR,fromTh=camTheta,fromPh=camPhi;
  const token=++roomFocusAnim,t0=performance.now(),dur=650;
- const step=now=>{if(token!==roomFocusAnim)return;
-  const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
+ const step=()=>{if(token!==roomFocusAnim)return;
+  const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)),e=1-Math.pow(1-k,3);
   camTarget.set(fromT.x+(toT.x-fromT.x)*e,fromT.y+(toT.y-fromT.y)*e,fromT.z+(toT.z-fromT.z)*e);
   const angle=wet||key==='bed3'?-.65:key==='master'?-.34:.55;
   camR=fromR+(toR-fromR)*e;camTheta=fromTh+(angle-fromTh)*e;camPhi=fromPh+(1.02-fromPh)*e;
@@ -10327,6 +10463,7 @@ $('btnMore').onclick=()=>modal('玩法','这是你亲手布置的房间：下方
 const fp={active:false,phase:'idle',t:0,ret:'home',title:'',pos:new THREE.Vector3(4.0,1.6,5),yaw:0,pitch:0,keys:{},joyX:0,joyY:0,looking:false,bob:0,stepT:0};
 // ---------- interaction: orbit / drag furniture / smash ----------
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let dragObj=null,orbiting=false,lastX=0,lastY=0,moved=0,downAt=0;
+let pendingDrag=null,lockedDrag=null; // 手势判定:未锁家具先待定,快速横扫转相机/按住拖动才搬;锁定件拖动只提示不转相机
 const floorPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0),hitP=new THREE.Vector3();
 function setPtr(e){const r=renderer.domElement.getBoundingClientRect();
  ptr.x=((e.clientX-r.left)/r.width)*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1}
@@ -10739,9 +10876,32 @@ function showDropRing(ev){
  dropRing.position.set(host.position.x+x*Math.cos(a)+z*Math.sin(a),ev.sy+.008,host.position.z-x*Math.sin(a)+z*Math.cos(a));
  dropRing.scale.set(Math.max(sup.w*s,.3),Math.max(sup.d*s,.3),1) // 占地指示至少30cm见方,小件也看得清落点
 }
+function isSmallItem(o){
+ if(!o||isFlatFloor(o))return false;
+ const foot=PHYS[o.userData.id]?.foot;
+ if(foot)return Math.max(foot[0],foot[1])<=.75;
+ try{const sz=hangingBounds(o).getSize(new THREE.Vector3());return Math.max(sz.x,sz.z)<=.75}catch(e){return false}}
+// 小件拾取半径:屏幕空间24px内吸附最近小件中心
+function snapSmallItem(e,hitObj){
+ const rect=renderer.domElement.getBoundingClientRect();
+ let best=null,bd=24;
+ for(const o of placed){
+  if(!o.visible||!isSmallItem(o)||!inRoomView(o.position))continue;
+  if(hitObj&&hitObj!==o&&!o.userData.hostRef&&!o.userData.id.startsWith('festival_'))continue;
+  const rough=o.position.clone();rough.y+=.15;rough.project(camera);
+  if(rough.z>1)continue;
+  const rx=rect.left+(rough.x+1)/2*rect.width,ry=rect.top+(1-rough.y)/2*rect.height;
+  if(Math.hypot(rx-e.clientX,ry-e.clientY)>56)continue;
+  const c=hangingBounds(o).getCenter(new THREE.Vector3()).project(camera);
+  if(c.z>1)continue;
+  const cx=rect.left+(c.x+1)/2*rect.width,cy=rect.top+(1-c.y)/2*rect.height;
+  const d=Math.hypot(cx-e.clientX,cy-e.clientY);
+  if(d<=bd){bd=d;best=o}
+ }
+ return best}
 function pickFurniture(e){setPtr(e);ray.setFromCamera(ptr,camera);
  const hits=ray.intersectObjects(placed.filter(o=>o.visible),true).filter(h=>inRoomView(h.point));
- if(!hits.length)return null;
+ if(!hits.length)return snapSmallItem(e);
  // Small, low decorations are easily hidden by the overhang of a table in
  // the dollhouse view. Prefer a direct centre hit over the table's edge.
  let closest=null,score=Infinity;
@@ -10755,27 +10915,58 @@ function pickFurniture(e){setPtr(e);ray.setFromCamera(ptr,camera);
  }
  if(closest)return closest;
  // 地毯/瑜伽垫铺在家具下且面积大, 射线常先擦到它: 有其他家具命中时优先选家具, 点沙发不会误拖地毯; 只命中地毯时才选地毯
- let flat=null;
+ let flat=null,hitObj=null;
  for(const h of hits){let o=h.object;while(o&&!placed.includes(o))o=o.parent;if(!o)continue;
   if(isFlatFloor(o)){if(!flat)flat=o;continue}
-  return o}
- return flat}
-renderer.domElement.addEventListener('pointerdown',e=>{if(pinching)return;downAt=Date.now();moved=0;lastX=e.clientX;lastY=e.clientY;
+  hitObj=o;break}
+ if(hitObj&&isSmallItem(hitObj))return hitObj;
+ return snapSmallItem(e,hitObj)||hitObj||flat}
+function startFurnitureDrag(o,e){
+ claimOrphanStacks(o);dragObj=o;
+ // 抓取偏移: 抓边缘拖动不跳到中心, 整叠相对位置不漂移
+ setPtr(e);ray.setFromCamera(ptr,camera);
+ dragEdit=beginFurnitureEdit(o);
+ const p=ray.ray.intersectPlane(floorPlane,new THREE.Vector3());
+ dragObj.userData._grab=p?{x:p.x-o.position.x,z:p.z-o.position.z}:{x:0,z:0};
+ dragObj.userData._dragStart={x:o.position.x,y:o.position.y,z:o.position.z,rot:o.rotation.y,hostRef:o.userData.hostRef}}
+function flashLockBtn(){
+ const lb=$('lockBtn');if(!lb)return;
+ lb.classList.remove('lockPulse');void lb.offsetWidth;lb.classList.add('lockPulse');
+ clearTimeout(lb._pulseT);lb._pulseT=setTimeout(()=>lb.classList.remove('lockPulse'),1900)}
+renderer.domElement.addEventListener('pointerdown',e=>{if(pinching)return;downAt=e.timeStamp;moved=0;lastX=e.clientX;lastY=e.clientY;
+ pendingDrag=null;lockedDrag=null;
  if(fp.active){fp.looking=true;return}
  const o=pickFurniture(e);
- if(mode==='home'&&o){select(o);if(o.userData.locked){orbiting=true}else{claimOrphanStacks(o);dragObj=o;
-  // 抓取偏移: 抓边缘拖动不跳到中心, 整叠相对位置不漂移
-   setPtr(e);ray.setFromCamera(ptr,camera);
-   dragEdit=beginFurnitureEdit(o);
-   // Keep the finger-to-object offset on one world plane. Using a tabletop ray
-   // hit here shifts the item toward a table edge after it rises to a surface.
-   const p=ray.ray.intersectPlane(floorPlane,new THREE.Vector3());
-   dragObj.userData._grab=p?{x:p.x-o.position.x,z:p.z-o.position.z}:{x:0,z:0};
-  dragObj.userData._dragStart={x:o.position.x,y:o.position.y,z:o.position.z,rot:o.rotation.y,hostRef:o.userData.hostRef}}}
+ if(mode==='home'&&o){
+  const prevSelected=selected,wasSelected=selected===o;
+  select(o);
+  if(o.userData.locked){lockedDrag={o,x:e.clientX,y:e.clientY,warned:false,prevSelected,wasSelected};orbiting=false}
+  else pendingDrag={o,x:e.clientX,y:e.clientY,at:downAt,prevSelected,wasSelected};
+ }
  else orbiting=true});
 renderer.domElement.addEventListener('pointermove',e=>{if(pinching){lastX=e.clientX;lastY=e.clientY;return} // 双指时单指轨道不抢避免边放大边倾斜失真
  const dx=e.clientX-lastX,dy=e.clientY-lastY;moved+=Math.abs(dx)+Math.abs(dy);lastX=e.clientX;lastY=e.clientY;
  if(fp.active){if(fp.looking&&fp.phase==='roam'){fp.yaw-=dx*.005;fp.pitch=Math.max(-1.1,Math.min(1.1,fp.pitch-dy*.005))}return}
+ if(lockedDrag){
+  if(!lockedDrag.warned&&Math.hypot(e.clientX-lockedDrag.x,e.clientY-lockedDrag.y)>14){
+   lockedDrag.warned=true;toast('已固定，先点解锁再拖');flashLockBtn()}
+  return}
+ if(pendingDrag&&!dragObj&&!orbiting){
+  const ddx=e.clientX-pendingDrag.x,ddy=e.clientY-pendingDrag.y,d=Math.hypot(ddx,ddy);
+  const elapsed=e.timeStamp-pendingDrag.at,vel=d/Math.max(1,elapsed);
+  const segX=e.clientX-(pendingDrag.lx??pendingDrag.x),segY=e.clientY-(pendingDrag.ly??pendingDrag.y);
+  pendingDrag.lx=e.clientX;pendingDrag.ly=e.clientY;
+  if(elapsed>=170&&d>=6&&d<18)pendingDrag.armed=true; // 按住后小步移动=准备搬家具
+  if(!pendingDrag.armed&&Math.abs(segX)>=26&&Math.abs(segX)>Math.abs(segY)*1.4){
+   orbiting=true;markManualView();pendingDrag=null;
+  }else if(d>=18&&elapsed<320&&Math.abs(ddx)>Math.abs(ddy)*1.4&&vel>.42){
+   // 快速横扫:想转视角,不挪家具
+   orbiting=true;markManualView();pendingDrag=null;
+  }else if((elapsed>=170&&d>=10)||(d>=30&&vel<=.42)){
+   // 明确按住拖动:才搬家具
+   const o=pendingDrag.o;pendingDrag=null;startFurnitureDrag(o,e);
+  }else return; // 小位移待定:家具和相机都不动
+ }
  if(dragObj&&moved>6){setPtr(e);ray.setFromCamera(ptr,camera);
   if(wallDecoration(dragObj.userData.id)){
    const target=wallUnderPointer(ray.ray);dragObj.userData.wallTarget=target;
@@ -10813,18 +11004,21 @@ renderer.domElement.addEventListener('pointermove',e=>{if(pinching){lastX=e.clie
    followKids(dragObj,dragObj.position.x-px,dragObj.position.z-pz);
    resetStackY(dragObj,true);
    showDropRing(dragEval)}}
- else if(orbiting&&moved>4){camTheta-=dx*.006;camPhi=Math.max(.45,Math.min(1.35,camPhi-dy*.005));camUpdate()}});
+ else if(orbiting&&moved>4){markManualView();camTheta-=dx*.006;camPhi=Math.max(.45,Math.min(1.35,camPhi-dy*.005));camUpdate()}});
 let dragEdit=null;
 function cancelFurnitureDrag(){
  if(dragObj&&dragEdit){
   restoreFurnitureEdit(dragEdit);delete dragObj.userData.wallTarget;
   delete dragObj.userData._dragStart
  }
- dragObj=null;dragEdit=null;dragEval=null;orbiting=false;showDropRing(null)
+ dragObj=null;dragEdit=null;dragEval=null;orbiting=false;pendingDrag=null;lockedDrag=null;showDropRing(null)
 }
 function canvasPointerUp(e){
+ if(e._b2up)return;e._b2up=true;
  if(pinching)return;
  if(fp.active){fp.looking=false;if(fp.phase==='roam'&&moved<8)fpTap(e);return}
+ const wasPending=pendingDrag,wasLocked=lockedDrag;
+ pendingDrag=null;lockedDrag=null;
  if(dragObj){if(moved>6){heroDecor.visible=false;
     if(wallDecoration(dragObj.userData.id)){
      const o=dragObj,ds=o.userData._dragStart,t=o.userData.wallTarget;delete o.userData.wallTarget;
@@ -10836,7 +11030,7 @@ function canvasPointerUp(e){
       o.position.set(ds.x,ds.y,ds.z);o.rotation.y=ds.rot;o.userData.hostRef=ds.hostRef;
       toast(roomBounds(roomFocus)?'请拖到当前房间的实墙上，已退回原位':'请把挂件拖到实墙上')
      }
-     persistLayout();return
+     persistLayout();focusSelectedOnce(o);return
     }
     const _upX=dragObj.position.x,_upZ=dragObj.position.z;
     const ev=evalStack(dragObj,dragObj.position.x,dragObj.position.z);
@@ -10856,15 +11050,26 @@ function canvasPointerUp(e){
     // festival件的紧挨推挤在finishFurnitureEdit里统一做, 这里不预先退回
     const pin=dragObj.getObjectByName('wallPin');if(pin)pin.visible=!!mountedSide(dragObj);
     resetStackY(dragObj,false);detachFlat(dragObj);showDropRing(null);dragEval=null;
-    finishFurnitureEdit(dragEdit);persistLayout()}dragObj=null;dragEdit=null}
- else if(mode==='raid'&&moved<24){const o=pickFurniture(e);if(o){const ms=Date.now()-downAt;smash(o,ms<220?1:ms<560?2:3)}}
- else if(mode==='home'&&moved<8&&!pickFurniture(e)){selected=null;updateSelBar()}
- if(mode==='home'&&selected&&!planActive())setTimeout(()=>camFocusSelected(true),60); // 点中/摆好模型后以它为中心放大,方便看清摆放位置
+    const _dragged=dragObj;finishFurnitureEdit(dragEdit);persistLayout();focusSelectedOnce(_dragged)}dragObj=null;dragEdit=null}
+ else if(mode==='raid'&&moved<24){const o=pickFurniture(e);if(o){const ms=e.timeStamp-downAt;smash(o,ms<220?1:ms<560?2:3)}}
+ else if(mode==='home'&&wasPending&&moved<12){
+  const o=wasPending.o;
+  if(isFlatFloor(o)){
+   // 点地毯:已有选中或点已选地毯=取消选中且不聚焦;无选中时选地毯(描边/面板)但不聚焦拽视角
+   if(wasPending.prevSelected)deselect();
+   else selFocusFor=o;
+  }else focusSelectedOnce(o);
+ }
+ else if(mode==='home'&&wasLocked&&!wasLocked.warned&&moved<12){
+  if(isFlatFloor(wasLocked.o)){if(wasLocked.prevSelected)deselect();else selFocusFor=wasLocked.o}
+  else focusSelectedOnce(wasLocked.o);
+ }
+ else if(mode==='home'&&moved<8&&!pickFurniture(e))deselect(); // 点地板取消选中,不聚焦
  orbiting=false}
 renderer.domElement.addEventListener('pointerup',canvasPointerUp);
-addEventListener('pointerup',e=>{if(dragObj||orbiting||fp.looking)canvasPointerUp(e)});
+addEventListener('pointerup',e=>{if(dragObj||orbiting||pendingDrag||lockedDrag||fp.looking)canvasPointerUp(e)});
 addEventListener('pointercancel',()=>{cancelFurnitureDrag();fp.looking=false});
-renderer.domElement.addEventListener('wheel',e=>{if(fp.active)return;camR+=e.deltaY*.01;camClampR();camUpdate();camQuality()},{passive:true});
+renderer.domElement.addEventListener('wheel',e=>{if(fp.active)return;markManualView();camR+=e.deltaY*.01;camClampR();camUpdate();camQuality()},{passive:true});
 const shards=[],debris=[],tipping=[];
 function clearDebris(){debris.forEach(d=>scene.remove(d));debris.length=0;
  tipping.length=0}
@@ -12573,9 +12778,23 @@ function camQuality(){try{const dpr=devicePixelRatio||1,want=Math.min(dpr,camR<1
  if(camR<10.5&&!__anisoDone){__anisoDone=true;const maxA=Math.min(8,renderer.capabilities.getMaxAnisotropy()||1);
   placed.forEach(root=>{root.traverse(o=>{const ms=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
    ms.forEach(m=>{['map','roughnessMap','normalMap'].forEach(k=>{if(m[k]&&m[k].anisotropy<maxA){m[k].anisotropy=maxA;m[k].needsUpdate=true}})})})})}}catch(e){}}
-function camZoomBy(f){f=Math.max(.9,Math.min(1.11,f));camR*=f;camClampR();camUpdate();camQuality()} // 单步钳制防抖动跳变
-function camFocusSelected(auto){if(!selected||mode!=='home'||planActive()){if(!auto)toast('请先选中一件家具');return}++roomFocusAnim;if(!auto)cancelFurnitureDrag();const box=new THREE.Box3().setFromObject(selected),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());let b=roomFocus&&roomFocus!=='all'?roomBounds(roomFocus):null;if(!b){let best=Infinity;const rooms=focusRooms();for(const key of Object.keys(rooms)){if(key==='all')continue;const r=roomBounds(key);if(!r)continue;const x=(r[0]+r[1])/2,z=(r[2]+r[3])/2,d=(x-center.x)*(x-center.x)+(z-center.z)*(z-center.z);if(d<best){best=d;b=r}}}let targetTheta=camTheta;if(b&&!auto){const dx=(b[0]+b[1])/2-center.x,dz=(b[2]+b[3])/2-center.z;if(Math.hypot(dx,dz)>.3)targetTheta=Math.atan2(dx,dz)}const from={x:camTarget.x,y:camTarget.y,z:camTarget.z,r:camR,theta:camTheta,phi:camPhi},to={x:center.x,y:center.y,z:center.z,r:Math.max(2.4,Math.max(size.x,size.y,size.z)*1.5),theta:targetTheta,phi:auto?camPhi:1.02},dTheta=Math.atan2(Math.sin(to.theta-from.theta),Math.cos(to.theta-from.theta)),token=++roomFocusAnim,t0=performance.now(),dur=420;camPrecision=true;camPrecisionObject=selected;updateSelBar();const step=now=>{if(token!==roomFocusAnim)return;const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);camTarget.set(from.x+(to.x-from.x)*e,from.y+(to.y-from.y)*e,from.z+(to.z-from.z)*e);camR=from.r+(to.r-from.r)*e;camTheta=from.theta+dTheta*e;camPhi=from.phi+(to.phi-from.phi)*e;camUpdate();if(k<1)requestAnimationFrame(step);else{camQuality();if(!auto)toast('已聚焦物件，双指可继续放大')}};const cf=$('camFocus');if(cf)cf.classList.add('active');requestAnimationFrame(step)}
-function camResetView(){if(planActive())return planView();camPrecision=false;camPrecisionObject=null;const cf=$('camFocus');if(cf)cf.classList.remove('active');++roomFocusAnim;cancelFurnitureDrag();camTheta=.55;camPhi=1.02;camR=fitCamR();camTarget.set(0,.7,0);roomFocus='all';refreshRoomFocusUI();applyRoomZoom();if(selected)updateDecorLocation();camUpdate();toast('视角已复位')}
+function camZoomBy(f){markManualView();f=Math.max(.9,Math.min(1.11,f));camR*=f;camClampR();camUpdate();camQuality()} // 单步钳制防抖动跳变
+function camFocusSelected(auto){if(!selected||mode!=='home'||planActive()){if(!auto)toast('请先选中一件家具');return}++roomFocusAnim;if(!auto)cancelFurnitureDrag();const box=new THREE.Box3().setFromObject(selected),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());let b=roomFocus&&roomFocus!=='all'?roomBounds(roomFocus):null;if(!b){let best=Infinity;const rooms=focusRooms();for(const key of Object.keys(rooms)){if(key==='all')continue;const r=roomBounds(key);if(!r)continue;const x=(r[0]+r[1])/2,z=(r[2]+r[3])/2,d=(x-center.x)*(x-center.x)+(z-center.z)*(z-center.z);if(d<best){best=d;b=r}}}let targetTheta=camTheta;if(b&&!auto){const dx=(b[0]+b[1])/2-center.x,dz=(b[2]+b[3])/2-center.z;if(Math.hypot(dx,dz)>.3)targetTheta=Math.atan2(dx,dz)}const from={x:camTarget.x,y:camTarget.y,z:camTarget.z,r:camR,theta:camTheta,phi:camPhi},to={x:center.x,y:center.y,z:center.z,r:Math.max(3,Math.max(size.x,size.y,size.z)*2),theta:targetTheta,phi:auto?camPhi:1.02},dTheta=Math.atan2(Math.sin(to.theta-from.theta),Math.cos(to.theta-from.theta)),token=++roomFocusAnim,t0=performance.now(),dur=420;
+ // 聚焦给底部面板留位:目标点下移,模型主体落在面板上方可见区
+ try{const vr=renderer.domElement.getBoundingClientRect();let occ=Math.min(.25,104/Math.max(1,vr.height));
+  const dock=$('dock');if(dock){const dr=dock.getBoundingClientRect();
+   if(dr.top<vr.bottom&&dr.bottom>vr.top&&dr.left<vr.right&&dr.right>vr.left)
+    occ=Math.max(occ,(vr.bottom-Math.max(dr.top,vr.top))/Math.max(1,vr.height))}
+  if(innerWidth<760)occ=Math.max(occ,Math.min(.34,168/Math.max(1,vr.height))); // 精准面板约152px+边距
+  occ=Math.min(occ,.4);
+  const fwd=new THREE.Vector3(to.x-camera.position.x,to.y-camera.position.y,to.z-camera.position.z).normalize();
+  const right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize();
+  const up=new THREE.Vector3().crossVectors(right,fwd);
+  const shift=occ*to.r*Math.tan(camera.fov*Math.PI/360);
+  to.x-=up.x*shift;to.y-=up.y*shift;to.z-=up.z*shift}catch(e){}
+ selFocusFor=selected;if(!auto)selManualView=false;
+ camPrecision=true;camPrecisionObject=selected;updateSelBar();const step=()=>{if(token!==roomFocusAnim)return;const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)),e=1-Math.pow(1-k,3);camTarget.set(from.x+(to.x-from.x)*e,from.y+(to.y-from.y)*e,from.z+(to.z-from.z)*e);camR=from.r+(to.r-from.r)*e;camTheta=from.theta+dTheta*e;camPhi=from.phi+(to.phi-from.phi)*e;camUpdate();if(k<1)requestAnimationFrame(step);else{camQuality();if(!auto)toast('已聚焦物件，双指可继续放大')}};const cf=$('camFocus');if(cf)cf.classList.add('active');requestAnimationFrame(step)}
+function camResetView(){if(planActive())return planView();selManualView=true;selFocusFor=selected;camPrecision=false;camPrecisionObject=null;const cf=$('camFocus');if(cf)cf.classList.remove('active');++roomFocusAnim;cancelFurnitureDrag();camTheta=.55;camPhi=1.02;camR=fitCamR();camTarget.set(0,.7,0);roomFocus='all';refreshRoomFocusUI();applyRoomZoom();if(selected)updateDecorLocation();camUpdate();toast('视角已复位')}
 $('camZoomIn').onclick=()=>camZoomBy(.78);
 $('camZoomOut').onclick=()=>camZoomBy(1.28);
 $('camReset').onclick=camResetView;
@@ -13163,7 +13382,7 @@ requestAnimationFrame(()=>{
 window.__threeRoomShell=()=>({loaded:!!threeRoomPartitions,active:!!layoutGroup.getObjectByName('threeRoomPartitions'),
  meshes:threeRoomPartitions?(()=>{let n=0;threeRoomPartitions.traverse(o=>{if(o.isMesh)n++});return n})():0});
 /* THREE_PART_LOAD_END */
-window.__maopi={loadStats,roomStyle:()=>({wall:S.wall,floor:S.floor,wallHex:wallMat.color.getHexString(),fpWallHex:fpWallMat?fpWallMat.color.getHexString():null}),elev:()=>window.__elevState?window.__elevState():null,proto:()=>proto,spawn,catalog:()=>CATALOG,addContactShadow,envTex:()=>scene.environment,placed:()=>placed,camera,renderer,THREE,state:()=>S,mapView:()=>mapView,aptView:()=>aptView,settleRow,settleHTML,settleModal,eggShort,getAptUnit,openAptUnitAction,srvUnits:()=>__srvUnits,curProv:()=>curProv,curLoc:()=>({city:curCity,district:curDistrict,town:curTown}),enterProv,enterCity,enterDistrict,enterTown,provHeat,addrStr,pickTile,dig,openAddrForm,mapZoom,resetMapZoom,openHall,openPhotoTo3D,buyItem,bagCount,districtsOf,townsOf,tplMissing,openTemplate,PHRASE_GROUPS,PHRASES,negotiate,updateTalkBubble,tileIntro,openProfile,openSignin,claimSignin,exportSaveCode,importSaveCode,parseSaveCode,offlineInfo,checkOffline,houseValue,homeValue,placeDeposit,withdrawDeposit,tileDeposit,ensureProfile,openTestPanel,authRegister,authLogin,cloudUpload,srvPoll,serverUrl,serverUrlSource,openServerNeighbors,placeDeposit,withdrawDeposit,cloudDownload,switchSlot,camZoomBy,camResetView,camState:()=>({camR,camTheta,camPhi,camRMin:camRMin(),pixelRatio:renderer.getPixelRatio(),near:camera.near,fov:camera.fov,aspect:camera.aspect,pinching}),select,fp:()=>fp,chars:()=>({player:playerChar,owner:ownerChar}),enterNeighborFP,rt:()=>({house:rtHouse,peers:[...rtPeers.values()].map(x=>({userId:x.userId,nick:x.nick,x:x.char.g.position.x,z:x.char.g.position.z,tx:x.tx,tz:x.tz,bubble:x.bubbleTxt||''}))}),rtSay,mode:()=>mode,raid:()=>({raidDamage,raidTarget,comboN,comboMax,smashDbg}),skills:skillState,skillLight,skillHeavy,skillUlt,track:trackState,connectTrackEvents,closeTrackEvents,tutorial:()=>S.tutorial,bounty:()=>dailyBounty(),openPlayerBounty,pbounties:()=>pbMine(),pbSim:()=>pbSimBounties(),pbCheckExpiry,layoutType:()=>({mine:S.layoutType,view:viewLayout,walls:layoutGroup.visible,area:S.area,RW,RD,
+window.__maopi={loadStats,roomStyle:()=>({wall:S.wall,floor:S.floor,wallHex:wallMat.color.getHexString(),fpWallHex:fpWallMat?fpWallMat.color.getHexString():null}),elev:()=>window.__elevState?window.__elevState():null,proto:()=>proto,spawn,catalog:()=>CATALOG,addContactShadow,envTex:()=>scene.environment,placed:()=>placed,camera,renderer,THREE,state:()=>S,mapView:()=>mapView,aptView:()=>aptView,settleRow,settleHTML,settleModal,eggShort,getAptUnit,openAptUnitAction,srvUnits:()=>__srvUnits,curProv:()=>curProv,curLoc:()=>({city:curCity,district:curDistrict,town:curTown}),enterProv,enterCity,enterDistrict,enterTown,provHeat,addrStr,pickTile,dig,openAddrForm,mapZoom,resetMapZoom,openHall,openPhotoTo3D,buyItem,bagCount,districtsOf,townsOf,tplMissing,openTemplate,PHRASE_GROUPS,PHRASES,negotiate,updateTalkBubble,tileIntro,openProfile,openSignin,claimSignin,exportSaveCode,importSaveCode,parseSaveCode,offlineInfo,checkOffline,houseValue,homeValue,placeDeposit,withdrawDeposit,tileDeposit,ensureProfile,openTestPanel,authRegister,authLogin,cloudUpload,srvPoll,serverUrl,serverUrlSource,openServerNeighbors,placeDeposit,withdrawDeposit,cloudDownload,switchSlot,camZoomBy,camResetView,camState:()=>({camR,camTheta,camPhi,camRMin:camRMin(),pixelRatio:renderer.getPixelRatio(),near:camera.near,fov:camera.fov,aspect:camera.aspect,pinching,target:{x:camTarget.x,y:camTarget.y,z:camTarget.z}}),select,selected:()=>selected,gesture:()=>({pending:!!pendingDrag,lockedDrag:!!lockedDrag,drag:!!dragObj,orbiting,manual:selManualView,focusFor:selFocusFor?selFocusFor.userData.id:null,outline:!!selOutline&&selOutline.visible}),fp:()=>fp,chars:()=>({player:playerChar,owner:ownerChar}),enterNeighborFP,rt:()=>({house:rtHouse,peers:[...rtPeers.values()].map(x=>({userId:x.userId,nick:x.nick,x:x.char.g.position.x,z:x.char.g.position.z,tx:x.tx,tz:x.tz,bubble:x.bubbleTxt||''}))}),rtSay,mode:()=>mode,raid:()=>({raidDamage,raidTarget,comboN,comboMax,smashDbg}),skills:skillState,skillLight,skillHeavy,skillUlt,track:trackState,connectTrackEvents,closeTrackEvents,tutorial:()=>S.tutorial,bounty:()=>dailyBounty(),openPlayerBounty,pbounties:()=>pbMine(),pbSim:()=>pbSimBounties(),pbCheckExpiry,layoutType:()=>({mine:S.layoutType,view:viewLayout,walls:layoutGroup.visible,area:S.area,RW,RD,
    rooms:Object.fromEntries(Object.entries(layoutDef(viewLayout).rooms).map(([k,r])=>[k,{name:r.name,...roomDims(viewLayout,k,S.area)}])),
    tiers:layoutDef(S.layoutType).tiers,templates:Object.keys(TEMPLATES)}),openLayoutTemplate,applyEmptyLayout,decorState:()=>({wedding:weddingDecor.visible,spring:springDecor.visible,hero:heroDecor.visible,tpl:S.tplStyle}),applyLayoutType,focusRoom,roomFocusState:()=>window.__roomFocus(),bountyDone:bountyDoneToday,smash,tutInit,audio:audioState,smashMaterial,snapshots:()=>snapList(),snapSave,snapRestore,snapDiff: i=>snapDiff(snapList()[i]),snapSlots,snapBuySlot,openGrudge,grudges:()=>grudgeList(),recordGrudge,fun:funState,feuds:()=>feudRows([...grudgeList(),...(srvOn()?[]:grudgeSimList())]),roomScore,openShareCard,makeShareCard:()=>makeShareCard(),openSpringEvent,springBountyTile,phys:()=>PHYS,segs:()=>layoutSegsWorld(),setFpAuto,collision:()=>({radius:FP_RADIUS,doorWidth:1.05,probe:(x,z)=>{const p={x,z};fpCollide(p);return p}})};refreshRes();renderTabs();renderCards();renderMap();resize();camUpdate();loop();tutInit();
 (S.customItems||[]).forEach(ci=>registerCustomItem(ci,false));
