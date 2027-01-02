@@ -1282,6 +1282,174 @@ body:has(#modal[style*="flex"]) #toast{bottom:auto!important;top:16px!important}
 .cnTile:hover span,.cnTile:active span,.cnTile.mine span{display:block}
 
 .card .tplArt svg{width:100%;height:100%;display:block}
+
+/* ===== 找茬批3 UI溢出遮挡修复 ===== */
+/* 通用:隐藏灰滚动条,横滚区右缘渐隐提示 */
+#cards,#hallCats,#hallGrid,#dock .tabs,#roomFocus,.mapBar{scrollbar-width:none!important}
+#cards::-webkit-scrollbar,#hallCats::-webkit-scrollbar,#hallGrid::-webkit-scrollbar,#dock .tabs::-webkit-scrollbar,#roomFocus::-webkit-scrollbar,.mapBar::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+#hallCats{-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);mask-image:linear-gradient(90deg,#000 93%,transparent);padding-right:30px!important}
+/* 1/21/22/23 顶栏:昵称省略,去灰点,玩法各方向一致 */
+header{overflow:hidden}
+#btnProfile{min-width:0}
+#btnProfile span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.srvDot{display:none!important}
+.srvDot.on{display:inline-block!important}
+#btnMore{display:block!important}
+header .hbtn{min-height:40px}
+#dockToggle{min-height:40px;padding:8px 16px!important}
+#focusLayoutBtn{min-height:40px}
+.card .bagDel{width:40px!important;height:40px!important;line-height:40px!important;font-size:17px!important;top:0;right:0}
+#roomFocus{flex-wrap:nowrap!important;overflow-y:auto;scrollbar-width:none}
+#roomFocus button{min-height:40px;flex:none}
+#areaBadge{min-height:40px}
+.hcat{min-height:40px}
+#hallClose{min-height:44px}
+.exploreTabs button{min-height:40px;font-size:12px}
+.mapBar button,.mapBar select{min-height:40px}
+#undoBtn{min-height:40px}
+/* 2/14 页签6等宽一屏(竖屏+桌面),桌面坞铺满 */
+@media(orientation:portrait),(min-width:1024px){
+ #dock .tabs{display:grid!important;grid-template-columns:repeat(6,1fr);gap:5px;overflow:visible!important}
+ #dock .tab{width:auto!important;min-width:0;min-height:42px;padding:8px 1px!important;font-size:12.5px!important;white-space:nowrap;text-align:center}
+}
+@media(min-width:1024px){
+ #dock .tab{font-size:14px!important;min-height:44px}
+ #dock #cards{gap:12px!important;padding:6px 4px 10px!important}
+ #dock .card{flex:1 1 150px!important;max-width:230px;width:auto!important}
+ #dockToggle{top:-42px!important}
+ #dock.collapsed{border-top:3px solid rgba(201,150,80,.55)}
+}
+/* 10/12/13 卡片标题两行,模板卡加宽面积一行,分组+使用中使用中高亮 */
+.card b,.hcard b{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.card small{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.card:has(.tplArt){width:122px!important;flex:0 0 122px!important}
+.card:has(.tplArt) small{white-space:nowrap!important;display:block!important;font-size:11px!important}
+.cardGroup{flex:0 0 auto;align-self:stretch;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#8a5a2b;background:#f6e7cd;border:1.5px dashed #c9a877;border-radius:12px;padding:6px 4px;writing-mode:vertical-rl;letter-spacing:3px}
+.card.using{outline:3px solid #c96f3b!important;outline-offset:-3px;background:#fff1de!important}
+.card.using small{color:#b3541e!important;font-weight:900}
+/* 4/19 沉浸:收起药丸保留(坞不裁剪),退出>=44安全边距,缩放复位常驻右上 */
+#app.immersive #dock{overflow:visible!important}
+#app.immersive #dockToggle{top:-46px!important;min-height:42px;z-index:36}
+#app.immersive #dock.collapsed #dockToggle{top:-56px!important}
+#app.immersive #focusLayoutBtn,body>#focusLayoutBtn{top:calc(env(safe-area-inset-top) + 12px)!important;right:calc(env(safe-area-inset-right) + 12px)!important;height:46px!important;min-width:68px!important;width:auto!important;padding:0 16px!important;font-size:14px!important;z-index:45}
+#app.immersive #view #camZoom{display:flex!important;top:calc(env(safe-area-inset-top) + 68px);bottom:auto;right:calc(env(safe-area-inset-right) + 12px);z-index:35}
+/* 5/15 寻宝:地图占满,省名完整,气泡避让内移 */
+#stage.explore #mapPanel{overflow:hidden!important}
+#stage.explore #cnWrap{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+#stage.explore #cnMap{flex:1;min-height:0;width:100%!important;max-width:980px!important;margin:0 auto!important;grid-template-rows:repeat(11,1fr);align-content:stretch;padding:12px 16px 18px!important}
+#stage.explore #provWrap{flex:1;min-height:0;min-width:0}
+.cnTile{min-height:0!important;height:100%}
+.cnTile b{overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+.cnTile.long b{font-size:9.5px!important;letter-spacing:-.5px}
+.cnTile.mine{z-index:5}
+.cnTile.mine span{font-size:8px!important}
+.cnTile:hover{transform:scale(1.06)}
+#stage.explore .mapBar{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+#stage.explore #goMyProv,#stage.explore #addrBtn{display:inline-flex!important;align-items:center;min-height:40px;white-space:nowrap}
+/* 横屏/桌面寻宝左右分栏:说明左,地图右占满不切底 */
+@media(orientation:landscape) and (max-height:520px),(min-width:1024px){
+ #stage.explore #mapPanel{flex-direction:row!important;gap:14px;padding:12px 16px!important}
+ #stage.explore #mapHead{flex:0 0 330px;overflow-y:auto;scrollbar-width:none;min-height:0}
+ #stage.explore #mapHead::-webkit-scrollbar{display:none}
+ #stage.explore .exploreTabs{flex-wrap:wrap}
+ #stage.explore .exploreTabs button{flex:1 1 42%}
+ #stage.explore .mapBar{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+ #stage.explore #bountyCard .bMain small{display:none}
+}
+@media(min-width:1024px){#stage.explore #mapHead{flex-basis:380px}}
+/* 7 FP:摇杆安全边距,提示上移不压摇杆,锤子完整圆钮+标签 */
+#fpJoy{left:calc(20px + env(safe-area-inset-left))!important;bottom:calc(26px + env(safe-area-inset-bottom))!important}
+#fpHint{display:block!important;bottom:auto!important;top:calc(env(safe-area-inset-top) + 66px);max-width:min(92vw,560px);white-space:normal!important;text-align:center;line-height:1.45;z-index:20}
+#fpHammer{right:calc(24px + env(safe-area-inset-right))!important;bottom:calc(38px + env(safe-area-inset-bottom))!important;width:78px!important;height:78px!important;background:rgba(255,250,242,.92);border:2px solid #e3c9a4;border-radius:50%;padding:11px;box-sizing:border-box}
+#fpHammerLab{position:absolute;right:calc(24px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:78px;text-align:center;font-size:12.5px;font-weight:900;color:#fff;text-shadow:0 1px 4px rgba(60,35,15,.75);pointer-events:none;z-index:20}
+/* 8/16 商城:底部内边距,角标<=2,原价可读 */
+#hallGrid{padding-bottom:30px!important}
+.hcard{padding-bottom:14px}
+.hcard .price s{font-size:12.5px!important;color:#96754e}
+.hcard:has(.own) .newTag,.hcard:has(.deal) .newTag,.hcard:has(.own) .loadTag:not(.failed),.hcard:has(.deal) .loadTag:not(.failed){display:none!important}
+/* 20 光线滑杆昼夜标签错开 */
+#moodBar.lightBar{gap:6px!important;padding:6px 11px!important}
+.lightEnd{font-size:11px;font-weight:900;color:#8a5a2b;flex:none}
+.lightSliderWrap{margin:0 5px}
+#lightSlider{width:104px}
+#lightSlider::-webkit-slider-thumb{width:20px;height:20px}
+/* 竖屏专项 */
+@media(max-width:760px) and (orientation:portrait){
+ header{gap:4px!important;padding:6px 6px!important}
+ header .pill{padding:3px 6px!important;font-size:12px!important}
+ #btnProfile{max-width:80px!important;padding:4px 6px 4px 4px!important}
+ #btnSignin{padding:6px 7px!important}
+ #btnLandscape{padding:6px 7px!important}
+ #btnMore{padding:6px 7px!important}
+ /* 2 底栏四等宽,寻宝时也不缺席 */
+ #btnHome{left:1%!important;width:23.5%!important}
+ #btnDoor{left:25.5%!important;width:23.5%!important}
+ #btnExplore{left:50%!important;width:23.5%!important}
+ #btnSrv{left:74.5%!important;width:24.5%!important;font-size:12.5px!important;padding:0 2px!important}
+ #app:has(#stage.explore) header #btnDoor,#app:has(#stage.explore) header #btnSrv,#app:has(#stage.explore) header #btnMore{display:block!important}
+ /* 3/9 缩放钮48px,复位错开全屏药丸 */
+ #camZoom{right:10px!important;bottom:66px!important;gap:7px!important}
+ #camZoom button{width:48px!important;height:48px!important;font-size:13px}
+ #app.immersive #view #camZoom{bottom:auto!important}
+ /* 卡片加宽+横滚渐隐 */
+ .card{width:94px;flex:0 0 94px}
+ #cards{-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent);padding-right:24px!important}
+ #lightSlider{width:78px}
+ #stage.explore #mapPanel{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+}
+/* 横屏专项:6 房间栏单列可滚,11/17 顶栏/侧坞字号与点击目标 */
+@media(orientation:landscape) and (max-height:520px){
+ header .hbtn{min-height:40px;font-size:13px!important}
+ #btnMore{padding:6px 10px!important}
+ #roomFocus{top:96px!important;max-height:calc(100% - 104px);width:auto!important}
+ #roomFocus button{font-size:12px!important;padding:6px 12px!important}
+ #dock .tab{min-height:40px;font-size:12.5px!important}
+ #dock .card b{font-size:13.5px!important}
+ #dock .card small{font-size:11.5px!important}
+ #dock #cards{-webkit-mask-image:linear-gradient(180deg,#000 94%,transparent);mask-image:linear-gradient(180deg,#000 94%,transparent)}
+ .cardGroup{writing-mode:horizontal-tb;letter-spacing:2px;padding:5px 8px}
+ #camZoom button{width:44px!important;height:44px!important}
+ #hallGrid{padding-bottom:26px!important}
+ #fpHint{top:calc(env(safe-area-inset-top) + 56px);font-size:11.5px}
+}
+
+/* ===== 找茬批3 二轮修正 ===== */
+#stage.explore #mapPanel{display:flex!important;flex-direction:column}
+#stage.explore .mapBar>*{flex:none!important}
+#stage.explore .mapBar>span{white-space:nowrap}
+.cnTile.mine span{display:none!important}
+#app.immersive #stage #view #camZoom{display:flex!important;top:calc(env(safe-area-inset-top) + 68px)!important;bottom:auto!important}
+@media(max-width:760px) and (orientation:portrait){
+ #btnProfile{max-width:104px!important}
+ #fpHint{top:calc(env(safe-area-inset-top) + 118px)!important}
+}
+@media(orientation:landscape) and (max-height:520px),(min-width:1024px){
+ #stage.explore #mapPanel{flex-direction:row!important;position:relative}
+ #stage.explore #previewCard{position:absolute;right:16px;bottom:16px;width:min(430px,52%);max-height:42%;overflow:auto;z-index:6}
+ #stage.explore #cnRank{max-height:32%;overflow:auto;scrollbar-width:none}
+ #stage.explore #cnRank::-webkit-scrollbar{display:none}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #dock{padding-top:50px!important}
+ #dockToggle{left:50%!important;top:6px!important;transform:translateX(-50%)!important;writing-mode:horizontal-tb!important;padding:8px 16px!important;min-height:40px}
+ #dockToggle svg{transform:rotate(0deg)!important}
+ #dock.collapsed{padding-top:0!important}
+ #dock.collapsed #dockToggle{top:6px!important}
+ #dock.collapsed #dockToggle svg{transform:rotate(180deg)!important}
+}
+
+/* 找茬批3 三轮:cnWrap内联display覆盖+点击目标补齐 */
+#stage.explore #mapPanel[data-map-view="china"] #cnWrap{display:flex!important;flex-direction:column}
+#coinTimer{min-height:40px}
+#fpExit{min-height:44px}
+.fpBtn{min-height:44px}
+
+/* 找茬批3 四轮:预览/热度榜避让,家标记不压省名 */
+#stage.explore #mapPanel[data-map-view="china"] #previewCard{display:none!important}
+.cnTile.mine::after{left:-7px!important;right:auto!important;top:-8px!important}
+@media(orientation:landscape) and (max-height:520px){
+ #stage.explore #cnRank{display:none!important}
+}
 </style></head><body>
 <div id="loader" style="background:linear-gradient(160deg,#f7ecd7,#eeddc0)"><div class="ld-house"><div class="ld-roof"></div><div class="ld-body"></div><div class="ld-win"></div><div class="ld-door"></div></div>
 <div class="ld-title">开局一间<span>毛坯房</span></div><div class="ld-sub">家具全靠抢 · 豪宅全靠砸</div>
@@ -1357,7 +1525,7 @@ if(window.__ld)window.__ld._el=el;})();
 <div id="talkBubble"></div>
 <div id="fpCross"></div>
 <div id="fpJoy" role="button" aria-label="拖动摇杆走动"><div id="fpKnob"></div></div>
-<svg id="fpHammer" role="button" aria-label="挥锤打击最近家具" tabindex="0" viewBox="0 0 100 100"><rect x="58" y="34" width="10" height="58" rx="5" transform="rotate(-24 63 63)" fill="#a9743f"/><rect x="18" y="12" width="58" height="26" rx="7" transform="rotate(-24 47 25)" fill="#7d8791"/><rect x="18" y="12" width="14" height="26" rx="7" transform="rotate(-24 47 25)" fill="#5d666f"/></svg>
+<svg id="fpHammer" role="button" aria-label="挥锤打击最近家具" tabindex="0" viewBox="0 0 100 100"><rect x="58" y="34" width="10" height="58" rx="5" transform="rotate(-24 63 63)" fill="#a9743f"/><rect x="18" y="12" width="58" height="26" rx="7" transform="rotate(-24 47 25)" fill="#7d8791"/><rect x="18" y="12" width="14" height="26" rx="7" transform="rotate(-24 47 25)" fill="#5d666f"/></svg><span id="fpHammerLab">挥锤</span>
 <div id="fpHint">拖动环视 · WASD/方向键或摇杆移动 · 点家具打砸</div>
 </div></div>
 </div>
@@ -5146,8 +5314,8 @@ let camTheta=.55,camPhi=1.02,camR=16.2;let pinching=false,camPrecision=false,cam
 let selFocusFor=null,selManualView=false; // 自动聚焦只在新点选/摆好时一次;手动轨道/缩放后本次选中不再拽回
 function markManualView(){if(typeof selected!=='undefined'&&selected)selManualView=true;try{roomFocusAnim++}catch(e){}}
 function camRMin(){if(camPrecision)return 2.2;try{if(typeof roomFocus!=='undefined'&&roomFocus!=='all')return 4.2}catch(e){}if(RW===10.2&&RD===15.2)return 4.5;const sc=(typeof RW!=='undefined')?Math.max(RW/12.4,RD/8.4):1;return Math.max(6.4,8.2*sc)} // 双指放大失真修复:最小距离按房间缩放(100㎡8.2m,旧6m相机进屋内透视拉伸穿家具)
-function camClampR(){camR=Math.max(camRMin(),Math.min(32,camR))}const camTarget=new THREE.Vector3(0,.7,0);
-function fitCamR(sc){sc=sc||((typeof RW!=='undefined')?Math.max(RW/12.4,RD/8.4):1);const a=(view.clientWidth&&view.clientHeight)?view.clientWidth/view.clientHeight:innerWidth/Math.max(1,innerHeight);const f=a>=2.15?1:a<=0.75?1.45:1+(2.15-a)/1.4*0.45;return 16.2*sc*f} // 全屋取景距离按舞台宽高比:横屏侧栏/竖屏都完整入框
+function camClampR(){camR=Math.max(camRMin(),Math.min(72,camR))}const camTarget=new THREE.Vector3(0,.7,0);
+function fitCamR(sc){sc=sc||((typeof RW!=='undefined')?Math.max(RW/12.4,RD/8.4):1);const a=(view.clientWidth&&view.clientHeight)?view.clientWidth/view.clientHeight:innerWidth/Math.max(1,innerHeight);const f=a>=2.15?1:a<0.7?Math.min(3.6,1.52/Math.max(a,.3)):1+(2.15-a)/1.45*1.0;return 16.2*sc*f} // 全屋取景距离按舞台宽高比:横屏侧栏/竖屏都完整入框
 function camUpdate(){camClampR();camera.near=camR<10?.05:.08;camera.updateProjectionMatrix();camera.position.set(camTarget.x+camR*Math.sin(camPhi)*Math.sin(camTheta),camTarget.y+camR*Math.cos(camPhi),camTarget.z+camR*Math.sin(camPhi)*Math.cos(camTheta));camera.lookAt(camTarget)}
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true})}
 catch(e){window.__ld&&__ld.error('你的设备/浏览器没能启动 WebGL 3D 渲染，游戏画面出不来。换个浏览器、关掉省电模式或更新显卡驱动后再试。');throw e}
@@ -5180,7 +5348,7 @@ const fill=new THREE.DirectionalLight(0xdfeaf2,.16);fill.position.set(-9,7,10);s
  bar.style.cssText='position:absolute;top:10px;right:12px;z-index:5;display:flex;background:rgba(255,250,242,.86);backdrop-filter:blur(10px);border-radius:999px;border:1px solid rgba(176,134,86,.32);box-shadow:0 4px 12px rgba(80,50,20,.12)';
  const sunIco='<svg class="lightIco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="#f2b84b" stroke="#d98a2b" stroke-width="1.8"/><g stroke="#d98a2b" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></g></svg>';
  const moonIco='<svg class="lightIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.6 8.6 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#7d92b5" stroke="#4d6285" stroke-width="1.7" stroke-linejoin="round"/></svg>';
- bar.innerHTML=sunIco+'<span class="lightSliderWrap"><input id="lightSlider" type="range" min="0" max="100" step="1" aria-label="光影色差：午后到夜晚"><span class="lightTicks"><i></i><i></i><i></i></span></span>'+moonIco+'<span id="lightLabel">午后</span>';
+ bar.innerHTML='<span class="lightEnd">昼</span>'+sunIco+'<span class="lightSliderWrap"><input id="lightSlider" type="range" min="0" max="100" step="1" aria-label="光影色差：午后到夜晚"><span class="lightTicks"><i></i><i></i><i></i></span></span>'+moonIco+'<span class="lightEnd">夜</span><span id="lightLabel">午后</span>';
  const slider=bar.querySelector('#lightSlider'),label=bar.querySelector('#lightLabel');
  const STOPS=[
   {bg:0xcfc9ba,sun:0xffe0b8,sunI:2.05,sunPos:[8.5,9,-7],hemi:0xfff4e4,hemiI:.34,warmI:.35,fill:0xdfeaf2,fillI:.16,exp:1.02},
@@ -5268,7 +5436,7 @@ function layoutThumbSVG(type){const L=layoutDef(type),W=L.ref[0],D=L.ref[1];
  const colors={living:'#f2d8a7',dining:'#f6e3bd',entry:'#e8dcc3',balcony:'#cfe3c0',master:'#d9e6f2',bed2:'#e3ecf6',bed3:'#eef3f9',kitchen:'#f6cfc0',bath:'#c8e6e2'};
  const rects=Object.entries(L.rooms).map(([k,r])=>{const x=r.r[0]/W*100,y=(1-r.r[3]/D)*100,w=(r.r[1]-r.r[0])/W*100,h=(r.r[3]-r.r[2])/D*100;
   return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+(colors[k]||'#eee')+'" stroke="#8a6b44" stroke-width="1.2"/>'
-   +'<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+h/2+3).toFixed(1)+'" font-size="8.5" font-weight="700" fill="#5d3d20" text-anchor="middle">'+r.name+'</text>'}).join('');
+   +'<text x="'+(x+w/2).toFixed(1)+'" y="'+(y+h/2+3.6).toFixed(1)+'" textLength="'+Math.min(w-1,r.name.length*10.5).toFixed(1)+'" lengthAdjust="spacingAndGlyphs" font-size="11" font-weight="800" fill="#5d3d20" stroke="rgba(255,250,242,.85)" stroke-width="2.4" paint-order="stroke" text-anchor="middle">'+r.name+'</text>'}).join('');
  return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="'+L.name+'户型图">'+rects+'</svg>'}
 function layoutName(type){return layoutDef(type).name}
 function layoutTier(type,area){const L=layoutDef(type);const a=L.tiers.includes(+area)?+area:L.def;const d=L.dims[a];return{area:a,w:d[0],d:d[1]}}
@@ -6156,7 +6324,7 @@ function loadStats(){const st={catalogTotal:catalogLoadTotal(),coreTotal,coreLoa
  CATALOG.forEach(c=>{if(c.cat==='自定义')return;if(proto[c.id])st.parsed++;const s2=loadState[c.id]&&loadState[c.id].status;
   if(s2==='idle')st.idle++;else if(s2==='queued'||s2==='retry')st.queued++;else if(s2==='loading')st.loading++;else if(s2==='finishing')st.finishing++;else if(s2==='failed')st.failed++});return st}
 let loadRingTimer=null,ringRenderTimer=null,ringLastT=0;
-function ringLabel(st){return st.status==='idle'?'未加载':st.status==='queued'?'排队中':st.status==='failed'?'失败·点重试':st.status==='retry'?'自动重试中':st.status==='done'?'搬到了':'搬运中'}
+function ringLabel(st){return st.status==='idle'?'未加载':st.status==='queued'?'排队中':st.status==='failed'?'失败·点重试':st.status==='retry'?'自动重试中':st.status==='done'?'搬到了':'加载中'}
 function ringHTML(item){const st=loadState[item.id];if(!st||proto[item.id]&&st.status==='done')return '';
  if(st.status==='idle')return `<div class="loadring idle" data-ring="${item.id}"><span class="idleTag">未加载·点我搬</span></div>`; // 未请求不画假进度环
  const off=(163.36*(1-st.pct/100)).toFixed(1);
@@ -6164,7 +6332,7 @@ function ringHTML(item){const st=loadState[item.id];if(!st||proto[item.id]&&st.s
 function loadTagHTML(item,own){const st=loadState[item.id];if(!st||proto[item.id])return '';
  if(st.status==='idle')return own?`<span class="loadTag" data-loadtag="${item.id}">未加载</span>`:'';
  if(st.status==='failed')return `<span class="loadTag failed" data-loadtag="${item.id}">加载失败·点开重试</span>`;
- return `<span class="loadTag" data-loadtag="${item.id}">搬运中 ${Math.max(1,Math.min(99,Math.floor(st.pct)))}%</span>`}
+ return `<span class="loadTag" data-loadtag="${item.id}">加载中 ${Math.max(1,Math.min(99,Math.floor(st.pct)))}%</span>`}
 function updateLoadRings(){document.querySelectorAll('[data-ring]').forEach(el=>{const st=loadState[el.dataset.ring];if(!st)return;
  if((st.status==='idle')!==!!el.querySelector('.idleTag')||st.status==='done'){const h=ringHTML({id:el.dataset.ring});if(h)el.outerHTML=h;else el.remove();return}
  el.className='loadring '+st.status+(st.boosted?' boosted':'');
@@ -6173,7 +6341,7 @@ function updateLoadRings(){document.querySelectorAll('[data-ring]').forEach(el=>
  const lab=el.querySelector('.st');if(lab)lab.textContent=ringLabel(st)});
  document.querySelectorAll('[data-loadtag]').forEach(el=>{const id=el.dataset.loadtag,st=loadState[id];if(!st||proto[id]){el.remove();return}
   el.className='loadTag'+(st.status==='failed'?' failed':'');
-  el.textContent=st.status==='idle'?'未加载':st.status==='failed'?'加载失败·点开重试':'搬运中 '+Math.max(1,Math.min(99,Math.floor(st.pct)))+'%'})}
+  el.textContent=st.status==='idle'?'未加载':st.status==='failed'?'加载失败·点开重试':'加载中 '+Math.max(1,Math.min(99,Math.floor(st.pct)))+'%'})}
 // Per-card progress: starts at 1%, queued creeps to 12%, loading interpolates
 // by elapsed time vs asset-size estimate capped at 95%; only a real parse
 // success lets it sweep smoothly to 100%. Failures freeze below 100%.
@@ -6730,7 +6898,7 @@ addEventListener('resize',refreshLandscapeBtn);
 document.addEventListener('fullscreenchange',()=>{refreshLandscapeBtn();setTimeout(resize,80)});
 refreshLandscapeBtn();
 applyDockCollapsed(false);
-function setMobileFocus(on){const app=$('app'),btn=$('focusLayoutBtn');if(!app||innerWidth>760)return;const active=app.classList.contains('immersive');if(on===active)return;if(on){mobileFocusDockRestore=!!S.dockCollapsed;S.dockCollapsed=1;save();applyDockCollapsed(false);if(btn){mobileFocusBtnHome=btn.parentNode;mobileFocusBtnNext=btn.nextSibling;document.body.appendChild(btn)}app.classList.add('immersive')}else{app.classList.remove('immersive');if(mobileFocusDockRestore!==null){S.dockCollapsed=mobileFocusDockRestore?1:0;save();applyDockCollapsed(false)}mobileFocusDockRestore=null;if(btn&&mobileFocusBtnHome){if(mobileFocusBtnNext&&mobileFocusBtnNext.parentNode===mobileFocusBtnHome)mobileFocusBtnHome.insertBefore(btn,mobileFocusBtnNext);else mobileFocusBtnHome.appendChild(btn);mobileFocusBtnHome=null;mobileFocusBtnNext=null}}if(btn){btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?'退出全屏布局':'进入全屏布局');btn.title=on?'退出全屏布局':'全屏布局：只保留家具收起/展开';btn.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg><span>退出</span>':'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>全屏</span>'}resize();if(selected)updateSelBar()}
+function setMobileFocus(on){const app=$('app'),btn=$('focusLayoutBtn');if(!app||innerWidth>760)return;const active=app.classList.contains('immersive');if(on===active)return;if(on){mobileFocusDockRestore=!!S.dockCollapsed;S.dockCollapsed=1;save();applyDockCollapsed(false);if(btn){mobileFocusBtnHome=btn.parentNode;mobileFocusBtnNext=btn.nextSibling;document.body.appendChild(btn)}app.classList.add('immersive')}else{app.classList.remove('immersive');if(mobileFocusDockRestore!==null){S.dockCollapsed=mobileFocusDockRestore?1:0;save();applyDockCollapsed(false)}mobileFocusDockRestore=null;if(btn&&mobileFocusBtnHome){if(mobileFocusBtnNext&&mobileFocusBtnNext.parentNode===mobileFocusBtnHome)mobileFocusBtnHome.insertBefore(btn,mobileFocusBtnNext);else mobileFocusBtnHome.appendChild(btn);mobileFocusBtnHome=null;mobileFocusBtnNext=null}}if(btn){btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?'退出全屏布局':'进入全屏布局');btn.title=on?'退出全屏布局':'全屏布局：只保留家具收起/展开';btn.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg><span>退出</span>':'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>全屏</span>'}resize();setTimeout(()=>{try{if(roomFocus==='all'){camR=fitCamR();camUpdate()}}catch(e){}},350);if(selected)updateSelBar()}
 $('focusLayoutBtn').onclick=()=>setMobileFocus(!$('app').classList.contains('immersive'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('app').classList.contains('immersive'))setMobileFocus(false)});
 let tab='背包';
 
@@ -6811,7 +6979,8 @@ function renderTabs(){const tabs=['背包','商城','模板','墙面地板','福
 if(!S.counts)S.counts={};
 function bagCount(id){return S.counts[id]||(S.unlocked.includes(id)?1:0)}
 function bagFull(id){return placed.filter(o=>o.userData.id===id).length+pendingPlace.filter(x=>x===id).length>=bagCount(id)}
-function card(html,fn,locked){const d=document.createElement('div');d.className='card'+(locked?' locked':'');d.innerHTML=html;d.onclick=fn;$('cards').appendChild(d)}
+function card(html,fn,locked,cls){const d=document.createElement('div');d.className='card'+(locked?' locked':'')+(cls?' '+cls:'');d.innerHTML=html;d.onclick=fn;$('cards').appendChild(d)}
+function cardGroup(t){const d=document.createElement('div');d.className='cardGroup';d.textContent=t;$('cards').appendChild(d)}
 
 // ---- 模板收费: 缺件按商城当日价(含限时折扣)自动购买入背包 ----
 function tplMissing(name){const need={};TEMPLATES[name].forEach(a=>{need[a[0]]=(need[a[0]]||0)+1});
@@ -7396,17 +7565,19 @@ function openBagRemove(item){
   const m=tplMissing('温馨');
   card(`<img src="${TPL_THUMBS['温馨']}"><b>客厅样板房</b><small>${TEMPLATES['温馨'].length}件 · 60/80/100㎡ · 免费一键套用</small>`,
    ()=>openLayoutTemplate('single'));
-  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three')}</div><b>三室一厅一厨一卫</b><small>空户型 · 90/110/135㎡ · 自己布置</small>`,
+  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three')}</div><b>三室一厅一厨一卫</b><small>90/110/135㎡</small>`,
    ()=>openLayoutTemplate('three'));
-  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three2')}</div><b>三室两厅一厨一卫</b><small>空户型 · 110/135/160㎡ · 自己布置</small>`,
+  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three2')}</div><b>三室两厅一厨一卫</b><small>110/135/160㎡</small>`,
    ()=>openLayoutTemplate('three2'))}
  else if(tab==='墙面地板'){
   // 面积只在左上角下拉切换（#areaBadge），户型只在模板页选；墙面地板页只留墙面/地板更换（用户 2026-12-24 两次截图反馈）
   const flSw=['linear-gradient(135deg,#c9945c,#a8703b 50%,#c48c52)','linear-gradient(135deg,#f5f2ec,#dcd7ce 50%,#f0ede6)','linear-gradient(135deg,#b8b5ae,#96938c 50%,#a8a59e)'];
-  FLOORS.forEach((f,i)=>card(`<div style="height:58px;border-radius:9px;background:${flSw[i]||flSw[0]}"></div><b>${f}</b><small>${S.floor===i?'使用中':'点我更换'}</small>`,
-   ()=>{S.floor=i;applyRoomStyle();save();renderCards();toast('地板已换成'+f)}));
-  WALLS.forEach((w,i)=>card(`<div style="height:58px;border-radius:9px;background:#${w[1].toString(16).padStart(6,'0')}"></div><b>${w[0]}墙</b><small>${S.wall===i?'使用中':'点我更换'}</small>`,
-   ()=>{S.wall=i;applyRoomStyle();save();renderCards();toast('墙面已换成'+w[0]+'墙')}))}
+  cardGroup('地板');
+  FLOORS.forEach((f,i)=>card(`<div style="height:58px;border-radius:9px;background:${flSw[i]||flSw[0]}"></div><b>${f}</b><small>${S.floor===i?'✓ 使用中':'点我更换'}</small>`,
+   ()=>{S.floor=i;applyRoomStyle();save();renderCards();toast('地板已换成'+f)},false,S.floor===i?'using':''));
+  cardGroup('墙面');
+  WALLS.forEach((w,i)=>card(`<div style="height:58px;border-radius:9px;background:#${w[1].toString(16).padStart(6,'0')}"></div><b>${w[0]}墙</b><small>${S.wall===i?'✓ 使用中':'点我更换'}</small>`,
+   ()=>{S.wall=i;applyRoomStyle();save();renderCards();toast('墙面已换成'+w[0]+'墙')},false,S.wall===i?'using':''))}
  else if(tab==='快照'){renderSnapCards()}
  else{
   S.piggy=S.piggy||{coin:0,frag:0};
@@ -7475,7 +7646,7 @@ function renderHall(){$('hallRes').textContent='碎片 '+S.frag+' · 金币 '+S.
   SMASH_TIERS.forEach(tr=>{
    const d=document.createElement('div');d.className='hcard';
    d.style.cssText='border-color:#d9a46c;background:linear-gradient(160deg,#fffaf0,#f7ebd4)';
-   d.innerHTML=`<span class="catTag" style="background:#b3541e;color:#fff">Lv.${tr.lvl} 打砸卡</span><span class="own">持有 ×${tiers[tr.lvl]||0}</span>`
+   d.innerHTML=`<span class="catTag" style="background:#b3541e;color:#fff">Lv.${tr.lvl} 打砸卡</span>${(tiers[tr.lvl]||0)>0?`<span class="own">持有 ×${tiers[tr.lvl]}</span>`:''}`
     +`<div style="font-size:40px;line-height:60px;margin-top:14px;text-align:center">${tr.icon}</div>`
     +`<b>${tr.name}</b><small>${tr.desc}</small><div class="price" style="color:#b3541e;font-weight:800">${tr.price} 金币购买</div>`;
    d.onclick=()=>buySmashCard(tr.lvl);
@@ -7489,7 +7660,7 @@ function renderHall(){$('hallRes').textContent='碎片 '+S.frag+' · 金币 '+S.
   d.onclick=()=>hallPreview(item);g.appendChild(d)})}
 function hallPreview(item){hallItem=item;const own=S.unlocked.includes(item.id);const pr=priceOf(item);
  $('hpImg').src=ASSETS[item.id].thumb;$('hpName').textContent=item.name+(NEW_IDS.includes(item.id)?' · 新品':'');
- $('hpInfo').textContent=item.cat+' · '+(own?'已拥有 ×'+bagCount(item.id)+'，可直接摆进房间':(pr.deal?'限时7折 ':'')+pr.frag+' 碎片 或 '+pr.coin+' 金币')+(proto[item.id]?'':loadState[item.id].status==='failed'?' · 模型加载失败，点摆放重试':loadState[item.id].status==='idle'?' · 模型未加载，摆放时自动搬':' · 模型搬运中，好了自动摆')+' · 你有碎片 '+S.frag+' / 金币 '+S.coin;
+ $('hpInfo').textContent=item.cat+' · '+(own?'已拥有 ×'+bagCount(item.id)+'，可直接摆进房间':(pr.deal?'限时7折 ':'')+pr.frag+' 碎片 或 '+pr.coin+' 金币')+(proto[item.id]?'':loadState[item.id].status==='failed'?' · 模型加载失败，点摆放重试':loadState[item.id].status==='idle'?' · 模型未加载，摆放时自动搬':' · 模型加载中，好了自动摆')+' · 你有碎片 '+S.frag+' / 金币 '+S.coin;
  if(item.id.startsWith('festival_')){
   const wall=festivalWall(item.id),size=PHYS[item.id].foot;
   const hint=wall?'实墙悬挂 · 宽约 '+Math.round(size[0]*100)+' cm':
@@ -9000,8 +9171,8 @@ function renderChina(){disposeBldg3D();bindMapZoom();const __zc=$('zoomCtrl');if
   const bg=useReal?(rc>0?(rc>=3?'#4f9a3d':'#7eb86a'):'#f3e9d8'):heatColor(v);
   const fg=useReal&&rc>0?';color:#fff':'';
   const lbl=useReal?(rc>0?('真人'+rc+'户'):'0户'):fmtHeat(v);
-  const shortN=p.n==='黑龙江'?'黑龙':p.n==='内蒙古'?'内蒙':p.n;
-  return `<div class="cnTile${p.n===S.myProv?' mine':''}" data-prov="${p.n}" title="${p.n} · ${useReal?(rc+'户真人'):(v+'热度')}" style="grid-column:${p.x+1};grid-row:${p.y+1};background:${bg}${fg}"><b>${shortN}</b><span data-heat="${p.n}"${useReal&&rc>0?' style="color:#fff;font-weight:800"':''}>${lbl}</span></div>`}).join('')+'</div>'
+  const shortN=p.n;
+  return `<div class="cnTile${p.n.length>=3?' long':''}${p.n===S.myProv?' mine':''}" data-prov="${p.n}" title="${p.n} · ${useReal?(rc+'户真人'):(v+'热度')}" style="grid-column:${p.x+1};grid-row:${p.y+1};background:${bg}${fg}"><b>${shortN}</b><span data-heat="${p.n}"${useReal&&rc>0?' style="color:#fff;font-weight:800"':''}>${lbl}</span></div>`}).join('')+'</div>'
   +(useReal
    ?('<div id="cnRank"><b>全服真人分布（点省份直达）</b>'+(()=>{
      const realList=PROVINCES.filter(p=>(rp[p.n]||0)>0).sort((a,b)=>(rp[b.n]||0)-(rp[a.n]||0));
@@ -12088,7 +12259,7 @@ function avatarHTML(p,size){const a=AVATARS[p.avatar]||AVATARS[0];
  return '<span class="avatar" style="background:'+a[0]+';width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.48)+'px">'+a[1]+'</span>'}
 function renderProfileBtn(){const p=ensureProfile(),b=$('btnProfile');if(!b)return;
  b.innerHTML=avatarHTML(p,24)+'<span>'+esc(p.nick)+'</span>';
- const sb=$('btnSignin');if(sb)sb.innerHTML='签到'+(signinClaimedToday()?'':'<i class="dot"></i>')}
+ const sb=$('btnSignin');if(sb)sb.innerHTML='签到'+(signinClaimedToday()?'':'<i class="dot" title="有待领签到奖励"></i>');sb.title=signinClaimedToday()?'每日签到':'每日签到 · 有待领奖励'}
 function houseValue(){let v=Math.round((S.area||100)*(S.layoutType==='single'?2:5));
  placed.forEach(o=>{const it=CATALOG.find(c=>c.id===o.userData.id);if(it)v+=it.coin||it.cost*18});return v}
 // ---------- 防砸金(房主提前放置,等值价) ----------
@@ -12485,7 +12656,7 @@ async function srvSyncHouse(){if(!srvOn()||!authState().token)return null;
 let __srvOnline=null,__srvEvents=[],__srvUnread=0,__srvPollT=null,__srvModalShown=false;
 function renderSrvBtn(){const dot=$('srvDot'),bd=$('srvBadge');if(!dot)return;
  dot.className='srvDot'+(srvOn()&&__srvOnline?' on':__srvOnline===false?' off':'');
- if(bd){bd.style.display=__srvUnread>0?'flex':'none';bd.textContent=__srvUnread>9?'9+':__srvUnread}
+ if(bd){bd.style.display=__srvUnread>0?'flex':'none';bd.textContent=__srvUnread>9?'9+':__srvUnread>0?__srvUnread:''}
  const b=$('btnSrv');if(b)b.title=srvOn()?(__srvOnline?'真人邻居 · 已连接服务器':'真人邻居 · 连接中…'):'真人邻居（未开启服务器模式，点开去开启）'}
 function srvBarShow(txt,btnTxt,btnFn){const bar=$('srvBar');if(!bar)return;
  $('srvBarTxt').textContent=txt;const btn=$('srvBarBtn');

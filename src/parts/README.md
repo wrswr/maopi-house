@@ -10,5 +10,5 @@ Windows 双击 `restore.bat`，Mac 或 Linux 运行 `sh src/parts/restore.sh`，
 
 ## 还原校验
 
-- 字节数 18,867,510
-- SHA-256 `210c15f49290b3aefd48a660812c4a8885d073b17ed0f650e3a03e3fffbfe14e`
+- 字节数 18,879,847
+- SHA-256 `814d744b178b76fdaa86e2a9921f01f6b2141c623165c2abc9e21d9622f81cc8`
