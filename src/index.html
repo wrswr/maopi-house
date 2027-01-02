@@ -291,6 +291,7 @@ header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-
 .rtMsg time{float:right;font-size:10px;color:#b29472;margin-left:6px}
 .fpBtn{border:0;background:rgba(255,250,242,.94);border:1px solid #e8d9c4;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;color:#6b4a26;box-shadow:0 4px 14px rgba(90,60,30,.18);cursor:pointer}
 #fpSmash{background:#c96f3b;color:#fff;border-color:#c96f3b;font-size:16px;padding:12px 20px}
+#fpSmash.fpSmashOff{background:#b8a894!important;opacity:.75}
 #talkBubble{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);max-width:min(360px,82vw);background:rgba(255,252,246,.96);border:1.5px solid #e3cda6;border-radius:18px;padding:12px 28px 12px 16px;font-size:14px;line-height:1.55;color:#5a4020;box-shadow:0 8px 24px rgba(90,60,30,.22);display:none;pointer-events:auto;text-align:center}
 #talkBubble .tbClose{position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;border:0;background:transparent;color:#96754e;font-size:16px;line-height:22px;padding:0;cursor:pointer;font-weight:700}
 #talkBubble .tbClose:hover{background:rgba(201,111,59,.14);color:#c96f3b}
@@ -11215,7 +11216,7 @@ function enterFP(title,plate,ret){
  playerChar.g.visible=fp.view==='third';playerChar.g.position.set(fp.pos.x,0,fp.pos.z);playerChar.g.rotation.y=fp.face;
  $('fpView').textContent=fp.view==='third'?'第三人称':'第一人称';
  if($('fpCross'))$('fpCross').classList.toggle('hide',fp.view==='third');
- $('fpSmash').style.display=mode==='raid'?'':'none';
+ {const sm=$('fpSmash');sm.style.display='';sm.textContent=mode==='raid'?'挥锤砸':'串门打砸';sm.classList.toggle('fpSmashOff',mode!=='raid');sm.title=mode==='raid'?'走近家具挥锤，离远了会自动走过去':'自己家不能砸，去寻宝探索串门打砸'}
  doorPivot.rotation.y=0;fpGroup.visible=true;setPlate(plate);
  $('fpTitle').textContent=title;$('fpUI').className='show';$('app').classList.add('fp-on');
  $('stage').className='';selected=null;updateSelBar();resize();
@@ -11268,7 +11269,7 @@ function chargeEnd(){smashDbg.up++;chargeSoundStop();if(!chargeT0)return 1;const
  cancelAnimationFrame(chargeRAF);chargeUI(null);
  return ms<180?1:ms<520?2:3}
 $('fpSmash').addEventListener('pointerdown',e=>{e.preventDefault();try{e.target.setPointerCapture(e.pointerId)}catch(_){}chargeStart()});
-$('fpSmash').addEventListener('pointerup',()=>{if(mode!=='raid'){chargeEnd();return}
+$('fpSmash').addEventListener('pointerup',()=>{if(mode!=='raid'){chargeEnd();toast('自己家不能砸，去「寻宝探索」随机串门打砸');return}
  const power=chargeEnd();
  let best=null,bd=1e9;placed.forEach(o=>{if(o.userData.hp<=0)return;
   const d=Math.hypot(o.position.x-fp.pos.x,o.position.z-fp.pos.z);if(d<bd){bd=d;best=o}});
@@ -11489,7 +11490,7 @@ function nearestSmashTarget(){let best=null,bd=1e9;placed.forEach(o=>{if(o.userD
 function setFpAuto(o,power){const dx=fp.pos.x-o.position.x,dz=fp.pos.z-o.position.z,m=Math.hypot(dx,dz)||1;
  fp.auto={x:o.position.x+dx/m*1.25,z:o.position.z+dz/m*1.25,obj:o,power:power||1,t:0,best:null,stuck:0}}
 function charSmash(o,power){smashDbg.char++;comboTick();o._comboCounted=true;const d=Math.hypot(o.position.x-fp.pos.x,o.position.z-fp.pos.z);
- if(d>1.75){setFpAuto(o,power);toast('走过去砸…')}
+ if(d>1.75){setFpAuto(o,power);toast('有点远，自动走过去砸…')}
  else startSwing(o,power)}
 function negotiate(){if(!ownerTile)return;const t=ownerTile;
  const dep=raidTarget?tileDeposit(t,raidTarget.value):0;
