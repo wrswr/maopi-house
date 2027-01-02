@@ -7607,8 +7607,8 @@ function settleContact(o){
 }
 
 // 紧挨摆放: 碰撞盒用视觉包围盒(排除接触阴影/点击代理等占地虚胖部分)只收2mm;
-// 落定时自动推到约4mm微缝而不是整组退回原位留大空隙, 底座与视觉都不穿插。
-const TIGHT_GAP=.004;
+// 落定时自动推到约2mm微缝而不是整组退回原位留大空隙, 底座与视觉都不穿插。
+const TIGHT_GAP=.002;
 function placementBounds(o){
  const b=hangingBounds(o);
  if(!b.isEmpty()&&!isFlatFloor(o)){b.min.x+=.002;b.max.x-=.002;b.min.z+=.002;b.max.z-=.002}
