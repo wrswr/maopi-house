@@ -1450,14 +1450,30 @@ header .hbtn{min-height:40px}
 @media(orientation:landscape) and (max-height:520px){
  #stage.explore #cnRank{display:none!important}
 }
+/* 找茬批4:流程文案 */
+.card .bagPlaceBtn{display:block;width:100%;margin-top:4px;border:0;border-radius:999px;background:#c96f3b;color:#fff;font-weight:900;font-size:12px;padding:7px 4px;cursor:pointer;min-height:32px}
+.card .bagPlaceBtn:disabled{background:#d8c9ae;color:#8a7550;cursor:default}
+#tutCard.mini{width:auto;max-width:94vw;padding:8px 12px;border-radius:999px}
+#tutCard .tutLater{border:1.5px solid #e3c9a4;background:transparent;color:#96754e;font-weight:700;font-size:13px;border-radius:999px;padding:10px 12px;cursor:pointer}
+#tutCard .tutResume{border:0;background:transparent;color:#8a5a2b;font-weight:900;font-size:13px;cursor:pointer;padding:4px 2px}
+.riskBox{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff6e3;border:1px dashed #e0a83c;font-size:13px;line-height:1.65;color:#7a4a1f;text-align:left}
+.payRec{color:#2e7d32;font-weight:900}
+details.tplSizes{margin-top:6px;font-size:13px;line-height:1.7;color:#7a5a34;text-align:left}
+details.tplSizes summary{cursor:pointer;font-weight:800;color:#8a5a2b}
+body.srvOff #btnSrv{display:none!important}
+@media(max-width:760px) and (orientation:portrait){
+ body.srvOff #btnHome{left:1%!important;width:32%!important}
+ body.srvOff #btnDoor{left:34%!important;width:32%!important}
+ body.srvOff #btnExplore{left:67%!important;width:32%!important}
+}
 </style></head><body>
 <div id="loader" style="background:linear-gradient(160deg,#f7ecd7,#eeddc0)"><div class="ld-house"><div class="ld-roof"></div><div class="ld-body"></div><div class="ld-win"></div><div class="ld-door"></div></div>
 <div class="ld-title">开局一间<span>毛坯房</span></div><div class="ld-sub">家具全靠抢 · 豪宅全靠砸</div>
-<div id="ldPct">10%</div><div class="ld-barwrap"><div class="ld-bar" id="ldBar" style="width:10%"></div></div>
-<div id="ldText">正在刷墙…</div><div id="ldErr"></div><button id="ldRetry">重新加载</button></div>
+<div id="ldPct">0%</div><div class="ld-barwrap"><div class="ld-bar" id="ldBar" style="width:0%"></div></div>
+<div id="ldText">正在准备房间…</div><div id="ldErr"></div><button id="ldRetry">重新加载</button></div>
 <script>
 (function(){var el=document.getElementById('loader');if(window.__ld&&(!el||window.__ld._el===el))return;
-window.__ld={done:false,playable:false,shown:10,target:10,
+window.__ld={done:false,playable:false,shown:0,target:0,
  _tick:function(){var self=this;if(this._raf)return;
   var step=function(){self._raf=null;
    if(self.shown<self.target){self.shown=Math.min(self.target,self.shown+Math.max(4,(self.target-self.shown)*.55));
@@ -1465,7 +1481,7 @@ window.__ld={done:false,playable:false,shown:10,target:10,
     if(b)b.style.width=p+'%';if(n)n.textContent=p+'%';
     if(self.shown<self.target)self._raf=requestAnimationFrame(step)}};
   this._raf=requestAnimationFrame(step)},
- set:function(pct,text){this.target=Math.max(10,Math.min(100,pct));this._tick();
+ set:function(pct,text){this.target=Math.max(0,Math.min(100,pct));this._tick();
   var t=document.getElementById('ldText');if(t&&text)t.textContent=text},
  mini:function(){this.playable=true;var l=document.getElementById('loader');if(l&&!this.done)l.classList.add('mini')},
  _finishAt:0,_frames:0,_faded:false,
@@ -1484,7 +1500,7 @@ window.__ld={done:false,playable:false,shown:10,target:10,
   var b=document.getElementById('ldBar'),n=document.getElementById('ldPct'),t=document.getElementById('ldText');
   if(b)b.style.width='100%';if(n)n.textContent='100%';if(t)t.textContent='加载完成，开门进屋！';
   this.requestFinish(450)},
- finishFrozen:function(pct,text){this.shown=Math.min(99,Math.max(10,pct));this.target=this.shown;
+ finishFrozen:function(pct,text){this.shown=Math.min(99,Math.max(0,pct));this.target=this.shown;
   var b=document.getElementById('ldBar'),n=document.getElementById('ldPct'),t=document.getElementById('ldText');
   if(b)b.style.width=Math.round(this.shown)+'%';if(n)n.textContent=Math.round(this.shown)+'%';if(t&&text)t.textContent=text;
   this.requestFinish(1700)},
@@ -1507,7 +1523,7 @@ if(window.__ld)window.__ld._el=el;})();
 </script>
 <div id="app">
 <header>
-<div class="pill" title="碎片" aria-label="碎片"><svg class="curIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 9 L12 22 L4 9 Z" fill="#7fb8a4"/><path d="M12 2 L16 9 L12 22 L8 9 Z" fill="#a8d8c4"/><path d="M4 9 H20" stroke="#4a7a68" stroke-width="1.4" fill="none"/></svg><span id="frag">0</span></div><div class="pill" title="金币" aria-label="金币"><svg class="curIco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2b84b"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#c98a2d" stroke-width="1.6"/><path d="M9 8 L12 12 L15 8 M12 12 V16 M9.5 13.5 H14.5" stroke="#a86e1c" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span id="coin">0</span></div><button class="hbtn" id="btnProfile" title="我的档案"></button><button class="hbtn" id="btnSignin">签到</button><span id="saveHint"></span>
+<div class="pill" title="碎片" aria-label="碎片"><svg class="curIco" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L20 9 L12 22 L4 9 Z" fill="#7fb8a4"/><path d="M12 2 L16 9 L12 22 L8 9 Z" fill="#a8d8c4"/><path d="M4 9 H20" stroke="#4a7a68" stroke-width="1.4" fill="none"/></svg><span id="frag">0</span></div><div class="pill" title="金币" aria-label="金币"><svg class="curIco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2b84b"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#c98a2d" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#a86e1c">金</text></svg><span id="coin">0</span></div><button class="hbtn" id="btnProfile" title="我的档案"></button><button class="hbtn" id="btnSignin">签到</button><span id="saveHint"></span>
 <div class="sp"></div>
 <button class="hbtn" id="btnHome">我的房间</button>
 <button class="hbtn" id="btnDoor">开门进屋</button>
@@ -1558,12 +1574,12 @@ if(window.__ld)window.__ld._el=el;})();
 <div id="hallPrev"><div class="hpBox"><img id="hpImg"><h3 id="hpName"></h3><p id="hpInfo"></p>
 <div class="hpBtns" id="hpBtns"></div></div></div>
 <div id="toast"></div>
-<div id="undoToast"><span id="undoMsg"></span><button id="undoBtn">撤销</button></div>
+<div id="undoToast"><span id="undoMsg"></span><button id="undoBtn">恢复删除</button></div>
 <div id="modal"><div class="box"><h2 id="mTitle"></h2><div id="mBody"></div><div id="mBtns"></div></div></div>
 <div id="rotateGuide"><div class="rgBox"><div class="rgPhone"><div class="rgScreen"></div></div>
 <h2>把手机横过来</h2>
-<p>这台手机不让网页自己转横屏（iPhone、微信/抖音里常见），手动横过来就能玩横屏版，转过去这个提示会自动消失。</p>
-<p class="rgTip">横过来没反应？检查方向锁定：iPhone 下拉控制中心关掉「方向锁定」，安卓下拉栏打开「自动旋转」。在微信/抖音里打开的，点右上角用浏览器打开再试。</p>
+<p id="rgMain">手动把手机横过来就能玩横屏版，转过去提示会自动消失。</p>
+<p class="rgTip" id="rgTip">没反应？检查手机的方向锁定/自动旋转开关。</p>
 <button id="rgClose">先竖屏玩</button></div></div>
 <script>
 (function(){if(window.THREE&&window.THREE.WebGLRenderer)return;
@@ -6315,18 +6331,18 @@ function placeArrived(){if(!desiredLayout)return;const _wasComplete=placedIdx.si
   if(layoutLoadPending&&playableEntered)toast('家具搬齐了，房间摆好了');layoutLoadPending=false;
   if(mode==='home'&&typeof persistLayout==='function')persistLayout()}}
 function catalogLoadTotal(){return CATALOG.filter(c=>c.cat!=='自定义').length}
-function stageText(n,total){var r=n/Math.max(1,total||coreTotal||1);return r<.25?'正在刷墙':r<.55?'正在搬家具':r<.85?'正在摆小物件':'正在开门'}
+function stageText(n,total){if(!total)return'正在准备房间';if(n>=total)return'家具搬齐了';return'正在搬家具进房间'}
 // 真·按需加载: 启动只解析核心件(desiredLayout 摆放件 + S.unlocked 已拥有件),
 // 其余商城件保持 idle 不解析、不常驻 proto; 购买/摆放/套模板/恢复快照/进邻居屋时才触发。
-let coreSet=new Set(),coreTotal=0,coreLoaded=0,coreFailed=0,playableEntered=false;
+let coreSet=new Set(),coreTotal=0,coreLoaded=0,coreFailed=0,playableEntered=false,layoutKinds=new Set(),loadFinished=false;
 const loadState={};CATALOG.forEach((c,i)=>loadState[c.id]={status:'idle',pct:0,boosted:false,retries:0,startedAt:0,queuedSince:0,basePct:0,finishAt:0,finishFrom:0,rate:.72+((i*37)%10)/18,est:350+ASSETS[c.id].glb.length/1024*5});
 function loadStats(){const st={catalogTotal:catalogLoadTotal(),coreTotal,coreLoaded,coreFailed,parsed:0,idle:0,queued:0,loading:0,finishing:0,failed:0,queue:loadQueue.length,inFlight,playable:playableEntered,done:!!(window.__ld&&__ld.done)};
  CATALOG.forEach(c=>{if(c.cat==='自定义')return;if(proto[c.id])st.parsed++;const s2=loadState[c.id]&&loadState[c.id].status;
   if(s2==='idle')st.idle++;else if(s2==='queued'||s2==='retry')st.queued++;else if(s2==='loading')st.loading++;else if(s2==='finishing')st.finishing++;else if(s2==='failed')st.failed++});return st}
 let loadRingTimer=null,ringRenderTimer=null,ringLastT=0;
-function ringLabel(st){return st.status==='idle'?'未加载':st.status==='queued'?'排队中':st.status==='failed'?'失败·点重试':st.status==='retry'?'自动重试中':st.status==='done'?'搬到了':'加载中'}
+function ringLabel(st){return st.status==='idle'?'还没搬':st.status==='queued'?'排队搬运':st.status==='failed'?'没搬成·点重试':st.status==='retry'?'重新搬运中':st.status==='done'?'搬到了':'搬运中'}
 function ringHTML(item){const st=loadState[item.id];if(!st||proto[item.id]&&st.status==='done')return '';
- if(st.status==='idle')return `<div class="loadring idle" data-ring="${item.id}"><span class="idleTag">未加载·点我搬</span></div>`; // 未请求不画假进度环
+ if(st.status==='idle')return `<div class="loadring idle" data-ring="${item.id}"><span class="idleTag">还没搬·点我搬</span></div>`; // 未请求不画假进度环
  const off=(163.36*(1-st.pct/100)).toFixed(1);
  return `<div class="loadring ${st.status}${st.boosted?' boosted':''}" data-ring="${item.id}"><svg viewBox="0 0 60 60"><circle class="ring-track" cx="30" cy="30" r="26"/><circle class="ring-bar" cx="30" cy="30" r="26" style="stroke-dashoffset:${off}"/></svg><span class="pct">${Math.max(1,Math.min(100,Math.floor(st.pct)))}%</span><span class="st">${ringLabel(st)}</span></div>`}
 function loadTagHTML(item,own){const st=loadState[item.id];if(!st||proto[item.id])return '';
@@ -6341,7 +6357,7 @@ function updateLoadRings(){document.querySelectorAll('[data-ring]').forEach(el=>
  const lab=el.querySelector('.st');if(lab)lab.textContent=ringLabel(st)});
  document.querySelectorAll('[data-loadtag]').forEach(el=>{const id=el.dataset.loadtag,st=loadState[id];if(!st||proto[id]){el.remove();return}
   el.className='loadTag'+(st.status==='failed'?' failed':'');
-  el.textContent=st.status==='idle'?'未加载':st.status==='failed'?'加载失败·点开重试':'加载中 '+Math.max(1,Math.min(99,Math.floor(st.pct)))+'%'})}
+  el.textContent=st.status==='idle'?'还没搬':st.status==='failed'?'没搬成·点开重试':'搬运中 '+Math.max(1,Math.min(99,Math.floor(st.pct)))+'%'})}
 // Per-card progress: starts at 1%, queued creeps to 12%, loading interpolates
 // by elapsed time vs asset-size estimate capped at 95%; only a real parse
 // success lets it sweep smoothly to 100%. Failures freeze below 100%.
@@ -6365,16 +6381,23 @@ const loadQueue=[],loadStarted=new Set(),pendingPlace=[];
 let inFlight=0;
 // 启动进度只统计核心件: 10%(引擎就绪)->99% 随核心件真实解析数动态涨,
 // 全部成功才扫到 100%; 有核心件最终失败则冻结在真实百分比,不假 100%。
-function loadPct(){return coreTotal?Math.min(99,10+coreLoaded/coreTotal*90):99}
-function loadProgress(item){if(playableEntered)return;__ld.set(loadPct(),stageText(coreLoaded,coreTotal)+' · '+(item?item.name:'')+'（'+coreLoaded+'/'+coreTotal+'）')}
-function checkPlayable(){if(playableEntered||coreLoaded+coreFailed<coreTotal)return;playableEntered=true;
- __playableAt=performance.now();resize();camUpdate();
- setTimeout(()=>{try{renderCards();renderMap()}catch(e){}},60); // 背包/地图DOM等可玩后再建, 不堵加载进度绘制
+function loadPct(){return coreTotal?Math.min(99,Math.round(coreLoaded/coreTotal*100)):99} // 真实进度:已搬家具/需搬家具,不预填假百分比
+function loadProgress(item){__ld.set(loadPct(),stageText(coreLoaded,coreTotal)+(item?' · '+item.name:'')+'（'+coreLoaded+'/'+coreTotal+' 件）')}
+function layoutReady(){return [...layoutKinds].every(id=>proto[id]||loadState[id].status==='failed')}
+function checkPlayable(){
+ // 首屏先出可玩房间:屋里摆着的家具到齐就开门,背包其余家具后台继续搬,进度条缩小显示真实件数
+ if(!playableEntered&&layoutReady()){playableEntered=true;__ld.playable=true;
+  __playableAt=performance.now();resize();camUpdate();
+  setTimeout(()=>{try{renderCards();renderMap()}catch(e){}},60);
+  if(coreLoaded+coreFailed<coreTotal){__ld.mini();loadProgress(null);
+   toast('房间可以玩了！背包里的家具还在后台搬，搬好就能摆')}}
+ if(loadFinished||coreLoaded+coreFailed<coreTotal)return;loadFinished=true;
+ if(!playableEntered){playableEntered=true;__ld.playable=true;__playableAt=performance.now();resize();camUpdate();
+  setTimeout(()=>{try{renderCards();renderMap()}catch(e){}},60)}
  if(coreFailed){__ld.finishFrozen(loadPct(),'有 '+coreFailed+' 件家具没搬进来，其余可正常玩');
-  toast('有 '+coreFailed+' 件家具没加载出来（'+loadFailed.join('、')+'），其余可正常玩，点背包卡片可重试')}
- else{__ld.playable=true;__ld.set(100,'正在开门 · 家具搬好了（'+coreTotal+'/'+coreTotal+'）');
-  __ld.finish();
-  toast('可以玩了！家里和背包的家具已搬好，商城新品点开再搬，不占运行')}}
+  toast('有 '+coreFailed+' 件家具没搬进来（'+loadFailed.join('、')+'），其余可正常玩，点背包卡片可重试')}
+ else{__ld.set(100,'家具搬齐了（'+coreTotal+'/'+coreTotal+' 件）');__ld.finish();
+  if(coreTotal>layoutKinds.size)toast('背包家具也搬齐了，可以随便摆了')}}
 function pumpLoad(){const limit=playableEntered?3:4;
  while(inFlight<limit&&loadQueue.length){const item=loadQueue.shift();if(loadStarted.has(item.id)||proto[item.id])continue;startLoad(item)}}
 // 请求加载一件: idle->queued(受并发上限), failed->重试, 已在队列可插队。
@@ -6452,6 +6475,7 @@ function startLoading(){
  [...(desiredLayout||[]).map(a=>a[0]),...S.unlocked].forEach(id=>{if(!seen.has(id)){seen.add(id);coreIds.push(id)}});
  const coreItems=coreIds.map(id=>CATALOG.find(c=>c.id===id&&c.cat!=='自定义')).filter(Boolean);
  coreSet=new Set(coreItems.map(c=>c.id));coreTotal=coreSet.size;coreLoaded=0;coreFailed=0;
+ layoutKinds=new Set((desiredLayout||[]).map(a=>a[0]).filter(id=>coreSet.has(id)));
  coreItems.forEach(item=>queueLoad(item,false));
  loadProgress(coreItems[0]);tickLoadRings();
  if(!coreTotal)checkPlayable()}
@@ -6876,7 +6900,11 @@ function applyDockCollapsed(animate){const dock=$('dock'),c=!!S.dockCollapsed,st
 $('dockToggle').onclick=()=>{S.dockCollapsed=S.dockCollapsed?0:1;save();applyDockCollapsed(true);if($('app').classList.contains('immersive'))mobileFocusDockRestore=!!S.dockCollapsed};
 // 横屏按钮:全屏+锁定横屏(安卓/TapTap可用),不支持的设备提示手动旋转;横屏时点它退出锁定
 function refreshLandscapeBtn(){const b=$('btnLandscape');if(!b)return;const land=innerWidth>=innerHeight,desk=(innerWidth>=1024&&innerHeight>=600&&!matchMedia('(pointer:coarse)').matches);if(desk){const fs=!!document.fullscreenElement;b.textContent=fs?'退出全屏':'全屏';b.title=fs?'退出全屏':'全屏游玩';b.setAttribute('aria-pressed',String(fs));b.classList.toggle('on',fs);return}b.textContent=land?'竖屏':'横屏';b.title=land?'退出横屏锁定':'横屏全屏游玩';b.setAttribute('aria-pressed',String(land));b.classList.toggle('on',land)}
-function showRotateGuide(){if(innerWidth<innerHeight)$('rotateGuide').classList.add('show')}
+function showRotateGuide(){if(innerWidth>=innerHeight)return;const ua=navigator.userAgent||'';
+ const inApp=/MicroMessenger|aweme|Bytedance|Toutiao/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua);
+ $('rgMain').textContent=inApp?'当前 App 里网页转不了横屏：点右上角用浏览器打开，再横过来。':'手动把手机横过来就能玩横屏版，转过去提示会自动消失。';
+ $('rgTip').textContent=inApp?'也可以先竖屏玩，功能都一样。':ios?'没反应？下拉控制中心，关掉「方向锁定」。':'没反应？下拉通知栏，打开「自动旋转」。';
+ $('rotateGuide').classList.add('show')}
 function hideRotateGuide(){$('rotateGuide').classList.remove('show')}
 $('rgClose').onclick=hideRotateGuide;
 addEventListener('resize',()=>{if(innerWidth>=innerHeight)hideRotateGuide()});
@@ -7001,7 +7029,16 @@ function applyLayoutType(type,quiet,area){
  if(tab==='墙面地板'||tab==='模板')renderCards();save();
  if(!quiet)toast('已切换'+layoutName(mg.type)+' '+mg.area+'㎡'+(mg.type==='single'?'':'，家具拖过门洞进各房间'));
  srvSyncHouseSoon()}
+function autoBackupLayout(why){if(mode!=='home')return;const lay=layoutData();if(!lay.length)return;
+ S.autoBackup={layout:lay,layoutType:S.layoutType,area:S.area,wall:S.wall,floor:S.floor,ts:Date.now(),why:why||''};save()}
+function restoreAutoBackup(){const b=S.autoBackup;if(!b||!b.layout)return;
+ const mg=migrateLayoutArea(b.layoutType,b.area);
+ if(S.layoutType!==mg.type||S.area!==mg.area)applyLayoutType(mg.type,true,mg.area);
+ S.wall=b.wall;S.floor=b.floor;applyRoomStyle();
+ const miss=applyLayout(b.layout.map(a=>normEntry([...a])),false,true);
+ persistLayout();renderCards();toast(miss?'正在把套用前的布置搬回来，好了自动摆齐':'已恢复套用前的布置')}
 function applyTemplateNow(name){ // 只剩客厅样板房装扮,默认送:免费套用并补齐拥有数量
+ autoBackupLayout('套用样板房前');
  const need={};TEMPLATES['温馨'].forEach(a=>need[a[0]]=(need[a[0]]||0)+1);
  Object.entries(need).forEach(([id,n])=>{if(!S.unlocked.includes(id))S.unlocked.push(id);
   if(bagCount(id)<n)S.counts[id]=n});
@@ -7009,19 +7046,23 @@ function applyTemplateNow(name){ // 只剩客厅样板房装扮,默认送:免费
  applyTplStyle('温馨');syncPlan();const _miss=applyLayout(TEMPLATES['温馨'].map(a=>normEntry(a)),true,true);
  persistLayout();renderCards();toast(_miss?'客厅样板房正在搬 '+_miss+' 种家具，好了自动摆齐':'客厅样板房已套用（墙面/地板/窗帘/灯光已切换）')}
 function applyEmptyLayout(type,area){
+ autoBackupLayout('套用空户型前');
  applyLayoutType(type,true,area);
  applyLayout([],false);desiredLayout=[];S.layout=[];heroDecor.visible=false;
  persistLayout();renderCards();save();
- toast(layoutName(type)+' '+area+'㎡ 空房已套用，家具都在背包里，点房间按钮放大逐间布置')}
+ toast(layoutName(type)+' '+area+'㎡ 空房已套用，家具都在背包里；套用前的布置已自动备份，在「模板」页可恢复')}
 function layoutRoomSummary(type,area){const L=layoutDef(type);
  return Object.entries(L.rooms).map(([k,r])=>{const d=roomDims(type,k,area);return r.name+' '+d.w+'×'+d.d+'m'}).join(' · ')}
 function openLayoutTemplate(type){if(mode!=='home'){toast('先回我的房间');return}
  const L=layoutDef(type);
+ const curTier=L.tiers.includes(S.area)?S.area:L.tiers[Math.floor(L.tiers.length/2)];
  const desc=type==='single'
-  ?'整套样板房装扮，免费一键套用（会摆满房间）。先选面积：'
-  :'空户型，不带装扮。套用会清空当前摆放（家具保留在背包），先选面积：';
- modal(L.name,desc+'<div style="margin-top:8px;font-size:13px;line-height:1.7;color:#7a5a34">'
-  +L.tiers.map(a=>{const c=layoutTier(type,a);return '<b>'+a+'㎡</b>（'+c.w+'×'+c.d+'m）'+layoutRoomSummary(type,a)}).join('<br>')+'</div>',
+  ?'整套样板房装扮，免费一键套用。<b>会切到单间户型</b>'+(S.layoutType!=='single'?'（你现在是'+layoutName(S.layoutType)+'）':'')+'并替换当前摆放；套用前会自动备份现在的布置，可在「模板」页恢复。先选面积：'
+  :'空户型，不带装扮。<b>套用会切户型并清空当前摆放</b>（家具保留在背包）；套用前会自动备份现在的布置，可在「模板」页恢复。先选面积：';
+ const tierLine=a=>{const c=layoutTier(type,a);return '<b>'+a+'㎡</b>（'+c.w+'×'+c.d+'m）'+layoutRoomSummary(type,a)};
+ modal(L.name,desc+'<div style="margin-top:8px;font-size:13px;line-height:1.7;color:#7a5a34">当前档 '+tierLine(curTier)+'</div>'
+  +'<details class="tplSizes"><summary>看其他面积的尺寸</summary>'
+  +L.tiers.filter(a=>a!==curTier).map(tierLine).join('<br>')+'</details>',
   L.tiers.map(a=>[a+'㎡ 套用',()=>{if(type==='single'){applyLayoutType('single',true,a);applyTemplateNow('温馨')}else applyEmptyLayout(type,a)}])
    .concat([['取消',null,true]]))}
 function tplPayShort(name,pay,total){const have=pay==='coin'?S.coin:S.frag,unit=pay==='coin'?'金币':'碎片';
@@ -7382,7 +7423,7 @@ function registerCustomItem(ci,autoPlace,prebuilt){
   buildPhotoRelief(ci,targetH,null,ci.aiMask?{mask:ci.aiMask,depth:ci.aiDepth}:null).then(finish).catch(e=>{
    console.warn('深度浮雕生成失败，降级平面立牌',e&&e.message);
    ci.mode='standee';finish(buildPhotoStandee(ci,targetH));
-   toast('深度浮雕生成失败，已降级为平面立牌');
+   toast('照片做成立体有点难，先做成平面摆件');
   });
   return;
  }
@@ -7467,7 +7508,7 @@ function openPhotoTo3D(){
      try{wrap=await buildPhotoRelief(ci,hMap[ci.sizeCat]||.35,report,ai)}
      catch(e){console.warn('深度浮雕生成失败，降级平面立牌',e&&e.message);
       ci.mode='standee';wrap=buildPhotoStandee(ci,hMap[ci.sizeCat]||.35);
-      report(96,'浮雕失败，降级平面立牌');toast('深度浮雕生成失败，已降级为平面立牌')}
+      report(96,'浮雕失败，降级平面立牌');toast('照片做成立体有点难，先做成平面摆件')}
      report(97,'保存到背包');
      S.customItems=(S.customItems||[]).filter(x=>x.id!==ci.id);S.customItems.push(ci);
      if(S.customItems.length>20)S.customItems=S.customItems.slice(-20);
@@ -7554,20 +7595,26 @@ function openBagRemove(item){
    ['取消',null,true]]);
 }
   owned.forEach(item=>{const inRoom=placed.filter(o=>o.userData.id===item.id).length;
-  card(`<div class="thumbwrap"><img src="${ASSETS[item.id].thumb}">${ringHTML(item)}</div><span class="qty">×${bagCount(item.id)}</span><button class="bagDel" title="销毁/置换">×</button><b>${item.name}</b><small>${inRoom?'已摆 '+inRoom+' 件':proto[item.id]?'点我摆放':loadState[item.id].status==='failed'?'加载失败·点我重试':'未加载·点我搬进房间'}</small>`,
-  ()=>{if(mode!=='home'){toast('先回我的房间再摆家具');return}
-   if(bagFull(item.id)){toast(item.name+'已摆满背包数量 ×'+bagCount(item.id)+'，去商城再买一件');return}
+  const ownN=bagCount(item.id),canPlace=Math.max(0,ownN-inRoom-pendingPlace.filter(x=>x===item.id).length);
+  const placeFn=()=>{if(mode!=='home'){toast('先回我的房间再摆家具');return}
+   if(bagFull(item.id)){toast(item.name+'拥有 '+ownN+' 件、已摆 '+inRoom+' 件，摆满了，去商城再买一件');return}
    if(!proto[item.id]){const wasFailed=loadState[item.id].status==='failed';queuePendingPlace(item.id);boostLoad(item.id);toast(wasFailed?'重新搬运'+item.name+'，好了自动摆进房间':'正在优先搬'+item.name+'，好了自动摆进房间');return}
    const o=planPlace(item.id,0,0);
-   if(o){o.userData.locked=false;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();focusPlaced(o);toast(item.name+' 已放进房间，可直接拖动调整')}});
-  const el=$('cards').lastElementChild,db=el&&el.querySelector('.bagDel');if(db)db.onclick=e=>{e.stopPropagation();openBagRemove(item)}})}
+   if(o){o.userData.locked=false;placed.push(o);select(o);heroDecor.visible=false;persistLayout();renderCards();focusPlaced(o);toast(item.name+' 已放进房间，可直接拖动调整')}};
+  card(`<div class="thumbwrap"><img src="${ASSETS[item.id].thumb}">${ringHTML(item)}</div><span class="qty">拥有×${ownN}</span><button class="bagDel" title="销毁/置换">×</button><b>${item.name}</b><small>已摆 ${inRoom} 件 · 还可摆 ${canPlace} 件</small><button class="bagPlaceBtn" ${canPlace?'':'disabled'}>${canPlace?'摆放':'已摆满'}</button>`,
+  placeFn);
+  const el=$('cards').lastElementChild,db=el&&el.querySelector('.bagDel');if(db)db.onclick=e=>{e.stopPropagation();openBagRemove(item)};
+  const pb=el&&el.querySelector('.bagPlaceBtn');if(pb)pb.onclick=e=>{e.stopPropagation();placeFn()}})}
  else if(tab==='模板'){
   const m=tplMissing('温馨');
-  card(`<img src="${TPL_THUMBS['温馨']}"><b>客厅样板房</b><small>${TEMPLATES['温馨'].length}件 · 60/80/100㎡ · 免费一键套用</small>`,
+  if(S.autoBackup&&S.autoBackup.layout&&S.autoBackup.layout.length)
+   card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#dff0d8,#a9d19c);display:flex;align-items:center;justify-content:center;font-size:26px">↩️</div><b>恢复套用前布置</b><small>${S.autoBackup.layout.length}件 · ${esc(S.autoBackup.why||'自动备份')}</small>`,
+    restoreAutoBackup);
+  card(`<img src="${TPL_THUMBS['温馨']}"><b>客厅样板房</b><small>${TEMPLATES['温馨'].length}件 · 切单间户型 · 免费套用（先自动备份）</small>`,
    ()=>openLayoutTemplate('single'));
-  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three')}</div><b>三室一厅一厨一卫</b><small>90/110/135㎡</small>`,
+  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three')}</div><b>三室一厅一厨一卫</b><small>90/110/135㎡ · 套用会清空当前摆放</small>`,
    ()=>openLayoutTemplate('three'));
-  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three2')}</div><b>三室两厅一厨一卫</b><small>110/135/160㎡</small>`,
+  card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three2')}</div><b>三室两厅一厨一卫</b><small>110/135/160㎡ · 套用会清空当前摆放</small>`,
    ()=>openLayoutTemplate('three2'))}
  else if(tab==='墙面地板'){
   // 面积只在左上角下拉切换（#areaBadge），户型只在模板页选；墙面地板页只留墙面/地板更换（用户 2026-12-24 两次截图反馈）
@@ -7581,13 +7628,16 @@ function openBagRemove(item){
  else if(tab==='快照'){renderSnapCards()}
  else{
   S.piggy=S.piggy||{coin:0,frag:0};
+  cardGroup('领奖励');
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffe9c9,#f2c879);display:flex;align-items:center;justify-content:center;font-size:28px">📅</div><b>每日签到</b><small>${signinClaimedToday()?'今天已签，明天接着签':'今天还没签，有奖励可领'}</small>`,openSignin);
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#dff0d8,#a9d19c);display:flex;align-items:center;justify-content:center;font-size:28px">📋</div><b>每日任务</b><small>领碎片+金币+探索点</small>`,tasks);
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#fce3b6,#e8b95b);display:flex;align-items:center;justify-content:center;font-size:28px">🐷</div><b>挂机存钱罐</b><small>${piggyReady()&&S.piggy.coin>0?('可领 '+S.piggy.coin+' 金币！'):'在线攒钱 · 每5分钟可领一次'}</small>`,openPiggy);
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffd6d6,#f29b9b);display:flex;align-items:center;justify-content:center;font-size:28px">🎬</div><b>看广告领币</b><small>+80金币 +3碎片(今日${(S.tasks&&S.tasks.ad)||0}/3)</small>`,watchAd);
+  cardGroup('玩法');
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffe2b8,#f5b064);display:flex;align-items:center;justify-content:center;font-size:28px">🎁</div><b>扭蛋抽奖</b><small>50金币/抽 · 15%打砸卡(现${S.smashCards||0}张)</small>`,openGachaModal);
   card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffd6d6,#f29b9b);display:flex;align-items:center;justify-content:center;font-size:28px">🏆</div><b>房间评分炫耀卡</b><small>${roomScore().score}分 · ${roomScore().grade} · 生成分享卡</small>`,openShareCard);
   card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffe3d6,#ffc9a8);display:flex;align-items:center;justify-content:center;font-size:28px">📕</div><b>邻里恩怨簿</b><small>记仇复仇 · 悬赏联动</small>`,openGrudge);
-  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffe0d6,#ffb59d);display:flex;align-items:center;justify-content:center;font-size:28px">🧧</div><b>春节限定</b><small>节日悬赏房 · 三倍战利品</small>`,openSpringEvent);
-  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffe2b8,#f5b064);display:flex;align-items:center;justify-content:center;font-size:28px">🎁</div><b>扭蛋抽奖</b><small>50金币/抽 · 15%打砸卡(现${S.smashCards||0}张)</small>`,openGachaModal);
-  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#dff0d8,#a9d19c);display:flex;align-items:center;justify-content:center;font-size:28px">📋</div><b>每日任务</b><small>领碎片+金币+探索点</small>`,tasks);
-  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffd6d6,#f29b9b);display:flex;align-items:center;justify-content:center;font-size:28px">🎬</div><b>看广告领币</b><small>+300金币 +8碎片(今日${(S.tasks&&S.tasks.ad)||0}/8)</small>`,watchAd);
-  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#fce3b6,#e8b95b);display:flex;align-items:center;justify-content:center;font-size:28px">🐷</div><b>挂机存钱罐</b><small>${S.piggy.coin>0?('可领 '+S.piggy.coin+' 金币！'):'每30秒自动攒钱'}</small>`,openPiggy)}
+  card(`<div style="height:58px;border-radius:9px;background:linear-gradient(135deg,#ffe0d6,#ffb59d);display:flex;align-items:center;justify-content:center;font-size:28px">🧧</div><b>春节限定</b><small>节日悬赏房 · 三倍战利品</small>`,openSpringEvent)}
 }
 
 // ---------- 家具商城(原家具大厅升级) ----------
@@ -7596,6 +7646,10 @@ function dealOf(item){const h=hashStr(item.id+today());if(h%5!==0)return null;
  return{off:7,frag:Math.max(1,Math.round(item.cost*.7)),coin:Math.max(10,Math.round((item.coin||item.cost*19)*.7))}}
 function priceOf(item){const d=dealOf(item);
  return d?{frag:d.frag,coin:d.coin,deal:d}:{frag:item.cost,coin:item.coin||item.cost*19,deal:null}}
+// 双币等值:1碎片≈19金币(定价即按此折算);推荐用相对更宽裕的那种付
+function payAdvice(pr){const fCov=pr.frag?S.frag/pr.frag:0,cCov=pr.coin?S.coin/pr.coin:0;
+ const rec=fCov>=cCov?'frag':'coin';
+ return{rec,text:'1 碎片 ≈ 19 金币，两种价等值；你现在碎片 '+S.frag+' / 金币 '+S.coin+'，推荐用'+(rec==='frag'?'碎片':'金币')+'付（更宽裕）'}}
 const SMASH_TIERS=[
  {lvl:1,name:'铜锤卡',icon:'🥉',maxVal:10000,price:500,desc:'可突破 ≤1万 金币房屋'},
  {lvl:2,name:'银锤卡',icon:'🥈',maxVal:100000,price:3000,desc:'可突破 ≤10万 金币房屋'},
@@ -7625,23 +7679,26 @@ async function buySmashCard(lvl){
  toast(`购买成功！获得 ${tier.icon}${tier.name} ×1（现有 ${t[lvl]} 张）`);
  if($('hall').classList.contains('open'))renderHall();
 }
-const HALL_CATS=['全部','春节','衣物','餐食','日用','出行','厨卫','打砸卡','客厅','卧室','餐厨','收纳','照明','装饰','宠物','运动','电竞'];
+const HALL_CATS=['全部','客厅','卧室','餐厨','厨卫','收纳','照明','装饰','宠物','运动','电竞','日用','出行','衣物','餐食','春节','打砸卡'];
 let hallCat='全部',hallItem=null;
 function openHall(){$('hall').classList.add('open');
  const now=new Date(),mid=new Date(now);mid.setHours(24,0,0,0);
  const hrs=Math.max(1,Math.round((mid-now)/3600000));
- $('mallBanner').innerHTML=`<span>限时折扣 · 今日精选 7 折</span><span style="font-weight:400;font-size:12px">距结束约 ${hrs} 小时 · 新品上架 ${NEW_IDS.length} 件 · 双币购买，买完自动入背包</span>`;
+ const dealN=CATALOG.filter(c=>c.cat!=='自定义'&&dealOf(c)).length,totalN=CATALOG.filter(c=>c.cat!=='自定义').length;
+ $('mallBanner').innerHTML=`<span>今日 7 折 ${dealN} 件</span><span style="font-weight:400;font-size:12px">距结束约 ${hrs} 小时 · 共 ${totalN} 件家具 · 1 碎片 ≈ 19 金币，推荐用更宽裕的那种付</span>`;
  renderHallCats();renderHall()}
 function closeHall(){$('hall').classList.remove('open');$('hallPrev').classList.remove('open')}
 function renderHallCats(){$('hallCats').innerHTML='';HALL_CATS.forEach(c=>{const b=document.createElement('button');
  b.className='hcat'+(hallCat===c?' on':'');b.textContent=c;b.onclick=()=>{hallCat=c;renderHallCats();renderHall()};$('hallCats').appendChild(b)})}
-function renderHall(){$('hallRes').textContent='碎片 '+S.frag+' · 金币 '+S.coin+' · 已拥有 '+S.unlocked.length+'/'+CATALOG.length+' 件';
+function renderHall(){$('hallRes').textContent='碎片 '+S.frag+' · 金币 '+S.coin+' · 已拥有 '+S.unlocked.length+' 件';
  const q=($('hallSearch').value||'').trim(),sort=$('hallSort').value;
  let list=CATALOG.filter(c=>c.cat!=='自定义'&&(hallCat==='全部'||c.cat===hallCat)&&(!q||c.name.includes(q)||c.cat.includes(q)));
  if(sort==='coinAsc')list.sort((a,b)=>priceOf(a).coin-priceOf(b).coin);else if(sort==='coinDesc')list.sort((a,b)=>priceOf(b).coin-priceOf(a).coin);
  else if(sort==='fragAsc')list.sort((a,b)=>priceOf(a).frag-priceOf(b).frag);else if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'zh'));
+ else if(hallCat==='全部'&&!q){const rank=c=>{const i=HALL_CATS.indexOf(c);return i<0?99:i};
+  list.sort((a,b)=>rank(a.cat)-rank(b.cat)||((dealOf(b)?1:0)-(dealOf(a)?1:0)))} // 家具优先,春节货靠后,不占首屏
  const g=$('hallGrid');g.innerHTML='';
- if((hallCat==='全部'||hallCat==='打砸卡')&&(!q||'打砸卡铜锤银锤金锤钻锤'.includes(q))){
+ if(hallCat==='打砸卡'&&(!q||'打砸卡铜锤银锤金锤钻锤'.includes(q))){
   const tiers=ensureCardTiers();
   SMASH_TIERS.forEach(tr=>{
    const d=document.createElement('div');d.className='hcard';
@@ -7656,11 +7713,11 @@ function renderHall(){$('hallRes').textContent='碎片 '+S.frag+' · 金币 '+S.
  if(hallCat==='打砸卡')return;
  if(!list.length&&!g.children.length){g.innerHTML='<div id="hallEmpty">没找到这种家具，换个关键词试试</div>';return}
  list.forEach(item=>{const own=S.unlocked.includes(item.id);const pr=priceOf(item);const d=document.createElement('div');d.className='hcard';d.dataset.id=item.id;
-  d.innerHTML=`<span class="catTag">${item.cat}</span>${own?'<span class="own">已拥有 ×'+bagCount(item.id)+'</span>':''}${pr.deal?'<span class="deal">限时7折</span>':''}${NEW_IDS.includes(item.id)?'<span class="newTag">新品</span>':''}${loadTagHTML(item,own)}<img src="${ASSETS[item.id].thumb}"><b>${item.name}</b><small>${own?(proto[item.id]?'点开可直接摆放':'已拥有 · 点开摆放时加载'):'未拥有 · 买完入背包'}</small><div class="price">${pr.deal?`<s>${item.cost} 碎片</s> `:''}${pr.frag} 碎片 或 ${pr.coin} 金币</div>`;
+  d.innerHTML=`<span class="catTag">${item.cat}</span>${own?'<span class="own">已拥有 ×'+bagCount(item.id)+'</span>':''}${pr.deal?'<span class="deal">限时7折</span>':''}${NEW_IDS.includes(item.id)?'<span class="newTag">新品</span>':''}${loadTagHTML(item,own)}<img src="${ASSETS[item.id].thumb}"><b>${item.name}</b><small>${own?(proto[item.id]?'点开可直接摆放':'已拥有 · 点开摆放时加载'):'未拥有 · 买完入背包'}</small><div class="price">${pr.deal?`<s>原价 ${item.cost} 碎片/${item.coin||item.cost*19} 金币</s><br>现价 `:''}${pr.frag} 碎片 或 ${pr.coin} 金币 <span class="payRec">推荐${payAdvice(pr).rec==='frag'?'碎片':'金币'}</span></div>`;
   d.onclick=()=>hallPreview(item);g.appendChild(d)})}
 function hallPreview(item){hallItem=item;const own=S.unlocked.includes(item.id);const pr=priceOf(item);
  $('hpImg').src=ASSETS[item.id].thumb;$('hpName').textContent=item.name+(NEW_IDS.includes(item.id)?' · 新品':'');
- $('hpInfo').textContent=item.cat+' · '+(own?'已拥有 ×'+bagCount(item.id)+'，可直接摆进房间':(pr.deal?'限时7折 ':'')+pr.frag+' 碎片 或 '+pr.coin+' 金币')+(proto[item.id]?'':loadState[item.id].status==='failed'?' · 模型加载失败，点摆放重试':loadState[item.id].status==='idle'?' · 模型未加载，摆放时自动搬':' · 模型加载中，好了自动摆')+' · 你有碎片 '+S.frag+' / 金币 '+S.coin;
+ $('hpInfo').textContent=item.cat+' · '+(own?'已拥有 ×'+bagCount(item.id)+'，可直接摆进房间':(pr.deal?'今日7折：原价 '+item.cost+' 碎片/'+(item.coin||item.cost*19)+' 金币，现价 ':'')+pr.frag+' 碎片 或 '+pr.coin+' 金币。'+payAdvice(pr).text)+(proto[item.id]?'':loadState[item.id].status==='failed'?' · 家具没搬进来，点摆放重试':loadState[item.id].status==='idle'?' · 家具还没搬到，点摆放自动搬':' · 家具搬运中，好了自动摆');
  if(item.id.startsWith('festival_')){
   const wall=festivalWall(item.id),size=PHYS[item.id].foot;
   const hint=wall?'实墙悬挂 · 宽约 '+Math.round(size[0]*100)+' cm':
@@ -7669,10 +7726,11 @@ function hallPreview(item){hallItem=item;const own=S.unlocked.includes(item.id);
  }
  const box=$('hpBtns');box.innerHTML='';
  const mk=(label,cls,fn)=>{const b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=fn;box.appendChild(b)};
+ const adv=payAdvice(pr);
  if(own){mk('摆进房间','placeBtn',()=>{closeHall();placeFromCatalog(item)});
   mk(pr.coin+' 金币再买一件','buyCoin',()=>buyItem(item,'coin'))}
- else{mk(pr.frag+' 碎片购买','buyFrag',()=>buyItem(item,'frag'));
-      mk(pr.coin+' 金币购买','buyCoin',()=>buyItem(item,'coin'))}
+ else{mk(pr.frag+' 碎片购买'+(adv.rec==='frag'?'（推荐）':''),'buyFrag',()=>buyItem(item,'frag'));
+      mk(pr.coin+' 金币购买'+(adv.rec==='coin'?'（推荐）':''),'buyCoin',()=>buyItem(item,'coin'))}
  mk('关闭','hpClose',()=>$('hallPrev').classList.remove('open'));
  $('hallPrev').classList.add('open')}
 function flyToBag(item){const img=$('hpImg');if(!img)return;const r=img.getBoundingClientRect();
@@ -7690,7 +7748,7 @@ let buyLockUntil=0;function buyItem(item,pay){if(Date.now()<buyLockUntil)return;
  if(!wasOwned)S.unlocked.push(item.id);
  S.counts[item.id]=(S.counts[item.id]||(wasOwned?1:0))+1;
  save();refreshRes();boostLoad(item.id);renderCards();renderHall();hallPreview(item);flyToBag(item);
- toast('买到了 '+item.name+'，已入背包 ×'+S.counts[item.id]+(proto[item.id]?'':'，模型正在搬，点摆进房间好了自动摆'))}
+ toast('买到了 '+item.name+'，已入背包 ×'+S.counts[item.id]+(proto[item.id]?'':'，家具正在搬，点摆进房间好了自动摆'))}
 function placeFromCatalog(item){if(mode!=='home'){toast('先回我的房间再摆家具');return}
  if(bagFull(item.id)){toast(item.name+'已摆满背包数量 ×'+bagCount(item.id)+'，可再买一件');return}
  if(!proto[item.id]){queuePendingPlace(item.id);boostLoad(item.id);toast('正在优先搬'+item.name+'，好了自动摆进房间');return}
@@ -8045,6 +8103,7 @@ function nudgeSel(dir){
 }
 function scaleSel(f){if(!selected||mode!=='home')return;if(selected.userData.locked){toast('已固定，先点解锁再缩放');return}
  const cur=selected.userData.scaleVal||1,next=Math.max(.55,Math.min(1.8,cur*f));
+ if(next===cur){toast(f>1?'已经放大到最大（180%）':'已经缩小到最小（55%）');return}
  const side=mountedSide(selected),pos=selected.position.clone();
  const edit=side?null:beginFurnitureEdit(selected);
  const resize=value=>{
@@ -8071,7 +8130,7 @@ function scaleSel(f){if(!selected||mode!=='home')return;if(selected.userData.loc
   if(!finishFurnitureEdit(edit))return
  }
  updateSelBar();persistLayout();
- toast('已缩放为 '+Math.round(next*100)+'%')}
+ toast(next>=1.8?'已放大到最大（180%）':next<=.55?'已缩小到最小（55%）':'已缩放为 '+Math.round(next*100)+'%')}
 $('scaleDown').onclick=()=>scaleSel(1/1.14);
 $('scaleUp').onclick=()=>scaleSel(1.14);
 $('rotMenuBtn').onclick=()=>setSelSub('rot');
@@ -8083,8 +8142,16 @@ $('mvR').onclick=()=>nudgeSel('r');
 let moveStepFine=false;function moveStepSize(){if(moveStepFine)return .04;const foot=selected&&typeof PHYS!=='undefined'&&PHYS[selected.userData.id]?.foot||[.6,.6];return Math.max(.02,Math.min(.16,Math.max(foot[0],foot[1])*.35))}
 function updateMoveStep(){const b=$('mvStep');if(!b)return;const cm=Math.round(moveStepSize()*100);b.textContent=cm+'cm';b.classList.toggle('fine',moveStepFine);b.title=moveStepFine?'每次移动 4 厘米，点击切换到按家具尺寸调整（最多 16 厘米）':`每次移动 ${cm} 厘米，点击切换到 4 厘米精细步进`;b.setAttribute('aria-pressed',String(moveStepFine))}
 $('mvStep').onclick=()=>{moveStepFine=!moveStepFine;updateMoveStep();toast(moveStepFine?'精细移动：每步 4 厘米':'常规移动：每步 '+Math.round(moveStepSize()*100)+' 厘米')};updateMoveStep();
-$('rotL').onclick=()=>rotateSel(Math.PI/8);
-$('rotR').onclick=()=>rotateSel(-Math.PI/8);
+// 点按转22.5°;长按连续5°微调(Shift+点按也是5°)
+[['rotL',1],['rotR',-1]].forEach(([id,dir])=>{const b=$(id);if(!b)return;
+ b.title='点按转 22.5°，长按 5° 微调';
+ let holdT=null,holdI=null,held=false;
+ const stop=()=>{clearTimeout(holdT);clearInterval(holdI);holdT=holdI=null};
+ b.addEventListener('pointerdown',()=>{held=false;stop();
+  holdT=setTimeout(()=>{held=true;rotateSel(dir*Math.PI/36);
+   holdI=setInterval(()=>rotateSel(dir*Math.PI/36),110)},380)});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+ b.onclick=e=>{if(held){held=false;return}rotateSel(dir*(e.shiftKey?Math.PI/36:Math.PI/8))}});
 function rotateSel(d){if(!selected)return;if(selected.userData.locked){toast('已固定，先点解锁再旋转');return}
  if(fixtureRoom(selected.userData.id)){toast('厨卫组件沿安装墙移动');return}
  if(mountedSide(selected)){toast('挂件随墙面转向，移到地面后可旋转');return}
@@ -8126,7 +8193,7 @@ function replayEdit(forward){
  const from=forward?edits.future:edits.past,to=forward?edits.past:edits.future;
  if(!from.length||mode!=='home'||fp.active||dragObj||layoutLoadPending)return;
  const target=JSON.parse(from[from.length-1]);
- if(target.some(a=>!proto[a[0]])){toast('物件已不可用');return}
+ if(target.some(a=>!proto[a[0]])){toast('这件家具暂时摆不出来，先不撤销');return}
  const old=JSON.parse(edits.current);
  const index=target.findIndex((a,i)=>JSON.stringify(a)!==JSON.stringify(old[i]));
  lastDeleted=null;clearTimeout(undoTimer);$('undoToast').className='';
@@ -8154,7 +8221,7 @@ $('selClose').onclick=()=>deselect();
 $('lockBtn').onclick=()=>{if(!selected||mode!=='home')return;
  selected.userData.locked=!selected.userData.locked;
  selSub='';updateSelBar();persistLayout();
- toast(selected.userData.locked?'已固定，不会误拖动/误删':'已解除固定，可自由拖动')};
+ toast(selected.userData.locked?'已固定：不会误拖动/误删/旋转/缩放（换色仍可用）':'已解除固定，可自由拖动')};
 $('undoBtn').onclick=()=>{if(!lastDeleted)return;const d=lastDeleted;lastDeleted=null;
  clearTimeout(undoTimer);$('undoToast').className='';
  const o=spawn(d.data[0],d.data[1],d.data[2],d.data[3],d.data[4],null,d.data[5],d.data[6]||1);
@@ -8169,9 +8236,15 @@ $('tintBtn').onclick=()=>{if(!selected)return;const cur=TINTS.indexOf(selected.u
  scene.remove(selected);const o=spawn(a[0],a[1],a[2],a[3],a[4],null,selected.position.y,selected.userData.scaleVal||1);o.userData.hostRef=hostRef;
  Object.entries(placedByIdx).forEach(([i,x])=>{if(x===selected)placedByIdx[i]=o});
  o.userData.locked=selected.userData.locked;
- placed[placed.indexOf(selected)]=o;if(festivalWall(o.userData.id))restoreFestivalWall(o);kids.forEach(c=>{c.userData.hostRef=o;c.position.y=supportY(o);resetStackY(c,false)});select(o);persistLayout()};
+ placed[placed.indexOf(selected)]=o;if(festivalWall(o.userData.id))restoreFestivalWall(o);kids.forEach(c=>{c.userData.hostRef=o;c.position.y=supportY(o);resetStackY(c,false)});select(o);persistLayout();
+ if(o.userData.locked)toast('已换色（固定只防拖动/误删，换色不受影响）')};
 // ---------- economy ----------
 function gain(f,c,msg){S.frag+=f;S.coin+=c;save();refreshRes();if(msg)toast(msg)}
+function gainPoints(n,why){const before=S.points||0;S.points=Math.min(9,before+n);save();
+ if(S.points>before)toast('🧭 探索点 +'+(S.points-before)+'（'+S.points+'/9）'+(why?' · '+why:''));
+ else if(n>0)toast('🧭 探索点已满（9/9），先去寻宝花掉一点');
+ if(mode==='explore'&&typeof renderMap==='function')renderMap();return S.points}
+function pointsRuleTxt(){return '🧭 探索点 <b>'+S.points+'/9</b> · 探索 1 格耗 1 点 · 在线每 60 秒恢复 1 点'}
 function gacha(){if(S.coin<50){toast('金币不够，去寻宝砸邻居');return null}ensureDay();S.tasks.gacha=(S.tasks.gacha||0)+1;S.coin-=50;S.pity++;
  let msg,rare=false;const r=Math.random();
  if(S.pity>=10||r<.12){S.pity=0;gain(18,0);msg='✨ 稀有！碎片 +18';rare=true}
@@ -8198,13 +8271,14 @@ function tasks(){ensureDay();
   +'<div class="taskReward"><span>🏆 全完成奖励：</span><span>🧩 碎片 +15</span><span>🪙 金币 +150</span><span>⚡ 探索点 +2</span></div>';
  const claimTxt=S.tasks.claimed?'今日已领取':(doneAll?'🎉 领取全部奖励':'未全部完成');
  modal('📋 每日任务',body,
-  [[claimTxt,()=>{if(doneAll&&!S.tasks.claimed){S.tasks.claimed=1;S.points=Math.min(9,S.points+2);gain(15,150,'任务奖励：碎片+15 金币+150 探索点+2');tasks()}else toast(S.tasks.claimed?'今天已经领过啦':'还有任务没完成，点「去完成」试试')},!doneAll||!!S.tasks.claimed],
+  [[claimTxt,()=>{if(doneAll&&!S.tasks.claimed){S.tasks.claimed=1;gain(15,150,'任务奖励：碎片+15 金币+150');gainPoints(2,'每日任务');tasks()}else toast(S.tasks.claimed?'今天已经领过啦':'还有任务没完成，点「去完成」试试')},!doneAll||!!S.tasks.claimed],
    ['关闭',null,true]]);
  document.querySelectorAll('[data-tgo]').forEach(b=>b.onclick=()=>{
   $('modal').style.display='none';
   if(b.dataset.tgo==='gacha')openGachaModal();
   else $('btnExplore').click();
  })}
+const AD_DAILY_LIMIT=3; // 假广告每日上限(领币/免费抽/存钱罐双倍共用),收益低于打砸主玩法
 let gachaBusy=false;
 function playGachaFX(free){
  if(gachaBusy)return;
@@ -8239,30 +8313,34 @@ function openGachaModal(){
  modal('🎁 扭蛋抽奖',
   '<div id="gachaStage"><div id="gachaBall"></div><div id="gachaRes">点下方按钮开启扭蛋！</div></div>'
   +'<div id="gachaInfo" style="font-size:13px;line-height:1.55">每次消耗 50 金币，10 抽保底出稀有碎片 +18，15% 概率出 <b>打砸卡</b>（现有 '+(S.smashCards||0)+' 张，当前保底 '+(S.pity||0)+'/10）。</div>'
-  +'<small style="color:#96754e">也可以看广告免费抽 1 次（每天限 8 次广告额度）。</small>',
+  +'<small style="color:#96754e">也可以看广告免费抽 1 次（每天共 '+AD_DAILY_LIMIT+' 次广告额度）。</small>',
   [['50 金币抽 1 次',()=>{playGachaFX(false);return false}],
    ['🎬 看广告免费抽 1 次',()=>{watchAdFreeGacha();return false},true],
    ['关闭',null,true]])}
 function watchAdFreeGacha(){
  ensureDay();S.tasks.ad=S.tasks.ad||0;
- if(S.tasks.ad>=8){toast('今天广告次数已用完（8/8），明天再来');return}
+ if(S.tasks.ad>=AD_DAILY_LIMIT){toast('今天广告次数已用完（'+AD_DAILY_LIMIT+'/'+AD_DAILY_LIMIT+'），明天再来');return}
  if(adBusy||gachaBusy){toast('广告或抽奖进行中，稍等一下');return}
  adBusy=true;S.tasks.ad++;toast('广告播放中…');
  setTimeout(()=>{adBusy=false;renderCards();playGachaFX(true)},900)}
 function ensureOnlineCap(){S.online=S.online||{frag:0,coin:0};if(S.onlineDay!==today()){S.onlineDay=today();S.online={frag:0,coin:0}}return S.online}
+function piggyReady(){return !(typeof S.coinNextAt==='number'&&S.coinNextAt>Date.now())}
+function piggyWaitTxt(){const ms=Math.max(0,(S.coinNextAt||0)-Date.now());const t=Math.ceil(ms/1000);
+ return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
 function openPiggy(){
  S.piggy=S.piggy||{coin:0,frag:0};
- const c=S.piggy.coin||0,f=S.piggy.frag||0,on=ensureOnlineCap();
+ const c=S.piggy.coin||0,f=S.piggy.frag||0,on=ensureOnlineCap(),ready=piggyReady();
  const capTxt='<br><span style="font-size:12px;color:#96754e">今日在线产出 '+on.frag+'/60 碎片 · '+on.coin+'/500 金币'+(on.frag>=60&&on.coin>=500?'，已达今日上限，明天再来':'（每日上限 60 碎片 / 500 金币）')+'</span>';
  modal('🐷 挂机存钱罐',
-  ((c>0||f>0)?('已攒下 <b>'+c+' 金币</b>、<b>'+f+' 碎片</b>！<br>每 30 秒自动存入 5 金币 + 1 碎片（存满上限 300 金币）。')
-   :'存钱罐还是空的，在线每 30 秒自动存入 5 金币 + 1 碎片，稍后再来收菜吧！')+capTxt,
-  (c>0||f>0)?[
+  ((c>0||f>0)?('已攒下 <b>'+c+' 金币</b>、<b>'+f+' 碎片</b>。<br>规则和左上角攒币胶囊是同一个罐子：在线每 30 秒存入 5 金币 + 1 碎片（上限 300 金币），<b>每 5 分钟一档，到时才能领</b>，从哪领都一样。'
+     +(ready?'<br><b>这一档到时了，可以领！</b>':'<br>这一档还差 <b>'+piggyWaitTxt()+'</b>，到时胶囊会亮起「领取」。'))
+   :'存钱罐还是空的，在线每 30 秒自动存入 5 金币 + 1 碎片，每 5 分钟一档到时可领，稍后再来收菜吧！')+capTxt,
+  ((c>0||f>0)&&ready)?[
    ['直接领取',()=>{S.piggy={coin:0,frag:0};S.coinNextAt=Date.now()+COIN_CYCLE_MS;gain(f,c,'存钱罐收菜：金币+'+c+' 碎片+'+f);renderCards()}],
-   ['🎬 看广告双倍领取',()=>{ensureDay();S.tasks.ad=S.tasks.ad||0;if(S.tasks.ad>=8){toast('今天广告次数已用完');return}if(adBusy)return;adBusy=true;S.tasks.ad++;toast('广告播放中…');setTimeout(()=>{adBusy=false;S.piggy={coin:0,frag:0};S.coinNextAt=Date.now()+COIN_CYCLE_MS;gain(f*2,c*2,'双倍收菜：金币+'+(c*2)+' 碎片+'+(f*2));renderCards()},900)}],
+   ['🎬 看广告双倍领取',()=>{ensureDay();S.tasks.ad=S.tasks.ad||0;if(S.tasks.ad>=AD_DAILY_LIMIT){toast('今天广告次数已用完');return}if(adBusy)return;adBusy=true;S.tasks.ad++;toast('广告播放中…');setTimeout(()=>{adBusy=false;S.piggy={coin:0,frag:0};S.coinNextAt=Date.now()+COIN_CYCLE_MS;gain(f*2,c*2,'双倍收菜：金币+'+(c*2)+' 碎片+'+(f*2));renderCards()},900)}],
    ['关闭',null,true]
   ]:[['知道了',null,true]])}
-let adBusy=false;function watchAd(){ensureDay();S.tasks.ad=S.tasks.ad||0;if(S.tasks.ad>=8){toast('今天广告奖励已领满 8 次，明天再来');return}if(adBusy){toast('广告播放中，看完再点');return}adBusy=true;S.tasks.ad++;toast('广告播放中…');setTimeout(()=>{adBusy=false;S.points=Math.min(9,S.points+1);gain(8,300,'广告豪礼：金币+300 碎片+8 探索点+1（今日 '+S.tasks.ad+'/8）');renderMap();renderCards()},900)}
+let adBusy=false;function watchAd(){ensureDay();S.tasks.ad=S.tasks.ad||0;if(S.tasks.ad>=AD_DAILY_LIMIT){toast('今天广告奖励已领满 '+AD_DAILY_LIMIT+' 次，明天再来');return}if(adBusy){toast('广告播放中，看完再点');return}adBusy=true;S.tasks.ad++;toast('广告播放中…');setTimeout(()=>{adBusy=false;gainPoints(1,'看广告');gain(3,80,'广告奖励：金币+80 碎片+3（今日 '+S.tasks.ad+'/'+AD_DAILY_LIMIT+'）');renderMap();renderCards()},900)}
 setInterval(()=>{ensureDay();S.piggy=S.piggy||{coin:0,frag:0};ensureOnlineCap();
  const f=S.online.frag<60?1:0,c=S.online.coin<500?Math.min(5,500-S.online.coin):0;
  if((f||c)&&S.piggy.coin<300){const af=Math.min(f,60-S.piggy.frag),ac=Math.min(c,300-S.piggy.coin);
@@ -8271,7 +8349,7 @@ setInterval(()=>{ensureDay();S.piggy=S.piggy||{coin:0,frag:0};ensureOnlineCap();
 // ---------- 在线金币倒计时胶囊(快手式):5分钟一档,到时领取存钱罐已攒金币/碎片 ----------
 const COIN_CYCLE_MS=5*60*1000;
 (function(){
- const COIN_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f6c453" stroke="#d98a2b" stroke-width="1.8"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e8a83c" stroke-width="1.4"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#a86a12">¥</text></svg>';
+ const COIN_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f6c453" stroke="#d98a2b" stroke-width="1.8"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e8a83c" stroke-width="1.4"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="900" fill="#a86a12">金</text></svg>';
  const btn=document.createElement('button');btn.id='coinTimer';btn.type='button';btn.title='在线金币：倒计时结束点我领取';
  btn.innerHTML='<span class="ctRing"><svg viewBox="0 0 34 34"><circle class="ctTrack" cx="17" cy="17" r="15"/><circle class="ctProg" cx="17" cy="17" r="15"/></svg><span class="ctCoin">'+COIN_SVG+'</span></span>'
   +'<span class="ctTxt"><b id="ctTime">05:00</b><small id="ctSub">在线攒币中</small></span><i class="ctDot"></i>';
@@ -8318,7 +8396,7 @@ const COIN_CYCLE_MS=5*60*1000;
   if(st.full){toast('今日在线产出已达上限（500金币/60碎片），明天再来领');return}
   if(!st.ready){
    btn.classList.remove('wiggle');void btn.offsetWidth;btn.classList.add('wiggle');
-   toast('在线金币攒取中，还差 '+fmt(st.remain)+' 可领取'+(st.coin>0?'（已攒 '+st.coin+' 金币）':''));
+   toast('存钱罐这一档还没到时，还差 '+fmt(st.remain)+' 可领'+(st.coin>0?'（已攒 '+st.coin+' 金币，福利页存钱罐也是同一档）':''));
    return;
   }
   const c=st.coin,f=st.frag;
@@ -8458,11 +8536,10 @@ function focusRoom(key,quiet){
  const step=()=>{if(token!==roomFocusAnim)return;
   const k=Math.max(0,Math.min(1,(performance.now()-t0)/dur)),e=1-Math.pow(1-k,3);
   camTarget.set(fromT.x+(toT.x-fromT.x)*e,fromT.y+(toT.y-fromT.y)*e,fromT.z+(toT.z-fromT.z)*e);
-  const angle=wet||key==='bed3'?-.65:key==='master'?-.34:.55;
-  camR=fromR+(toR-fromR)*e;camTheta=fromTh+(angle-fromTh)*e;camPhi=fromPh+(1.02-fromPh)*e;
+  camR=fromR+(toR-fromR)*e; // 只平移+缩放,保留你当前的相机角度,不强制转视角
   camUpdate();if(k<1)requestAnimationFrame(step)};
  requestAnimationFrame(step);
- if(!quiet)toast(key==='all'?'已恢复全屋视角':'已放大'+rooms[key].name+'，其余房间已隐藏，点「全屋」恢复');
+ if(!quiet)toast(key==='all'?'已恢复全屋（角度保持不变）':'已放大'+rooms[key].name+'（角度保持不变），其余房间已隐藏，点「全屋」恢复');
 }
 roomFocusEl.addEventListener('pointerdown',e=>e.stopPropagation());
 roomFocusEl.addEventListener('click',e=>{if(e.target.dataset.room)focusRoom(e.target.dataset.room)});
@@ -8477,7 +8554,7 @@ window.__roomFocus=()=>({key:roomFocus,visible:roomFocusEl.style.display!=='none
  active:(roomFocusEl.querySelector('button.on')||{}).textContent||'',
  placedVisible:placed.filter(o=>o.visible).length,placedHidden:placed.filter(o=>!o.visible).length,
  bounds:roomBounds(roomFocus)});
-setInterval(()=>{if(S.points<9){S.points++;save();const md=$('modal');if(mode==='explore'&&!(md&&md.style.display==='flex')&&!$('openElevBtn'))renderMap()}},60000);
+setInterval(()=>{if(S.points<9){gainPoints(1,'在线恢复')}},60000);
 // ---------- treasure map ----------
 // ---------- 中国省份寻宝地图 ----------
 // 34省级行政区方块拼图(tile map): x/y为真实相对位置, heat=模拟玩家人数(按人口热度), cities=省会+主要城市
@@ -9010,7 +9087,7 @@ function showRandomVisit(t){
   +(t.pbounty?'<br>🎯 <b>'+esc(t.pbounty.publisher||'发布者')+' 预付托管赏金 '+t.pbounty.reward+' 金币</b>：砸成结算（破坏度&gt;0）领赏金'+(dep>0?'；目标已放防砸金，需打砸卡突破（沿用打砸规则）':'')+(t.pbounty.sim?'（单机模拟悬赏）':'（服务器托管，防重复领取）'):'')
   +(t.spring?'<br>🧧 <b>春节限定活动房：砸完结算战利品三倍</b>（单机模拟，每日刷新）':t.bounty?'<br>🎯 <b>悬赏房：砸完结算战利品双倍</b>（单机模拟悬赏，全服同一目标，明天刷新）':'')
   +(blocked?'<br>想砸这家：<b>去抽卡</b>碰运气出打砸卡、<b>买打砸卡</b>直接突破，或<b>换一家</b>没设防的。':'')
-  +'<br>布置细节开门才看清。',
+  +raidRiskHTML(t,value)+'<br>布置细节开门才看清。',
   blocked?[ // 被挡不再只弹toast:参观 + 去抽卡/买卡/换一家三个出口
    ['🚪 开门参观',()=>{disposeBldg3D();enterNeighborFP(t,value,true)}],
    ...blockedExitBtns(),
@@ -9100,7 +9177,7 @@ function enterTown(t){curTown=t;mapView='prov';resetMapZoom();
  if(!same||!S.map||S.map.day!==today()){newMap(curProv,loc);selTile=null}
  // 入口流程(用户2026-12-30): 点镇/街道不看大楼外部, 直接进1F走廊; 外景在走廊点「看楼外观」可选进入
  enterAptLobby(1,0);
- preview(`<b>${curProv}·${curCity}·${curDistrict}·${curTown}</b> 已进楼 1F 走廊<br>点防盗门敲门进屋，坐电梯上楼；想看大楼外观点走廊左上「看楼外观」。探索点 ${S.points}。`)}
+ preview(`<b>${curProv}·${curCity}·${curDistrict}·${curTown}</b> 已进楼 1F 走廊<br>点防盗门敲门进屋，坐电梯上楼；想看大楼外观点走廊左上「看楼外观」。<br>${pointsRuleTxt()}。`)}
 // ---- 街区地图视口: 拖拽平移 + 滚轮/双指缩放, 固定容器不溢出 ----
 const mapZoom={s:1,x:0,y:0};let mapVpInit=false,suppressTileClick=false;
 function applyMapTransform(){const vp=$('gridViewport'),g=$('grid');if(!vp||!g)return;
@@ -9109,6 +9186,7 @@ function applyMapTransform(){const vp=$('gridViewport'),g=$('grid');if(!vp||!g)r
  mapZoom.x=Math.max(vw-vw*mapZoom.s,Math.min(0,mapZoom.x));
  mapZoom.y=Math.max(vh-gh*mapZoom.s,Math.min(0,mapZoom.y));
  g.classList.toggle('zoomed',mapZoom.s>=1.32);
+ const zr=$('zoomReset');if(zr&&zr.textContent==='复位')zr.style.display=mapZoom.s>1.01?'':'none'; // 没缩放时不显示复位
  g.style.transform=`translate(${mapZoom.x}px,${mapZoom.y}px) scale(${mapZoom.s})`}
 function resetMapZoom(){mapZoom.s=1;mapZoom.x=0;mapZoom.y=0;applyMapTransform()}
 function zoomMapAt(cx,cy,factor){const vp=$('gridViewport');if(!vp)return;const r=vp.getBoundingClientRect();
@@ -9139,7 +9217,7 @@ function initMapViewport(){if(mapVpInit)return;mapVpInit=true;const vp=$('gridVi
 function bindMapZoom(){const vp=$('gridViewport');if(!vp)return;
  $('zoomIn').onclick=()=>{const r=vp.getBoundingClientRect();zoomMapAt(r.left+r.width/2,r.top+r.height/2,1.3)};
  $('zoomOut').onclick=()=>{const r=vp.getBoundingClientRect();zoomMapAt(r.left+r.width/2,r.top+r.height/2,0.77)};
- const zr=$('zoomReset');zr.textContent='复位';zr.onclick=resetMapZoom}
+ const zr=$('zoomReset');zr.textContent='复位';zr.onclick=resetMapZoom;applyMapTransform()}
 let __realRegions=null,__realRegionsAt=0;
 function srvLoadRegions(){
  if(!srvOn()||Date.now()-__realRegionsAt<5000)return;
@@ -9154,7 +9232,7 @@ function renderChina(){disposeBldg3D();bindMapZoom();const __zc=$('zoomCtrl');if
  const sub=useReal
   ?(__realRegions?`全服真实玩家 <b>${__realRegions.totalPlayers||0}</b> 人 · <b>${__realRegions.totalHouses||0}</b> 户已建房（<b style="color:#4b8a3a">绿色高亮省份有真人</b>，点进去就能碰面）。`:'正在同步全服真实玩家分布…')
   :`单机寻宝热度 ${fmtHeat(total)}（开启服务器模式可查看全服真人分布）。点省份进省寻宝，房子价值和布置开门才知道。`;
- head.innerHTML=`<h3>中国寻宝地图</h3><p>${sub}</p>
+ head.innerHTML=`<h3>中国寻宝地图</h3><p>${sub}</p><p style="margin:2px 0 6px">${pointsRuleTxt()}</p>
  <div class="mapBar"><span style="font-size:13px;font-weight:700">我家在</span>
  <select id="myProvSel">${PROVINCES.map(p=>`<option ${p.n===S.myProv?'selected':''}>${p.n}</option>`).join('')}</select>
  <button class="sbtn" id="cnRandBtn" style="background:#c96f3b;color:#fff;border-color:#c96f3b">🎲 随机串门</button><button class="sbtn" id="goMyProv">去我家省份</button><button class="sbtn" id="addrBtn">自建我家地址</button></div>
@@ -9579,7 +9657,7 @@ function openAptUnitAction(t,unitNo){
   const blocked=(dep>0&&!useLvl)||protMs>0;
   const statusTxt=protMs>0?'保护中':dep>0?(useLvl?`已设防 · ${need.name}可破`:`已设防 · 需要${need.name}`):'可参观 / 可打砸';
   treasureModal(`🏠 ${unitNo}室 · ${esc(t.name)}`,
-   `<div class="treasurePromptCard"><div class="treasurePromptHead"><div class="treasurePromptArt">🏠</div><div class="treasurePromptCopy"><b>${esc(t.tpl)}风格</b><small>${esc(tileAddr(t))}</small></div><span class="tPeekTag">${statusTxt}</span></div><div class="treasurePromptQuote">“${esc(tileIntro(t))}”</div><div class="treasurePromptCost"><span class="ico">🪙</span><b>估值 ${value} 金币</b><span>${protMs>0?'暂不可打砸':'点按钮选择玩法'}</span></div></div>`,[
+   `<div class="treasurePromptCard"><div class="treasurePromptHead"><div class="treasurePromptArt">🏠</div><div class="treasurePromptCopy"><b>${esc(t.tpl)}风格</b><small>${esc(tileAddr(t))}</small></div><span class="tPeekTag">${statusTxt}</span></div><div class="treasurePromptQuote">“${esc(tileIntro(t))}”</div><div class="treasurePromptCost"><span class="ico">🪙</span><b>估值 ${value} 金币</b><span>${protMs>0?'暂不可打砸':'点按钮选择玩法'}</span></div>${raidRiskHTML(t,value)}</div>`,[
     ['🚪 开门参观',()=>enterNeighborFP(t,value,true)],
     [dep>0?`🔨 用${need.icon}${need.name}打砸`:'🔨 开门进屋打砸',()=>{
      if(blocked){
@@ -9602,7 +9680,7 @@ function renderProv(){const head=$('mapHead'),g=$('grid'),vp=$('gridViewport');i
  $('crumbs').innerHTML=crumbsHTML();bindCrumbs();
  head.innerHTML=`<div class="mapBar"><button class="sbtn" id="backChina">← 中国地图</button>
  <h3 style="margin:0">${esc(curTown)} · 3D 20层公寓</h3><button class="sbtn" id="aptModeBtn">${aptSceneMode==='night'?'🌙 夜晚':aptSceneMode==='rain'?'🌧️ 雨天':'☀️ 白天'} · 换天气</button><button class="sbtn" id="enterLobbyBtn" style="background:#d46b34;color:#fff;border-color:#c25a24">🚪 进楼坐电梯</button><button class="sbtn" id="addrBtn2">搬家/自建地址</button></div>
- <p>${curProv}·${curCity}·${curDistrict}·${curTown}（20 层 × 5 户 = 100 户）· <b>滚轮放大看窗户昵称，点窗户/红框进屋，或进楼坐电梯逛走廊</b> · 探索点 ${S.points}</p>`;
+ <p>${curProv}·${curCity}·${curDistrict}·${curTown}（20 层 × 5 户 = 100 户）· <b>滚轮放大看窗户昵称，点窗户/红框进屋，或进楼坐电梯逛走廊</b> · ${pointsRuleTxt()}</p>`;
  $('backChina').onclick=()=>{disposeBldg3D();if($('previewCard'))$('previewCard').style.display='';mapView='china';renderMap();preview('点一个省份，进省里寻宝。')};
  $('aptModeBtn').onclick=()=>{aptSceneMode=aptSceneMode==='day'?'night':aptSceneMode==='night'?'rain':'day';toast(aptSceneMode==='night'?'🌙 夜幕降临，亮灯的窗户就是有人在家':aptSceneMode==='rain'?'🌧️ 下雨了，路灯和商铺灯都亮起来':'☀️ 天晴了，阳台晾的衣服都出来了');renderProv()};
  $('enterLobbyBtn').onclick=()=>enterAptLobby(1,0);
@@ -10420,18 +10498,18 @@ function preview(html){$('previewCard').innerHTML=html}
 function tilePeek(i,t,opened){const info={chest:['🎁','宝箱'],mine:['⛏️','材料堆'],dog:['🐕','看门狗'],event:['✨','随机事件'],empty:['🌿','空地']}[t.kind]||['🧭','寻宝线索'],where=ZONES[i]==='bld'?'迷雾中的居民楼':placeName(i,t);if(!opened){const c=clueFor(i),hints={neighbor:'附近像有人家',legend:'有不寻常的金光',chest:'隐约发现金光',mine:'地下传来叮当声',dog:'听见狗叫，小心',event:'这里有些古怪'};return '<div class="tPeek"><div class="tPeekArt">🧭</div><div class="tPeekCopy"><b>迷雾线索</b><small>'+esc(where)+' · '+esc(curProv)+'</small></div><span class="tPeekTag">未探索</span><p class="tPeekHint">'+(c?(hints[c]||'点开看看'):'这一格还没有线索')+'</p><button class="bigbtn" id="digBtn"><span>探索这里</span><small>消耗 1 点</small></button></div>'}const result=String(t.result||''),frag=(result.match(/碎片[+＋]?(\d+)/)||[])[1],coin=(result.match(/金币[+＋]?(\d+)/)||[])[1],chips=[];if(frag)chips.push('<span class="tReward frag">💎 +'+frag+'</span>');if(coin)chips.push('<span class="tReward">🪙 '+(t.kind==='dog'?'-':'＋')+coin+'</span>');if(!chips.length)chips.push('<span class="tReward neutral">'+(t.kind==='empty'?'继续找线索':'已探索')+'</span>');const summary=t.kind==='chest'?'宝箱已经打开':t.kind==='mine'?'找到了一些装修材料':t.kind==='dog'?'看门狗护主，掉了些金币':t.kind==='event'?result:t.kind==='empty'?'这里暂时没有发现':result;return '<div class="tPeek"><div class="tPeekArt">'+info[0]+'</div><div class="tPeekCopy"><b>'+info[1]+'</b><small>'+esc(where)+' · '+esc(curProv)+'</small></div><span class="tPeekTag">已探索</span><div class="tPeekRewards">'+chips.join('')+'</div><p class="tPeekSummary">'+esc(summary)+'</p><button class="bigbtn alt" id="nextBtn">继续探索下一处</button></div>'}
 function pickTile(i,skipRender){selTile=i;backfillMap();if(!skipRender)renderMap();const t=S.map.tiles[i];if(!t.open){preview(tilePeek(i,t,false));$('digBtn').onclick=()=>dig(i);return}if(t.kind==='home'){const status=t.damaged?'房屋受损待修复':(S.deposit||0)>0?'已放置防砸金 '+S.deposit+' 金币':'尚未放置防砸金';preview('<div class="tPeek"><div class="tPeekArt">🏠</div><div class="tPeekCopy"><b>我家</b><small>'+esc(addrStr(t.addr))+'</small></div><span class="tPeekTag">我的家</span><p class="tPeekHint">'+status+'</p><button class="bigbtn alt" id="editIntroBtn">编辑我家介绍</button></div>');$('editIntroBtn').onclick=editHomeIntro;showHomeLayout();return}if(t.kind==='neighbor'||t.kind==='legend'){previewNeighbor(t);return}preview(tilePeek(i,t,true));const nb=$('nextBtn');if(nb)nb.onclick=()=>preview('<div class="tPeek"><div class="tPeekArt">🧭</div><div class="tPeekCopy"><b>继续寻宝</b><small>'+esc(curProv)+'</small></div><span class="tPeekTag">下一格</span><p class="tPeekHint">点一块迷雾地块继续探索。</p></div>')}
 
-function dig(i){const _t=S.map.tiles[i];if(!_t||_t.open)return false;if(S.points<1){modal('探索点不够','在线每60秒恢复1点，或看广告+1。',[['看广告 +1',watchAd],['等等',null,true]]);return false}
+function dig(i){const _t=S.map.tiles[i];if(!_t||_t.open)return false;if(S.points<1){modal('探索点不够','探索 1 格耗 1 点，你现在 0/9。在线每 60 秒恢复 1 点，或看广告 +1（每天共 '+AD_DAILY_LIMIT+' 次广告额度）。',[['看广告 +1',watchAd],['等等',null,true]]);return false}
  ensureDay();S.points--;const t=S.map.tiles[i];t.open=true;S.tasks.explore=(S.tasks.explore||0)+1;
  if(t.kind==='chest'){const f=8+Math.floor(Math.random()*13),c=80+Math.floor(Math.random()*100);
   t.result=`在${placeName(i,t)}翻到宝箱，碎片+${f} 金币+${c}`;gain(f,c);maybePiece(t,.55)}
  else if(t.kind==='mine'){const f=5+Math.floor(Math.random()*8);const mc=50+Math.floor(Math.random()*40);t.result=`在${placeName(i,t)}挖到材料堆，碎片+${f} 金币+${mc}`;gain(f,mc);maybePiece(t,.3)}
  else if(t.kind==='dog'){const c=15+Math.floor(Math.random()*25);S.coin=Math.max(0,S.coin-c);t.result=`在${placeName(i,t)}被看门狗追着跑，掉金币${c}`;save();refreshRes()}
- else if(t.kind==='event'){const evs=[['邻居串门送材料',()=>gain(8,0)],['捡到钱包',()=>gain(0,150)],['喝茶歇脚，探索点+1',()=>S.points=Math.min(9,S.points+1)],['暴雨冲坏窗帘，维修花40金币',()=>S.coin=Math.max(0,S.coin-40)],['猫叼来藏宝图碎片',()=>S.map.pieces=Math.min(3,S.map.pieces+1)],['废品站卖旧家具',()=>gain(0,100)]];
+ else if(t.kind==='event'){const evs=[['邻居串门送材料',()=>gain(8,0)],['捡到钱包',()=>gain(0,150)],['喝茶歇脚，探索点+1',()=>gainPoints(1,'喝茶歇脚')],['暴雨冲坏窗帘，维修花40金币',()=>S.coin=Math.max(0,S.coin-40)],['猫叼来藏宝图碎片',()=>S.map.pieces=Math.min(3,S.map.pieces+1)],['废品站卖旧家具',()=>gain(0,100)]];
   const e=evs[Math.floor(Math.random()*evs.length)];t.result=e[0];e[1]();save();refreshRes();maybePiece(t,.35)}
  else if(t.kind==='empty'){t.result=placeName(i,t)+'只有野草，风吹过。';maybePiece(t,.18)}
  else if(t.kind==='neighbor'||t.kind==='legend'){t.result='探索成功：'+t.name+'（'+t.tpl+'风格），可以开门参观/打砸了'}
  save();if($('openElevBtn')&&window.__refreshLobbyDoors)window.__refreshLobbyDoors();else{renderMap();pickTile(i)}toast('🔍 '+(t.result||'探索完成'));
- if(S.map.tiles.every(x=>x.open)){gain(60,800);S.points+=3;modal('整图探索完成！','大奖：碎片+60 金币+800 探索点+3<br>新地图已洗牌，谁都不知道下一张图藏着什么。',[['开新图',()=>{newMap(curProv,{city:curCity,district:curDistrict,town:curTown});selTile=null;renderMap();preview('新图已生成，点迷雾地块开始。')}]])}
+ if(S.map.tiles.every(x=>x.open)){gain(60,800);gainPoints(3,'整图探索');modal('整图探索完成！','大奖：碎片+60 金币+800 探索点+3<br>新地图已洗牌，谁都不知道下一张图藏着什么。',[['开新图',()=>{newMap(curProv,{city:curCity,district:curDistrict,town:curTown});selTile=null;renderMap();preview('新图已生成，点迷雾地块开始。')}]])}
  return true}
 function maybePiece(t,p){if(Math.random()<p&&S.map.pieces<3){S.map.pieces++;t.result+='，还掉了一块藏宝图碎片（'+S.map.pieces+'/3）';if(S.map.pieces>=3)toast('藏宝图集齐！传说豪宅已金圈标记')}}
 let homeLayoutCache=null;
@@ -10442,7 +10520,12 @@ function loadNeighborLayout(t){
 }
 function showHomeLayout(){viewLayout=S.layoutType;refreshLayoutWalls();syncPlan();if(fpGroup){scene.remove(fpGroup);fpGroup=null;doorPivot=null}if(mode!=='home')applyLayout(homeLayoutCache||S.layout||defaultLayout())}
 function fmtProt(ms){const m=Math.max(1,Math.ceil(ms/60000));return m>=60?Math.floor(m/60)+' 小时'+(m%60?' '+m%60+' 分钟':''):m+' 分钟'}
-function previewNeighbor(t){if(mode==='home')homeLayoutCache=layoutData();applyLayout(homeLayoutCache||S.layout||defaultLayout());const value=t._value||(t._value=tileValue(t)),dep=tileDeposit(t,value),cards=S.smashCards||0,protMs=t.serverUserId?Math.max(0,(t.protectionUntil||0)-Date.now()):0,blocked=(dep>0&&cards<1)||protMs>0,hint={'温馨':'门缝里透出暖光','少女':'门上贴着可爱贴纸','运动':'屋里传来球鞋声','猫奴':'隔着门听见猫叫','电竞':'门缝闪着氛围灯'}[t.tpl]||'屋里安安静静';const depLine=protMs>0?'<b style="color:#4a6a96">保护期中</b>：约 '+fmtProt(protMs)+' 内不能再砸，只能参观。':dep>0?'<b style="color:#b3541e">已放置防砸金 '+dep+' 金币</b>：'+(cards<1?'你没有打砸卡，只能参观。':'可用打砸卡突破一次，防砸金会抵扣。'):'<b>未放置防砸金</b>：可直接打砸，结算后房屋受损降级。';const pbLine=t.pbounty?'<div><b style="color:#5d4390">🎯 玩家悬赏 '+t.pbounty.reward+' 金币</b> · 由 '+esc(t.pbounty.publisher||'邻居')+' 托管</div>':'';const status=protMs>0?'保护中':dep>0?(cards<1?'已设防':'需要打砸卡'):'可以打砸';preview('<div class="neighborPeek"><div class="neighborHero"><div class="neighborArt">🏠</div><div class="neighborCopy"><b>'+esc(t.name)+(t.serverUserId?' · 已装修':'')+'</b><small>'+esc(tileAddr(t))+' · '+esc(t.tpl)+'风格 · 约 '+value+' 金币</small></div><span class="neighborStatus'+(blocked?' blocked':'')+'">'+status+'</span></div><div class="neighborIntro">“'+esc(tileIntro(t))+'”</div><div class="neighborActions"><button class="bigbtn alt" id="visitBtn">🚪 参观</button><button class="bigbtn" id="doorBtn" '+(blocked?'disabled style="opacity:.45"':'')+'>'+((dep>0?'🔨 用卡打砸':'🔨 进屋打砸'))+'</button></div><button class="neighborMoreToggle" id="neighborMoreBtn" type="button">房屋详情与其他玩法　⌄</button><div class="neighborMore" id="neighborMore" style="display:none"><div>'+depLine+'</div>'+pbLine+'<div class="neighborIntro">✨ '+hint+' · 开门查看家具布局</div><div class="neighborActions"><button class="bigbtn alt" id="raidBtn" '+(blocked?'disabled style="opacity:.45"':'')+'>俯视打砸</button><button class="bigbtn alt" id="seizeBtn" '+(blocked?'disabled style="opacity:.45"':'')+'>直接夺取</button><button class="bigbtn alt" id="moveNearBtn">搬到他附近</button><button class="bigbtn alt" id="pbBtn">🎯 悬赏砸他家</button></div></div></div>');$('neighborMoreBtn').onclick=()=>{const e=$('neighborMore'),open=e.style.display==='block';e.style.display=open?'none':'block';$('neighborMoreBtn').textContent=open?'房屋详情与其他玩法　⌄':'收起详情　⌃'};$('pbBtn').onclick=()=>openPlayerBounty({targetTile:t});$('moveNearBtn').onclick=()=>moveNearFriend(t);$('visitBtn').onclick=()=>enterNeighborFP(t,value,true);$('doorBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}enterNeighborFP(t,value)};$('raidBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}loadNeighborLayout(t);startRaid(t,value)};$('seizeBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}loadNeighborLayout(t);startRaid(t,value,true)}}
+function raidRiskHTML(t,value){const mult=t.spring?3:t.bounty?2:1;
+ const lo=Math.round(value*.3*.5)*mult,hi=Math.round(value*.5)*mult;
+ return '<div class="riskBox">🎁 预计战利品：砸坏三成约 <b>'+lo+' 金币</b>，全砸完约 <b>'+hi+' 金币</b> + 碎片 9~20'+(mult>1?'（已含'+mult+'倍活动加成）':'')
+  +'<br>🧹 风险：房主可能回家反击，15 秒内没结算逃跑被逮，赔付约 <b>60~280 金币</b>（砸得越多赔得越多）。'
+  +(t.serverUserId?'':'<br>🏷️ 这是<b>模拟邻居</b>（单机生成，不是真人玩家）。')+'</div>'}
+function previewNeighbor(t){if(mode==='home')homeLayoutCache=layoutData();applyLayout(homeLayoutCache||S.layout||defaultLayout());const value=t._value||(t._value=tileValue(t)),dep=tileDeposit(t,value),cards=S.smashCards||0,protMs=t.serverUserId?Math.max(0,(t.protectionUntil||0)-Date.now()):0,blocked=(dep>0&&cards<1)||protMs>0,hint={'温馨':'门缝里透出暖光','少女':'门上贴着可爱贴纸','运动':'屋里传来球鞋声','猫奴':'隔着门听见猫叫','电竞':'门缝闪着氛围灯'}[t.tpl]||'屋里安安静静';const depLine=protMs>0?'<b style="color:#4a6a96">保护期中</b>：约 '+fmtProt(protMs)+' 内不能再砸，只能参观。':dep>0?'<b style="color:#b3541e">已放置防砸金 '+dep+' 金币</b>：'+(cards<1?'你没有打砸卡，只能参观。':'可用打砸卡突破一次，防砸金会抵扣。'):'<b>未放置防砸金</b>：可直接打砸，结算后房屋受损降级。';const pbLine=t.pbounty?'<div><b style="color:#5d4390">🎯 玩家悬赏 '+t.pbounty.reward+' 金币</b> · 由 '+esc(t.pbounty.publisher||'邻居')+' 托管</div>':'';const status=protMs>0?'保护中':dep>0?(cards<1?'已设防':'需要打砸卡'):'可以打砸';preview('<div class="neighborPeek"><div class="neighborHero"><div class="neighborArt">🏠</div><div class="neighborCopy"><b>'+esc(t.name)+(t.serverUserId?' · 已装修邻居':' · 模拟邻居')+'</b><small>'+esc(tileAddr(t))+' · '+esc(t.tpl)+'风格 · 约 '+value+' 金币</small></div><span class="neighborStatus'+(blocked?' blocked':'')+'">'+status+'</span></div><div class="neighborIntro">“'+esc(tileIntro(t))+'”</div><div class="neighborActions"><button class="bigbtn alt" id="visitBtn">🚪 参观</button><button class="bigbtn" id="doorBtn" '+(blocked?'disabled style="opacity:.45"':'')+'>'+((dep>0?'🔨 用卡打砸':'🔨 进屋打砸'))+'</button></div><button class="neighborMoreToggle" id="neighborMoreBtn" type="button">房屋详情与其他玩法　⌄</button><div class="neighborMore" id="neighborMore" style="display:none"><div>'+depLine+'</div>'+pbLine+'<div class="neighborIntro">✨ '+hint+' · 开门查看家具布局</div><div class="neighborActions"><button class="bigbtn alt" id="raidBtn" '+(blocked?'disabled style="opacity:.45"':'')+'>俯视打砸</button><button class="bigbtn alt" id="seizeBtn" '+(blocked?'disabled style="opacity:.45"':'')+'>直接夺取</button><button class="bigbtn alt" id="moveNearBtn">搬到他附近</button><button class="bigbtn alt" id="pbBtn">🎯 悬赏砸他家</button></div></div></div>');$('neighborMoreBtn').onclick=()=>{const e=$('neighborMore'),open=e.style.display==='block';e.style.display=open?'none':'block';$('neighborMoreBtn').textContent=open?'房屋详情与其他玩法　⌄':'收起详情　⌃'};$('pbBtn').onclick=()=>openPlayerBounty({targetTile:t});$('moveNearBtn').onclick=()=>moveNearFriend(t);$('visitBtn').onclick=()=>enterNeighborFP(t,value,true);$('doorBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}enterNeighborFP(t,value)};$('raidBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}loadNeighborLayout(t);startRaid(t,value)};$('seizeBtn').onclick=()=>{if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return}loadNeighborLayout(t);startRaid(t,value,true)}}
 
 // ---------- 可玩性三件: 房主反击 / 藏宝彩蛋 / 邻里恩怨剧情 ----------
 let __lastFun=null;
@@ -11648,7 +11731,7 @@ function enterFP(title,plate,ret){
 function enterHomeFP(){if(mode!=='home'){disposeBldg3D();goHome()}rtJoinOwn();
  enterFP('我家 '+doorPlate(S.addr)+' · 进屋',doorPlate(S.addr),'home');hideOwnerOnly()}
 function enterNeighborFP(t,value,visit){
- if(t.serverUserId&&!t.layout){api('/houses/'+encodeURIComponent(t.serverUserId)).then(full=>{t.layout=full.house.layout;t.layoutType=full.house.layoutType;enterNeighborFP(t,value,visit)}).catch(e=>toast('加载邻居房屋失败：'+e.message));return}
+ if(t.serverUserId&&!t.layout){api('/houses/'+encodeURIComponent(t.serverUserId)).then(full=>{t.layout=full.house.layout;t.layoutType=full.house.layoutType;enterNeighborFP(t,value,visit)}).catch(e=>toast('打开邻居家失败，请稍后再试'));return}
  if(!visit){const dep=tileDeposit(t,value);
   if(dep>0){if((S.smashCards||0)<1){modal('🛡️ 他家放了防砸金','你没有打砸卡，这家只能参观不能砸。<br>想砸：<b>去抽卡</b>碰运气出打砸卡、<b>买打砸卡</b>直接突破，或<b>换一家</b>没设防的。',
      [['🚪 开门参观',()=>enterNeighborFP(t,value,true)],...blockedExitBtns(),['取消',null,true]]);return}
@@ -12312,7 +12395,10 @@ function openProfile(tab){const p=ensureProfile();
  const pane=(id,html)=>'<div class="profPane'+(__profTab===id?' on':'')+'" data-pane="'+id+'">'+html+'</div>';
  const overview='<div class="profGrid"><div>地址<b>'+esc(addrStr())+'</b></div><div>房屋价值<b>约 '+houseValue()+' 金币</b></div>'
   +'<div>面积户型<b>'+(S.area||100)+'㎡ · '+layoutName(S.layoutType)+'</b></div><div>已摆家具<b>'+placed.length+' 件 · 拥有 '+S.unlocked.length+' 种</b></div></div>'
-  +'<button class="bigbtn alt" id="profMoveBtn" style="margin-top:0">搬家 / 自建地址</button>'
+  +'<button class="bigbtn alt" id="profNickBtn" style="margin-top:0">✏️ 改昵称 / 头像（现在叫「'+esc(p.nick)+'」）</button>'
+  +'<button class="bigbtn" id="profSaveCodeBtn2" style="margin-top:6px">💾 存档码导出 / 导入（换设备恢复）</button>'
+  +'<div style="font-size:12px;color:#96754e;margin-top:6px">存档保存在<b>这台设备的浏览器</b>里，清缓存/换设备会丢；重要进度请复制存档码保管好。</div>'
+  +'<button class="bigbtn alt" id="profMoveBtn" style="margin-top:6px">搬家 / 自建地址</button>'
   +'<button class="bigbtn alt" id="profHelpBtn" style="margin-top:6px">玩法说明</button>'
   +'<div style="font-size:12px;color:#96754e;margin-top:6px">想和谁住得近：在已装修邻居卡片或邻居预览里点「搬到他附近」，一键搬到他同小区相邻门牌。搬家不丢布局、背包和防砸金。</div>'
   +'<label class="profLab">防砸金 · 保护房子</label>'+depositHTML();
@@ -12354,7 +12440,10 @@ function openProfile(tab){const p=ensureProfile();
   if(typeof srvSyncHouseSoon==='function')srvSyncHouseSoon();
   reopenProfile();toast('装扮已换，进屋看看新造型')});
  $('profMoveBtn').onclick=()=>{$('modal').style.display='none';__profDraft=null;openAddrForm()};
- if($('copyIdBtn'))$('copyIdBtn').onclick=()=>{const uid=authState().publicId;if(!uid){toast('先在「服务器」页登录，服务端会发永久ID');return}
+ if($('profNickBtn'))$('profNickBtn').onclick=()=>{__profTab='look';reopenProfile();
+  setTimeout(()=>{const n=$('nickInput');if(n){n.focus();n.select()}},60)};
+ if($('profSaveCodeBtn2'))$('profSaveCodeBtn2').onclick=()=>{__profDraft=null;openSaveCode()};
+ if($('copyIdBtn'))$('copyIdBtn').onclick=()=>{const uid=authState().publicId;if(!uid){toast('先在「服务器」页登录联机，就会发永久ID');return}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(uid).then(()=>toast('永久ID复制成功：'+uid)).catch(()=>toast('永久ID：'+uid))}
   else{const ta=document.createElement('textarea');ta.value=uid;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('永久ID复制成功：'+uid)}catch(e){toast('永久ID：'+uid)}ta.remove()}};
  if($('profHelpBtn'))$('profHelpBtn').onclick=()=>{$('modal').style.display='none';__profDraft=null;$('btnMore').click()};
@@ -12402,23 +12491,23 @@ function openSaveCode(){const code=exportSaveCode();
        ['取消',openSaveCode,true]])}],
    ['关闭',null,true]])}
 // ---- daily signin ----
-const SIGNIN_REWARDS=[{frag:5,coin:0,label:'碎片+5'},{frag:0,coin:120,label:'金币+120'},{frag:8,coin:0,label:'碎片+8'},
- {frag:0,coin:220,label:'金币+220'},{frag:12,coin:0,points:2,label:'碎片+12 探索点+2'},{frag:0,coin:380,label:'金币+380'},
- {frag:25,coin:450,label:'碎片+25 金币+450'}];
+// 按家具价重定标:普通家具约150~700金币/8~36碎片,签到一天约够买一件小家具
+const SIGNIN_REWARDS=[{frag:10,coin:0,label:'碎片+10'},{frag:0,coin:300,label:'金币+300'},{frag:15,coin:0,label:'碎片+15'},
+ {frag:0,coin:500,label:'金币+500'},{frag:20,coin:0,points:2,label:'碎片+20 探索点+2'},{frag:0,coin:800,label:'金币+800'},
+ {frag:35,coin:1000,label:'碎片+35 金币+1000'}];
 function signinState(){if(!S.signin||typeof S.signin!=='object')S.signin={streak:0,lastClaim:''};return S.signin}
 function signinClaimedToday(){return signinState().lastClaim===dateKey(nowMs())}
-function signinDayIndex(){const st=signinState();
+function signinDayIndex(){const st=signinState(); // 断签只停滞不重置:进度停在上次那天,回来接着签
  if(signinClaimedToday())return (Math.max(1,st.streak)-1)%7;
- const yest=dateKey(nowMs()-86400000);
- return ((st.lastClaim===yest?st.streak+1:1)-1)%7}
+ return (st.streak||0)%7}
 function claimSignin(){const st=signinState();if(signinClaimedToday()){toast('今天已签到，明天再来');return null}
- const yest=dateKey(nowMs()-86400000);
- st.streak=(st.lastClaim===yest?st.streak+1:1);st.lastClaim=dateKey(nowMs());
- const r=SIGNIN_REWARDS[(st.streak-1)%7];
- if(r.points)S.points=Math.min(9,S.points+r.points);
- gain(r.frag,r.coin,'签到第 '+st.streak+' 天：'+r.label);save();renderProfileBtn();return r}
+ st.streak=(st.streak||0)%7+1;st.total=(st.total||0)+1;st.lastClaim=dateKey(nowMs());
+ const r=SIGNIN_REWARDS[st.streak-1];
+ gain(r.frag,r.coin,'签到本轮第 '+st.streak+' 天：'+r.label);
+ if(r.points)gainPoints(r.points,'每日签到');
+ save();renderProfileBtn();return r}
 const SIGN_ICO={
- coin:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="#f2b84b" stroke="#bd7d22" stroke-width="2.6"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#ffe9bb" stroke-width="2"/><text x="20" y="26.5" text-anchor="middle" font-size="16" font-weight="900" fill="#8a5a12">¥</text></svg>',
+ coin:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="#f2b84b" stroke="#bd7d22" stroke-width="2.6"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#ffe9bb" stroke-width="2"/><text x="20" y="26.5" text-anchor="middle" font-size="16" font-weight="900" fill="#8a5a12">金</text></svg>',
  frag:'<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 34,15 20,37 6,15" fill="#7fb09a" stroke="#4e7d68" stroke-width="2.4" stroke-linejoin="round"/><polygon points="20,3 27,15 20,37 13,15" fill="#a8cbb8"/><polyline points="6,15 34,15" stroke="#4e7d68" stroke-width="1.8"/></svg>',
  points:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="#fdf3e0" stroke="#c2693f" stroke-width="2.6"/><polygon points="20,8 24,20 20,32 16,20" fill="#c2693f"/><polygon points="8,20 20,16 32,20 20,24" fill="#d9a44e"/><circle cx="20" cy="20" r="2.6" fill="#8f352f"/></svg>'};
 function signRewardHtml(r,dual){const parts=[];
@@ -12435,8 +12524,8 @@ function signinClaimFx(cur,r){const wrap=document.querySelector('.signWrap');if(
   cell.insertAdjacentHTML('beforeend','<span class="signStamp">已领取</span>')}
  const st=signinState(),doneN=cur+1;
  const bar=wrap.querySelector('.signProg i');if(bar)bar.style.width=Math.round(doneN/7*100)+'%';
- const txt=wrap.querySelector('.signProgTxt');if(txt)txt.textContent='本轮进度 '+doneN+'/7 天 · 断签从第1天重新算';
- const stk=wrap.querySelector('.signStreak');if(stk){stk.querySelector('b').textContent=st.streak;stk.classList.add('bump')}
+ const txt=wrap.querySelector('.signProgTxt');if(txt)txt.textContent='本轮进度 '+doneN+'/7 天 · 断签不重置，回来接着签';
+ const stk=wrap.querySelector('.signStreak');if(stk){stk.querySelector('b').textContent=st.total||st.streak;stk.classList.add('bump')}
  const colors=['#c2693f','#d9a44e','#7d9b6a','#8f352f','#e07f3e'];
  for(let i=0;i<22;i++){const c=document.createElement('span');c.className='signConfetti';
   c.style.background=colors[i%colors.length];
@@ -12460,9 +12549,9 @@ function openSignin(){const st=signinState(),claimed=signinClaimedToday(),cur=si
  const next=SIGNIN_REWARDS[(cur+1)%7];
  const nextIco=next.coin&&!next.frag?SIGN_ICO.coin:SIGN_ICO.frag;
  modal('每日签到','<div class="signWrap">'
-  +'<div class="signHead"><div class="signStreak"><b>'+st.streak+'</b><span>连续签到天</span></div>'
+  +'<div class="signHead"><div class="signStreak"><b>'+(st.total||st.streak||0)+'</b><span>累计签到天</span></div>'
   +'<div class="signProgWrap"><div class="signProg"><i style="width:'+Math.round(doneN/7*100)+'%"></i></div>'
-  +'<div class="signProgTxt">本轮进度 '+doneN+'/7 天 · 断签从第1天重新算</div></div></div>'
+  +'<div class="signProgTxt">本轮进度 '+doneN+'/7 天 · 断签不重置，回来接着签</div></div></div>'
   +'<div class="signGrid">'+cells+'</div>'
   +'<div class="signNext">'+nextIco+'<span>明日预告：明天签到得 <b>'+next.label+'</b>，街区宝箱和邻居也会刷新，记得回来串门。</span></div></div>',
   claimed?[['明天再来',null,true]]:[['领取今日奖励',()=>{const r=claimSignin();if(r)signinClaimFx(cur,r);return false}],['关闭',null,true]]);
@@ -12655,6 +12744,7 @@ async function srvSyncHouse(){if(!srvOn()||!authState().token)return null;
  return d}
 let __srvOnline=null,__srvEvents=[],__srvUnread=0,__srvPollT=null,__srvModalShown=false;
 function renderSrvBtn(){const dot=$('srvDot'),bd=$('srvBadge');if(!dot)return;
+ document.body.classList.toggle('srvOff',!srvOn()&&!__srvUnread); // 没开联机/没新动态时不占顶栏(入口在档案→服务器)
  dot.className='srvDot'+(srvOn()&&__srvOnline?' on':__srvOnline===false?' off':'');
  if(bd){bd.style.display=__srvUnread>0?'flex':'none';bd.textContent=__srvUnread>9?'9+':__srvUnread>0?__srvUnread:''}
  const b=$('btnSrv');if(b)b.title=srvOn()?(__srvOnline?'真人邻居 · 已连接服务器':'真人邻居 · 连接中…'):'真人邻居（未开启服务器模式，点开去开启）'}
@@ -12727,10 +12817,10 @@ async function srvConnect(){ // 拉配置+公告+打砸卡数，失败自动降�
   await srvPoll(false);renderSrvBtn();rtJoinOwn();connectTrackEvents();
   clearInterval(__srvPollT);__srvPollT=setInterval(()=>srvPoll(true),45000);
   return true}catch(e){__srvOnline=false;authState().serverMode=false;save();renderSrvBtn();rtClose();closeTrackEvents();
-  srvBarShow('连不上服务器（'+e.message+'），已降级单机模式，模拟邻居照常玩。','重新连接',async()=>{
+  srvBarShow('连不上联机，已切回单机模式，模拟邻居照常玩。','重新连接',async()=>{
    authState().serverMode=true;save();srvBarHide();toast('正在重新连接服务器…');
    if(await srvConnect())toast('服务器已连接，真人邻居上线')});
-  toast('连不上服务器，已降级单机模式（'+e.message+'）');return false}}
+  toast('连不上联机，已切回单机模式');return false}}
 function serverHTML(){const a=authState();
  return '<div style="border:1px solid #ead9bd;border-radius:12px;padding:10px;margin-top:10px;background:#fff8ea">'
  +'<b>服务器模式（真人邻居）</b> <span style="font-size:12px;color:#96754e">'+(srvOn()?(a.account?(__srvOnline?'已连接 · ':'已开启 · ')+esc(a.account)+' · 打砸卡 '+(S.smashCards||0)+' 张'+(__srvUnread?' · '+__srvUnread+' 条新动态':''):'已开启 · 未登录'):'已关闭 · 单机模拟邻居')+'</span>'
@@ -12789,7 +12879,7 @@ async function openServerNeighbors(onlyOnline=false){
  let d;try{d=await api('/neighbors?limit=50');__srvOnline=true}catch(e){__srvOnline=false;renderSrvBtn();
   srvBarShow('拉真人邻居失败，服务器可能断了，已降级单机。','重新连接',async()=>{
    authState().serverMode=true;save();srvBarHide();if(await srvConnect())openServerNeighbors(onlyOnline)});
-  toast('拉邻居失败，已降级单机：'+e.message);return}
+  toast('拉邻居失败，已切回单机');return}
  await srvPoll(true);
  const rawList=(d.neighbors||[]).slice().sort((a,b)=>((b.atHome?2:b.online?1:0)-(a.atHome?2:a.online?1:0)));
  const onlineCnt=rawList.filter(n=>n.atHome||n.online).length;
@@ -12870,7 +12960,7 @@ async function srvSettle(t){ // 返回 true=服务器已结算；false=调用方
      note:r.usedCard?'他家保住了 · 防砸金已消耗':'不赎回 · 他家受损降级'}),
     [['回我家',goHome],['真人邻居',()=>openServerNeighbors()],
      ['继续寻宝',()=>{redeeming=false;raidTarget=null;showHomeLayout();mode='explore';renderMap()}]]);
-  return true}catch(e){toast('服务器结算失败（'+e.message+'），降级本地结算');return false}}
+  return true}catch(e){toast('联机结算没成功，已按单机结算');return false}}
 
 async function cloudUpload(force,baseOverride){const a=authState();if(!a.token)throw new Error('还没登录');
  S.lastSeen=nowMs();
@@ -12984,7 +13074,7 @@ $('camFocus').onclick=camFocusSelected;
  window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
  window.addEventListener('blur',()=>{ptrs.clear();pinching=false;cancelFurnitureDrag()})})();
 // boot retention
-ensureProfile();renderProfileBtn();
+ensureProfile();renderProfileBtn();renderSrvBtn();
 $('btnProfile').onclick=openProfile;$('btnSignin').onclick=openSignin;
 $('btnSrv').onclick=()=>openServerNeighbors();
 $('srvBarX').onclick=()=>{const ann=window.__srvCfg&&window.__srvCfg.announcement;
@@ -13187,7 +13277,7 @@ async function openPlayerBountySrv(opts){
  let d,nb;
  try{d=await pbSrvRefundExpired();
   nb=await api('/neighbors?limit=50')}catch(e){
-  toast('服务器悬赏拉取失败（'+e.message+'），已降级单机模拟悬赏');
+  toast('联机悬赏没拉到，已切到单机模拟悬赏');
   openPlayerBountyLocal(opts);return}
  const list=d.bounties||[];
  const openOthers=list.filter(x=>x.status==='open'&&!x.mine);
@@ -13291,19 +13381,25 @@ async function openPlayerBountySrv(opts){
   catch(e){toast('发布失败：'+e.message+'（未扣金币）')}})}
 // 新手剧本: 老存档不打扰; 新玩家三步 摆家具→随机串门砸一家→放防砸金
 const TUT_STEPS=[
- {title:'摆第一件家具',desc:'这是你的真毛坯房，屋里只有一块地毯和一盏落地灯。背包里送了你一盆绿植，点它摆进房间，拖到喜欢的位置——这就是你摆的第一件家具。完成奖励 金币+200 碎片+10。',go:'去背包摆绿植'},
+ {title:'欢迎入住 · 摆第一件家具',desc:'欢迎入住！启动金<b>金币+1500 碎片+30</b>已到账。存档保存在这台设备的浏览器里，换设备前到「档案」复制存档码。房间是真毛坯，只有一块地毯和一盏落地灯；背包里送了你一盆绿植，点「摆放」放进房间，拖到喜欢的位置。完成奖励 金币+200 碎片+10。',go:'去背包摆绿植'},
  {title:'随机串门砸一家',desc:'装修好了就去邻居家串门。已为你匹配一家没放防砸金的邻居：开门进屋，点家具挥锤砸（长按「挥锤砸」蓄力更爽，连砸有 combo），砸够点结算。完成奖励 金币+300 碎片+15。',go:'去砸邻居家'},
  {title:'回家放防砸金',desc:'你砸了别人，别人也会惦记你家。回档案页放置防砸金：放了别人只能参观，抽到打砸卡才能突破。启动补贴已备好，不够的金币自动补齐。完成奖励 金币+500 碎片+20 打砸卡+1。',go:'回家放防砸金'}];
 function tutActive(){return S.tutorial&&!S.tutorial.done&&!S.tutorial.skipped}
+let tutSnoozed=false;
 function tutCard(){let el=$('tutCard');
  if(!el){el=document.createElement('div');el.id='tutCard';document.body.appendChild(el)}
  if(!tutActive()){el.className='';return}
  const st=S.tutorial.step||0,info=TUT_STEPS[st];if(!info){el.className='';return}
+ if(tutSnoozed){el.className='show mini';
+  el.innerHTML='<button class="tutResume" id="tutResume">📖 新手剧本 '+(st+1)+'/3 · '+info.title+'，点我继续</button>';
+  $('tutResume').onclick=()=>{tutSnoozed=false;tutCard()};return}
  el.innerHTML='<div class="tutTop"><span class="tutStep">新手剧本 '+(st+1)+'/3</span><b>'+info.title+'</b>'
   +'<span class="tutDots">'+[0,1,2].map(i=>'<i class="'+(i<=st?'on':'')+'"></i>').join('')+'</span></div>'
   +'<p>'+info.desc+'</p><div class="tutBtns"><button class="tutGo" id="tutGo">'+info.go+'</button>'
+  +'<button class="tutLater" id="tutLater">稍后再说</button>'
   +'<button class="tutSkip" id="tutSkip">跳过引导</button></div>';
  el.className='show';
+ $('tutLater').onclick=()=>{tutSnoozed=true;tutCard()};
  $('tutSkip').onclick=()=>{S.tutorial.skipped=1;save();tutCard();
   toast('已跳过新手引导，自由探索吧（玩法点右上角「玩法」）')};
  $('tutGo').onclick=()=>{
@@ -13343,15 +13439,13 @@ function tutInit(){
   S.tutorial={step:0,startedAt:Date.now(),basePlaced:null};
   ['rug','floor_lamp','plant'].forEach(id=>{if(!S.unlocked.includes(id))S.unlocked.push(id);
    if(!(S.counts[id]>0))S.counts[id]=1}); // 毛坯房仅地毯+落地灯,背包送1盆绿植摆第一件
-  gain(30,1500);save();
-  (function welcome(){if(!(window.__ld&&__ld.playable)){setTimeout(welcome,600);return}
-   if(tutActive())modal('🏠 开局一间毛坯房',
-   '欢迎入住！启动金已到账：<b>金币+1500 碎片+30</b>，背包里还有一盆绿植。房间是真毛坯，只有一块地毯和一盏落地灯。<br>跟着新手剧本三步走：<b>摆家具 → 串门砸邻居 → 放防砸金保家</b>，十分钟摸清这个游戏的乐趣。想直接看装修效果，去「模板」页一键套用客厅样板房。',
-   [['开始新手剧本',()=>tutCard()],['跳过，我自己逛',()=>{S.tutorial.skipped=1;save();tutCard()},true]])})();
+  gain(30,1500);save(); // 欢迎并入剧本第一步,只留一层引导、一个跳过
  }
  if(tutActive()){
   setTimeout(tutCard,1200);
-  setInterval(()=>{const tc=$('tutCard');if(tc)tc.style.display=fp.active?'none':'';
+  setInterval(()=>{const tc=$('tutCard');
+   if(tc){const busy=fp.active||$('hall').classList.contains('open')||$('modal').style.display==='flex';
+    tc.style.display=busy?'none':''} // 只在相关页面出现:弹窗/商城/进屋时不跟随遮挡
    if(!tutActive())return;const st=S.tutorial.step||0;
    if(st===0&&S.tutorial.basePlaced==null){if(window.__ld&&__ld.done){S.tutorial.basePlaced=placed.length;save()}return}
    if(st===0&&mode==='home'&&placed.length>(S.tutorial.basePlaced||0))tutAdvance();
@@ -13561,7 +13655,7 @@ window.__maopi={loadStats,roomStyle:()=>({wall:S.wall,floor:S.floor,wallHex:wall
 // dimensions before attaching the layout so applyArea cannot rescale it again.
 applyArea(S.area,false);refreshLayoutWalls();syncPlan();
 desiredLayout=Array.isArray(S.layout)?S.layout:(S.layoutType!=='single'?[]:defaultLayout()); // 老存档布局原样(含主动清空的[]),只有从没摆过(null)的新玩家走毛坯开局
-__ld.set(10,'正在刷墙…');
+__ld.set(0,'正在准备房间…');
 requestAnimationFrame(()=>startLoading());
 $('btnHome').className='hbtn on';
 
