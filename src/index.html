@@ -5094,9 +5094,9 @@ const TINTS=[null,0xf2c9c4,0xbcd3e8,0xcfe3c0,0xf5dfae,0xd9c8ec,0x9a9a9a];
 const store={get(){try{return localStorage.getItem('maopi_diy')}catch(e){return null}},
  set(v){try{localStorage.setItem('maopi_diy',v);return true}catch(e){return false}}};
 const __hadSave=!!store.get();let S=null;try{S=JSON.parse(store.get()||'null')}catch(e){S=null}
-const SDEF={frag:0,coin:0,unlocked:['sofa','coffee_table'],counts:{},layout:null,floor:0,wall:0,points:6,area:100,map:null,day:'',tasks:{},pity:0,heat:{},myProv:'广东',homeIntro:'温馨小家，欢迎来做客！',profile:null,signin:null,lastSeen:0,auth:{},testTimeOffset:0,deposit:0,smashCards:0,ultEnergy:100,dockCollapsed:0,look:null,lightT:0,customItems:[],layoutType:'single'};
+const SDEF={frag:0,coin:0,unlocked:['sofa','coffee_table','rug','floor_lamp'],counts:{},layout:null,floor:0,wall:0,points:6,area:100,map:null,day:'',tasks:{},pity:0,heat:{},myProv:'广东',homeIntro:'温馨小家，欢迎来做客！',profile:null,signin:null,lastSeen:0,auth:{},testTimeOffset:0,deposit:0,smashCards:0,ultEnergy:100,dockCollapsed:0,look:null,lightT:0,customItems:[],layoutType:'single'};
 S=(S&&typeof S==='object'&&!Array.isArray(S))?Object.assign({},SDEF,S):Object.assign({},SDEF);
-if(!Array.isArray(S.unlocked))S.unlocked=['sofa','coffee_table'];
+if(!Array.isArray(S.unlocked))S.unlocked=['sofa','coffee_table','rug','floor_lamp'];
 if(!S.counts||typeof S.counts!=='object')S.counts={};
 if(!S.tasks||typeof S.tasks!=='object')S.tasks={};
 {const _mg=(t,a)=>{t=(t==='three'||t==='three2')?t:(t==='planB'?'three':'single');const tiers={single:[60,80,100],three:[90,110,135],three2:[110,135,160]}[t];if(!tiers.includes(+a))a={single:100,three:110,three2:135}[t];return[t,a]};const _r=_mg(S.layoutType,S.area);S.layoutType=_r[0];S.area=_r[1]} // 老存档迁移:方案B->三室一厅,旧面积档就近映射,家具布局保留
@@ -5107,7 +5107,13 @@ if(!Array.isArray(S.customItems))S.customItems=[];S.customItems=S.customItems.fi
 if(typeof S.homeIntro!=='string'||!S.homeIntro)S.homeIntro='温馨小家，欢迎来做客！';
 if(typeof S.frag!=='number')S.frag=0;if(typeof S.coin!=='number')S.coin=0;
 if(typeof S.points!=='number')S.points=6;if(typeof S.floor!=='number')S.floor=0;if(typeof S.wall!=='number')S.wall=0;
-if(!S.testGrant10000){S.frag=(S.frag||0)+10000;S.coin=(S.coin||0)+10000;S.testGrant10000=1}
+// 测试金币已删除:新玩家只拿欢迎启动金(金币1500/碎片30,见tutInit)。
+// 老存档迁移:曾领过测试发放且余额仍异常高(>=10000,含测试额未花掉)才回收10000,
+// 下限不低于欢迎启动金,不清零玩家正常所得;余额已花到10000以下的不追扣(分不清是测试额还是正常所得)。
+if(S.testGrant10000&&!S.testGrantReclaimed){
+ if(S.coin>=10000)S.coin=Math.max(1500,S.coin-10000);
+ if(S.frag>=10000)S.frag=Math.max(30,S.frag-10000);
+ S.testGrantReclaimed=1;delete S.testGrant10000}
 if(!S.area)S.area=100;
 let __saveHintT=0,__saveFailT=0;function save(){delete S.boards;const okSave=store.set(JSON.stringify(S));const n=Date.now();
  if(!okSave){const e=document.getElementById('saveHint');if(e)e.textContent='⚠️ 保存失败：浏览器存储已满或被禁用，进度可能丢失';
@@ -6580,7 +6586,9 @@ function applyLayout(layout,fromBase,quiet){if(fromBase)layout=scaleLayout(layou
  const miss=boostLayout(layout);layoutLoadPending=miss>0;
  if(miss&&!quiet&&playableEntered)toast('正在搬 '+miss+' 种家具，好了自动摆齐');
  return miss}
-function defaultLayout(){return scaleLayout(TEMPLATES['温馨'].map(a=>normEntry(a)))}
+function defaultLayout(){ // 真毛坯开局:只留地毯+一盏落地灯;整套样板房保留在「模板」页一键套用(applyTemplateNow),老存档已有布局不走这里
+ const keep=TEMPLATES['温馨'].filter(a=>a[0]==='rug'||a[0]==='floor_lamp');
+ return scaleLayout(keep.map(a=>normEntry(a)))}
 // 旧 onAllLoaded/doOnAllLoaded 已删除: 不再有"全量加载完成"这个时刻,
 // 核心件完成即 checkPlayable 收尾,非核心件各自按需到达(placeArrived/flushPendingPlace)。
 function refreshRes(){$('frag').textContent=S.frag;$('coin').textContent=S.coin}
@@ -6779,7 +6787,7 @@ function layoutRoomSummary(type,area){const L=layoutDef(type);
 function openLayoutTemplate(type){if(mode!=='home'){toast('先回我的房间');return}
  const L=layoutDef(type);
  const desc=type==='single'
-  ?'默认送的装扮样板房，免费套用。先选面积：'
+  ?'整套样板房装扮，免费一键套用（会摆满房间）。先选面积：'
   :'空户型，不带装扮。套用会清空当前摆放（家具保留在背包），先选面积：';
  modal(L.name,desc+'<div style="margin-top:8px;font-size:13px;line-height:1.7;color:#7a5a34">'
   +L.tiers.map(a=>{const c=layoutTier(type,a);return '<b>'+a+'㎡</b>（'+c.w+'×'+c.d+'m）'+layoutRoomSummary(type,a)}).join('<br>')+'</div>',
@@ -7324,7 +7332,7 @@ function openBagRemove(item){
   const el=$('cards').lastElementChild,db=el&&el.querySelector('.bagDel');if(db)db.onclick=e=>{e.stopPropagation();openBagRemove(item)}})}
  else if(tab==='模板'){
   const m=tplMissing('温馨');
-  card(`<img src="${TPL_THUMBS['温馨']}"><b>客厅样板房</b><small>默认装扮 · ${TEMPLATES['温馨'].length}件 · 60/80/100㎡ · 默认送 · 免费套用</small>`,
+  card(`<img src="${TPL_THUMBS['温馨']}"><b>客厅样板房</b><small>${TEMPLATES['温馨'].length}件 · 60/80/100㎡ · 免费一键套用</small>`,
    ()=>openLayoutTemplate('single'));
   card(`<div class="tplArt" style="background:#fffaf2;padding:2px">${layoutThumbSVG('three')}</div><b>三室一厅一厨一卫</b><small>空户型 · 90/110/135㎡ · 自己布置</small>`,
    ()=>openLayoutTemplate('three'));
@@ -8676,6 +8684,11 @@ function bindCrumbs(){document.querySelectorAll('[data-crumb]').forEach(b=>b.onc
  const v=b.dataset.crumb;if(v===mapView)return;
  if(v==='china'){mapView='china';renderMap();preview('点一个省份，进省里寻宝。颜色越深，那里玩的人越多。')}
  else{mapView=v;renderMap()}})}
+// 被防砸金/保护期挡住时的三个明确出口:去抽卡(扭蛋15%出打砸卡)/买卡(商城打砸卡分类)/换一家重新匹配
+function blockedExitBtns(){return [
+ ['🎁 去抽卡',()=>{openGachaModal();return false}],
+ ['🔨 买打砸卡',()=>{hallCat='打砸卡';openHall()},true],
+ ['🎲 换一家',()=>{randomVisitNeighbor();return false},true]]}
 // 随机串门匹配后直接弹窗进屋: 旧版只写地图下方/被3D公寓隐藏的previewCard, 用户看不见以为没反应
 function showRandomVisit(t){
  const pc=$('previewCard');if(pc)pc.style.display='';
@@ -8688,13 +8701,18 @@ function showRandomVisit(t){
  modal(t.pbounty?'🎯 玩家悬赏：'+t.name:t.spring?'🧧 春节节日悬赏：'+t.name:t.bounty?'🎯 今日悬赏：'+t.name:'🎲 随机匹配到：'+t.name,
   esc(tileAddr(t))+' · '+t.tpl+'风格<br>“'+esc(tileIntro(t))+'”<br>房屋价值约 <b>'+value+'</b> 金币 · '+statusTxt
   +(t.pbounty?'<br>🎯 <b>'+esc(t.pbounty.publisher||'发布者')+' 预付托管赏金 '+t.pbounty.reward+' 金币</b>：砸成结算（破坏度&gt;0）领赏金'+(dep>0?'；目标已放防砸金，需打砸卡突破（沿用打砸规则）':'')+(t.pbounty.sim?'（单机模拟悬赏）':'（服务器托管，防重复领取）'):'')
-  +(t.spring?'<br>🧧 <b>春节限定活动房：砸完结算战利品三倍</b>（单机模拟，每日刷新）':t.bounty?'<br>🎯 <b>悬赏房：砸完结算战利品双倍</b>（单机模拟悬赏，全服同一目标，明天刷新）':'')+'<br>布置细节开门才看清。',[
+  +(t.spring?'<br>🧧 <b>春节限定活动房：砸完结算战利品三倍</b>（单机模拟，每日刷新）':t.bounty?'<br>🎯 <b>悬赏房：砸完结算战利品双倍</b>（单机模拟悬赏，全服同一目标，明天刷新）':'')
+  +(blocked?'<br>想砸这家：<b>去抽卡</b>碰运气出打砸卡、<b>买打砸卡</b>直接突破，或<b>换一家</b>没设防的。':'')
+  +'<br>布置细节开门才看清。',
+  blocked?[ // 被挡不再只弹toast:参观 + 去抽卡/买卡/换一家三个出口
+   ['🚪 开门参观',()=>{disposeBldg3D();enterNeighborFP(t,value,true)}],
+   ...blockedExitBtns(),
+   ['取消',null,true]
+  ]:[
    ['🚪 开门参观',()=>{disposeBldg3D();enterNeighborFP(t,value,true)}],
    [dep>0?'🔨 用打砸卡开门打砸':'🔨 开门进屋打砸',()=>{
-     if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return false}
      disposeBldg3D();enterNeighborFP(t,value)},true],
    ...(t.pbounty?[[dep>0?'🔨 用打砸卡俯视打砸':'🔨 俯视打砸',()=>{
-     if(blocked){toast(protMs>0?'他家在保护期中，暂时不能砸，只能参观':'他家放了防砸金，你没有打砸卡，只能参观');return false}
      disposeBldg3D();loadNeighborLayout(t);startRaid(t,value)},true],
    ['📜 返回悬赏榜',()=>{openPlayerBounty();return false},true]]
    :[['🎲 换一家',()=>{randomVisitNeighbor();return false},true]]),
@@ -8702,11 +8720,17 @@ function showRandomVisit(t){
   ]);
 }
 async function randomVisitNeighbor(){
+ const cards=S.smashCards||0; // 优先匹配可砸的家:没放防砸金,或玩家有打砸卡可突破;保护期中的不算可砸
+ const smashable=n=>!(n.protectionUntil>Date.now())&&((n.deposit||0)<=0||cards>=1);
  if(srvOn()&&authState().token){
   try{
-   let d=await api('/neighbors?prov='+encodeURIComponent(curProv)+'&random=1&limit=1');
-   let n=(d.neighbors&&d.neighbors[0])||null;
-   if(!n){d=await api('/neighbors?random=1&limit=1');n=(d.neighbors&&d.neighbors[0])||null}
+   const pick=list=>{const pool=(list||[]).slice();
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    return pool.find(smashable)||null};
+   let d=await api('/neighbors?prov='+encodeURIComponent(curProv)+'&limit=20');
+   let n=pick(d.neighbors),fallback=(d.neighbors&&d.neighbors[0])||null;
+   if(!n){d=await api('/neighbors?limit=20');n=pick(d.neighbors);fallback=fallback||((d.neighbors&&d.neighbors[0])||null)}
+   n=n||fallback; // 全都被挡才给被挡的一家(弹窗有去抽卡/买卡/换一家出口)
    if(n){
     const full=await api('/houses/'+encodeURIComponent(n.userId));
     const t={kind:'neighbor',name:n.nick+'家',addr:n.addr,tpl:'温馨',intro:n.intro,look:n.look,
@@ -8718,14 +8742,18 @@ async function randomVisitNeighbor(){
   }catch(e){}
  }
  const P=PROV[curProv]||PROVINCES[0];
- const city=P.cities[Math.floor(Math.random()*P.cities.length)];
- const dists=districtsOf(curProv,city).list,dist=dists[Math.floor(Math.random()*dists.length)];
- const towns=townsOf(curProv,city,dist).list,town=towns[Math.floor(Math.random()*towns.length)];
- const ni=Math.floor(Math.random()*NICKS.length);
- const t={kind:'neighbor',open:true,city,name:NICKS[ni]+'家',tpl:TPLS[Math.floor(Math.random()*TPLS.length)],
-  addr:fillAddrAdmin({prov:curProv,city,district:dist,town,community:COMMUNITIES[Math.floor(Math.random()*COMMUNITIES.length)],
-   building:1+Math.floor(Math.random()*12),unit:1+Math.floor(Math.random()*3),room:(1+Math.floor(Math.random()*9))*100+1+Math.floor(Math.random()*4)})};
- showRandomVisit(t);
+ let t=null,fallback=null;
+ for(let tries=0;tries<16&&!t;tries++){ // 单机模拟:多生成几家,优先没放防砸金的(有打砸卡则第一家即可)
+  const city=P.cities[Math.floor(Math.random()*P.cities.length)];
+  const dists=districtsOf(curProv,city).list,dist=dists[Math.floor(Math.random()*dists.length)];
+  const towns=townsOf(curProv,city,dist).list,town=towns[Math.floor(Math.random()*towns.length)];
+  const ni=Math.floor(Math.random()*NICKS.length);
+  const cand={kind:'neighbor',open:true,city,name:NICKS[ni]+'家',tpl:TPLS[Math.floor(Math.random()*TPLS.length)],
+   addr:fillAddrAdmin({prov:curProv,city,district:dist,town,community:COMMUNITIES[Math.floor(Math.random()*COMMUNITIES.length)],
+    building:1+Math.floor(Math.random()*12),unit:1+Math.floor(Math.random()*3),room:(1+Math.floor(Math.random()*9))*100+1+Math.floor(Math.random()*4)})};
+  cand._value=tileValue(cand);
+  if(smashable({deposit:tileDeposit(cand,cand._value)}))t=cand;else fallback=fallback||cand}
+ showRandomVisit(t||fallback);
 }
 function renderRegion(){const head=$('mapHead');if(!head)return;disposeBldg3D();bindMapZoom();const __zc=$('zoomCtrl');if(__zc)__zc.style.display='';
  $('cnWrap').style.display='none';$('provWrap').style.display='block';
@@ -11246,7 +11274,8 @@ function enterHomeFP(){if(mode!=='home'){disposeBldg3D();goHome()}rtJoinOwn();
 function enterNeighborFP(t,value,visit){
  if(t.serverUserId&&!t.layout){api('/houses/'+encodeURIComponent(t.serverUserId)).then(full=>{t.layout=full.house.layout;t.layoutType=full.house.layoutType;enterNeighborFP(t,value,visit)}).catch(e=>toast('加载邻居房屋失败：'+e.message));return}
  if(!visit){const dep=tileDeposit(t,value);
-  if(dep>0){if((S.smashCards||0)<1){toast('他家放了防砸金，你没有打砸卡，只能参观');return}
+  if(dep>0){if((S.smashCards||0)<1){modal('🛡️ 他家放了防砸金','你没有打砸卡，这家只能参观不能砸。<br>想砸：<b>去抽卡</b>碰运气出打砸卡、<b>买打砸卡</b>直接突破，或<b>换一家</b>没设防的。',
+     [['🚪 开门参观',()=>enterNeighborFP(t,value,true)],...blockedExitBtns(),['取消',null,true]]);return}
    if(!t.serverUserId){S.smashCards--;save()}toast('打砸卡突破防砸金！'+(t.serverUserId?'结算时服务器扣卡':'剩余 '+S.smashCards+' 张'))}}
 
  if(mode==='home')homeLayoutCache=layoutData();
@@ -12872,7 +12901,7 @@ async function openPlayerBountySrv(opts){
   catch(e){toast('发布失败：'+e.message+'（未扣金币）')}})}
 // 新手剧本: 老存档不打扰; 新玩家三步 摆家具→随机串门砸一家→放防砸金
 const TUT_STEPS=[
- {title:'摆第一件家具',desc:'这是你的毛坯房。背包里送了你一盆绿植，点它摆进房间，拖到喜欢的位置。完成奖励 金币+200 碎片+10。',go:'去背包摆绿植'},
+ {title:'摆第一件家具',desc:'这是你的真毛坯房，屋里只有一块地毯和一盏落地灯。背包里送了你一盆绿植，点它摆进房间，拖到喜欢的位置——这就是你摆的第一件家具。完成奖励 金币+200 碎片+10。',go:'去背包摆绿植'},
  {title:'随机串门砸一家',desc:'装修好了就去邻居家串门。已为你匹配一家没放防砸金的邻居：开门进屋，点家具挥锤砸（长按「挥锤砸」蓄力更爽，连砸有 combo），砸够点结算。完成奖励 金币+300 碎片+15。',go:'去砸邻居家'},
  {title:'回家放防砸金',desc:'你砸了别人，别人也会惦记你家。回档案页放置防砸金：放了别人只能参观，抽到打砸卡才能突破。启动补贴已备好，不够的金币自动补齐。完成奖励 金币+500 碎片+20 打砸卡+1。',go:'回家放防砸金'}];
 function tutActive(){return S.tutorial&&!S.tutorial.done&&!S.tutorial.skipped}
@@ -12922,12 +12951,12 @@ function tutInit(){
   const legacy=__hadSave; // 本功能上线前已有存档=老玩家, 不打扰; 无存档=新玩家
   if(legacy){S.tutorial={done:1,legacy:1};save();return}
   S.tutorial={step:0,startedAt:Date.now(),basePlaced:null};
-  if(!S.unlocked.includes('plant'))S.unlocked.push('plant');
-  S.counts.plant=(S.counts.plant||0)+3; // 默认布局已有2盆, 多给确保第一步能摆
+  ['rug','floor_lamp','plant'].forEach(id=>{if(!S.unlocked.includes(id))S.unlocked.push(id);
+   if(!(S.counts[id]>0))S.counts[id]=1}); // 毛坯房仅地毯+落地灯,背包送1盆绿植摆第一件
   gain(30,1500);save();
   (function welcome(){if(!(window.__ld&&__ld.playable)){setTimeout(welcome,600);return}
    if(tutActive())modal('🏠 开局一间毛坯房',
-   '欢迎入住！启动金已到账：<b>金币+1500 碎片+30</b>，背包里还有一盆绿植。<br>跟着新手剧本三步走：<b>摆家具 → 串门砸邻居 → 放防砸金保家</b>，十分钟摸清这个游戏的乐趣。',
+   '欢迎入住！启动金已到账：<b>金币+1500 碎片+30</b>，背包里还有一盆绿植。房间是真毛坯，只有一块地毯和一盏落地灯。<br>跟着新手剧本三步走：<b>摆家具 → 串门砸邻居 → 放防砸金保家</b>，十分钟摸清这个游戏的乐趣。想直接看装修效果，去「模板」页一键套用客厅样板房。',
    [['开始新手剧本',()=>tutCard()],['跳过，我自己逛',()=>{S.tutorial.skipped=1;save();tutCard()},true]])})();
  }
  if(tutActive()){
@@ -13141,7 +13170,7 @@ window.__maopi={loadStats,roomStyle:()=>({wall:S.wall,floor:S.floor,wallHex:wall
 // Saved coordinates already use the selected room's world units. Resolve the
 // dimensions before attaching the layout so applyArea cannot rescale it again.
 applyArea(S.area,false);refreshLayoutWalls();syncPlan();
-desiredLayout=(S.layout&&S.layout.length)?S.layout:(S.layoutType!=='single'?[]:defaultLayout());
+desiredLayout=Array.isArray(S.layout)?S.layout:(S.layoutType!=='single'?[]:defaultLayout()); // 老存档布局原样(含主动清空的[]),只有从没摆过(null)的新玩家走毛坯开局
 __ld.set(10,'正在刷墙…');
 requestAnimationFrame(()=>startLoading());
 $('btnHome').className='hbtn on';
